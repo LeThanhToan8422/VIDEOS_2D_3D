@@ -14,3 +14,10 @@ Hài 2D chibi, ngang 1920x1080, 24fps, thoại tiếng Việt (VieNeu-TTS). Ep01
 - Windows + Git Bash; Python 3.13 có pycairo/numpy/opencv/Pillow. TTS chỉ trong venv ở `C:\Users\as\tdk01\.venv` (xem README).
 - Chỉ gửi nội dung kịch bản (không có thông tin cá nhân) cho dịch vụ TTS. Không tự tắt trình duyệt/lấy cookie người dùng.
 - Không xoá dữ liệu của người dùng khi chưa được hỏi (người dùng đã cho phép xoá video01 – đã xoá).
+
+## Quy tắc đã được người dùng duyệt (ep01 cảnh 1–3, 2026-12-23) – giữ cho mọi tập sau
+- **Giọng:** chỉ dùng VieNeu local. Luôn chạy `voicefx.tighten_dir(raw, out, tempo=1.08)` rồi mới ghi `dur.json`; không dùng wav thô (60% là khoảng lặng → "sượng", dài ngắn thất thường). Giọng đã chọn được người dùng khen "okie".
+- **Nhịp + diễn xuất:** dựng bằng `Timeline` + `acting` (biểu cảm lố, kind theo từng câu thoại); không để khoảng lặng nhiều giây giữa các câu.
+- **Cảnh hội thoại mới:** dùng `engine/play.py` (sinh `lines.py` bằng `tools/gen_lines.py`). Hàm render phải ở mức module (Windows spawn không pickle được hàm lồng).
+- **Chạy qua đêm:** chỉ dùng `python series/tay_du_ky/tools/run_ep.py epXX` (chạy tiếp được, kiểm tra từng bước, ghi `C:\Users\as\tdk_work\run_epXX.status.txt`). Không dùng chuỗi lệnh shell không kiểm tra lỗi. Trước khi treo máy: thử 1 khung + `audio.py` cho MỌI cảnh. Máy phải tắt chế độ ngủ.
+- **Output:** tên không có đuôi phiên bản (`epXX_sceneYY.mp4`, `epXX_FULL.mp4`, `shorts/epXX_short_N.mp4`); bản mới ghi đè bản cũ, không để file thừa.
