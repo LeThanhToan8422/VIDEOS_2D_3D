@@ -6,8 +6,9 @@ import pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 AUD = str(HERE/'audio')
 import numpy as np, wave, random
-from tmap import to_new
-SR = 48000; END = 45.8
+import build as B
+from build import to_new
+SR = 48000; END = B.END_T+.2
 mix = np.zeros(int(END*SR), np.float32)
 def add(sig, t, g=1.0):
     i = int(t*SR); j = min(len(mix), i+len(sig)); 
@@ -15,8 +16,8 @@ def add(sig, t, g=1.0):
 def readwav(p):
     w = wave.open(p); n = w.getnframes(); sr = w.getframerate(); d = np.frombuffer(w.readframes(n), np.int16).astype(np.float32)/32768
     t = np.arange(int(len(d)*SR/sr))/SR*sr; return np.interp(t, np.arange(len(d)), d).astype(np.float32)
-START = {'m1': 1.8, 'm4': 9.0, 'm5': 26.4, 'm6': 29.6, 'm7': 37.0, 'm8': 42.2}
-F = {'m1': AUD+'/s1_m1.wav', 'm4': AUD+'/s1_m4s.wav', 'm5': AUD+'/s1_m5.wav', 'm6': AUD+'/s1_m6.wav', 'm7': AUD+'/s1_m7.wav', 'm8': AUD+'/s1_m8.wav'}
+START = B.START
+F = {'m1': AUD+'/s1_m1.wav', 'm4': AUD+'/s1_m4.wav', 'm5': AUD+'/s1_m5.wav', 'm6': AUD+'/s1_m6.wav', 'm7': AUD+'/s1_m7.wav', 'm8': AUD+'/s1_m8.wav'}
 for k, p in F.items():
     v = readwav(p); v = v/max(.01, np.abs(v).max())*.9
     if k == 'm8': v = np.tanh(v*1.6)

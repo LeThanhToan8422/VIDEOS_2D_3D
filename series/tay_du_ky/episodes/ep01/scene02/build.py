@@ -17,79 +17,16 @@ import anim
 from lines import LINES, VOICE
 FPS = 24
 DUR = json.load(open(AUD+'/dur.json'))
-# ---------- schedule ----------
-SEQ = [('beat', 'open', 3.2)]
-for lid, who, sub, say, p in LINES:
-    SEQ.append(('line', lid, DUR[lid]+p))
-    if lid == 'l7': SEQ.append(('beat', 'wind', 3.4))
-    if lid == 'l11': SEQ.append(('beat', 'boot', 2.0))
-    if lid == 'l28': SEQ.append(('beat', 'throw', 1.1))
-SEQ.append(('beat', 'end', 1.6))
-SCHED = {}; t = 0.0
-for k, i, d in SEQ: SCHED[i] = (t, t+d, k); t += d
-END_T = t
-LINFO = {lid: (who, sub, say) for lid, who, sub, say, p in LINES}
-def readwav(p):
-    w = wave.open(p); n = w.getnframes(); sr = w.getframerate(); d = np.frombuffer(w.readframes(n), np.int16).astype(np.float32)/32768; return d, sr
-SPAN = {}; WORDS = {}
-for lid in LINFO:
-    d, sr = readwav(f'{AUD}/s2_{lid}.wav'); nz = np.where(np.abs(d) > .02)[0]; a, b = nz[0]/sr, nz[-1]/sr
-    t0 = SCHED[lid][0]; SPAN[lid] = (t0+a, t0+b)
-    ws = LINFO[lid][1].replace('...', '').split(); wts = []
-    for w in ws:
-        base = max(1, len(w.strip('.,!?:')))+1; extra = 3 if w[-1] in '.!?' else 1.5 if w[-1] in ',:' else 0; wts.append((w, base, extra))
-    tot = sum(x[1]+x[2] for x in wts); tt = t0+a; out = []
-    for w, bw, ex in wts:
-        dd = (b-a)*bw/tot; out.append((w, tt, tt+dd)); tt += dd+(b-a)*ex/tot
-    WORDS[lid] = out
-TRACK = {lid: anim.build_track([(w.strip('.,!?:'), a, b) for w, a, b in WORDS[lid]]) for lid in LINFO}
-BLINK = anim.blink_times(END_T, 7)
-def cur_line(t):
-    for lid, (a, b, k) in SCHED.items():
-        if k == 'line' and a <= t < b: return lid
-def talking(lid, t): return lid is not None and SPAN[lid][0] <= t <= SPAN[lid][1]+.05
-
-# ---------- helpers ----------
-def lerp(a, b, u): return a+(b-a)*max(0, min(1, u))
-def ease(u): u = max(0, min(1, u)); return u*u*(3-2*u)
-def clampf(z, f):
-    return (min(max(f[0], W/2/z), W-W/2/z), min(max(f[1], HH/2/z), HH-HH/2/z))
-FONT = ImageFont.truetype('C:/Windows/Fonts/verdanab.ttf', 54)
-SUBCOL = {'minh': (255, 214, 60), 'monk': (255, 160, 200), 'sys': (90, 235, 255)}
-def sub_image(t):
-    lid = cur_line(t)
-    if lid is None: 
-        for l2 in LINFO:
-            if SPAN[l2][1] < t <= SPAN[l2][1]+.4 : lid = l2
-    if lid is None: return None
-    ws = WORDS[lid]; who = LINFO[lid][0]
-    # chunk the line into <=5 word groups and show the group of the current word
-    idx = 0
-    for i, (w, a, b) in enumerate(ws):
-        if t >= a-.05: idx = i
-    groups = []; g = []
-    for i, w in enumerate(ws):
-        g.append(i)
-        if len(g) >= 5 or w[0][-1] in '.!?,': groups.append(g); g = []
-    if g: groups.append(g)
-    grp = next(g for g in groups if idx in g)
-    if t < ws[0][1]-.05: return None
-    im = Image.new('RGBA', (W, HH), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-    text = ' '.join(ws[i][0] for i in grp); tw = dr.textlength(text, font=FONT); x = (W-tw)/2; y = 940
-    for i in grp:
-        w, a, b = ws[i]; col = SUBCOL[who] if a <= t < b+.05 else (255, 255, 255)
-        dr.text((x, y), w, font=FONT, fill=col, stroke_width=8, stroke_fill=(10, 6, 6)); x += dr.textlength(w+' ', font=FONT)
-    return np.asarray(im, np.float32)/255
-
-def ex(t, lid, who, base):
-    """expression dict for a character: viseme while this character speaks, blink always"""
-    e = dict(base); e['eyes'] = anim.eyes_at(BLINK, t, base.get('eyes', 'open')) if base.get('eyes', 'open') in ('open', 'angry') else base.get('eyes', 'open')
-    if lid is not None and LINFO[lid][0] == who and talking(lid, t):
-        e['mouth'] = anim.mouth_at(TRACK[lid], t, base.get('mouth', 'flat')) if base.get('mouth') not in ('scream',) else 'scream'
-    elif base.get('mouth') not in ('scream', 'o', 'frown', 'smirk', 'grin', 'smile'): e['mouth'] = 'flat'
-    return e
-def walk(t, rate=5): return 'walk_a' if int(t*rate) % 2 == 0 else 'walk_b'
-
+from dialogue import Timeline, lerp, ease, clampf, walk
+import acting
+TL = Timeline(LINES, DUR, AUD, beats_after={'l7': [('wind', 2.2)], 'l11': [('boot', 1.4)], 'l28': [('throw', 1.1)]}, head=[('open', 2.2)], tail=[('end', 1.4)], prefix='s2_')
+SCHED = TL.SCHED; END_T = TL.END_T; LINFO = TL.LINFO; SPAN = TL.SPAN; WORDS = TL.WORDS; TRACK = TL.TRACK; BLINK = TL.BLINK
+cur_line = TL.cur_line; talking = TL.talking; sub_image = TL.sub_image; ex = TL.ex
+KIND = {'l1': ('dizzy', 'neutral'), 'l2': ('confused', 'neutral'), 'l3': ('panic', 'neutral'), 'l4': ('shock', 'neutral'), 'l5': ('joy', 'shock'), 'l6': ('confused', 'joy'), 'l7': ('joy', 'shock'),
+        'l8': ('shock', 'plead'), 'l9': ('panic', 'shock'), 'l10': ('plead', 'panic'), 'l11': ('rage', 'plead'), 'l12': ('sys', 'shock'), 'l13': ('confused', 'neutral'), 'l14': ('sys', 'confused'),
+        'l15': ('smug', 'neutral'), 'l16': ('sys', 'confused'), 'l17': ('scheme', 'neutral'), 'l18': ('sys', 'rage'), 'l19': ('joy', 'neutral'), 'l20': ('sys', 'rage'), 'l21': ('rage', 'neutral'),
+        'l22': ('sys', 'rage'), 'l23': ('smug', 'neutral'), 'l24': ('sys', 'smug'), 'l25': ('scheme', 'neutral'), 'l26': ('sys', 'shock'), 'l27': ('rage', 'neutral'), 'l28': ('sys', 'rage'),
+        'l29': ('joy', 'rage'), 'l30': ('smug', 'joy')}
 # ---------- bun ----------
 def draw_bun(cr, x, y, s=1.0, steam=True):
     ell(cr, x, y, 34*s, 28*s); fs(cr, (1, .98, .94), 4)
@@ -193,9 +130,20 @@ def scene_state(t):
 def frame(t):
     S = scene_state(t); lid = S['lid']
     z = S['zoom']; fc = clampf(z, S['focus'])
-    eT = ex(t, lid, 'minh', S['tang']); eM = ex(t, lid, 'monk', S['monk'])
-    if S['shake']:
-        pass
+    speaker = LINFO[lid][0] if lid else None; speaking = talking(lid, t) if lid else False
+    env = TL.env_at(t, lid); widx = TL.word_idx(t, lid); fxs = {}; shake_extra = 0; punch = 0.0
+    def act(base, who):
+        nonlocal shake_extra, punch
+        b = {k: v for k, v in base.items() if not (k in ('eyes', 'brow', 'sweat') and not (k == 'eyes' and v in ('dots', 'closed', 'x', 'happy')))}
+        kk = KIND.get(lid, ('neutral', 'neutral')); kind = kk[0] if speaker == who else kk[1]
+        if kind == 'sys': kind = 'neutral'
+        isspk = speaker == who and speaking
+        e, fx, sk, pu = acting.perform(kind, t, isspk, env if speaker == who else 0, b, widx)
+        if speaker == who:
+            e = TL.ex(t, lid, who, e); shake_extra = max(shake_extra, sk if isspk else 0); punch += pu*math.exp(-(t-SCHED[lid][0])*7)
+        fxs[who] = fx; return e
+    eT = act(S['tang'], 'minh'); eM = act(S['monk'], 'monk')
+    S['shake'] = max(S['shake'], shake_extra); z = z*(1+punch); fc = clampf(z, S['focus'])
     chars = []
     chars.append((tang, S['tx'], 125, eT, dict(staff=True)))
     mk = dict(bao=bool(S['monk_bao']))
@@ -214,6 +162,12 @@ def frame(t):
     items = []
     if S['hand_bun']: items.append((lambda cr, x, y, s: draw_bun(cr, x, y, s*1.5), S['tx']+1.4*125*1.0+10, 880-1.9*125, 1.0))
     if S['bun']: items.append((lambda cr, x, y, s: draw_bun(cr, x, y, s*1.5, False), S['bun'][0], S['bun'][1], 1.0))
+    for who, fx in fxs.items():
+        hx = S['tx'] if who == 'minh' else S['mx']
+        if who == 'monk' and S['mx'] < -200: continue
+        hy = 880-(2.52*125 if who == 'minh' else 2.13*100); sc = (125 if who == 'minh' else 100)/125
+        if S['tang'].get('pose') in ('fall', 'sit') and who == 'minh': hy += 120
+        for k in fx: items.append((lambda cr, x, y, s, k=k: acting.fx_draw(cr, k, x, y, s, t), hx, hy, sc))
     if items:
         rgb, al = overlay_world(items, z, fc); acc = acc*(1-al)+rgb*al
     # HUD

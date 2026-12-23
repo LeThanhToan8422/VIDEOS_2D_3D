@@ -81,3 +81,10 @@ Lỗi tự thấy (hoạt hình ~6.5/10, KHÔNG ĐẠT): pose gõ phím tay ở 
 ## Clip thử v2 (TDK_S1E01_scene1_test_v2.mp4) – đã sửa lỗi hình
 Sửa: Minh đứng sau bàn, bàn phím/mặt bàn che tay => đúng tư thế gõ phím; hộp báo động chuyển xuống dưới, không che mặt; bỏ mắt 'smug' (hết kính tím); thêm cận cảnh màn hình (12–14s, 20–22s); thêm đồ bay (ghế, cốc, dép, giấy) khi bị hút.
 Còn: giọng đọc mặc định, thời điểm từng từ ước lượng, cảnh vẫn 1 nhân vật.
+
+## Vòng 2026-12-22 (đêm) – biểu cảm mới, giọng VieNeu rút gọn, cảnh 4–8
+- Hệ biểu cảm mới (engine/acting.py, dialogue.py, play.py): miệng/mắt đổi theo từng câu, FX (?, !, gân, hơi, mồ hôi, tia sáng), squash&stretch khi nói, camera punch. Đã cắt khoảng lặng thoại (voicefx.tighten) – khoảng lặng giữa các câu ≤ 0.12–0.45 s.
+- Giọng: quay lại VieNeu 100% (Gemini chỉ giữ làm dự phòng). Cảnh 1 rút từ 45.8 s còn ~27 s.
+- Cảnh 4–8 dựng bằng engine/play.py. Đã xem khung mẫu cảnh 4, 5, 6, 7, 8.
+- CHƯA CHẤM ĐIỂM 9/10 – chưa nghe giọng VieNeu trong clip, chưa xem toàn bộ clip. Điểm của người dùng là quyết định cuối.
+- Lỗi/điểm yếu đã biết: tảng đá che Ngộ Không còn phẳng/đơn giản; pose 'sit' chưa thấy rõ trong khung cảnh 4–6; chữ trong bảng HUD nhỏ; cảnh 1 đoạn zoom m4 từng cắt đỉnh đầu (đã sửa cho v5); sư tử đá ~8.3, sàn sân ~8.5, núi NHS ~8.7 (chưa ≥9).

@@ -7,3 +7,8 @@ series/*/assets/backgrounds/
 *.mov
 archive/**/reference/
 **/audio/mix.wav
+secrets/
+# intermediate audio
+**/audio/raw/
+**/audio_old/
+**/audio_gemini/

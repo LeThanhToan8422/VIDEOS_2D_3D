@@ -7,13 +7,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 AUD = str(HERE/'audio')
 FR = str(paths.work('ep01', 'scene01', 'frames'))
 import lighting, characters
-import sys, math, wave, random, numpy as np, os
+import sys, math, wave, random, json, numpy as np, os
 from PIL import Image, ImageDraw, ImageFont
 from stage import *
 from characters import *
 from bg import H, rrect, ell, fs, poly
 import anim
-from tmap import to_old, to_new
+import acting
 FPS = 24
 # ---------------- voice lines ----------------
 LINES = {
@@ -24,9 +24,19 @@ LINES = {
  'm7': 'Khoan! Tao chưa đồng ý điều khoản sử dụng!',
  'm8': 'Mẹ ơiiiiiii!',
 }
-FILES = {'m1': AUD+'/s1_m1.wav', 'm4': AUD+'/s1_m4s.wav', 'm5': AUD+'/s1_m5.wav', 'm6': AUD+'/s1_m6.wav', 'm7': AUD+'/s1_m7.wav', 'm8': AUD+'/s1_m8.wav'}
-START = {'m1': 1.8, 'm4': 9.0, 'm5': 26.4, 'm6': 29.6, 'm7': 37.0, 'm8': 42.2}
-END_T = 45.8
+FILES = {'m1': AUD+'/s1_m1.wav', 'm4': AUD+'/s1_m4.wav', 'm5': AUD+'/s1_m5.wav', 'm6': AUD+'/s1_m6.wav', 'm7': AUD+'/s1_m7.wav', 'm8': AUD+'/s1_m8.wav'}
+# tight timeline: staging below is authored in OLD time; NEW keypoints follow the (tightened) voice lengths
+_D = json.load(open(AUD+'/dur.json')); _d = lambda k: _D['s1_'+k]
+START = {'m1': 1.8}
+START['m4'] = START['m1']+_d('m1')+1.2
+_a = START['m4']+_d('m4')+.4; START['m5'] = _a+2.4; START['m6'] = START['m5']+_d('m5')+.65
+START['m7'] = START['m6']+_d('m6')+1.2; START['m8'] = START['m7']+4.0
+END_T = START['m8']+3.6
+OLD = [0, 1.8, 8.0, 20.0, 22.4, 25.6, 32.6, 37.4, 41.0]
+NEW = [0, 1.8, START['m4'], _a, START['m5'], START['m6'], START['m7'], START['m8'], END_T]
+def to_old(t): return float(np.interp(t, NEW, OLD))
+def to_new(o): return float(np.interp(o, OLD, NEW))
+LK = {'m1': 'joy', 'm4': 'smug', 'm5': 'confused', 'm6': 'panic', 'm7': 'plead', 'm8': 'panic'}
 def readwav(p):
     w = wave.open(p); n = w.getnframes(); sr = w.getframerate(); d = np.frombuffer(w.readframes(n), np.int16).astype(np.float32)/32768
     if w.getnchannels() > 1: d = d.reshape(-1, w.getnchannels()).mean(1)
@@ -49,6 +59,7 @@ TRACK = {k: anim.build_track(WORDS[k]) for k in LINES}
 ALLTRACK = sorted(sum(TRACK.values(), []))
 ALLW = sorted(sum(WORDS.values(), []), key=lambda x: x[1])
 BLINK = anim.blink_times(END_T, 4)
+ENV_ = {k: acting.envelope(FILES[k]) for k in LINES}
 def speaking(t): return any(START[k]+VOICE[k][2] <= t <= START[k]+VOICE[k][3] for k in LINES)
 
 # ---------------- subtitles ----------------
@@ -87,7 +98,7 @@ def state(t):
     if t < 8.0:
         u = (t-1.8)/6.2; S.update(zoom=lerp(1.25, 1.5, ease(u)), focus=(lerp(860, 820, u), lerp(560, 520, u)), pose='type', eyes='open', brow=(.1, .3), x=740, occ=1)
     elif t < 20.0:
-        u = (t-8.0)/12; S.update(zoom=lerp(1.35, 1.65, ease(u)), focus=(lerp(900, 760, u), lerp(600, 520, u)), pose='hips' if t < 14 else 'point', eyes='open', brow=(.15, .9), mouth='smirk', x=700)
+        u = (t-8.0)/12; S.update(zoom=lerp(1.3, 1.5, ease(u)), focus=(lerp(900, 760, u), lerp(580, 470, u)), pose='hips' if t < 14 else 'point', eyes='open', brow=(.15, .9), mouth='smirk', x=700)
         if 12.0 <= t < 14.2: S.update(zoom=lerp(1.9, 2.2, (t-12)/2.2), focus=(991, 450), pose='point', x=700)   # cut-in on the monitor
     elif t < 22.4:
         u = (t-20.0)/2.4; S.update(zoom=lerp(2.0, 1.8, u), focus=(991, 450), pose='stand', eyes='open', brow=(.3, -.3), alert=1, mouth='o', x=700)
@@ -124,16 +135,32 @@ def fly(t, acc):
 
 def frame(real, rnd=random.Random(1)):
     t = to_old(real); S = state(t)
-    e = dict(eyes=anim.eyes_at(BLINK, real, S['eyes']), brow=S['brow'], sweat=S['sweat'])
-    e['mouth'] = anim.mouth_at(ALLTRACK, real, S['mouth']) if speaking(real) else S['mouth']
-    if S['pose'] != 'stand' or True: e['pose'] = S['pose']
+    k_ = next((k for k in LINES if START[k] <= real < START[k]+VOICE[k][3]+.35), None)
+    spk = k_ is not None and speaking(real)
+    kind = LK[k_] if k_ else ('shock' if 20.0 <= t < 22.4 else 'panic' if 22.4 <= t < 37.2 else 'neutral')
+    env = 0.0
+    if spk:
+        ii = int((real-START[k_])*FPS); ev = ENV_[k_]; env = float(ev[ii]) if 0 <= ii < len(ev) else 0.0
+    widx = sum(1 for w in WORDS[k_] if real >= w[1]) if k_ else 0
+    base = dict(eyes=S['eyes'], brow=S['brow'], sweat=S['sweat'], mouth=S['mouth'], pose=S['pose'])
+    if kind != 'neutral':
+        for kk_ in ('eyes', 'brow', 'sweat'): base.pop(kk_)
+    e, fx_, sk_, pu_ = acting.perform(kind, real, spk, env, base, widx)
+    if e.get('eyes') in ('open', 'angry'): e['eyes'] = anim.eyes_at(BLINK, real, e['eyes'])
+    if spk: e['mouth'] = anim.mouth_at(ALLTRACK, real, e.get('mouth', 'flat')) if base['mouth'] != 'scream' else 'scream'
+    elif str(e.get('mouth', '')).startswith('v'): e['mouth'] = 'o'
     if S['tilt'] is not None: e['tilt'] = S['tilt']
+    if spk: S['shake'] = max(S['shake'], sk_); S['zoom'] = S['zoom']*(1+pu_*math.exp(-(real-START[k_])*7))
     kw = dict(mug=False)
     sx = sy = 0
     if S['shake']:
         r = random.Random(int(t*FPS)); sx, sy = r.uniform(-1, 1)*S['shake'], r.uniform(-1, 1)*S['shake']
     ft = 880 - S['lift'] + (math.sin(t*14)*5 if S['lift'] else 0)
     acc = shot('lab', [(minh, S['x'], 150, e, kw)], S['zoom'], (S['focus'][0], S['focus'][1]), pan=S['pan'], feet=ft, post_fx=True, occlude=[('mid', (600, 600, 1000, 688))] if S['occ'] else ())
+    if fx_ and S['white'] < .6:
+        hy = 880-S['lift']-2.52*150+(70 if S['pose'] in ('type',) else 0)
+        items = [((lambda cr, x, y, sc, k=k: acting.fx_draw(cr, k, x, y, sc, real)), S['x'], hy, 1.2) for k in fx_]
+        rgb, al = acting.overlay_world(items, S['zoom'], S['focus'], S['pan']); acc = acc*(1-al)+rgb*al
     if sx or sy: acc = cv2.warpAffine(acc, np.array([[1, 0, sx], [0, 1, sy]], np.float32), (W, HH), borderMode=cv2.BORDER_REFLECT)
     if S['alert']:
         a = S['alert']; pulse = .5+.5*math.sin(t*10)
@@ -189,5 +216,5 @@ if __name__ == '__main__':
     else:
         from multiprocessing import Pool
         a, b = int(sys.argv[1]), int(sys.argv[2])
-        with Pool(4) as p:
+        with Pool(10) as p:
             for k in p.imap_unordered(render, range(a, min(b, N)), chunksize=4): pass
