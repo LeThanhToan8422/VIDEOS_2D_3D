@@ -27,7 +27,7 @@ REPO = 'LeThanhToan8422/VIDEOS_2D_3D'; TAG = 'tdk-media'
 EXPECT_CHANNEL = 'Chuyện Tôi Kể'
 VN = dt.timezone(dt.timedelta(hours=7))
 START_DAY = dt.date(2026, 12, 25)            # ngày đăng tập 1
-FULL_AT = (19, 30); SHORT_AT = [(12, 0), (15, 0), (17, 30), (21, 30)]
+FULL_AT = (12, 0); SHORT_FIRST = (12, 0); SHORT_STEP = 0  # full và Shorts cùng 12:00; muốn lệch nhau thì đặt SHORT_STEP (phút)
 SERIES = 'Tây Du Ký: Đường Tăng 4.0'
 TAGS = ['tây du ký', 'đường tăng 4.0', 'hài', 'phim hoạt hình', 'xuyên không', 'isekai', 'chibi']
 
@@ -75,7 +75,7 @@ def items():
 
 
 def when(it, day):
-    h, m = FULL_AT if it['kind'] == 'long' else SHORT_AT[(it['k']-1) % len(SHORT_AT)]
+    h, m = FULL_AT if it['kind'] == 'long' else divmod(SHORT_FIRST[0]*60 + SHORT_FIRST[1] + SHORT_STEP*(it['k']-1), 60)
     return dt.datetime(day.year, day.month, day.day, h, m, tzinfo=VN)
 
 
@@ -169,7 +169,29 @@ def up_youtube(it, due, f, tok):
                       data=json.dumps(body, ensure_ascii=False).encode('utf-8'), timeout=120); r.raise_for_status()
     with open(f, 'rb') as fh:
         r = requests.put(r.headers['Location'], data=fh, headers={'Content-Type': 'video/mp4', 'Content-Length': str(size)}, timeout=3600)
-    r.raise_for_status(); return {'state': 'uploaded', 'id': r.json()['id']}
+    r.raise_for_status(); vid = r.json()['id']
+    return {'state': 'uploaded', 'id': vid, 'thumb': yt_thumb(tok, vid, it['id'])}
+
+
+def yt_thumb(tok, vid, item_id):
+    """đặt thumbnail riêng (publish/thumbs/<id>.jpg, tạo bằng thumbs.py); lỗi thì bỏ qua, video vẫn đăng bình thường"""
+    f = PUB/'thumbs'/f'{item_id}.jpg'
+    if not f.exists(): return 'không có ảnh'
+    try:
+        r = requests.post(f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}', data=f.read_bytes(),
+                          headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'image/jpeg'}, timeout=120); r.raise_for_status(); return 'ok'
+    except Exception as e:  # noqa
+        return 'lỗi: ' + str(e)[:150]
+
+
+def cmd_thumbs(a):
+    """đặt thumbnail cho các video đã tải lên YouTube (vd ep01 chạy trước khi có tính năng này)"""
+    st = jload(STATE, {}); tok = yt_token()
+    for it in items():
+        y = st.get(it['id'], {}).get('youtube', {})
+        if y.get('id') and (not a.ep or it['ep'] in a.ep):
+            y['thumb'] = yt_thumb(tok, y['id'], it['id']); print(it['id'], y['thumb'])
+    jsave(STATE, st)
 
 
 def cmd_auth(a):
@@ -250,7 +272,7 @@ def cmd_run(a):
     tok = None
     if a.go and 'youtube' in plats: tok = yt_token(); yt_check(tok)
     for it in sorted(todo, key=lambda i: (i['n'], i['kind'] != 'long', i.get('k', 0))):
-        day = ep_day(st, it['ep']); due = when(it, day); s = st.setdefault(it['id'], {})
+        day = ep_day(st, it['ep']); due = dt.datetime.fromisoformat(a.at).replace(tzinfo=VN) if a.at else when(it, day); s = st.setdefault(it['id'], {})
         for p in plats:
             if s.get(p, {}).get('state') in ('uploaded', 'queued'): continue
             print(f"{'GỬI' if a.go else 'CHẠY THỬ'} {it['id']:9} -> {p:8} hẹn {due.isoformat(timespec='minutes')}  {it['title'][:50]}")
@@ -269,5 +291,6 @@ def cmd_run(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     sp.add_parser('plan'); sp.add_parser('auth'); p = sp.add_parser('push'); p.add_argument('--dry', action='store_true'); p.add_argument('--ep', nargs='*', help='chỉ các tập này, vd ep01')
-    r = sp.add_parser('run'); r.add_argument('--one-ep', action='store_true'); r.add_argument('--go', action='store_true'); r.add_argument('--platforms', nargs='+', default=['youtube', 'facebook', 'tiktok'])
-    a = ap.parse_args(); {'plan': cmd_plan, 'push': cmd_push, 'auth': cmd_auth, 'run': cmd_run}[a.cmd](a)
+    th = sp.add_parser('thumbs'); th.add_argument('--ep', nargs='*')
+    r = sp.add_parser('run'); r.add_argument('--one-ep', action='store_true'); r.add_argument('--go', action='store_true'); r.add_argument('--at', help='ép giờ đăng (giờ VN), vd 2026-12-24T16:00, cho mọi bài của lượt chạy này'); r.add_argument('--platforms', nargs='+', default=['youtube', 'facebook', 'tiktok'])
+    a = ap.parse_args(); {'plan': cmd_plan, 'push': cmd_push, 'auth': cmd_auth, 'run': cmd_run, 'thumbs': cmd_thumbs}[a.cmd](a)
