@@ -57,18 +57,18 @@ def light_char(rgb, al, R, cfg, meta_kw, cx, cy):
     rgb = rgb*(k_/np.maximum(m, 1e-4))
     return np.clip(rgb, 0, 1)
 
-def shot(scene, chars, zoom=1.0, focus=None, pan=0.0, out=None, feet=None, post_fx=True, occlude=(), mirror=None):
+def shot(scene, chars, zoom=1.0, focus=None, pan=0.0, out=None, feet=None, post_fx=True, occlude=(), mirror=None, bgimg=None):
     """chars: list of (fn, world_x, R, expr_dict, kwargs). zoom>1 = camera pushes in. Returns float RGB."""
     L, meta = load(scene); cfg = LIGHT[scene]; kw = meta['kw']
     feet = feet or cfg['feet']
     fx, fy = focus or (960, 540)
     c = (W/2, HH/2)
-    acc = np.zeros((HH, W, 3), np.float32)
-    for n in ORDER:
+    acc = np.zeros((HH, W, 3), np.float32) if bgimg is None else bgimg.astype(np.float32).copy()
+    for n in (ORDER if bgimg is None else ()):
         if n not in L: continue
         d = DEPTH[n]; zl = 1+(zoom-1)*d
         pm = warp(L[n], zl, (fx+pan*d, fy), c, opaque=(n == 'far'))
-        if n in ('ground', 'props'): pm = warp(L[n], zoom, (fx+pan, fy), c)
+        if n in ('ground', 'props'): pm = warp(L[n], zoom, (fx+pan, fy), c, opaque=(n == 'ground' and zoom < 1))
         acc = over(acc, pm) if n != 'far' else pm[..., :3]
     # characters (back-to-front by x order given)
     for fn, wx, R, e, ckw in chars:
@@ -78,8 +78,9 @@ def shot(scene, chars, zoom=1.0, focus=None, pan=0.0, out=None, feet=None, post_
         # contact + cast shadow (away from the main light)
         d0 = cfg['lights'][0][0]; n0 = math.hypot(*d0)
         sh = np.zeros((HH, W), np.float32)
-        if not _ns: cv2.ellipse(sh, (int(sx-d0[0]/n0*Rz*.5), int(sy+Rz*.04)), (int(Rz*1.35), int(Rz*.2)), 0, 0, 360, 1.0, -1)
-        sh = cv2.GaussianBlur(sh, (0, 0), Rz*.12)*.5
+        gy = (feet-fy)*zoom+c[1]; hh_ = max(0.0, -_dy)*zoom; kh = 1/(1+hh_/(Rz*2.2))      # bong luon nam tren mat dat; bay cang cao cang nho/nhat
+        if not _ns: cv2.ellipse(sh, (int(sx-d0[0]/n0*Rz*.5), int(gy+Rz*.04)), (max(1, int(Rz*1.35*kh)), max(1, int(Rz*.2*kh))), 0, 0, 360, 1.0, -1)
+        sh = cv2.GaussianBlur(sh, (0, 0), Rz*.12)*.5*(.4+.6*kh)
         acc = acc*(1-sh[..., None]) if not _ns else acc
         # dark/light halo behind the character so it pops from the background
         mode, strength, rad = cfg['halo']

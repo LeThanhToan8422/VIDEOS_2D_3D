@@ -17,6 +17,15 @@ class A:   # helper bundle handed to a scene's sfx() hook
     def buzz(self, t, g=.25):
         x = np.arange(int(.45*SR))/SR; self.add((np.sign(np.sin(2*np.pi*110*x))*np.exp(-x*3)*g*.5).astype(np.float32), t)
     def whoosh(self, t, d=.5, g=.12): self.add(self.noise(d, int(t*10))*np.sin(np.linspace(0, np.pi, int(d*SR)))**2*g, t)
+    def punch(self, t, g=.9, heavy=1.0):
+        """tieng dam/va cham: thump tram + nhieu ngan + cu 'bop' sac"""
+        x = np.arange(int(.5*SR))/SR
+        thump = np.sin(2*np.pi*(150*np.exp(-x*22)+48)*x)*np.exp(-x*(11/heavy))
+        crack = self.noise(.5, int(t*100)+1)*np.exp(-x*38)*.7
+        self.add(((thump+crack)*.9).astype(np.float32), t, g)
+    def swoosh(self, t, d=.32, g=.16):
+        n = int(d*SR); x = np.linspace(0, 1, n); sig = np.convolve(self.noise(d, int(t*13)+7), np.ones(6)/6, 'same')*np.sin(np.pi*x)**1.5
+        self.add(sig.astype(np.float32), t, g)
     def boom(self, t, g=.8):
         x = np.arange(int(2.0*SR))/SR; self.add((np.sin(2*np.pi*(60*np.exp(-x*1.2)+25)*x)*np.exp(-x*1.8)+self.noise(2.0, 9)*np.exp(-x*6)*.5).astype(np.float32), t, g)
     def ping(self, t, g=.3):

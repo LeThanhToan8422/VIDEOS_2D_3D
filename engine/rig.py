@@ -22,7 +22,27 @@ POSES = {
  'tantrum': dict(arms={-1: (-.7, -.7), 1: (.7, -.7)}, legs={-1: (-.3, .0), 1: (.35, .4)}, tilt=-.05),
 }
 
-def pose_of(e): return POSES.get(e.get('pose'))
+def _blend_pose(A, B, u):
+    """tron 2 dang theo u (u co the >1 de 'vuot' nhe: giat/snap). Tay, chan, nghieng, ha thap, deu noi suy; layer lay theo dang dich."""
+    def lp(a, b): return a+(b-a)*u
+    out = {}
+    out['arms'] = {s: (lp(A['arms'].get(s, POSES['stand']['arms'][s])[0], B['arms'].get(s, POSES['stand']['arms'][s])[0]),
+                       lp(A['arms'].get(s, POSES['stand']['arms'][s])[1], B['arms'].get(s, POSES['stand']['arms'][s])[1])) for s in (-1, 1)}
+    if 'legs' in A or 'legs' in B:
+        la, lb = A.get('legs', {}), B.get('legs', {})
+        out['legs'] = {s: (lp(la.get(s, (0, 0))[0], lb.get(s, (0, 0))[0]), lp(max(0, la.get(s, (0, 0))[1]), max(0, lb.get(s, (0, 0))[1]))) for s in (-1, 1)}
+    out['tilt'] = lp(A.get('tilt', 0), B.get('tilt', 0)); out['drop'] = lp(A.get('drop', 0), B.get('drop', 0))
+    lay = B.get('layer') if u >= .5 else A.get('layer')
+    if lay: out['layer'] = lay
+    return out
+
+def pose_of(e):
+    mix = e.get('pose_mix')
+    if mix:
+        a, b, u = mix; A, B = POSES.get(a), POSES.get(b)
+        if A and B and u < .999: return _blend_pose(A, B, u)
+        return B or POSES.get(e.get('pose'))
+    return POSES.get(e.get('pose'))
 
 def pose_hold(P, cx, sy, R, w, scale=1.0, hold=None):
     h = dict(hold or {})

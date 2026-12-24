@@ -21,3 +21,27 @@ Hài 2D chibi, ngang 1920x1080, 24fps, thoại tiếng Việt (VieNeu-TTS). Ep01
 - **Cảnh hội thoại mới:** dùng `engine/play.py` (sinh `lines.py` bằng `tools/gen_lines.py`). Hàm render phải ở mức module (Windows spawn không pickle được hàm lồng).
 - **Chạy qua đêm:** chỉ dùng `python series/tay_du_ky/tools/run_ep.py epXX` (chạy tiếp được, kiểm tra từng bước, ghi `C:\Users\as\tdk_work\run_epXX.status.txt`). Không dùng chuỗi lệnh shell không kiểm tra lỗi. Trước khi treo máy: thử 1 khung + `audio.py` cho MỌI cảnh. Máy phải tắt chế độ ngủ.
 - **Output:** tên không có đuôi phiên bản (`epXX_sceneYY.mp4`, `epXX_FULL.mp4`, `shorts/epXX_short_N.mp4`); bản mới ghi đè bản cũ, không để file thừa.
+
+## Quy tắc dựng CẢNH ĐÁNH (người dùng yêu cầu ghi nhớ, 2026-12-24) – áp cho MỌI video sau này
+Cảnh đánh phải đạt cảm giác phim hành động, KHÔNG được là "con rối đứng yên + chữ BỐP". Dùng `engine/fightfx.py` (xây trên `engine/action.py`), gắn vào cuối `stage()` bằng `fightfx.hook(S,t,TL,make)`; mẫu chuẩn: `episodes/ep15/scene05/proto_action.py`.
+1. **Di chuyển thật:** nhân vật lao, nhảy, né lộn, bị hất văng, đuổi nhau khắp sân khấu; không đứng một chỗ trao đổi đòn. Bay lên trời = **ĐỔI BỐI CẢNH** (`A.sky`/`S['sky']`): mặt đất trượt xuống, hiện trời + mây thị sai, camera đi theo, rồi lao xuống đất (có vết nứt, bụi, đá).
+2. **Vũ khí gắn tay** (`A.weapon`): Kim Cô Bổng (`staff`), Đinh Ba (`rake`), Bảo trượng (`shovel`), giáo Nhị Lang (`spear`), thương lửa (`flame`); vung theo đúng tư thế, có vệt quét.
+3. **Kỹ năng/chiêu thức có tên** (banner + bars + tint): `skill_giant_staff`, `skill_clones`, `skill_beam`, `skill_whirl`, `skill_quake`, `skill_fire`, `skill_water`, `skill_lightning`; mỗi nhân vật có chiêu riêng hợp tính cách. Mỗi cảnh đánh >= 1 chiêu có tên.
+4. **Hiệu ứng:** hit-stop, rung, chớp, chữ, aberration/radial blur, vệt tốc độ ngang/dọc, ảnh mờ (ghost), vết nứt/đá vỡ; **bối cảnh phản ứng** (người xem giật mình, tường nứt).
+5. **Camera:** `A.autocam` tự bám các võ sĩ (zoom theo khoảng cách/độ cao); không để nhân vật bị cắt đầu/chân khi bay. Tắt dấu "?" cảm xúc trong lúc đánh.
+6. **Chuyển cảnh giữa các scene:** `finalize_ep.py` dùng xfade (0,5s) đổi kiểu; chỉ scene đầu/cuối tập mới mờ từ/đến đen.
+7. **Cảnh thoại:** camera đạo diễn tự động `engine/director.py` (cận/qua vai/cắt sang người nghe, whip-pan).
+8. Phải tự xem khung thật (toàn khung + crop) và chấm >= 9/10 trước khi render hàng loạt.
+**CHÚ Ý: đây mới là nâng cấp PHẦN ĐÁNH NHAU (+ camera thoại + chuyển cảnh). Còn nhiều phần khác cần nâng cấp tương tự (đạo cụ, cảnh đông người, biến hình/rồng, cảnh bay không đánh nhau, hiệu ứng môi trường, mở/kết tập...) – làm tiếp theo yêu cầu người dùng.**
+
+## Lộ trình NÂNG CẤP TỔNG (người dùng duyệt thứ tự, 2026-12-24) – áp cho mọi video; làm theo thứ tự, mỗi phần có bản mẫu cho người dùng duyệt trước khi áp toàn bộ
+Đã xong (bản đầu): cảnh đánh (`fightfx`), camera đạo diễn cảnh thoại (`director`), chuyển cảnh xfade.
+1. **Cảnh thoại – diễn xuất toàn thân:** người nói bước tới/quay người/chỉ tay/ngã khi sốc, tay chân theo nhịp câu; người nghe phản ứng. Không để thân mình đứng yên.
+2. **Cảnh đông người (7–8 nhân vật):** sắp theo tầng sâu (hàng trước to, hàng sau nhỏ + mờ), camera đẩy vào nhóm đang nói, người còn lại phản ứng nhẹ.
+3. **Biến hình + rồng:** khói/ánh sáng che chuyển, thân giãn nở; rồng bay có đuôi uốn theo đường bay. Không đổi hình đột ngột.
+4. **Cảnh bay không đánh nhau:** dùng `A.sky` (mây thị sai, camera chạy dọc, cưỡi mây).
+5. **Hiệu ứng môi trường:** gió (cỏ, áo), bụi, lá bay, nắng xuyên cây, mưa; nền không được "đóng băng".
+6. **Đạo cụ:** vẽ chi tiết hơn + tương tác với nhân vật (cầm, ném, vỡ, bay).
+7. **Mở đầu / kết tập:** tiêu đề phim động, đoạn "tập trước", cảnh kết giật tập sau.
+8. **Âm thanh:** tiếng đòn đồng bộ từng cú, gió, nhạc nền theo cảnh.
+Nâng cấp thêm cho cảnh đánh (khi có thể): quay chậm đòn quyết định + zoom cận mặt, chiêu cuối có cảnh riêng, nhân vật phụ (Bát Giới, Sa Tăng) có chiêu riêng, tiếng đòn đồng bộ.

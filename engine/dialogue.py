@@ -5,10 +5,12 @@ from PIL import Image, ImageDraw, ImageFont
 import anim
 W, HH = 1920, 1080
 FONT = ImageFont.truetype('C:/Windows/Fonts/verdanab.ttf', 54)
-SUBCOL = {'minh': (255, 214, 60), 'monk': (255, 160, 200), 'sys': (90, 235, 255), 'wukong': (255, 140, 70), 'mys': (200, 160, 255)}
+SUBCOL = {'trankha': (170, 225, 190), 'nhilang': (150, 190, 255), 'haotk': (200, 200, 215), 'nguu': (235, 170, 120), 'honghai': (255, 120, 90), 'ngochoang': (255, 220, 90), 'quanam': (255, 235, 245), 'thienvuong': (255, 190, 120), 'cuuvi': (230, 150, 255), 'minh': (255, 214, 60), 'monk': (255, 160, 200), 'sys': (90, 235, 255), 'wukong': (255, 140, 70), 'mys': (200, 160, 255), 'bajie': (255, 170, 185), 'villager': (200, 240, 170), 'granny': (255, 200, 140), 'impboss': (230, 120, 120), 'impscout': (210, 140, 230), 'hacphong': (170, 130, 220), 'satang': (120, 200, 255), 'wboss': (110, 220, 200), 'wimp': (130, 235, 220), 'bachlong': (240, 245, 255), 'longve': (120, 170, 255), 'tbkt': (235, 225, 255), 'tquan': (170, 190, 255), 'hacnha': (200, 190, 245), 'bachcot': (255, 205, 235), 'impb': (190, 170, 240), 'fakem': (170, 255, 210), 'r001': (150, 230, 255)}
 def lerp(a, b, u): return a+(b-a)*max(0, min(1, u))
 def ease(u): u = max(0, min(1, u)); return u*u*(3-2*u)
-def clampf(z, f): return (min(max(f[0], W/2/z), W-W/2/z), min(max(f[1], HH/2/z), HH-HH/2/z))
+def clampf(z, f):
+    if z < 1: return f     # lui xa (zoom<1): cho phep nhin vuot mep nen (nen duoc keo dan/lap vien)
+    return (min(max(f[0], W/2/z), W-W/2/z), min(max(f[1], HH/2/z), HH-HH/2/z))
 def walk(t, rate=5): return 'walk_a' if int(t*rate) % 2 == 0 else 'walk_b'
 def readwav(p):
     w = wave.open(p); n = w.getnframes(); sr = w.getframerate(); d = np.frombuffer(w.readframes(n), np.int16).astype(np.float32)/32768; return d, sr

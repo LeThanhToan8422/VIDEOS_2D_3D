@@ -2,25 +2,27 @@
 
 cfg keys: dir (scene folder), sc ('scene04'), bg, feet, cast {who: dict(fn,x,R,kw,pose,dy,orb)}, KIND {lid:(speaker_kind, listener_kind)},
  LINES, beats_after, head, tail, stage(S,t,TL,u)->None  (hook edits S), title (optional corner caption text)
-S keys (defaults): zoom, focus, show(set of who), base{who: dict(pose,eyes,mouth,brow,sweat)}, items[(fn,x,y,s)] world overlays drawn over chars,
- screen[fn(cr)] screen overlays, flash, fade, shake, orb (0..1), no_fx(set of who)
+S keys (defaults): bg (override), zoom, focus, show(set of who), base{who: dict(pose,eyes,mouth,brow,sweat)}, items[(fn,x,y,s)] world overlays drawn over chars,
+ screen[fn(cr)] screen overlays, flash, fade, shake, orb (0..1), no_fx(set of who),
+ ex{who: dict(sx,sy,tilt,eyes..)} (override expr), ghosts{who: [(dx, alpha)]}, rblur (wx, wy, amt), aberr (px)  - see engine/action.py
 """
 import sys, pathlib, math, json, os, random
 import numpy as np, cv2, cairo
 from PIL import Image
 import paths
 from stage import *
-import acting
+import acting, action, director
 from dialogue import Timeline, lerp, ease, clampf, walk
 FPS = 24
 
 
 def run(cfg):
-    HERE = pathlib.Path(cfg['dir']); AUD = str(HERE/'audio'); FR = str(paths.work('ep01', cfg['sc'], 'frames'))
+    HERE = pathlib.Path(cfg['dir']); AUD = str(HERE/'audio'); FR = str(paths.work(cfg.get('ep', 'ep01'), cfg['sc'], 'frames'))
     LINES = cfg['LINES']; KIND = cfg['KIND']; cast = cfg['cast']
     DUR = json.load(open(AUD+'/dur.json'))
     TL = Timeline(LINES, DUR, AUD, beats_after=cfg.get('beats_after'), head=cfg.get('head', [('open', 1.2)]), tail=cfg.get('tail', [('end', 1.4)]), prefix=cfg.get('prefix', ''))
     S_ = TL.SCHED; END_T = TL.END_T
+    TL.KIND = KIND   # director.py doc loai cam xuc tung cau
 
     def default_state(t):
         lid = TL.cur_line(t)
@@ -55,6 +57,7 @@ def run(cfg):
                 m = base.get('mouth', 'flat'); e['mouth'] = m if m != 'flat' else (e['mouth'] if e.get('mouth') in ('smirk', 'grin', 'smile', 'frown', 'o') else 'flat')
             e['eyes'] = e.get('eyes', 'open') if e.get('eyes') not in ('open', 'angry') else __import__('anim').eyes_at(TL.BLINK, t, e['eyes'])
             if who not in S['no_fx']: fxs[who] = fx
+            e.update(S.get('ex', {}).get(who, {}))   # stage hook: squash/stretch, tilt, eyes (action.py)
             return e
         chars = []
         for who, c in cast.items():
@@ -64,13 +67,22 @@ def run(cfg):
                     chars.insert(0, (c['fn'], c['x'], 85*S['orb'], eo, dict(_dy=-330+math.sin(t*3)*14, _ns=True)))
                 continue
             if who not in S['show']: continue
-            kw = dict(c.get('kw', {}));
+            kw = dict(c.get('kw', {})); kw.update(S.get('ckw', {}).get(who, {}))
             if S['dy'].get(who) or c.get('dy'): kw['_dy'] = S['dy'].get(who, 0)+c.get('dy', 0)
-            chars.append((c['fn'], S.get('x', {}).get(who, c['x']), c['R'], act(who), kw))
-        z = S['zoom']*punch; fc = clampf(z, S['focus'])
-        acc = shot(cfg['bg'], chars, z, fc, feet=cfg['feet'])
+            _e = act(who); _x = S.get('x', {}).get(who, c['x'])
+            for g_ in S.get('ghosts', {}).get(who, []): chars.append((c['fn'], _x+g_[0], c['R'], dict(_e), dict(kw, _alpha=g_[1], _dy=kw.get('_dy', 0)+(g_[2] if len(g_) > 2 else 0))))   # bong mo khi lao nhanh
+            chars.append((c['fn'], _x, c['R'], _e, kw))
+        z = S['zoom']*punch; sky = S.get('sky'); fc = S['focus'] if sky else clampf(z, S['focus'])
+        bgimg = None
+        if sky:    # the gioi mo rong len troi: nen goc truot xuong, troi + may cuon theo do cao (action.sky_world)
+            bgn = S.get('bg', cfg['bg'])
+            if bgn not in _SKYG: _SKYG[bgn] = shot(bgn, [], 1.0, (960, 540), feet=cfg['feet'])
+            bgimg = action.sky_world(_SKYG[bgn], fc, z, t)
+        acc = shot(S.get('bg', cfg['bg']), chars, z, fc, feet=cfg['feet'], bgimg=bgimg)
         if shake:
             r = random.Random(int(t*FPS)); acc = cv2.warpAffine(acc, np.array([[1, 0, r.uniform(-1, 1)*shake], [0, 1, r.uniform(-1, 1)*shake]], np.float32), (W, HH), borderMode=cv2.BORDER_REFLECT)
+        if S.get('rblur'): acc = action.radial_blur(acc, (S['rblur'][0]-fc[0])*z+W/2, (S['rblur'][1]-fc[1])*z+HH/2, S['rblur'][2])
+        if S.get('aberr'): acc = action.chroma(acc, S['aberr'])
         items = list(S['items'])
         for who, fx in fxs.items():
             if not fx or who not in S['show']: continue
@@ -80,10 +92,13 @@ def run(cfg):
         if items: acc = acting.blend(acc, acting.overlay_world(items, z, fc))
         for fn in S['screen']: acc = acting.blend(acc, acting.screen_layer(fn))
         if S['flash']: acc = acc*(1-S['flash'])+S['flash']
+        if S.get('roll'):   # may nghieng nhe (dutch) o cau gat
+            M = cv2.getRotationMatrix2D((W/2, HH/2), S['roll'], 1+abs(S['roll'])*.016); acc = cv2.warpAffine(acc, M, (W, HH), borderMode=cv2.BORDER_REFLECT)
         si = TL.sub_image(t)
         if si is not None: acc = acc*(1-si[..., 3:4])+si[..., :3]*si[..., 3:4]
-        if t < .4: acc = acc*ease(t/.4)
-        if S['fade']: acc = acc*(1-S['fade'])
+        _first = cfg['sc'] == 'scene01'; _last = cfg['sc'] == 'scene08' or cfg.get('keep_fade')
+        if t < .4 and _first: acc = acc*ease(t/.4)                    # chi dau tap moi mo tu den
+        if S['fade'] and _last: acc = acc*(1-S['fade'])                # chi cuoi tap moi tat dan; cac canh giua chuyen canh bang xfade (finalize_ep)
         return np.clip(acc, 0, 1)
 
     global _FRAME, _FR
@@ -92,7 +107,7 @@ def run(cfg):
     return ns
 
 
-_FRAME = None; _FR = None
+_FRAME = None; _FR = None; _SKYG = {}
 
 
 def render(i):
@@ -109,5 +124,10 @@ def main(ns):
     else:
         from multiprocessing import Pool
         a, b = int(sys.argv[1]), int(sys.argv[2])
-        with Pool(10) as p:
+        import ctypes
+        class _M(ctypes.Structure): _fields_ = [('l', ctypes.c_ulong), ('load', ctypes.c_ulong), ('tp', ctypes.c_ulonglong), ('ap', ctypes.c_ulonglong), ('tpf', ctypes.c_ulonglong), ('apf', ctypes.c_ulonglong), ('tv', ctypes.c_ulonglong), ('av', ctypes.c_ulonglong), ('x', ctypes.c_ulonglong)]
+        m = _M(); m.l = ctypes.sizeof(m); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+        nproc = int(os.environ.get('TDK_POOL', max(3, min(10, int(m.ap/2**30/0.45)))))  # ~0.45 GB/tien trinh: tranh het RAM khi may dang ban
+        print('pool', nproc, 'free GB', round(m.ap/2**30, 1), flush=True)
+        with Pool(nproc) as p:
             for k in p.imap_unordered(render, range(a, min(b, N)), chunksize=4): pass
