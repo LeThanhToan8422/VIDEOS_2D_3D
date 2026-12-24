@@ -1,0 +1,187 @@
+## scene01
+l1|w|deadpan|Ngươi sửa cái đồ chơi này từ sáng đến giờ rồi đấy.||.3
+l2|m|rage|Đây không phải đồ chơi. Đây là công nghệ trinh sát thế hệ đầu tiên.||.3
+l3|w|smug|Thế hệ đầu tiên mà nhìn như con nhện bị xe bò cán.||.3
+l4|b|deadpan|Ta thấy nên bỏ đi. Bán xác nó còn mua được hai cái bánh bao.||.3
+l5|m|rage|Ngươi chỉ nghĩ được đến ăn thôi à?||.3
+l6|b|smug|Ít nhất ta không tiêu tiền vào một thứ biết bay rồi tự đâm đầu vào núi.||.3
+l7|t|deadpan|Khung đã nứt. Nếu bay tiếp, có thể gãy hoàn toàn.||.3
+l8|l|smug|Cánh quạt cũng lệch. Ngươi làm cái này như thể đang chế tạo một con chuồn chuồn say rượu.||.3
+l9|m|plead|Mọi người có thể động viên ta một chút không?||.3
+l10|w|deadpan|Cố lên. Đừng làm nó nổ vào mặt ngươi.||.3
+l11|m|sad|Westward, có cách nào tăng độ ổn định không?||.3
+l12|s|sys|Có. Đề nghị thay đổi người chế tạo.||.3
+l13|m|rage|Ta đang hỏi kỹ thuật!||.3
+l14|s|sys|Vậy đề nghị ngài học kỹ thuật.||.4
+l15|g|sad|Các vị... có thấy con gái ta đi qua đây không?||.3
+l16|m|confused|Bà cụ đi một mình à? Đường này nguy hiểm lắm.||.3
+l17|g|sad|Con gái ta đi hái thuốc từ hôm qua, đến giờ chưa về. Ta già rồi, chẳng biết phải tìm nó ở đâu.||.3
+l18|w|deadpan|Hừm.||.3
+l19|s|sys|Cảnh báo. Đối tượng trước mặt có dấu hiệu năng lượng bất thường.||.3
+l20|m|panic|Lại có chuyện rồi.||.3
+l21|g|plead|Đại sư... có thể giúp ta không?||.3
+l22|m|scheme|Được. Nhưng trước tiên, bà cho ta hỏi một câu.||.3
+l23|g|confused|Đại sư cứ hỏi.||.3
+l24|m|deadpan|Bà có biết ở đây chỗ nào bán đồ ăn không?||.3
+l25|w|shock|Ngươi hỏi cái gì vậy?||.3
+l26|m|sad|Ta đói.||.5
+## scene02
+l1|m|confused|Con gái bà bao nhiêu tuổi?||.3
+l2|g|plead|Khoảng hai mươi.||.3
+l3|m|confused|Mặc áo màu gì?||.3
+l4|g|plead|Áo trắng.||.3
+l5|m|confused|Có đặc điểm gì dễ nhận biết không?||.3
+l6|g|scheme|Nó rất xinh đẹp.||.3
+l7|b|joy|Xinh đẹp thế nào?||.3
+l8|w|rage|Ngươi hỏi để làm gì?||.3
+l9|b|panic|Ta đang thu thập thông tin phục vụ nhiệm vụ!||.3
+l10|m|deadpan|Ngươi thu thập thông tin bằng mắt hay bằng cái bụng?||.3
+l11|g|confused|Vị đại thánh này... chẳng phải từng bị đè dưới núi sao?||.4
+l12|w|rage|Ngươi biết ta?||.3
+l13|g|panic|Ta... ta nghe người ta kể.||.3
+l14|m|confused|Chuyện này ở vùng xa xôi mà bà cũng biết à?||.3
+l15|g|plead|Tin tức bây giờ lan nhanh lắm, đại sư.||.3
+l16|m|deadpan|Đúng là thời đại nào cũng có người hóng chuyện.||.3
+l17|s|sys|Phát hiện dữ liệu sinh học không đồng nhất với hình thái bên ngoài. Đối tượng có thể đang sử dụng thuật biến hóa.||.3
+l18|m|scheme|Bà cụ này có vẻ biết nhiều hơn mức cần thiết.||.3
+l19|l|smug|Ta cũng thấy vậy. Người bình thường nhìn thấy Ngộ Không sẽ sợ, chứ không hỏi chuyện cũ như đang phỏng vấn người nổi tiếng.||.3
+l20|g|sad|Đại sư... các vị không tin ta sao?||.3
+l21|m|joy|Tin chứ. Ta tin bà tuyệt đối.||.3
+l22|w|confused|Ngươi vừa nghi ngờ bà ta xong mà?||.3
+l23|m|scheme|Nghi ngờ là một chuyện. Làm cho đối phương nghĩ mình không nghi ngờ lại là chuyện khác.||.3
+l24|b|joy|Sư phụ diễn đạt hơn cả ta diễn đói.||.4
+## scene03
+l1|m|scheme|Bà cụ, bà sống ở đâu?||.3
+l2|g|plead|Trong một ngôi làng phía trước.||.3
+l3|m|scheme|Tên làng?||.3
+l4|g|panic|Làng... Thanh Bình.||.3
+l5|s|sys|Không tìm thấy khu dân cư mang tên Thanh Bình trong bán kính dữ liệu hiện có.||.3
+l6|m|deadpan|Bịa hơi non.||.3
+l7|g|confused|Đại sư nói gì?||.3
+l8|m|panic|Ta nói... đường này hơi trơn.||.3
+l9|g|sad|Đại sư, ta già yếu, đi không nổi nữa. Hay các vị nghỉ ở đây một lát?||.4
+l10|m|confused|Bát Giới, ngươi có ngửi thấy gì không?||.3
+l11|b|joy|Có.||.3
+l12|m|shock|Mùi yêu khí?||.3
+l13|b|joy|Mùi thịt nướng.||.3
+l14|m|rage|Ta đang hỏi nguy hiểm!||.3
+l15|b|sad|Ta cũng đang nói nguy hiểm. Đói quá là nguy hiểm.||.3
+l16|w|shock|Có người!||.4
+l17|g|panic|Cứu ta! Có yêu quái!||.3
+l18|w|rage|Bà ta đang bị thương. Ta đuổi theo kẻ vừa chạy!||.3
+l19|m|panic|Khoan!||.4
+l20|m|plead|Bà có sao không?||.3
+l21|g|scheme|Đại sư... cảm ơn ngài...||.4
+l22|g|scheme|Ta đã tìm thấy ngươi rồi.||.3
+l23|m|panic|Chết mẹ!||.5
+## scene04
+l1|m|deadpan|À... hóa ra bà không phải bà cụ.||.3
+l2|u|deadpan|Ngươi phản ứng bình tĩnh hơn ta tưởng.||.3
+l3|m|smug|Ta từng gặp nhiều người giả dạng rồi. Có lần còn gặp một thằng giả làm chuyên gia tài chính, cuối cùng bán khóa học làm giàu.||.3
+l4|u|confused|Ngươi đang nói gì?||.3
+l5|m|deadpan|Không có gì. Chuyện nhân gian.||.3
+l6|u|scheme|Ta chỉ muốn biết ngươi là ai. Một hòa thượng bình thường không thể khiến Tôn Ngộ Không tự nguyện đi theo.||.3
+l7|m|smug|Có thể ta có sức hút cá nhân.||.3
+l8|u|scheme|Ngươi không có pháp lực đáng kể. Thể chất yếu. Nhưng lại sở hữu những thiết bị kỳ lạ.||.3
+l9|m|confused|Cô theo dõi ta lâu rồi à?||.3
+l10|u|scheme|Đủ lâu để biết ngươi không thuộc về thế giới này.||.4
+l11|s|sys|Cảnh báo cấp cao. Đối tượng có dấu hiệu nhận thức về dị thường không gian và danh tính của ngài.||.3
+l12|m|panic|Đừng có hiện cảnh báo to như vậy! Cô ta nhìn thấy bây giờ!||.3
+l13|u|confused|Ngươi đang nói chuyện với ai?||.3
+l14|m|panic|Ta đang tự kiểm điểm.||.3
+l15|u|scheme|Ta muốn biết bí mật của ngươi.||.3
+l16|m|plead|Ta cũng muốn biết bí mật của cô. Nhưng trước hết, cô có thể bỏ tay khỏi cổ áo ta không? Áo này là đồ được cấp phát, làm hỏng phải đền.||.3
+l17|u|joy|Ngươi thú vị hơn ta tưởng.||.5
+## scene05
+l1|m|deadpan|Ta đoán đây là phần cô định dùng để dọa ta?||.3
+l2|u|scheme|Ta muốn xem ngươi có thật sự biết trước những chuyện sắp xảy ra không.||.3
+l3|m|confused|Ta không có khả năng tiên tri.||.3
+l4|u|scheme|Vậy tại sao ngươi biết Tôn Ngộ Không sẽ xuất hiện? Tại sao ngươi tìm đến Bát Giới, Sa Tăng và Ngao Liệt?||.3
+l5|m|sad|...|Hừ... ta không biết.|.3
+l6|u|scheme|Ngươi biết rõ về những người này, nhưng lại giả vờ như mới gặp lần đầu. Ngươi đang thay đổi vận mệnh của họ.||.3
+l7|m|deadpan|Cô điều tra ta kỹ thật đấy.||.3
+l8|u|scheme|Ta muốn biết ai đứng sau ngươi.||.3
+l9|m|deadpan|Không ai cả. Ta tự làm tự chịu.||.4
+l10|f|scheme|Ta là Đường Tăng thật. Hắn mới là yêu quái!||.3
+l11|m|rage|Cô làm giả người khác mà không thèm hỏi ý kiến à? Vi phạm bản quyền hình ảnh đấy!||.3
+l12|u|scheme|Ta muốn biết ngươi có thể phân biệt thật giả hay không.||.3
+l13|m|panic|Westward! Quét đối tượng!||.3
+l14|s|sys|Hai đối tượng có ngoại hình tương đồng chín mươi chín phẩy hai phần trăm. Tuy nhiên, đối tượng thứ hai không có dấu hiệu trao đổi chất bình thường.||.3
+l15|m|rage|Nói ngắn gọn!||.3
+l16|s|sys|Đối tượng thứ hai là giả.||.3
+l17|m|panic|Ta biết rồi! Nhưng làm sao chứng minh?||.3
+l18|s|sys|Phát hiện năng lượng yêu thuật tập trung ở vùng ngực. Có thể làm gián đoạn thuật biến hóa nếu đánh trúng điểm hội tụ.||.3
+l19|m|scheme|Một hòa thượng không có pháp lực... nhưng có thể dùng kiến thức.||.4
+l20|u|shock|Ngươi không có pháp lực, vậy mà vẫn phá được thuật của ta?||.3
+l21|m|smug|Không cần mạnh hơn cô. Chỉ cần biết cô đang dùng cái gì.||.5
+## scene06
+l1|w|shock|Sư phụ! Ta đuổi theo kẻ kia nhưng nó biến mất rồi.||.3
+l2|w|rage|Ngươi là ai?||.3
+l3|u|smug|Đại Thánh, lâu rồi không gặp.||.3
+l4|w|deadpan|Ta không nhớ đã gặp ngươi.||.3
+l5|u|scheme|Ngươi từng khiến cả Tam Giới chấn động. Ta rất ngưỡng mộ.||.3
+l6|w|deadpan|Nói chuyện nghe giả tạo quá.||.4
+l7|w|rage|Lại trò này?||.3
+l8|f|rage|Ngộ Không! Đánh con bên trái!||.3
+l9|f|rage|Không! Đánh con bên phải!||.3
+l10|f|rage|Đánh cả hai!||.3
+l11|w|deadpan|Ta biết sư phụ ta rồi. Hắn không bao giờ ra lệnh rõ ràng như thế này.||.3
+l12|m|rage|Này! Ta nghe thấy đấy!||.3
+l13|w|rage|Ngươi im đi! Ta đang tập trung!||.4
+l14|b|panic|Có chuyện gì? Ta nghe tiếng đánh nhau!||.3
+l15|b|confused|Ủa? Sư phụ nào là thật?||.3
+l16|t|deadpan|Đừng đánh nhầm.||.3
+l17|l|smug|Cứ nhìn cái đầu trọc. Bản thật có ria mép.||.3
+l18|m|rage|Ta có ria mép mà!||.3
+l19|l|deadpan|Ta đang nói cái ria mép cong bên trái!||.3
+l20|u|deadpan|Các ngươi phối hợp khá tốt.||.3
+l21|w|smug|Còn ngươi nói quá nhiều.||.5
+## scene07
+l1|s|sys|Mảnh vật chất có cấu trúc xương, nhưng thành phần năng lượng không phù hợp với sinh vật thông thường.||.3
+l2|m|scheme|Cô ta đến đây không phải để giết ta.||.3
+l3|w|confused|Vậy để làm gì?||.3
+l4|m|scheme|Thử ta. Cô ta muốn biết ta biết bao nhiêu, có thể nhìn ra những gì, và ai đang hỗ trợ ta.||.3
+l5|b|sad|Một yêu quái xinh đẹp mà không đánh, không bắt, chỉ hỏi chuyện... Ta thấy hơi phí.||.3
+l6|w|rage|Ngươi muốn bị bắt à?||.3
+l7|b|panic|Ta chỉ đang phân tích tình huống.||.3
+l8|t|deadpan|Có nhiều dấu chân. Nhưng chúng không dẫn về cùng một hướng.||.3
+l9|l|smug|Có thể cô ta đã dùng nhiều hình dạng để theo dõi chúng ta.||.3
+l10|m|rage|Từ giờ không ai được tự ý tách đội. Không tin người lạ. Không đi theo người lạ. Không nhận đồ ăn từ người lạ.||.3
+l11|b|plead|Cái cuối cùng có thể thương lượng không?||.3
+l12|m|rage|Không!||.3
+l13|s|sys|Nhiệm vụ mới: Đối tượng Bạch Cốt Tinh đã ghi nhận sự tồn tại của Westward. Đề xuất tăng cấp bảo mật dữ liệu.||.3
+l14|m|panic|Cô ta có nhìn thấy hệ thống không?||.3
+l15|s|sys|Chưa xác định. Nhưng có khả năng cảm nhận một phần tín hiệu.||.3
+l16|m|scheme|Vậy phải khóa dữ liệu quan trọng. Từ giờ không hiển thị thông tin xuyên không nếu không có xác thực của ta.||.3
+l17|s|sys|Yêu cầu được ghi nhận. Tuy nhiên, đối tượng kia không phải kẻ duy nhất đang theo dõi ngài.||.3
+l18|m|confused|Ý ngươi là sao?||.3
+l19|s|sys|Không đủ dữ liệu để trả lời.||.3
+l20|b|panic|Sư phụ, ta không thích câu cuối cùng này chút nào.||.5
+## scene08
+l1|i|plead|Nương nương, chúng ta có cần tiếp tục truy sát hòa thượng đó không?||.3
+l2|u|deadpan|Không.||.3
+l3|i|confused|Vì sao ạ?||.3
+l4|u|scheme|Ta đã biết một điều quan trọng. Hắn không mạnh, nhưng hắn biết cách biến điểm yếu thành lợi thế.||.3
+l5|u|scheme|Hơn nữa, hắn không giống người đang đi theo thiên mệnh. Hắn giống người đang cố sửa lại thiên mệnh.||.3
+l6|i|confused|Vậy chúng ta sẽ làm gì?||.3
+l7|u|joy|Ta sẽ tìm hiểu xem hắn sợ mất thứ gì nhất.||.3
+l8|u|scheme|Và ta muốn biết... thứ đang nói chuyện với hắn là cái gì.||.5
+l9|m|scheme|Tập trung sửa drone, nâng cấp hệ thống bảo mật, rồi phải tìm cách phát hiện biến hóa yêu thuật...||.3
+l10|w|confused|Ngươi còn định chế thêm thứ gì nữa?||.3
+l11|m|joy|Có chứ. Ta đang nghĩ đến robot hỗ trợ chiến đấu.||.3
+l12|w|shock|Robot?||.3
+l13|m|joy|Đúng. Một trợ lý cơ khí có thể hỗ trợ chiến đấu, vận chuyển, bảo vệ.||.3
+l14|w|rage|Vậy ta làm gì?||.3
+l15|m|deadpan|Ngươi vẫn là trưởng phòng an ninh.||.3
+l16|w|rage|Ta không muốn làm trưởng phòng ngồi nhìn máy móc đánh nhau!||.3
+l17|b|joy|Nếu robot biết nấu ăn thì ta ủng hộ.||.3
+l18|t|deadpan|Robot có thể giúp mang hành lý.||.3
+l19|l|smug|Miễn đừng bắt ta kéo thêm thứ gì.||.3
+l20|m|joy|Yên tâm. Công nghệ sinh ra để giúp con người. Không phải để cướp việc của con khỉ.||.3
+l21|w|panic|Ta có linh cảm rất xấu.||.3
+l22|s|sys|Đề xuất nhiệm vụ mới: chế tạo robot hỗ trợ chiến đấu, mẫu rê không không một.|Đề xuất nhiệm vụ mới: chế tạo robot hỗ trợ chiến đấu R001.|.3
+l23|m|joy|Chấp nhận!||.3
+l24|s|sys|Cảnh báo: vật liệu hiện tại không đủ. Cần thu thập linh kiện cơ khí và lõi năng lượng.||.3
+l25|m|sad|Lại phải đi nhặt rác à?||.3
+l26|s|sys|Ngài có thể gọi đó là tái chế tài nguyên.||.3
+l27|w|sad|Xong rồi. Ta biết thế nào cũng có ngày bị thay thế.||.5

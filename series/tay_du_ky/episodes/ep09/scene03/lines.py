@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'hacnha', 'Ta muốn mua thiết bị trinh sát.', None, 0.3),
+ ('l2', 'bajie', 'Khách quý! Mời ngồi! Mời ngồi!', None, 0.3),
+ ('l3', 'minh', 'Ngươi cần thiết bị dùng vào việc gì?', None, 0.3),
+ ('l4', 'hacnha', 'Theo dõi đường đi của các đoàn vận chuyển. Phát hiện người lạ xâm nhập lãnh địa.', None, 0.3),
+ ('l5', 'minh', 'Chúng ta chỉ cung cấp thiết bị định vị và cảnh báo cơ bản. Không bán công cụ phục vụ tấn công hoặc xâm nhập trái phép.', None, 0.3),
+ ('l6', 'hacnha', 'Ta trả gấp ba giá.', None, 0.3),
+ ('l7', 'bajie', 'Sư phụ! Gấp ba đấy! Chúng ta đang thiếu tiền!', None, 0.3),
+ ('l8', 'minh', 'Ngươi muốn kiếm tiền hay muốn kéo cả đội vào rắc rối?', None, 0.3),
+ ('l9', 'bajie', 'Hai chuyện đó có thể kết hợp.', None, 0.3),
+ ('l10', 'minh', 'Không!', None, 0.3),
+ ('l11', 'hacnha', 'Ta chỉ cần thiết bị phát hiện nguồn năng lượng ở khoảng cách xa. Không cần vũ khí.', None, 0.3),
+ ('l12', 'sys', 'Không thể xác định mục đích cuối cùng. Đề xuất không cung cấp thiết bị có khả năng theo dõi diện rộng.', None, 0.3),
+ ('l13', 'minh', 'Chúng ta có thiết bị cảnh báo khi có vật thể tiến vào phạm vi gần. Nhưng không thể cung cấp bản theo dõi từ xa.', None, 0.3),
+ ('l14', 'hacnha', 'Được. Ta mua mười chiếc.', None, 0.3),
+ ('l15', 'bajie', 'Mười chiếc! Trư Tổng hôm nay phát tài rồi!', None, 0.4),
+ ('l16', 'minh', 'Dấu đen trên cổ tay hắn... Ta đã thấy ở đâu rồi nhỉ?', None, 0.5),
+]
+KIND = {
+ 'l1': ('scheme', 'confused'),
+ 'l2': ('joy', 'neutral'),
+ 'l3': ('confused', 'neutral'),
+ 'l4': ('scheme', 'confused'),
+ 'l5': ('deadpan', 'neutral'),
+ 'l6': ('smug', 'confused'),
+ 'l7': ('plead', 'neutral'),
+ 'l8': ('rage', 'shock'),
+ 'l9': ('deadpan', 'neutral'),
+ 'l10': ('rage', 'shock'),
+ 'l11': ('scheme', 'confused'),
+ 'l12': ('sys', 'neutral'),
+ 'l13': ('deadpan', 'neutral'),
+ 'l14': ('deadpan', 'neutral'),
+ 'l15': ('joy', 'neutral'),
+ 'l16': ('confused', 'neutral'),
+}

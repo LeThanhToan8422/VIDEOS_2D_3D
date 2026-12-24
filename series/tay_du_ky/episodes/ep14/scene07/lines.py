@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "nhilang": "Thiện Minh", "haotk": "Hải Đăng", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'nhilang', 'Ta có thể tiếp tục chiến đấu. Nhưng nhiệm vụ của ta là đưa ngươi về điều tra, không phải tiêu diệt cả đội.', None, 0.3),
+ ('l2', 'minh', 'Vậy chúng ta có thể nói chuyện.', None, 0.3),
+ ('l3', 'nhilang', 'Ta đã nhìn thấy một phần ký ức của ngươi. Ngươi đến từ một thế giới khác.', None, 0.3),
+ ('l4', 'nhilang', 'Nhưng thứ khiến ta lo ngại không phải ngươi. Mà là hệ thống đang liên kết với ngươi.', None, 0.3),
+ ('l5', 'sys', 'Thông tin chưa được xác minh.', None, 0.3),
+ ('l6', 'nhilang', 'Ta từng thấy những dấu ấn tương tự trong một hồ sơ cổ của Thiên Đình. Đó không phải pháp khí thông thường.', None, 0.3),
+ ('l7', 'minh', 'Ngươi biết Westward?', None, 0.3),
+ ('l8', 'nhilang', 'Ta chỉ biết có một loại công nghệ từng xuất hiện trước khi Thiên Đình được thiết lập. Sau đó toàn bộ hồ sơ bị niêm phong.', None, 0.3),
+ ('l9', 'sys', 'Cảnh báo. Phát hiện dữ liệu trùng khớp. Quyền truy cập bị từ chối.', None, 0.3),
+ ('l10', 'nhilang', 'Nó cũng đang giấu ngươi.', None, 0.3),
+ ('l11', 'minh', 'Ta biết.', None, 0.3),
+ ('l12', 'nhilang', 'Ta sẽ báo cáo rằng ngươi từ chối hợp tác, nhưng chưa có đủ căn cứ để bắt giữ.', None, 0.3),
+ ('l13', 'minh', 'Ngươi đang giúp ta?', None, 0.3),
+ ('l14', 'nhilang', 'Không. Ta đang trì hoãn một quyết định mà chính ta cũng chưa hiểu rõ.', None, 0.3),
+ ('l15', 'haotk', 'Vậy có được về ăn không?', None, 0.3),
+ ('l16', 'nhilang', 'Đi.', None, 0.5),
+]
+KIND = {
+ 'l1': ('deadpan', 'neutral'),
+ 'l2': ('deadpan', 'neutral'),
+ 'l3': ('deadpan', 'neutral'),
+ 'l4': ('deadpan', 'neutral'),
+ 'l5': ('sys', 'neutral'),
+ 'l6': ('deadpan', 'neutral'),
+ 'l7': ('confused', 'neutral'),
+ 'l8': ('deadpan', 'neutral'),
+ 'l9': ('sys', 'neutral'),
+ 'l10': ('deadpan', 'neutral'),
+ 'l11': ('deadpan', 'neutral'),
+ 'l12': ('deadpan', 'neutral'),
+ 'l13': ('confused', 'neutral'),
+ 'l14': ('deadpan', 'neutral'),
+ 'l15': ('smug', 'confused'),
+ 'l16': ('rage', 'shock'),
+}

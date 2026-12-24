@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "nhilang": "Thiện Minh", "haotk": "Hải Đăng", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'wukong', 'Muốn vào đây thì bước qua Lão Tôn trước!', None, 0.3),
+ ('l2', 'bachlong', 'Đừng để chúng tiến về khu dân cư!', None, 0.3),
+ ('l3', 'wukong', 'Ta biết rồi! Ngươi cứ lo phần trên trời!', None, 0.3),
+ ('l4', 'hacphong', 'Tôn Ngộ Không! Ngươi vẫn thích dùng nắm đấm giải quyết mọi chuyện nhỉ?', None, 0.3),
+ ('l5', 'wukong', 'Còn ngươi vẫn thích trốn sau đám lính à?', None, 0.3),
+ ('l6', 'wukong', 'Ồ? Có chút tiến bộ đấy.', None, 0.3),
+ ('l7', 'hacphong', 'Đây mới chỉ là phần nhỏ sức mạnh của thứ ta vừa đánh thức!', None, 0.3),
+ ('l8', 'bajie', 'Bên trái! Có người mắc kẹt!', None, 0.3),
+ ('l9', 'bajie', 'Mọi người đi theo ta! Ai chạy chậm thì ta kéo! Ai không chạy thì ta cũng kéo!', None, 0.3),
+ ('l10', 'villager', 'Cảm ơn chú heo.', None, 0.3),
+ ('l11', 'bajie', 'Gọi ta là Trư đại ca! Chú heo nghe già quá!', None, 0.3),
+ ('l12', 'r001', 'Bản đồ khu vực không ổn định. Cảm biến trái mất kết nối.', None, 0.3),
+ ('l13', 'minh', 'Ngươi chỉ cần giữ bản đồ hoạt động là được. Đừng cố làm anh hùng.', None, 0.3),
+ ('l14', 'r001', 'Tôi không có chức năng anh hùng.', None, 0.3),
+ ('l15', 'honghai', 'Ít nhất nó còn biết mình là cái gì.', None, 0.5),
+]
+KIND = {
+ 'l1': ('rage', 'shock'),
+ 'l2': ('rage', 'shock'),
+ 'l3': ('rage', 'shock'),
+ 'l4': ('rage', 'shock'),
+ 'l5': ('smug', 'confused'),
+ 'l6': ('joy', 'neutral'),
+ 'l7': ('rage', 'shock'),
+ 'l8': ('panic', 'neutral'),
+ 'l9': ('rage', 'shock'),
+ 'l10': ('sad', 'neutral'),
+ 'l11': ('rage', 'shock'),
+ 'l12': ('sys', 'neutral'),
+ 'l13': ('deadpan', 'neutral'),
+ 'l14': ('sys', 'neutral'),
+ 'l15': ('smug', 'confused'),
+}

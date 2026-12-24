@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'minh', 'Giải thích đi.', None, 0.3),
+ ('l2', 'bajie', 'Hồi trước, khi còn quản lý thủy quân Thiên Hà... ta có mở một dự án kinh doanh nhỏ. Thiên Hà đặc sản, ăn một lần, nhớ cả đời!', None, 0.3),
+ ('l3', 'nguu', 'Ta cần một lô linh quả để tổ chức đại tiệc. Ta trả sau.', None, 0.3),
+ ('l4', 'bajie', 'Đại vương uy tín như vậy, ta tin!', None, 0.3),
+ ('l5', 'bajie', 'Ta lấy tiền ứng trước đem đầu tư rượu tiên. Dự án thất bại. Bị giáng chức, tài sản bị tịch thu, còn khoản nợ chưa trả.', None, 0.3),
+ ('l6', 'minh', 'Nhiều chuyện là bị giáng chức, mất tiền, rồi trốn nợ?', None, 0.3),
+ ('l7', 'bajie', 'Sư phụ nói nghe tiêu cực quá. Ta gọi đó là tái cấu trúc cuộc đời.', None, 0.3),
+ ('l8', 'wukong', 'Ta gọi là ăn quỵt.', None, 0.3),
+ ('l9', 'bajie', 'Ngươi không hiểu tư duy doanh nhân!', None, 0.3),
+ ('l10', 'sys', 'Đánh giá: dự án thất bại do quản trị dòng tiền yếu và đầu tư ngoài ngành.', None, 0.3),
+ ('l11', 'bajie', 'Cả hệ thống cũng quay lưng với ta!', None, 0.5),
+ ('l12', 'wukong', 'Rượu tiên đâu, đem ra cho mọi người nếm thử.', None, 0.3),
+ ('l13', 'bajie', 'Uống hết rồi. Chính ta uống.', None, 0.3),
+ ('l14', 'minh', 'Vậy là đầu tư lỗ, tiêu dùng lãi.', None, 0.3),
+ ('l15', 'bajie', 'Đúng! Ta lãi ở khâu thưởng thức!', None, 0.5),
+]
+KIND = {
+ 'l1': ('deadpan', 'neutral'),
+ 'l2': ('plead', 'neutral'),
+ 'l3': ('deadpan', 'neutral'),
+ 'l4': ('joy', 'neutral'),
+ 'l5': ('plead', 'neutral'),
+ 'l6': ('deadpan', 'neutral'),
+ 'l7': ('smug', 'confused'),
+ 'l8': ('smug', 'confused'),
+ 'l9': ('rage', 'shock'),
+ 'l10': ('sys', 'neutral'),
+ 'l11': ('plead', 'neutral'),
+ 'l12': ('smug', 'confused'),
+ 'l13': ('plead', 'neutral'),
+ 'l14': ('deadpan', 'neutral'),
+ 'l15': ('joy', 'neutral'),
+}

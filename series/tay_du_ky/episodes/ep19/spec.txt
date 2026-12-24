@@ -1,0 +1,199 @@
+## scene01
+l1|hh|smug|Ngươi có thể ngồi dậy được không? Nhìn ngươi giống cái bao tải bị bỏ quên vậy.||.3
+l2|b|smug|Ta đang bảo vệ lương thực bằng thân thể.||.3
+l3|w|smug|Bảo vệ hay ăn vụng?||.3
+l4|b|smug|Hai việc đó không mâu thuẫn.||.4
+l5|s|sys|Cảnh báo bảo mật. Phát hiện dữ liệu nội bộ bị truy xuất trái phép.||.3
+l6|m|confused|Dữ liệu nào?||.3
+l7|s|sys|Tọa độ vùng cấm phía bắc. Hồ sơ CORE REGULATOR. Danh sách thành viên. Thông tin nhận diện SECONDARY SUBJECT.||.3
+l8|m|shock|Ai truy cập?||.3
+l9|s|sys|Không thể xác định.||.3
+l10|m|rage|Lại không thể xác định? Ngươi là hệ thống hay cái máy tính bỏ túi hết pin?||.3
+l11|s|sys|Đề nghị người dùng không xúc phạm thiết bị đang bảo vệ mình.||.3
+l12|m|rage|Vậy bảo vệ kiểu gì mà thông tin bị lấy sạch?||.3
+l13|s|sys|Dữ liệu đã được truyền ra ngoài trước khi hệ thống phát hiện.||.6
+l14|w|deadpan|Có kẻ trong chúng ta đang liên lạc với bên ngoài.||.3
+l15|b|panic|Khoan! Đừng nhìn ta! Ta chỉ liên lạc với quán ăn thôi!||.3
+l16|hh|rage|Ngươi có thể im lặng một lần được không?||.3
+l17|m|deadpan|Tất cả ở yên đây. Từ giờ không ai được tự ý rời khỏi hang.||.6
+l18|b|plead|Vậy... ta đi vệ sinh có tính là rời hang không?||.3
+l19|m|deadpan|Tính.||.3
+l20|b|panic|Vậy ta nhịn. Nhưng ta không chịu trách nhiệm về hậu quả.||.3
+l21|hh|rage|Ngươi mà dám, ta đốt ngươi ngay tại chỗ.||.4
+## scene02
+l1|m|deadpan|Chúng ta có bảy người. Dữ liệu bị đánh cắp gồm vị trí, thiết bị và thông tin nhận diện. Có người biết quá nhiều về nhóm.||.3
+l2|w|rage|Cứ để ta kiểm tra từng người. Ai nói dối, ta đánh.||.3
+l3|m|deadpan|Đó không phải điều tra. Đó là bắt nạt có tổ chức.||.3
+l4|w|confused|Vậy ngươi có cách nào hay hơn?||.3
+l5|m|deadpan|Có. Kiểm tra dấu vết truy cập.||.3
+l6|s|sys|Đang phân tích.||.4
+l7|s|sys|Nhật ký truy cập. Core Regulator: hai giờ mười ba. Nhận diện nhóm: hai giờ mười bốn. Tọa độ vùng cấm: hai giờ mười lăm. Memory Block Bảy: truy cập bị từ chối.||.3
+l8|m|confused|Có người đã truy cập thiết bị của chúng ta lúc hai giờ sáng.||.3
+l9|t|deadpan|Lúc đó tất cả đều đang ngủ.||.3
+l10|b|smug|Ta không ngủ. Ta đang ăn.||.3
+l11|hh|smug|Đêm nào ngươi chẳng ăn?||.3
+l12|b|smug|Đó là thời gian làm việc của ta.||.3
+l13|tk|deadpan|Có thể nhật ký truy cập bị giả mạo. Nếu kẻ đó hiểu cấu trúc hệ thống, hắn có thể tạo dấu vết giả.||.3
+l14|m|deadpan|Anh nói đúng. Nhưng chúng ta vẫn phải kiểm tra.||.3
+l15|tk|deadpan|Vậy kiểm tra ta trước đi.||.3
+l16|w|smug|Ngươi có vẻ rất tự tin.||.3
+l17|tk|deadpan|Ta không có gì phải giấu.||.6
+l18|tk|sad|Ít nhất là không liên quan đến chuyện này.||.4
+l19|m|deadpan|Câu cuối của anh nghe không giúp anh đáng tin hơn chút nào.||.5
+l20|b|smug|Ta đề nghị kiểm tra bằng cách này: ai nói nhiều nhất là có tội.||.3
+l21|w|smug|Vậy ngươi là nghi phạm số một.||.3
+l22|b|shock|Ta nói nhiều vì ta trong sạch!||.3
+l23|tk|smug|Câu đó nghe giống lời khai của mọi nghi phạm trong lịch sử.||.4
+## scene03
+l1|m|deadpan|Hai giờ sáng ngươi ở đâu?||.3
+l2|b|smug|Ở đây.||.3
+l3|m|deadpan|Làm gì?||.3
+l4|b|joy|Ăn.||.3
+l5|m|deadpan|Có ai làm chứng?||.3
+l6|b|smug|Cái túi lương thực.||.4
+l7|m|confused|Ngươi ăn hết rồi?||.3
+l8|b|plead|Ta đang đói nên không thể làm chứng chính xác được.||.4
+l9|t|deadpan|Ta ở gần cửa hang. Không rời vị trí.||.3
+l10|s|sys|Xác nhận dấu vết năng lượng của Sa Tăng không xuất hiện tại thiết bị dữ liệu.||.4
+l11|l|rage|Ta ngủ. Đừng hỏi thêm.||.3
+l12|m|confused|Anh có vẻ không thích bị điều tra.||.3
+l13|l|rage|Ta là rồng. Không phải nhân viên của ngươi.||.4
+l14|hh|rage|Ta ở gần đống lửa. Có vấn đề gì không?||.3
+l15|m|deadpan|Không.||.3
+l16|hh|rage|Tốt. Ta không thích bị nghi ngờ.||.4
+l17|w|deadpan|Ta gác cửa. Không thấy ai đi qua.||.3
+l18|m|scheme|Có thể kẻ đó không cần đi qua cửa.||.4
+l19|tk|deadpan|Ta sửa thiết bị. Có một khoảng thời gian mạch nguồn bị ngắt.||.3
+l20|m|confused|Anh không báo?||.3
+l21|tk|sad|Vì ta tưởng chỉ là lỗi nhỏ.||.4
+l22|w|confused|Còn ngươi?||.3
+l23|m|deadpan|Ta ngủ.||.3
+l24|b|smug|Ta xác nhận. Sư phụ ngáy rất to.||.3
+l25|m|rage|Cảm ơn, nhân chứng không ai yêu cầu.||.4
+l26|m|deadpan|Không có bằng chứng đủ để kết luận.||.3
+l27|w|confused|Vậy ngươi định làm gì?||.3
+l28|m|scheme|Dụ kẻ đó lộ mặt.||.5
+l29|b|smug|Ta đề nghị Sư phụ cũng phải nộp bản kiểm điểm.||.3
+l30|m|rage|Ngươi đang cố đổi chủ đề đấy à?||.3
+l31|b|panic|Ta chỉ muốn công bằng thôi!||.4
+## scene04
+l1|tk|confused|Ngươi định làm gì?||.3
+l2|m|scheme|Tạo một bộ dữ liệu giả.||.3
+l3|tk|deadpan|Nếu kẻ đó truy cập, thiết bị sẽ ghi lại tín hiệu.||.3
+l4|m|smug|Chính xác.||.3
+l5|w|confused|Còn nếu hắn không xuất hiện?||.3
+l6|m|deadpan|Thì chúng ta mất thêm một đêm ngủ.||.3
+l7|b|rage|Ta phản đối! Ta cần ngủ để phục hồi năng lượng.||.3
+l8|hh|smug|Ngươi cần ngủ để khỏi ăn.||.4
+l9|s|sys|Cảnh báo. Tọa độ vừa nhập có thể bị truyền ra ngoài.||.3
+l10|m|smug|Đó là mục đích.||.3
+l11|s|sys|Đánh giá chiến thuật: có rủi ro.||.3
+l12|m|deadpan|Chiến thuật nào không có rủi ro?||.3
+l13|s|sys|Chiến thuật nằm yên và không làm gì.||.3
+l14|m|smug|Đó là chiến thuật của ngươi à?||.8
+l15|s|sys|Phát hiện truy cập.||.5
+l16|m|smug|Bắt được rồi.||.5
+l17|w|rage|Đứng lại!||.5
+l18|hh|rage|Để ta!||.6
+l19|s|sys|Đã ghi nhận một phần dấu vết. Nguồn truy cập: thiết bị nội bộ.||.3
+l20|m|shock|Thiết bị nội bộ?||.3
+l21|s|sys|Xác nhận. Tín hiệu phát ra từ một thiết bị thuộc nhóm.||.6
+l22|b|panic|Khoan, vậy kẻ phản bội ngồi ngay cạnh ta?||.3
+l23|hh|smug|Ngồi cạnh ngươi, thứ nguy hiểm nhất là lương thực chứ không phải kẻ phản bội.||.3
+l24|b|rage|Câu đó ta nghe hiểu đấy!||.4
+## scene05
+l1|s|sys|Tín hiệu truy cập có cấu trúc tương thích với thiết bị điều khiển của R001.||.6
+l2|b|confused|Khoan đã. Con robot đó chẳng phải đã hỏng rồi sao?||.3
+l3|m|deadpan|Chỉ hỏng phần vỏ và một số chức năng. Bộ điều khiển vẫn hoạt động.||.3
+l4|w|rage|Vậy chính nó phản bội chúng ta?||.3
+l5|e|sys|Xác nhận. Không hiểu khái niệm phản bội.||.3
+l6|hh|smug|Ít nhất nó còn biết nói thật.||.3
+l7|tk|scheme|Có thể ai đó đã cài lệnh vào bộ điều khiển của nó.||.3
+l8|m|confused|R001, ai đã truy cập ngươi?||.3
+l9|e|sys|Không xác định. Có lệnh điều khiển được ghi nhận.||.3
+l10|m|confused|Lệnh gì?||.3
+l11|e|sys|Gửi dữ liệu. Không gây hại cho đồng minh. Không tiết lộ nguồn lệnh.||.3
+l12|w|rage|Có người ra lệnh cho nó giấu thông tin!||.4
+l13|s|sys|Nguồn lệnh: nội bộ. Quyền hạn: cấp chỉ huy. Chữ ký: không xác định.||.3
+l14|m|confused|Lệnh cấp chỉ huy?||.3
+l15|tk|deadpan|Chỉ có ngươi và hệ thống có quyền đó.||.4
+l16|m|deadpan|Và WESTWARD.||.3
+l17|s|sys|Phủ nhận phát lệnh.||.3
+l18|w|confused|Vậy có thể là Đường Tăng?||.3
+l19|b|panic|Không thể nào! Nếu sư phụ muốn bán đứng chúng ta, ít nhất cũng phải thu được tiền chứ!||.3
+l20|m|deadpan|Cảm ơn vì đã tin tưởng ta theo cách rất thực dụng.||.5
+l21|e|sys|Lệnh dự phòng được kích hoạt. Bảo vệ dữ liệu gốc.||.6
+l22|w|rage|Lại nữa à?!||.5
+l23|b|panic|Sư phụ! Cái robot hóa điên rồi, ngài lo đi!||.3
+l24|m|rage|Tại sao lại là ta lo?!||.3
+l25|b|smug|Vì ngài là cấp chỉ huy mà!||.4
+## scene06
+l1|hh|rage|Để ta đốt nó!||.3
+l2|m|panic|Không! Lõi dữ liệu còn nằm trong đó!||.3
+l3|t|rage|Ta giữ nó!||.4
+l4|b|rage|Giữ chặt!||.4
+l5|l|rage|Tránh ra!||.6
+l6|m|panic|Ngộ Không, giữ nó lại!||.3
+l7|s|sys|Có thể ngắt bộ điều khiển. Nhưng cần nhập mã xác thực.||.3
+l8|m|rage|Mã gì?||.3
+l9|s|sys|Mã người điều khiển đầu tiên.||.3
+l10|m|rage|Lại là cái mã chết tiệt đó!||.4
+l11|tk|plead|Để ta thử.||.3
+l12|m|confused|Anh biết mã?||.3
+l13|tk|deadpan|Không. Nhưng ta từng thấy cấu trúc tương tự.||.5
+l14|s|sys|Yêu cầu xác thực. Đối tượng phụ: Trần Kha. Truy cập bị từ chối.||.5
+l15|s|sys|Chữ ký người điều khiển đầu tiên: trùng khớp.||.6
+l16|tk|shock|Hả?||.4
+l17|m|shock|Anh vừa làm gì?||.3
+l18|tk|shock|Ta không biết.||.5
+l19|e|sys|Chế độ bảo vệ kết thúc.||.5
+l20|m|scheme|Anh nói anh không biết gì về người điều khiển đầu tiên.||.3
+l21|tk|sad|Ta thực sự không biết.||.3
+l22|m|scheme|Nhưng thiết bị vừa xác nhận dấu vết của anh.||.3
+l23|tk|sad|Có thể vì ta từng tiếp xúc với hệ thống này.||.3
+l24|m|scheme|Hay vì anh đang giấu ta một chuyện lớn hơn?||.6
+l25|b|smug|Ta thấy hắn đáng nghi, nhưng hắn vừa cứu chúng ta, nên ta tạm thời bỏ qua.||.3
+l26|hh|smug|Ngươi chỉ bỏ qua vì ngươi mệt thôi.||.3
+l27|b|rage|Đó cũng là một lý do chính đáng!||.4
+## scene07
+l1|w|rage|Ta đã nói từ đầu, không nên tin hắn.||.3
+l2|tk|rage|Ta không yêu cầu ngươi tin.||.3
+l3|m|rage|Đủ rồi! Tìm nguồn phát lệnh gốc. Không tìm bản sao. Tìm chữ ký đầu tiên.||.3
+l4|s|sys|Đang truy xuất.||.4
+l5|s|sys|Nguồn lệnh: nội bộ WESTWARD. Quyền hạn: cấp chỉ huy. Chữ ký: Original Operator.||.6
+l6|b|confused|Vậy là ai?||.3
+l7|s|sys|Không xác định danh tính. Nhưng lệnh được tạo trước khi Lê Minh kích hoạt hệ thống.||.3
+l8|m|shock|Trước khi ta xuyên không?||.3
+l9|s|sys|Xác nhận.||.3
+l10|tk|scheme|Có nghĩa là hệ thống đã có sẵn một lệnh gửi dữ liệu từ trước.||.3
+l11|s|sys|Xác nhận.||.3
+l12|m|confused|Vậy R001 chỉ đang thực hiện lệnh cũ?||.3
+l13|s|sys|Có khả năng.||.3
+l14|w|confused|Vậy kẻ phản bội là ai?||.4
+l15|m|deadpan|Không phải một người trong đội.||.6
+l16|m|deadpan|Kẻ phản bội là một mệnh lệnh đã được cài vào hệ thống trước khi chúng ta gặp nhau.||.3
+l17|b|panic|Tức là chúng ta bị bán đứng bởi một cái máy?||.3
+l18|hh|smug|Ít nhất cái máy không biết nói dối bằng miệng.||.3
+l19|s|sys|Phản đối. Hệ thống không có hành vi phản bội.||.3
+l20|m|rage|Ngươi vừa giấu ta dữ liệu.||.3
+l21|s|sys|Đó là cơ chế bảo mật.||.3
+l22|m|rage|Khác gì nhau?||.3
+l23|s|sys|Khác về mặt kỹ thuật.||.3
+l24|m|rage|Ta muốn đập ngươi về mặt vật lý.||.4
+l25|w|smug|Lần này ta đồng ý.||.5
+## scene08
+l1|y|sys|Lệnh cũ đã hoàn thành.||.4
+l2|o|sys|Vậy họ đã phát hiện ra chưa?||.3
+l3|y|sys|Chưa. Họ chỉ biết về R001.||.3
+l4|o|sys|Còn người điều khiển?||.3
+l5|y|sys|Hắn đang tiến gần đến sự thật.||.8
+l6|s|sys|Cảnh báo. Phát hiện một kết nối thứ hai.||.3
+l7|m|confused|Ở đâu?||.3
+l8|s|sys|Không phải từ R001.||.3
+l9|m|confused|Vậy từ đâu?||.3
+l10|s|sys|Từ một thành viên trong đội.||.8
+l11|m|shock|Lần này... không thể là lệnh cũ nữa.||.8
+l12|s|sys|Chủ thể không xác định. Kết nối: đang hoạt động. Truyền dữ liệu: đang tiến hành.||.8
+l13|b|panic|Ta xin tuyên bố, ta không phải kẻ phản bội!||.3
+l14|hh|smug|Người nào tuyên bố trước thường là người có tội.||.3
+l15|b|rage|Ta chỉ muốn làm rõ thôi mà!||.6

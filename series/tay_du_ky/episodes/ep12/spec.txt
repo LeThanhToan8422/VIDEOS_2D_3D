@@ -1,0 +1,135 @@
+## scene01
+l1|b|smug|Ta vừa tổng kết tài chính công ty. Doanh thu thấp, chi phí cao, tài sản hư hỏng, nhân sự ăn nhiều. Nói chung là tình hình rất khả quan.||.3
+l2|w|confused|Khả quan chỗ nào?||.3
+l3|b|joy|Khả quan vì chưa chết đói!||.3
+l4|l|smug|Ngươi nên đổi tên công ty thành Trư Thị Phá Sản.||.3
+l5|b|rage|Im đi! Ta đang xây dựng thương hiệu!||.3
+l6|b|panic|Á! Thứ gì tấn công ta?!||.3
+l7|s|sys|Thông báo công nợ. Người bị đòi: Trư Bát Giới. Xác nhận dấu ấn chủ nợ: Ngưu Ma Vương.||.3
+l8|w|shock|Ngươi quen Ngưu Ma Vương?||.3
+l9|b|panic|Quen sơ sơ.||.3
+l10|m|confused|Sơ sơ là bao nhiêu?||.3
+l11|b|plead|Sơ sơ... khoảng một nghìn lượng bạc.||.3
+l12|m|shock|Một nghìn lượng?!||.3
+l13|b|plead|Chuyện cũ rồi. Ta tưởng hắn quên!||.3
+l14|s|sys|Tổng khoản nợ ước tính: ba nghìn bảy trăm lượng bạc.||.3
+l15|b|rage|Cái hệ thống này tính lãi kiểu gì mà ác hơn cả yêu quái vậy?!||.5
+l16|w|smug|Hay là bán Bát Giới đi, được mấy lượng thì trừ nợ?||.3
+l17|b|panic|Ngộ Không! Ta là nhân viên, không phải hàng tồn kho!||.3
+l18|l|smug|Ta thấy cũng đáng giá. Thịt tươi, mỡ nhiều.||.3
+l19|m|deadpan|Đi thôi. Gặp chủ nợ trước, mổ thịt sau.||.5
+## scene02
+l1|m|deadpan|Giải thích đi.||.3
+l2|b|plead|Hồi trước, khi còn quản lý thủy quân Thiên Hà... ta có mở một dự án kinh doanh nhỏ. Thiên Hà đặc sản, ăn một lần, nhớ cả đời!||.3
+l3|nm|deadpan|Ta cần một lô linh quả để tổ chức đại tiệc. Ta trả sau.||.3
+l4|b|joy|Đại vương uy tín như vậy, ta tin!||.3
+l5|b|plead|Ta lấy tiền ứng trước đem đầu tư rượu tiên. Dự án thất bại. Bị giáng chức, tài sản bị tịch thu, còn khoản nợ chưa trả.||.3
+l6|m|deadpan|Nhiều chuyện là bị giáng chức, mất tiền, rồi trốn nợ?||.3
+l7|b|smug|Sư phụ nói nghe tiêu cực quá. Ta gọi đó là tái cấu trúc cuộc đời.||.3
+l8|w|smug|Ta gọi là ăn quỵt.||.3
+l9|b|rage|Ngươi không hiểu tư duy doanh nhân!||.3
+l10|s|sys|Đánh giá: dự án thất bại do quản trị dòng tiền yếu và đầu tư ngoài ngành.||.3
+l11|b|plead|Cả hệ thống cũng quay lưng với ta!||.5
+l12|w|smug|Rượu tiên đâu, đem ra cho mọi người nếm thử.||.3
+l13|b|plead|Uống hết rồi. Chính ta uống.||.3
+l14|m|deadpan|Vậy là đầu tư lỗ, tiêu dùng lãi.||.3
+l15|b|joy|Đúng! Ta lãi ở khâu thưởng thức!||.5
+## scene03
+l1|nm|deadpan|Trư Bát Giới.||.3
+l2|b|panic|Đại vương! Lâu rồi không gặp!||.3
+l3|nm|rage|Lâu đến mức ta tưởng ngươi đã chết.||.3
+l4|b|plead|Ta vẫn sống khỏe. Chỉ là... hơi khó khăn tài chính.||.3
+l5|nm|rage|Ngươi nợ ta một nghìn lượng bạc. Cả vốn lẫn lãi là ba nghìn bảy trăm lượng.||.3
+l6|b|plead|Đại vương tính lãi hơi cao.||.3
+l7|nm|deadpan|Ta đã cho ngươi thời gian.||.3
+l8|b|smug|Ta biết. Nhưng hiện tại ta đang khởi nghiệp. Trư Thị Công Nghệ, công ty công nghệ hàng đầu tương lai!||.3
+l9|nm|confused|Ngươi là người đi cùng hắn?||.3
+l10|m|deadpan|Ta là Đường Tam Tạng.||.3
+l11|nm|shock|Tôn Ngộ Không?||.3
+l12|w|smug|Lão Ngưu. Lâu rồi không gặp.||.3
+l13|nm|smug|Ngươi vẫn chưa chết?||.3
+l14|w|smug|Ngươi vẫn chưa hết nợ?||.3
+l15|b|joy|Hai vị quen nhau thì tốt quá! Hay là giảm cho ta một chút lãi?||.3
+l16|nm|deadpan|Không.||.5
+l17|b|plead|Đại vương, nếu ta khóc thì có được giảm nợ không?||.3
+l18|nm|deadpan|Ngươi đã khóc ba lần rồi. Lần nào cũng không giảm.||.3
+l19|b|panic|Ghi chép kỹ vậy sao?!||.3
+l20|nm|smug|Ta là chủ nợ. Ghi chép là bản năng.||.5
+## scene04
+l1|b|scheme|Đại vương, chúng ta đều là người làm ăn. Tôi đề xuất cơ cấu lại khoản nợ.||.3
+l2|nm|deadpan|Nói.||.3
+l3|b|scheme|Trước tiên, giảm lãi suất. Sau đó giãn thời gian thanh toán. Cuối cùng, chuyển khoản nợ thành cổ phần công ty.||.3
+l4|nm|confused|Công ty của ngươi có giá trị bao nhiêu?||.3
+l5|b|smug|Hiện tại... giá trị thương hiệu rất lớn.||.3
+l6|m|deadpan|Tài sản thực tế gần như bằng không.||.3
+l7|b|rage|Sư phụ! Ngài có thể đừng kiểm toán giữa cuộc đàm phán không?||.3
+l8|nm|smug|Ta không cần cổ phần một công ty sắp phá sản. Ta muốn một món pháp bảo.||.3
+l9|s|sys|Cấu trúc tương đồng công nghệ cổ đại. Tên dữ liệu: Core Regulator.||.3
+l10|nm|deadpan|Một bộ điều tiết năng lượng. Nó từng giúp ổn định linh mạch trong lãnh địa của ta. Ta muốn các ngươi giúp tìm lại. Nếu thành công, nợ của Bát Giới sẽ được xóa.||.3
+l11|b|joy|Xóa một phần hay toàn bộ?||.3
+l12|nm|deadpan|Toàn bộ, nếu tìm được nguyên vẹn.||.3
+l13|b|joy|Chốt!||.3
+l14|m|panic|Khoan. Chúng ta còn chưa biết nó đang ở đâu.||.5
+l15|b|smug|Vậy thì sư phụ, chúng ta làm việc cho đại vương, còn ta làm quản lý dự án.||.3
+l16|w|rage|Ngươi chỉ cần đứng yên, đừng cản đường.||.3
+l17|b|plead|Quản lý dự án là đứng yên mà!||.3
+l18|m|deadpan|Không. Quản lý dự án là chịu trách nhiệm. Mà ngươi thì không.||.5
+## scene05
+l1|nm|sad|Nhiều năm trước, linh mạch ở núi Tích Lôi bắt đầu suy yếu. Ta tìm được một thiết bị cổ đại có thể điều tiết năng lượng. Nhưng sau một thời gian, thiết bị bị lấy mất.||.3
+l2|m|confused|Ngươi nghi ai lấy?||.3
+l3|nm|rage|Hắc Phong.||.3
+l4|m|confused|Yêu vương thu thập pháp bảo?||.3
+l5|nm|deadpan|Hắn đang gom những thiết bị cổ đại. Không chỉ riêng ta. Nhiều lãnh địa khác cũng bị mất vật phẩm.||.3
+l6|m|confused|Tại sao không tự đi lấy lại?||.3
+l7|nm|sad|Vì ta không thể bỏ lãnh địa. Nếu ta rời đi, yêu binh và dân chúng ở đây sẽ gặp nguy hiểm.||.3
+l8|m|deadpan|Vậy món nợ của Bát Giới chỉ là cái cớ để kéo chúng ta đến đây?||.3
+l9|nm|deadpan|Ta muốn biết các ngươi có đáng tin hay không. Ta không giao chuyện này cho kẻ chỉ biết nhận tiền.||.3
+l10|m|smug|Vậy ngươi tìm đúng người rồi. Ta cũng không thích làm việc miễn phí.||.5
+l11|b|plead|Đại vương, tìm lại thiết bị xong thì mời ta bữa cơm nhé? Ta đói quá.||.3
+l12|nm|deadpan|Ta mời. Nhưng cộng vào nợ.||.3
+l13|b|panic|Cái gì cũng cộng vào nợ!||.5
+## scene06
+l1|nm|smug|Trước khi giao nhiệm vụ, ta muốn xem các ngươi có đủ năng lực không. Tôn Ngộ Không, ta muốn xem ngươi còn giữ được bao nhiêu bản lĩnh.||.3
+l2|w|smug|Ngươi muốn thử thì cứ tới.||.3
+l3|b|joy|Đánh đi đại sư huynh! Nhớ đừng phá tài sản của chủ nợ!||.3
+l4|b|panic|Ê! Đánh nhau thì đánh, đừng có động vào giám đốc!||.3
+l5|e|sys|Cảnh báo. Khả năng chiến đấu hiện tại bị giới hạn.||.3
+l6|m|deadpan|Ngươi đứng ngoài.||.3
+l7|nm|confused|Còn ngươi? Một hòa thượng không biết võ, định làm gì?||.3
+l8|m|scheme|Ta không cần đánh nhau để chứng minh mình có ích. Ngộ Không, bên trái. Sa Tăng giữ lối sau. Ngao Liệt, đừng để ai tiến đến thiết bị. Bát Giới, đừng có chạy lung tung!||.3
+l9|b|panic|Ta đang bảo vệ tài sản công ty!||.3
+l10|nm|smug|Được. Các ngươi có thực lực và biết phối hợp.||.5
+l11|b|joy|Ta thấy hai tên kia ngã rồi! Tính là ta thắng nhé?||.3
+l12|w|rage|Ngươi đứng sau lưng ta cả buổi mà thắng?||.3
+l13|b|smug|Ta đã tạo không khí tinh thần cho tập thể.||.3
+l14|nm|deadpan|Ghi nhận. Đã trừ mười lượng cho phần tinh thần.||.3
+l15|b|joy|Mười lượng! Đây mới là kinh doanh!||.5
+## scene07
+l1|nm|deadpan|Ta sẽ tạm dừng tính lãi. Nếu các ngươi tìm được Core Regulator, khoản nợ của Bát Giới sẽ được xóa.||.3
+l2|b|joy|Đại vương quả là người có tấm lòng rộng lượng!||.3
+l3|nm|deadpan|Nhưng nếu thất bại, khoản nợ vẫn còn nguyên.||.3
+l4|b|plead|Có thể ghi thêm điều khoản giảm một nửa không?||.3
+l5|nm|deadpan|Không.||.3
+l6|m|scheme|Ta nhận nhiệm vụ. Nhưng có ba điều kiện. Thứ nhất, cung cấp toàn bộ thông tin về lần mất thiết bị. Thứ hai, không ép dân chúng tham gia. Thứ ba, tìm được thiết bị thì phải kiểm tra an toàn trước khi khởi động lại.||.3
+l7|nm|deadpan|Được.||.3
+l8|b|joy|Vậy ký hợp đồng nhé!||.3
+l9|nm|smug|Ngươi vẫn thích giấy tờ như vậy à?||.3
+l10|b|smug|Kinh nghiệm xương máu. Không có hợp đồng là dễ mất tiền lắm.||.5
+l11|nm|deadpan|Trước khi đi, ta tặng các ngươi một món quà. Một bản đồ vẽ tay vị trí các lãnh địa bị mất đồ.||.3
+l12|b|joy|Quà tặng! Có kèm phiếu giảm giá nợ không?||.3
+l13|nm|deadpan|Không.||.3
+l14|w|smug|Lần nào ngươi cũng hỏi, lần nào hắn cũng từ chối.||.5
+## scene08
+l1|nm|deadpan|Đường Tam Tạng. Nếu gặp Hắc Phong, đừng xem hắn như một yêu quái bình thường.||.3
+l2|m|deadpan|Ta hiểu.||.3
+l3|b|joy|Sư phụ, nếu tìm được thiết bị thì con hết nợ. Sau đó công ty có thể mở rộng.||.3
+l4|m|deadpan|Trước tiên ngươi phải học cách không vay tiền lung tung.||.3
+l5|b|smug|Đó là bài học của người thất bại. Còn ta đang chuẩn bị cho vòng gọi vốn tiếp theo.||.3
+l6|w|joy|Ngươi mà gọi vốn, ta sẽ gọi người đến bắt ngươi.||.3
+l7|s|sys|Core Regulator có khả năng là bộ điều tiết năng lượng thuộc hệ thống cổ đại. Có một tín hiệu tương đồng đang di chuyển về phía tây.||.3
+l8|m|scheme|Hắc Phong?||.3
+l9|s|sys|Khả năng cao.||.3
+l10|i|sys|Đại vương, Ngưu Ma Vương đã nhờ Đường Tam Tạng tìm lại Core Regulator.||.3
+l11|y|sys|Tốt. Để chúng tìm.||.3
+l12|i|sys|Ngài không lo họ lấy lại thiết bị sao?||.3
+l13|y|sys|Bởi vì thứ chúng tìm... chỉ là một phần của thứ ta đang cần.|Bởi vì thứ chúng tìm, chỉ là một phần của thứ ta đang cần.|.4

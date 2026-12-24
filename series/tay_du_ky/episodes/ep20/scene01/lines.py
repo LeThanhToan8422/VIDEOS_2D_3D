@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "nhilang": "Thiện Minh", "haotk": "Hải Đăng", "trankha": "Thiện Minh", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'wukong', 'Nói đi! Kẻ nào đang gửi dữ liệu?', None, 0.3),
+ ('l2', 'sys', 'Đang xác định danh tính.', None, 0.3),
+ ('l3', 'minh', 'Nhanh lên!', None, 0.3),
+ ('l4', 'sys', 'Kết quả truy xuất...', None, 0.8),
+ ('l5', 'sys', 'SUBJECT 04.', 'Subject không bốn.', 0.6),
+ ('l6', 'bajie', 'Lão Sa?', None, 0.3),
+ ('l7', 'wukong', 'Ngươi?', None, 0.3),
+ ('l8', 'satang', 'Ta không biết.', None, 0.3),
+ ('l9', 'honghai', 'Không biết là sao?', None, 0.3),
+ ('l10', 'satang', 'Ta không gửi dữ liệu.', None, 0.4),
+ ('l11', 'wukong', 'Vậy tại sao hệ thống lại nhận diện ngươi?', None, 0.3),
+ ('l12', 'minh', 'Đừng ai động thủ!', None, 0.5),
+ ('l13', 'satang', 'Ta... hình như đã từng nhìn thấy ký hiệu này.', None, 0.6),
+ ('l14', 'mys', 'SUBJECT 04. Đã đến lúc trở về.', 'Subject không bốn. Đã đến lúc trở về.', 0.6),
+ ('l15', 'satang', 'Đừng... gọi ta bằng cái tên đó!', None, 0.8),
+]
+KIND = {
+ 'l1': ('rage', 'shock'),
+ 'l2': ('sys', 'neutral'),
+ 'l3': ('panic', 'neutral'),
+ 'l4': ('sys', 'neutral'),
+ 'l5': ('sys', 'neutral'),
+ 'l6': ('shock', 'neutral'),
+ 'l7': ('shock', 'neutral'),
+ 'l8': ('sad', 'neutral'),
+ 'l9': ('confused', 'neutral'),
+ 'l10': ('sad', 'neutral'),
+ 'l11': ('rage', 'shock'),
+ 'l12': ('panic', 'neutral'),
+ 'l13': ('sad', 'neutral'),
+ 'l14': ('sys', 'neutral'),
+ 'l15': ('panic', 'neutral'),
+}

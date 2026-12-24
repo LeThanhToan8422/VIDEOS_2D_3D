@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'impscout', 'Có tín hiệu yêu lực bất thường!', None, 0.3),
+ ('l2', 'impscout', 'Có phải Thiên Đình đang dò xét khu chợ không?', None, 0.3),
+ ('l3', 'bajie', 'Sư phụ... chuyện này có ảnh hưởng đến công ty không?', None, 0.3),
+ ('l4', 'minh', 'Ngươi nghĩ sao?', None, 0.3),
+ ('l5', 'bajie', 'Ta mới mở cửa chưa đầy một ngày!', None, 0.3),
+ ('l6', 'impboss', 'Ai chịu trách nhiệm về tín hiệu này?', None, 0.3),
+ ('l7', 'minh', 'Chúng ta đang kiểm tra. Đây là sự cố thiết bị.', None, 0.3),
+ ('l8', 'impboss', 'Thiết bị của các ngươi đang phát tín hiệu khiến cả khu chợ hỗn loạn. Các ngươi có biết đây là khu vực được bảo vệ không?', None, 0.3),
+ ('l9', 'bajie', 'Đại nhân, chúng tôi là doanh nghiệp mới thành lập. Có thể thương lượng...', None, 0.3),
+ ('l10', 'impboss', 'Doanh nghiệp mới thành lập không có nghĩa là được phép gây rối.', None, 0.3),
+ ('l11', 'wukong', 'Nói chuyện thì nói chuyện. Đừng dọa người của ta.', None, 0.3),
+ ('l12', 'minh', 'Để ta xử lý. Chúng ta sẽ chịu trách nhiệm khắc phục. Xin ngài cho chút thời gian xác định nguồn phát.', None, 0.3),
+ ('l13', 'impboss', 'Một nén nhang. Nếu không giải quyết được, toàn bộ hàng hóa của các ngươi sẽ bị niêm phong.', None, 0.3),
+ ('l14', 'bajie', 'Sư phụ... một nén nhang là bao lâu?', None, 0.3),
+ ('l15', 'minh', 'Đủ để công ty ngươi phá sản.', None, 0.5),
+]
+KIND = {
+ 'l1': ('panic', 'neutral'),
+ 'l2': ('panic', 'neutral'),
+ 'l3': ('panic', 'neutral'),
+ 'l4': ('deadpan', 'neutral'),
+ 'l5': ('plead', 'neutral'),
+ 'l6': ('rage', 'shock'),
+ 'l7': ('deadpan', 'neutral'),
+ 'l8': ('rage', 'shock'),
+ 'l9': ('plead', 'neutral'),
+ 'l10': ('rage', 'shock'),
+ 'l11': ('rage', 'shock'),
+ 'l12': ('plead', 'neutral'),
+ 'l13': ('deadpan', 'neutral'),
+ 'l14': ('panic', 'neutral'),
+ 'l15': ('deadpan', 'neutral'),
+}

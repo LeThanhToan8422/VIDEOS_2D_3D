@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'thienvuong', 'Người đến làm việc phải xuất trình giấy triệu tập.', None, 0.3),
+ ('l2', 'thienvuong', 'Tôn Ngộ Không? Đối tượng đã từng bị giam giữ tại Ngũ Hành Sơn?', None, 0.3),
+ ('l3', 'wukong', 'Ngươi muốn kiểm tra luôn cái núi không?', None, 0.3),
+ ('l4', 'tbkt', 'Đừng gây chuyện. Tiếp tục đi.', None, 0.3),
+ ('l5', 'thienvuong', 'Trư Bát Giới. Hồ sơ cũ ghi từng giữ chức Thiên Bồng Nguyên Soái. Lý do bị giáng chức?', None, 0.3),
+ ('l6', 'bajie', 'Chuyện cá nhân. Không tiện chia sẻ trong giờ hành chính.', None, 0.3),
+ ('l7', 'thienvuong', 'Sa Ngộ Tĩnh... hồ sơ không đầy đủ.', None, 0.3),
+ ('l8', 'satang', '...Không sao.', 'Không sao.', 0.3),
+ ('l9', 'thienvuong', 'Ngao Liệt, Long tộc Tây Hải. Tự ý rời Long Cung.', None, 0.3),
+ ('l10', 'bachlong', 'Ta có quyền đi đâu là chuyện của ta.', None, 0.3),
+ ('l11', 'thienvuong', 'Còn vật thể này?', None, 0.3),
+ ('l12', 'r001', 'Xin chào. Tôi là robot hỗ trợ R001. Tôi không có ý định xâm lược Thiên Đình.', 'Xin chào. Tôi là robot hỗ trợ rê không không một. Tôi không có ý định xâm lược Thiên Đình.', 0.3),
+ ('l13', 'thienvuong', 'Nó vừa nói?', None, 0.3),
+ ('l14', 'bajie', 'Nói được, làm được, không đòi ăn cơm. Ngài có muốn đặt một chiếc không?', None, 0.3),
+ ('l15', 'tbkt', 'Đi tiếp!', None, 0.5),
+]
+KIND = {
+ 'l1': ('deadpan', 'neutral'),
+ 'l2': ('panic', 'neutral'),
+ 'l3': ('rage', 'shock'),
+ 'l4': ('panic', 'neutral'),
+ 'l5': ('deadpan', 'neutral'),
+ 'l6': ('smug', 'confused'),
+ 'l7': ('deadpan', 'neutral'),
+ 'l8': ('deadpan', 'neutral'),
+ 'l9': ('deadpan', 'neutral'),
+ 'l10': ('rage', 'shock'),
+ 'l11': ('panic', 'neutral'),
+ 'l12': ('sys', 'neutral'),
+ 'l13': ('panic', 'neutral'),
+ 'l14': ('joy', 'neutral'),
+ 'l15': ('panic', 'neutral'),
+}

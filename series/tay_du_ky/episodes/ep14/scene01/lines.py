@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "nhilang": "Thiện Minh", "haotk": "Hải Đăng", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'ngochoang', 'Một hòa thượng, một con khỉ, một con heo, một con cá, một con rồng, giờ lại thêm một đứa trẻ phun lửa?', None, 0.3),
+ ('l2', 'tbkt', 'Bẩm bệ hạ, theo báo cáo thì còn có một vật thể cơ khí biết đi.', None, 0.3),
+ ('l3', 'ngochoang', 'Tây Thiên thỉnh kinh hay mở hội chợ công nghệ?', None, 0.3),
+ ('l4', 'thienvuong', 'Bệ hạ, thần đề nghị bắt giữ Đường Tam Tạng để điều tra. Hắn đang sử dụng những thiết bị chưa được Thiên Đình cấp phép.', None, 0.3),
+ ('l5', 'tbkt', 'Nhưng hắn vẫn mang danh người đi thỉnh kinh. Nếu bắt giữ trực tiếp, Linh Sơn có thể phản ứng.', None, 0.3),
+ ('l6', 'ngochoang', 'Vậy cử người xuống điều tra. Phải tìm hiểu xem thứ đang điều khiển đám thiết bị kia là gì.', None, 0.3),
+ ('l7', 'tbkt', 'Bẩm bệ hạ, ngân sách điều tra năm nay đã hết.', None, 0.3),
+ ('l8', 'ngochoang', 'Trẫm là Ngọc Hoàng mà cũng hết ngân sách sao?!', None, 0.3),
+ ('l9', 'tbkt', 'Thiên Đình cũng có thâm hụt, thưa bệ hạ.', None, 0.3),
+ ('l10', 'nhilang', 'Bệ hạ triệu thần?', None, 0.3),
+ ('l11', 'ngochoang', 'Nhị Lang Thần, ngươi xuống trần. Đưa Đường Tam Tạng về Thiên Đình để điều tra.', None, 0.3),
+ ('l12', 'nhilang', 'Nếu hắn chống đối?', None, 0.3),
+ ('l13', 'ngochoang', 'Tùy tình hình xử lý. Nhưng phải giữ hắn sống.', None, 0.3),
+ ('l14', 'haotk', 'Lại đi bắt người à? Lần này có được ăn thịt không?', None, 0.3),
+ ('l15', 'nhilang', 'Im.', None, 0.5),
+]
+KIND = {
+ 'l1': ('rage', 'shock'),
+ 'l2': ('plead', 'neutral'),
+ 'l3': ('rage', 'shock'),
+ 'l4': ('rage', 'shock'),
+ 'l5': ('plead', 'neutral'),
+ 'l6': ('deadpan', 'neutral'),
+ 'l7': ('plead', 'neutral'),
+ 'l8': ('rage', 'shock'),
+ 'l9': ('plead', 'neutral'),
+ 'l10': ('deadpan', 'neutral'),
+ 'l11': ('deadpan', 'neutral'),
+ 'l12': ('deadpan', 'neutral'),
+ 'l13': ('deadpan', 'neutral'),
+ 'l14': ('smug', 'confused'),
+ 'l15': ('rage', 'shock'),
+}

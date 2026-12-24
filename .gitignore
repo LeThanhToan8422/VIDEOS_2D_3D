@@ -12,3 +12,8 @@ secrets/
 **/audio/raw/
 **/audio_old/
 **/audio_gemini/
+
+# audio TTS cua cac tap moi (~2GB, tao lai bang tts_ep.py); ep01 da commit tu truoc
+series/*/episodes/ep0[2-9]/**/audio/*.wav
+series/*/episodes/ep[12][0-9]/**/audio/*.wav
+*.bak

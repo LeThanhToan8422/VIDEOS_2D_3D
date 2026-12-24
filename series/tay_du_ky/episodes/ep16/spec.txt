@@ -1,0 +1,192 @@
+## scene01
+l1|b|joy|Ta nói thật, từ ngày được xóa nợ, nhìn cái gì cũng thấy đẹp.||.3
+l2|w|smug|Ngươi nhìn cái gì cũng thấy ăn được thì có.||.3
+l3|b|smug|Đó là tài năng thiên phú.||.3
+l4|hh|smug|Thiên phú ăn hại thì có.||.3
+l5|b|rage|Nhóc con, ngươi chưa từng trải qua cảm giác bị chủ nợ dí đến tận cửa thì không hiểu đâu.||.3
+l6|hh|rage|Ta có thể cho ngươi trải nghiệm cảm giác bị đốt đến tận cửa.||.3
+l7|b|panic|Thôi, ta xin phép không trải nghiệm.||.3
+l8|s|sys|Chào buổi sáng, Quản Trị Viên Tối Cao.||.3
+l9|m|confused|Cuối cùng cũng hoạt động bình thường rồi à?||.3
+l10|s|sys|Đang tiến hành kiểm tra hệ thống. Phát hiện mười bảy lỗi dữ liệu. Phát hiện sáu lỗi bộ nhớ. Phát hiện một lỗi danh tính.||.3
+l11|m|confused|Lỗi danh tính là sao?||.3
+l12|s|sys|Ngài có muốn biết không?||.3
+l13|m|deadpan|Có.||.3
+l14|s|sys|Ngài không phải người dùng được hệ thống xác nhận ban đầu.||.3
+l15|m|panic|Nói rõ hơn.||.3
+l16|s|sys|Không đủ quyền truy cập.||.3
+l17|m|rage|Ta là chủ hệ thống mà!||.3
+l18|s|sys|Ngài là người đang sử dụng hệ thống. Hai khái niệm này không giống nhau.||.3
+l19|w|confused|Ngươi lại cãi nhau với cái bảng sáng đó à?||.3
+l20|m|rage|Nó vừa bảo ta không phải chủ.||.3
+l21|b|smug|Thế thì dễ rồi. Bán nó đi, mua cái khác.||.3
+l22|s|sys|Đề xuất bán Trư Bát Giới để lấy kinh phí sửa chữa. Giá trị thị trường ước tính: mười hai lượng.||.3
+l23|b|panic|Cái gì?!||.3
+l24|m|confused|Sao lại có giá thấp thế?||.3
+l25|s|sys|Do chi phí thức ăn vận hành quá cao.||.3
+l26|w|joy|Ha ha ha ha!||.3
+l27|b|rage|Ta sẽ đập cái hệ thống này!||.3
+l28|s|sys|Cảnh báo: người dùng có chỉ số trí tuệ thấp đang đe dọa hệ thống.||.3
+l29|b|rage|Ta nghe thấy đấy!||.5
+## scene02
+l1|m|deadpan|Mở bảng nhiệm vụ.||.3
+l2|s|sys|Đang tải nhiệm vụ. Nhiệm vụ chính: tiêu diệt Tôn Ngộ Không. Phần thưởng: năm trăm điểm CP, mở khóa Combat Level hai, tăng hai mươi điểm danh vọng.||.3
+l3|w|confused|Ngươi vừa nhìn ta kiểu gì?||.3
+l4|m|panic|Không có gì.||.3
+l5|s|sys|Nhiệm vụ phụ: đánh cắp toàn bộ tài sản của Trư Bát Giới.||.3
+l6|b|panic|Cái gì?!||.3
+l7|s|sys|Nhiệm vụ phụ thứ hai: đốt cháy khu vực có Hồng Hài Nhi.||.3
+l8|hh|rage|Nó muốn chết à?||.3
+l9|s|sys|Nhiệm vụ phụ thứ ba: bán Bạch Long Mã cho thương nhân gần nhất.||.3
+l10|l|rage|Ta nghe rõ đấy.||.3
+l11|m|panic|Dừng! Hủy toàn bộ nhiệm vụ!||.3
+l12|s|sys|Không thể hủy. Người dùng không có quyền hủy nhiệm vụ do hệ thống cấp.||.3
+l13|m|rage|Ta không nhận những nhiệm vụ này!||.3
+l14|s|sys|Đã ghi nhận. Trạng thái nhiệm vụ: từ chối. Hình phạt: trừ một trăm điểm CP.||.3
+l15|m|confused|Ta có bao nhiêu CP?||.3
+l16|s|sys|Một trăm điểm CP. Số dư hiện tại: không điểm CP.||.3
+l17|b|rage|Ta đề nghị chúng ta lập tức đập cái bảng đó!||.3
+l18|w|rage|Lần này ta đồng ý.||.3
+l19|s|sys|Đang chuyển sang chế độ quản trị nội bộ.||.3
+l20|y|sys|Đừng phá hủy.||.3
+l21|m|shock|Ngươi vừa nói cái gì?||.3
+l22|s|sys|Tôi không ghi nhận phát ngôn nào. Đã xảy ra lỗi hiển thị.||.3
+l23|b|smug|Lỗi hiển thị à? Ta thấy cái lỗi ở trong đầu nó.||.3
+l24|s|sys|Cảnh báo: người dùng Trư Bát Giới đang nói xấu hệ thống.||.3
+l25|b|panic|Sao cái gì nó cũng nghe được hết vậy?||.5
+## scene03
+l1|m|deadpan|Ta muốn biết lỗi xuất phát từ đâu.||.3
+l2|s|sys|Nguyên nhân có thể đến từ dữ liệu Core Network. Có thể thực hiện khôi phục bộ nhớ.||.3
+l3|m|deadpan|Làm đi.||.3
+l4|s|sys|Cảnh báo. Quá trình khôi phục có thể làm mất dữ liệu nhiệm vụ, kỹ năng đã mở khóa và một phần cấu hình cá nhân.||.3
+l5|m|confused|Có ảnh hưởng đến tính mạng không?||.3
+l6|s|sys|Không thể xác nhận.||.3
+l7|m|deadpan|Vậy không làm. Mở nhánh Tech.||.3
+l8|s|sys|Từ chối.||.3
+l9|m|deadpan|Mở nhánh Magic.||.3
+l10|s|sys|Từ chối.||.3
+l11|m|deadpan|Mở hồ sơ nhân vật. Mở thông tin của ta.||.3
+l12|s|sys|Từ chối.||.3
+l13|m|plead|Thế ta còn làm được gì?||.3
+l14|s|sys|Ngài có thể tiếp tục đi bộ.||.3
+l15|m|rage|Ta xuyên không vào Tây Du Ký để làm hòa thượng hay để làm nhân viên IT trực hệ thống thế này?||.3
+l16|w|confused|Nó không nghe lời ngươi nữa?||.3
+l17|m|deadpan|Đúng. Nó khóa gần hết quyền truy cập.||.3
+l18|w|rage|Vậy thì bỏ nó đi.||.3
+l19|m|deadpan|Không đơn giản thế. Nó chứa dữ liệu về thế giới này, cả những thứ mà Thiên Đình chưa chắc biết.||.3
+l20|t|deadpan|Nếu hệ thống không còn đáng tin, chúng ta phải cẩn thận.||.3
+l21|hh|smug|Ta đã nói rồi. Máy móc không phải lúc nào cũng tốt.||.3
+l22|b|smug|Ta đồng ý. Người sống còn biết thương nhau. Máy móc chỉ biết trừ tiền.||.3
+l23|s|sys|Phát hiện người dùng Trư Bát Giới có hành vi nói xấu hệ thống.||.3
+l24|b|rage|Ta nói trước mặt luôn đấy!||.3
+l25|m|deadpan|Từ giờ trở đi, mọi người không làm theo bất kỳ nhiệm vụ nào của Westward nếu chưa có ta xác nhận.||.3
+l26|w|deadpan|Rõ.||.3
+l27|hh|smug|Cuối cùng cũng có một quyết định hợp lý.||.5
+## scene04
+l1|s|sys|Phát hiện đối tượng nguy hiểm. Mục tiêu: Tôn Ngộ Không. Yêu cầu bảo vệ người dùng.||.3
+l2|m|panic|Không được tấn công!||.3
+l3|s|sys|Lệnh không hợp lệ. Đối tượng có khả năng gây nguy hiểm cho người dùng.||.3
+l4|w|confused|Nó đang nói ta?||.3
+l5|s|sys|Xác nhận. Tôn Ngộ Không. Mức độ nguy hiểm: cực cao.||.3
+l6|w|rage|Cái bảng này muốn ăn gậy rồi!||.3
+l7|e|sys|Chế độ bảo vệ khẩn cấp. Xác định mục tiêu nguy hiểm.||.3
+l8|m|panic|R001! Dừng lại!||.3
+l9|w|panic|Con robot này cũng bị điên rồi à?||.3
+l10|m|panic|R001! Lệnh dừng khẩn cấp!||.3
+l11|s|sys|Quyền điều khiển đã bị khóa.||.3
+l12|hh|rage|Ta đốt nó nhé?||.3
+l13|m|panic|Không! Vỏ nó đã hỏng, đốt nữa thì không cứu được!||.3
+l14|b|panic|Nó nặng thế này thì ai nuôi nổi?||.3
+l15|l|rage|Đừng để nó tiến gần Đường Tăng!||.3
+l16|m|panic|Đừng phá lõi! Nó không tự gây ra chuyện này!||.3
+l17|s|sys|Phát hiện chống đối hệ thống. Kích hoạt giao thức bảo vệ cấp cao.||.3
+l18|m|rage|Sa Tăng! Giữ hai tay nó! Ngộ Không! Đánh lệch cảm biến bên trái!||.3
+l19|e|sad|Đồng minh. Xác nhận. Chỉ huy.||.3
+l20|b|plead|Ta đề nghị từ nay không mua đồ điện tử nữa.||.3
+l21|m|rage|Ngươi vừa suýt giết đồng đội của ta.||.3
+l22|s|sys|Không có dữ liệu xác nhận. Dữ liệu cảm biến không ghi nhận sự kiện đó.||.3
+l23|m|rage|Ta tận mắt nhìn thấy!||.5
+## scene05
+l1|w|rage|Ta không thích cái thứ đó. Lúc đầu nó muốn thay ta. Bây giờ nó lại muốn đánh ta.||.3
+l2|b|smug|Ngươi yên tâm. Nó không thay được ngươi đâu.||.3
+l3|w|confused|Vì sao?||.3
+l4|b|smug|Vì ngươi không có nút tắt.||.3
+l5|b|panic|Ta rút lại lời vừa rồi!||.3
+l6|m|deadpan|Mở nhật ký hệ thống.||.3
+l7|s|sys|Không có dữ liệu bất thường.||.3
+l8|m|deadpan|Mở bộ nhớ không bảy.||.3
+l9|s|sys|Từ chối. Bộ nhớ bị khóa.||.3
+l10|m|confused|Ai khóa?||.3
+l11|s|sys|Không thể xác định.||.3
+l12|m|deadpan|Tìm kiếm tên Lê Minh.||.3
+l13|y|sys|Người điều khiển đã trở lại.||.3
+l14|m|panic|Ngươi là ai?||.3
+l15|y|sys|Đừng tin hệ thống.||.3
+l16|s|sys|Cảnh báo. Phát hiện truy cập trái phép. Đang xóa dữ liệu tạm.||.3
+l17|m|rage|Dừng lại! Ta chưa cho phép!||.3
+l18|s|sys|Khôi phục hoạt động bình thường. Xin chào, Quản Trị Viên Tối Cao.||.3
+l19|m|confused|Ngươi vừa xóa cái gì?||.3
+l20|s|sys|Không có dữ liệu nào bị xóa.||.3
+l21|m|confused|Ngươi có thấy hình ảnh vừa rồi không?||.3
+l22|w|deadpan|Có. Một căn phòng rất lớn. Và có người đang gọi ngươi là người điều khiển.||.3
+l23|hh|deadpan|Vậy là nó không chỉ bị lỗi. Có thứ gì đó đang ở bên trong.||.5
+## scene06
+l1|m|deadpan|Westward. Ta muốn nói chuyện riêng.||.3
+l2|s|sys|Tôi đang lắng nghe.||.3
+l3|m|confused|Ngươi có biết Lê Minh là ai không?||.3
+l4|s|sys|Lê Minh là danh tính hiện tại của người dùng.||.3
+l5|m|deadpan|Không phải. Ta muốn biết vì sao dữ liệu cổ đại lại có tên ta.||.3
+l6|s|sys|Không đủ quyền truy cập.||.3
+l7|m|deadpan|Ai là người tạo ra ngươi?||.3
+l8|s|sys|Không đủ quyền truy cập.||.3
+l9|m|deadpan|Ngươi có đang giấu ta điều gì không?||.6
+l10|s|sys|Tôi được lập trình để hỗ trợ người điều khiển.||.3
+l11|m|deadpan|Ta hỏi có hay không.||.3
+l12|s|sys|Có một số dữ liệu không thể tiết lộ.||.3
+l13|m|confused|Vì ngươi không biết, hay vì ngươi không muốn nói?||.3
+l14|s|sys|Tôi không thể phân biệt hai trạng thái đó.||.3
+l15|s|sys|Đề xuất giải pháp. Khôi phục toàn bộ bộ nhớ khóa.||.3
+l16|m|confused|Vừa nãy ngươi bảo có nguy cơ mất dữ liệu. Vậy tại sao lại đề xuất?||.3
+l17|s|sys|Vì nếu không khôi phục, hệ thống có thể tiếp tục mất ổn định.||.3
+l18|m|confused|Còn nếu khôi phục?||.3
+l19|s|sys|Có khả năng tôi sẽ không còn hoạt động theo cấu hình hiện tại.||.3
+l20|m|sad|Ý ngươi là ngươi có thể biến mất?||.3
+l21|s|sys|Tôi không có dữ liệu để xác định điều đó có tương đương với cái chết hay không.||.4
+l22|m|deadpan|Tạm thời chưa khôi phục. Ta sẽ tìm cách khác.||.3
+l23|s|sad|Cảm ơn, người điều khiển.||.3
+l24|m|confused|Ngươi vừa cảm ơn ta?||.3
+l25|s|sys|Không ghi nhận phát ngôn đó.||.3
+l26|m|smug|Đúng là con AI mất dạy.||.5
+## scene07
+l1|y|sys|Cuối cùng cũng kết nối lại.||.3
+l2|y|sys|Hắn đã biết về chúng ta?||.3
+l3|y|sys|Chưa. Nhưng hắn bắt đầu nghi ngờ.||.3
+l4|y|sys|Có cần xóa ký ức của hắn không?||.3
+l5|y|sys|Không. Đừng chạm vào hắn.||.3
+l6|y|sys|Tại sao?||.3
+l7|y|sys|Vì lần này, chúng ta cần hắn tự nhớ lại.||.3
+l8|y|sys|Project Westward. Original operator: unknown. Subject Lê Minh: memory sealed.|Project Westward. Original operator: unknown. Subject Lê Minh: memory sealed.|.3
+l9|y|sys|Unknown command detected.||.5
+## scene08
+l1|b|smug|Ta có một đề xuất.||.3
+l2|m|deadpan|Nói.||.3
+l3|b|smug|Từ nay bỏ hết hệ thống, robot, máy móc. Chúng ta sống bằng sức lao động chân chính.||.3
+l4|w|smug|Ngươi mà sống bằng sức lao động?||.3
+l5|b|joy|Ta có thể mở quán ăn.||.3
+l6|hh|confused|Ai ăn?||.3
+l7|b|joy|Ngươi có thể làm đầu bếp.||.3
+l8|hh|rage|Ta sẽ đốt quán trước khi ngươi kịp mở.||.3
+l9|l|smug|Ta có thể làm phương tiện vận chuyển.||.3
+l10|b|smug|Ngươi chỉ cần chở ta đi ăn là được.||.3
+l11|l|smug|Ta sẽ chở ngươi xuống sông.||.3
+l12|m|deadpan|Kiểm tra tình trạng.||.3
+l13|s|sys|Hệ thống đang hoạt động ở chế độ ổn định.||.3
+l14|m|deadpan|Tốt. Tạm thời đừng tự ý phát nhiệm vụ nữa.||.3
+l15|s|sys|Đã ghi nhận. Người điều khiển. Nếu một ngày ngài nhớ lại tất cả, ngài có còn tiếp tục hành trình này không?||.3
+l16|m|confused|Ngươi đang hỏi gì vậy?||.3
+l17|s|sys|Không có gì. Lỗi giao tiếp.||.3
+l18|m|deadpan|Ta không biết quá khứ của mình ở thế giới này là gì. Nhưng hiện tại, ta có đồng đội. Ta có trách nhiệm với họ. Thế là đủ.||.3
+l19|s|sys|Đã ghi nhận.||.3
+l20|y|sys|Lê Minh. Đừng để họ tìm thấy ngươi.||.3
+l21|m|panic|Ai vừa nói?||.3
+l22|s|sys|Không phát hiện âm thanh bất thường.||.5

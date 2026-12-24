@@ -1,0 +1,180 @@
+## scene01
+l1|m|sad|Mẹ kiếp... Đi bộ kiểu này đến Tây Thiên chắc lúc tới nơi, Như Lai đã nghỉ hưu lần thứ ba rồi.|Mẹ kiếp. Đi bộ kiểu này đến Tây Thiên, chắc lúc tới nơi, Như Lai đã nghỉ hưu lần thứ ba rồi.|.3
+l2|m|sad|Người ta xuyên không làm hoàng đế, làm đại hiệp, làm thiếu gia.||.3
+l3|m|rage|Còn mình xuyên không làm shipper giao kinh sách.|Còn mình xuyên không làm síp pơ giao kinh sách.|.3
+l4|s|sys|Xin nhắc nhở chủ nhân: hành trình thỉnh kinh chưa chính thức bắt đầu.||.3
+l5|m|rage|Tao biết!||.3
+l6|s|sys|Vậy mà chủ nhân đã than phiền như nhân viên làm việc mười năm không tăng lương.||.4
+l7|m|rage|Im đi con AI mất dạy!|Im đi con ây ai mất dạy!|.5
+l8|m|smug|Ê! Nhân viên tiềm năng!||.5
+l9|m|rage|Tôn Ngộ Không!||.4
+l10|w|deadpan|Lại là ngươi à?||.3
+l11|m|joy|Chào buổi sáng! Hôm nay chúng ta tiếp tục buổi phỏng vấn.||.3
+l12|w|rage|Cút!||.3
+l13|m|confused|Thái độ này là không chuyên nghiệp nhé.||.3
+l14|w|rage|Ta bị nhốt ở đây mấy trăm năm. Ngươi nghĩ ta đang làm nhân viên văn phòng chắc?||.5
+## scene02
+l1|m|smug|Rồi. Chúng ta bắt đầu lại.||.3
+l2|m|smug|Vị trí tuyển dụng: trưởng phòng an ninh. Mức lương: thương lượng. Thưởng cuối năm: tùy tình hình tài chính.|Vị trí tuyển dụng: trưởng phòng an ninh. Mức lương: thương lượng. Thưởng cuối năm: tùy tình hình tài chính.|.3
+l3|m|joy|Phúc lợi: ăn uống, đi lại, được tham gia hành trình lịch sử.||.4
+l4|w|rage|Ta không làm thuê cho ngươi.||.3
+l5|w|confused|Có bảo hiểm không?||.3
+l6|m|joy|Có.||.3
+l7|w|confused|Nghỉ phép?||.3
+l8|m|joy|Có.||.3
+l9|w|confused|Lương tháng?||.3
+l10|m|plead|Đang xây dựng chính sách.||.4
+l11|w|rage|Tức là không có?||.3
+l12|m|scheme|Không phải không có. Là chưa có.||.5
+l13|w|rage|Ngươi nghĩ ta là con khỉ ngu à?||.3
+l14|m|smug|Không. Ta nghĩ ngươi là con khỉ có tiềm năng phát triển.||.4
+l15|m|scheme|Với lại, ngươi có biết hiện tại ngươi đang thất nghiệp không?||.3
+l16|w|rage|Ta là Tề Thiên Đại Thánh!||.3
+l17|m|smug|Đúng. Nhưng hiện tại chức danh của ngươi là: sinh vật bị núi đè.||.5
+l18|w|rage|Aaaa! Ngươi muốn chết hả?!||.5
+l19|m|panic|Bình tĩnh! Bình tĩnh! Nhân viên có quyền phản hồi nhưng không được phá hoại tài sản công ty!||.5
+## scene03
+l1|s|sys|Nhiệm vụ phụ: giải phóng đối tượng Tôn Ngộ Không. Độ khó: rất cao. Cảnh báo: không thể dùng sức mạnh vật lý thông thường để phá phong ấn.||.4
+l2|m|confused|Vậy tức là chỉ cần tìm ra cách phá phong ấn?||.3
+l3|s|sys|Chính xác.||.3
+l4|m|confused|Có hướng dẫn không?||.3
+l5|s|sys|Không.||.3
+l6|m|confused|Có bản thiết kế không?||.3
+l7|s|sys|Không.||.3
+l8|m|plead|Có video hướng dẫn không?||.3
+l9|s|sys|Chủ nhân có thể tự tìm trên mạng.||.3
+l10|m|rage|Mày nhìn xung quanh xem có trạm phát Wi-Fi nào không?|Mày nhìn xung quanh xem có trạm phát oai phai nào không?|.3
+l11|s|sys|Đánh giá: chủ nhân đang thiếu kiến thức nền tảng về thế giới hiện tại.||.3
+l12|m|rage|Tao đang thiếu cả điện, nước, nhà vệ sinh đây này!||.6
+l13|m|scheme|Để xem cái phong ấn này có gì...||.4
+l14|m|panic|Á! Đệt! Điện giật!||.5
+l15|s|sys|Xác nhận: phong ấn có phản ứng với năng lượng sinh học.||.3
+l16|m|rage|Mày không cảnh báo trước à?||.3
+l17|s|sys|Chủ nhân chưa hỏi.||.3
+l18|m|rage|Tao hỏi mày để làm cảnh à?!||.5
+l19|s|sys|Phân tích hoàn tất. Phong ấn chính: Ngũ Hành. Năng lượng duy trì: pháp lực cấp cao. Khóa phụ: giao ước và danh tính.||.3
+l20|s|sys|Dấu vết bất thường: chưa xác định.||.4
+l21|m|confused|Mày vừa bị lag à?||.3
+l22|s|sys|Không có gì.||.4
+## scene04
+l1|m|scheme|Rồi. Phương án một. Dùng sức mạnh.||.4
+l2|m|panic|Ái da! Lưng tao! Không được.||.5
+l3|m|scheme|Phương án hai. Dùng thuốc nổ.||.4
+l4|m|panic|Núi vẫn đứng yên còn tao thì bay xuống vực. Cũng không được.||.5
+l5|m|scheme|Phương án ba. Gọi Thiên Đình.||.4
+l6|m|joy|Alô, tổng đài Thiên Đình phải không? Tôi muốn báo sự cố phong ấn.||.3
+l7|s|sys|Quý khách vui lòng chờ. Cuộc gọi của quý khách rất quan trọng. Thời gian xử lý dự kiến: ba trăm năm.|Quý khách vui lòng chờ. Cuộc gọi của quý khách rất quan trọng. Thời gian xử lý dự kiến: ba trăm năm.|.4
+l8|m|rage|Đúng là cơ quan nhà nước!||.6
+l9|m|sad|Không có pháp lực, không có công nghệ, không có tiền. Tao đang chơi chế độ sinh tồn địa ngục à?||.3
+l10|s|sys|Đúng hơn là chế độ sinh tồn có độ khó cao.||.3
+l11|m|plead|Có thể hạ độ khó không?||.3
+l12|s|sys|Không hỗ trợ.||.3
+l13|m|plead|Thế có hỗ trợ trả tiền không?||.3
+l14|s|sys|Chủ nhân hiện có số dư bằng không.||.5
+l15|w|smug|Ha ha ha! Ngươi đúng là tên hòa thượng vô dụng nhất ta từng gặp!||.3
+l16|m|rage|Cười cái gì? Ngươi giỏi thì tự ra đây đi!||.3
+l17|w|rage|Nếu ta ra được, ngươi nghĩ ta còn nằm đây nghe ngươi nói nhảm sao?||.5
+## scene05
+l1|m|sad|Này, ta hỏi thật.||.3
+l2|m|confused|Ngươi muốn thoát khỏi đây không?||.3
+l3|w|rage|Ngươi hỏi câu thừa thãi.||.3
+l4|m|confused|Nếu ta giúp ngươi ra ngoài, ngươi sẽ làm gì?||.3
+l5|w|smug|Trước tiên, ta sẽ tìm Như Lai.||.3
+l6|m|confused|Để cảm ơn?||.3
+l7|w|rage|Để đập cho hắn một trận.||.3
+l8|m|confused|Rồi sao nữa?||.3
+l9|w|smug|Ta sẽ tự do. Không ai quản ta. Không ai ra lệnh cho ta.||.5
+l10|m|sad|Ta hiểu.||.3
+l11|w|confused|Ngươi hiểu cái gì?||.3
+l12|m|scheme|Ngươi không muốn có chủ. Ta cũng không muốn làm chủ ai.||.3
+l13|m|scheme|Ta cần một người có thể bảo vệ đội. Ngươi cần một cơ hội để thoát khỏi nơi này. Chúng ta có thể hợp tác.||.4
+l14|w|confused|Hợp tác?||.3
+l15|m|smug|Đúng. Không phải chủ tớ. Không phải sư phụ và đồ đệ. Là cộng sự.||.4
+l16|w|rage|Ta không cần sư phụ.||.3
+l17|m|smug|Ta cũng không cần một đứa đồ đệ suốt ngày cãi lời.||.3
+l18|w|rage|Ngươi dám nói ta là đồ đệ?||.3
+l19|m|panic|Ta vừa nói là không cần đồ đệ mà!||.6
+l20|w|joy|Ha ha ha! Ngươi đúng là một tên hòa thượng kỳ quặc.||.3
+l21|m|smug|Cảm ơn. Ta thường được đánh giá như vậy.||.4
+l22|s|sys|Đối tượng bắt đầu xem xét đề nghị hợp tác. Điều kiện giao ước: chưa hoàn tất.||.4
+## scene06
+l1|s|sys|Phát hiện cơ chế khóa phụ. Phong ấn không chỉ giam giữ thể xác. Đối tượng bị ràng buộc bởi một giao ước cưỡng chế. Muốn phá khóa phụ cần một giao ước tự nguyện thay thế.||.3
+l2|m|confused|Tức là phải có sự đồng ý của Ngộ Không?||.3
+l3|s|sys|Chính xác.||.3
+l4|m|confused|Nếu hắn đồng ý đi cùng ta thì phong ấn sẽ tự mở?||.3
+l5|s|sys|Không hoàn toàn. Cần có một vật dẫn năng lượng để kích hoạt quá trình chuyển đổi.||.3
+l6|m|confused|Vật dẫn đâu?||.3
+l7|s|sys|Năng lượng hiện có của chủ nhân không đủ. Có thể chuyển một phần năng lượng dư thừa của phong ấn qua giao ước mới. Nhưng quá trình này sẽ khiến chủ nhân chịu phản chấn.||.4
+l8|m|confused|Phản chấn là sao?||.3
+l9|s|sys|Đau.||.3
+l10|m|panic|Đau cỡ nào?||.3
+l11|s|sys|Không thể định lượng chính xác.||.3
+l12|m|panic|Có thể chết không?||.3
+l13|s|sys|Có.||.5
+l14|m|plead|Tao có thể suy nghĩ lại không?||.3
+l15|s|sys|Có.||.3
+l16|m|confused|Nếu không làm thì sao?||.3
+l17|s|sys|Đối tượng tiếp tục bị giam giữ. Nhiệm vụ thất bại.||.3
+l18|m|confused|Nếu làm thì sao?||.3
+l19|s|sys|Chủ nhân có khả năng tử vong.||.4
+l20|m|rage|Tuyệt vời! Một lựa chọn giữa thất bại và đi gặp tổ tiên!||.5
+l21|w|deadpan|Nếu ngươi không muốn, cứ đi đi. Ta không cần ngươi cứu.||.5
+l22|m|sad|Ta biết ngươi không cần ta. Nhưng ta cần ngươi.||.4
+l23|m|sad|Ta không có sức mạnh. Không biết pháp thuật. Cũng chẳng biết đánh nhau.||.3
+l24|m|sad|Nhưng ta biết một điều. Nếu cứ để mọi thứ diễn ra như cũ, tất cả chúng ta chỉ là những con rối trong một câu chuyện đã được viết sẵn.||.5
+l25|w|confused|Ngươi đang nói chuyện gì vậy?||.3
+l26|m|sad|Chuyện mà sau này ngươi sẽ hiểu.||.5
+l27|m|sad|Tôn Ngộ Không. Ngươi có đồng ý cùng ta bước ra khỏi ngọn núi này không?||.3
+l28|m|sad|Không phải làm nô lệ. Không phải làm đồ đệ. Là đồng đội.||.6
+l29|w|deadpan|Được. Nhưng ta có ba điều kiện.||.3
+l30|m|confused|Nói đi.||.3
+l31|w|smug|Một, không được xem ta là thuộc hạ. Hai, không được giấu ta những chuyện có liên quan đến tính mạng.||.3
+l32|w|rage|Ba, nếu ngươi lừa ta... ta sẽ đánh ngươi đến mức mẹ ngươi không nhận ra.||.5
+l33|m|panic|Điều ba hơi mang tính bạo lực, nhưng ta chấp nhận.||.4
+l34|s|sys|Giao ước đồng hành được xác nhận. Đối tượng: Tôn Ngộ Không. Trạng thái: tự nguyện. Bắt đầu chuyển đổi phong ấn.||.4
+## scene07
+l1|s|sys|Cảnh báo! Quá trình chuyển đổi năng lượng bắt đầu. Chủ nhân không được rời tay khỏi vật dẫn.||.3
+l2|m|panic|Biết rồi!||.3
+l3|s|sys|Phản chấn dự kiến vượt ngưỡng chịu đựng của cơ thể hiện tại.||.3
+l4|m|panic|Mày có thể động viên tao một câu không?!||.3
+l5|s|sys|Chúc chủ nhân may mắn. Tỷ lệ sống sót đang được cập nhật.||.3
+l6|m|panic|ĐỪNG CẬP NHẬT NỮA!||.6
+l7|w|rage|Aaaaa!||.8
+l8|w|joy|Tự do... Ha ha ha ha! Lão Tôn cuối cùng cũng ra được rồi!||.6
+l9|w|smug|Hòa thượng! Ngươi làm được rồi!||.4
+l10|m|dizzy|Ừ... thành công... nhưng tao nghĩ xương sườn tao vừa nộp đơn nghỉ việc.||.4
+l11|s|sys|Chúc mừng chủ nhân. Nhiệm vụ hoàn thành. Basic Tech Pack: đã nhận. Cộng một trăm điểm CP. Nhánh Tech cấp một: đã mở khóa.|Chúc mừng chủ nhân. Nhiệm vụ hoàn thành. Bây sích Tech Pack: đã nhận. Cộng một trăm điểm xê pê. Nhánh Tech cấp một: đã mở khóa.|.3
+l12|m|joy|Cuối cùng cũng có vốn khởi nghiệp rồi!||.3
+l13|s|sys|Lưu ý: vật phẩm cần nguyên liệu và thời gian chế tạo. Không thể sử dụng ngay lập tức.||.4
+l14|m|rage|Mày có thể để tao vui được ba giây không?!||.5
+## scene08
+l1|w|smug|Hòa thượng, từ giờ ta sẽ đi cùng ngươi.||.3
+l2|m|joy|Tốt. Vậy từ giờ ngươi chính thức là đồ đệ đầu tiên của ta.||.3
+l3|w|rage|Ta đã nói là không làm đồ đệ!||.3
+l4|m|panic|Đùa thôi! Đùa thôi!||.4
+l5|w|smug|Còn nữa. Ta muốn ăn.||.3
+l6|m|confused|Ăn gì?||.3
+l7|w|smug|Thịt. Rượu. Hoa quả. Bất cứ thứ gì có thể ăn.||.4
+l8|m|plead|Có cái này.||.5
+l9|w|deadpan|Ngươi đùa ta à?||.3
+l10|m|smug|Không. Đây là tài sản chung của công ty.||.3
+l11|w|rage|Ta vừa bị nhốt mấy trăm năm, ngươi cho ta ăn cái bánh bao?||.3
+l12|m|plead|Thời kỳ khởi nghiệp khó khăn. Mong nhân viên thông cảm.||.5
+l13|w|deadpan|Cũng được.||.3
+l14|m|joy|Thấy chưa? Công ty chúng ta có tương lai.||.4
+l15|s|sys|Phát hiện dấu vết bất thường. Phong ấn Ngũ Hành Sơn đã bị can thiệp. Dữ liệu nguồn không thuộc Thiên Đình, không thuộc Linh Sơn, không xác định được niên đại.||.3
+l16|s|sys|Đối tượng Lê Minh đã được ghi nhận.||.5
+l17|m|confused|Này, mày bị sao vậy?||.3
+l18|s|sys|Không có gì.||.3
+l19|m|scheme|Mày vừa nói dối tao à?||.3
+l20|s|sys|Chủ nhân nên tập trung vào nhiệm vụ tiếp theo.||.5
+l21|y|deadpan|Phong ấn đã bị phá. Kẻ đó đã bắt đầu thay đổi dòng thời gian.||.5
+l22|y|deadpan|Tìm hắn.||1.0
+l23|m|smug|Này, Tôn Ngộ Không!||.3
+l24|w|confused|Gì?||.3
+l25|m|smug|Từ mai phải dậy sớm tập thể dục.||.3
+l26|w|confused|Tại sao?||.3
+l27|m|smug|Đội hình cần có kỷ luật.||.3
+l28|w|smug|Ngươi muốn ta tập thể dục? Vậy ta cho ngươi tập bay trước nhé?||.3
+l29|m|panic|Khoan! Tao chưa mua bảo hiểm!||.4
+l30|m|panic|Á á á á á!||.5

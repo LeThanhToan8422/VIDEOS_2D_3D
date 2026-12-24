@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'bajie', 'Ta vừa mất một nửa lợi nhuận dự kiến.', None, 0.3),
+ ('l2', 'minh', 'Ngươi còn chưa tính tiền bồi thường.', None, 0.3),
+ ('l3', 'bajie', 'Sư phụ đừng nói nữa. Tim con yếu.', None, 0.3),
+ ('l4', 'bachlong', 'Và biết rằng có người muốn lợi dụng công nghệ của chúng ta.', None, 0.3),
+ ('l5', 'cuuvi', 'Nghe nói nơi này có thể chế tạo những thiết bị rất thú vị.', None, 0.3),
+ ('l6', 'bajie', 'Kính chào quý khách! Trư Thị Công Nghệ hân hạnh phục vụ!', None, 0.3),
+ ('l7', 'cuuvi', 'Ta muốn mua thiết bị có thể phát hiện năng lượng cổ đại.', None, 0.3),
+ ('l8', 'minh', 'Cô cần tìm thứ gì?', None, 0.3),
+ ('l9', 'cuuvi', 'Một món đồ đã thất lạc từ rất lâu. Nó có thể thay đổi quyền lực giữa các thế lực.', None, 0.3),
+ ('l10', 'sys', 'Phát hiện dấu hiệu năng lượng tương đồng với dữ liệu Project Guardian.', None, 0.3),
+ ('l11', 'minh', 'Cô biết thiết bị cổ đại?', None, 0.3),
+ ('l12', 'cuuvi', 'Ta biết nhiều thứ hơn ngươi nghĩ, hòa thượng.', None, 0.3),
+ ('l13', 'cuuvi', 'Ta trả giá gấp mười lần. Chỉ cần các ngươi tìm được thứ ta muốn.', None, 0.3),
+ ('l14', 'bajie', 'Sư phụ... lần này có thể làm ăn được đấy.', None, 0.3),
+ ('l15', 'minh', 'Chúng ta cần biết rõ món đồ đó là gì trước khi nhận nhiệm vụ.', None, 0.3),
+ ('l16', 'cuuvi', 'Ta sẽ quay lại. Hy vọng lúc đó các ngươi vẫn còn ở đây.', None, 0.5),
+]
+KIND = {
+ 'l1': ('plead', 'neutral'),
+ 'l2': ('deadpan', 'neutral'),
+ 'l3': ('plead', 'neutral'),
+ 'l4': ('deadpan', 'neutral'),
+ 'l5': ('scheme', 'confused'),
+ 'l6': ('joy', 'neutral'),
+ 'l7': ('scheme', 'confused'),
+ 'l8': ('confused', 'neutral'),
+ 'l9': ('scheme', 'confused'),
+ 'l10': ('sys', 'neutral'),
+ 'l11': ('shock', 'neutral'),
+ 'l12': ('smug', 'confused'),
+ 'l13': ('scheme', 'confused'),
+ 'l14': ('joy', 'neutral'),
+ 'l15': ('deadpan', 'neutral'),
+ 'l16': ('smug', 'confused'),
+}

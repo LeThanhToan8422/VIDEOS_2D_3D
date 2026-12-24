@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'ngochoang', 'Đường Tam Tạng, Thiên Đình chưa đủ chứng cứ kết luận ngươi có ý đồ chống đối. Nhưng việc dùng công nghệ chưa kiểm định ở yêu giới là vấn đề nghiêm trọng.', None, 0.3),
+ ('l2', 'minh', 'Ta sẵn sàng phối hợp kiểm định.', None, 0.3),
+ ('l3', 'ngochoang', 'Từ nay, mọi thiết bị công nghệ do ngươi chế tạo phải được đăng ký.', None, 0.3),
+ ('l4', 'bajie', 'Bệ hạ, đăng ký có mất phí không?', None, 0.3),
+ ('l5', 'ngochoang', 'Ngươi là ai?', None, 0.3),
+ ('l6', 'bajie', 'Trư Bát Giới, giám đốc kinh doanh Trư Thị Công Nghệ.', None, 0.3),
+ ('l7', 'thienvuong', 'Ngươi còn mở công ty?', None, 0.3),
+ ('l8', 'bajie', 'Dạ. Có giấy phép kinh doanh nội bộ.', None, 0.3),
+ ('l9', 'wukong', 'Giấy phép do hắn tự viết.', None, 0.3),
+ ('l10', 'bajie', 'Đó là giai đoạn khởi nghiệp!', None, 0.3),
+ ('l11', 'ngochoang', 'Đưa họ ra ngoài.', None, 0.3),
+ ('l12', 'minh', 'Bần tăng xin tiếp nhận yêu cầu kiểm định. Nhưng cũng đề nghị Thiên Đình điều tra kẻ dùng thiết bị của chúng ta để phát tín hiệu giả.', None, 0.3),
+ ('l13', 'ngochoang', 'Thiên Đình sẽ xem xét.', None, 0.3),
+ ('l14', 'sys', 'Phân tích ngôn ngữ: sẽ xem xét có xác suất không hành động trong thời gian ngắn là tám mươi bảy phần trăm.', None, 0.3),
+ ('l15', 'minh', 'Ta biết rồi. Ngươi đừng nói nữa.', None, 0.5),
+]
+KIND = {
+ 'l1': ('deadpan', 'neutral'),
+ 'l2': ('deadpan', 'neutral'),
+ 'l3': ('deadpan', 'neutral'),
+ 'l4': ('plead', 'neutral'),
+ 'l5': ('confused', 'neutral'),
+ 'l6': ('joy', 'neutral'),
+ 'l7': ('rage', 'shock'),
+ 'l8': ('smug', 'confused'),
+ 'l9': ('deadpan', 'neutral'),
+ 'l10': ('plead', 'neutral'),
+ 'l11': ('sad', 'neutral'),
+ 'l12': ('scheme', 'confused'),
+ 'l13': ('deadpan', 'neutral'),
+ 'l14': ('sys', 'neutral'),
+ 'l15': ('deadpan', 'neutral'),
+}

@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'bajie', 'Một, hai, ba... Trời ơi! Đây là cảm giác làm chủ doanh nghiệp!', None, 0.3),
+ ('l2', 'wukong', 'Ngươi mới bán được mười món đồ đã tưởng mình là đại gia.', None, 0.3),
+ ('l3', 'bajie', 'Đại nghiệp bắt đầu từ những hợp đồng nhỏ!', None, 0.3),
+ ('l4', 'bachlong', 'Vậy ngươi định dùng tiền làm gì?', None, 0.3),
+ ('l5', 'bajie', 'Trước tiên mua đồ ăn. Sau đó mở chi nhánh. Cuối cùng mua một căn nhà lớn.', None, 0.3),
+ ('l6', 'satang', 'Còn phần lợi nhuận cho đội?', None, 0.3),
+ ('l7', 'bajie', 'Tất nhiên có. Công ty có chính sách chia lợi nhuận minh bạch.', None, 0.3),
+ ('l8', 'minh', 'Tỷ lệ bao nhiêu? Nói thẳng.', None, 0.3),
+ ('l9', 'bajie', 'Năm phần trăm.', None, 0.4),
+ ('l10', 'wukong', 'Ta đập cái bảng hiệu nhé?', None, 0.3),
+ ('l11', 'bajie', 'Đàm phán! Chúng ta có thể đàm phán!', None, 0.3),
+ ('l12', 'sys', 'Phát hiện tín hiệu bị khuếch đại bất thường. Thiết bị có thể đã bị can thiệp.', None, 0.3),
+ ('l13', 'minh', 'Ai bật thiết bị này?', None, 0.3),
+ ('l14', 'bajie', 'Ta không biết!', None, 0.3),
+ ('l15', 'sys', 'Có dấu hiệu một bộ khuếch đại bên ngoài đang phát lại tín hiệu của thiết bị.', None, 0.3),
+ ('l16', 'minh', 'Có người đang dùng thiết bị của chúng ta để phát tín hiệu giả!', None, 0.5),
+]
+KIND = {
+ 'l1': ('joy', 'neutral'),
+ 'l2': ('deadpan', 'neutral'),
+ 'l3': ('joy', 'neutral'),
+ 'l4': ('confused', 'neutral'),
+ 'l5': ('scheme', 'confused'),
+ 'l6': ('deadpan', 'neutral'),
+ 'l7': ('panic', 'neutral'),
+ 'l8': ('deadpan', 'neutral'),
+ 'l9': ('plead', 'neutral'),
+ 'l10': ('rage', 'shock'),
+ 'l11': ('panic', 'neutral'),
+ 'l12': ('sys', 'neutral'),
+ 'l13': ('panic', 'neutral'),
+ 'l14': ('panic', 'neutral'),
+ 'l15': ('sys', 'neutral'),
+ 'l16': ('rage', 'shock'),
+}

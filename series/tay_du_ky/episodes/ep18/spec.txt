@@ -1,0 +1,183 @@
+## scene01
+l1|b|confused|Ta có một câu hỏi.||.3
+l2|w|smug|Lại muốn ăn?||.3
+l3|b|rage|Không. Lần này là chuyện nghiêm túc.||.3
+l4|hh|smug|Ngươi nói câu đó nghe không đáng tin chút nào.||.3
+l5|b|panic|Tại sao chúng ta phải đi về phía bắc? Ta nghe nói vùng đó toàn yêu quái, núi đá và khí độc.||.3
+l6|tk|deadpan|Vì nơi đó có thể chứa dữ liệu gốc của WESTWARD.||.3
+l7|b|confused|Vậy có chứa vàng không?||.3
+l8|tk|deadpan|Không biết.||.3
+l9|b|rage|Thế thì dữ liệu gốc để làm gì?||.3
+l10|m|deadpan|Để biết tại sao ta bị kéo vào đây, tại sao WESTWARD gọi ta là người điều khiển và ai đang theo dõi chúng ta.||.3
+l11|b|smug|À. Chuyện đó quan trọng hơn vàng một chút.||.3
+l12|w|smug|Chỉ một chút thôi à?||.3
+l13|b|rage|Ta còn phải sống chứ!||.6
+l14|s|sys|Cảnh báo. Phát hiện nguồn năng lượng cấp cao đang tiếp cận.||.3
+l15|m|panic|GUARDIAN?||.3
+l16|s|sys|Không. Nguồn năng lượng thuộc nhóm thần lực.||.3
+l17|w|confused|Ta biết cảm giác này.||.8
+l18|b|shock|Ôi trời...||.3
+l19|w|shock|Quan Âm?||.3
+l20|m|deadpan|Lại có cấp trên xuống kiểm tra à?||.4
+l21|qa|smug|Đường Tăng. Lâu rồi không gặp.||.3
+l22|m|smug|Con cũng mong lâu hơn một chút.||.3
+l23|w|shock|Ngươi đúng là không biết sợ.||.5
+## scene02
+l1|m|deadpan|Bái kiến Quan Âm Bồ Tát.||.3
+l2|b|plead|Bái kiến Bồ Tát.||.3
+l3|t|deadpan|Bái kiến Bồ Tát.||.3
+l4|tk|deadpan|...|Ừm...|.6
+l5|qa|deadpan|Trần Kha. Cuối cùng con cũng xuất hiện.||.4
+l6|m|confused|Hai người quen nhau?||.3
+l7|qa|deadpan|Ta biết cậu ấy từ lâu.||.3
+l8|tk|sad|Ta không nghĩ Bồ Tát còn nhớ ta.||.3
+l9|qa|deadpan|Có những người không dễ quên.||.3
+l10|m|confused|Khoan đã. Người này nói với con rằng anh ta đã ở đây bảy năm. Bồ Tát biết anh ta từ trước?||.3
+l11|qa|deadpan|Đúng.||.3
+l12|m|rage|Vậy tại sao không nói cho con biết?||.3
+l13|qa|deadpan|Vì khi ấy con chưa sẵn sàng.||.3
+l14|m|rage|Sẵn sàng cái gì? Bị yêu quái bắt, bị Thiên Đình triệu tập hay bị hệ thống khóa quyền?||.3
+l15|qa|deadpan|Tất cả những điều đó đều chưa phải chuyện đáng lo nhất.||.4
+l16|b|plead|Bồ Tát, con hỏi một câu được không?||.3
+l17|qa|deadpan|Con cứ hỏi.||.3
+l18|b|plead|Ngài có thể cho con ít linh đan bổ khí không? Dạo này con ăn nhiều mà vẫn thấy đói.||.3
+l19|w|rage|Ngươi lúc nào chẳng đói!||.3
+l20|qa|smug|Bát Giới, con vẫn không thay đổi.||.3
+l21|b|joy|Đó là ưu điểm, thưa Bồ Tát.||.4
+l22|qa|deadpan|Hệ thống đó đã bắt đầu thức tỉnh.||.3
+l23|s|sys|Phát hiện thực thể có quyền năng cao. Danh tính: Quan Âm Bồ Tát. Mức độ quyền hạn: không thể xác định.||.3
+l24|qa|deadpan|Ngươi vẫn ở đó sao?||.3
+l25|s|sys|Xác nhận.||.3
+l26|qa|deadpan|Vậy thì ngươi cũng nên biết, ta không đến đây để nói chuyện với ngươi.||.3
+l27|m|smug|Có vẻ hai người cũng có chuyện cũ.||.5
+## scene03
+l1|qa|deadpan|Bảy năm trước, ta từng gặp Trần Kha ở một vùng cấm phía bắc.||.3
+l2|m|confused|Anh ta nói đã xuyên không từ thế giới hiện đại.||.3
+l3|qa|sad|Đúng. Khi ấy cậu ấy đang tìm đường trở về.||.3
+l4|tk|sad|Ta đã hỏi Bồ Tát cách trở về. Nhưng ngài nói chưa đến lúc.||.3
+l5|qa|deadpan|Vì con chưa hiểu mình đã bước vào nơi nào.||.3
+l6|tk|sad|Ta chỉ muốn trở về nhà.||.3
+l7|qa|sad|Ta biết.||.5
+l8|m|confused|Còn con? Con cũng xuyên không từ thế giới hiện đại. Tại sao lại đưa con vào thân xác Đường Tam Tạng?||.3
+l9|qa|deadpan|Ta không đưa con đến đây.||.3
+l10|m|shock|Ý Bồ Tát là sao?||.3
+l11|qa|deadpan|Có một lực lượng đã mở đường kết nối giữa thế giới của con và thế giới này. Ta chỉ phát hiện ra sau khi con xuất hiện.||.3
+l12|m|confused|Vậy ai đã làm?||.3
+l13|qa|sad|Ta chưa biết.||.4
+l14|tk|scheme|Bồ Tát biết WESTWARD từ trước không?||.6
+l15|qa|deadpan|Ta từng thấy một thiết bị có ký hiệu tương tự. Nó xuất hiện trong một khu vực bị phong ấn từ rất lâu.||.3
+l16|m|confused|Từ thời nào?||.3
+l17|qa|deadpan|Trước khi Thiên Đình hiện tại được thiết lập.||.4
+l18|w|shock|Ý ngươi là có thứ tồn tại trước cả Thiên Đình?||.3
+l19|qa|deadpan|Đúng.||.3
+l20|l|confused|Vậy những thiết bị GUARDIAN cũng có thể thuộc về nền văn minh đó?||.3
+l21|qa|deadpan|Có khả năng.||.3
+l22|hh|rage|Thế sao không phá hết chúng đi?||.3
+l23|qa|deadpan|Vì chúng không chỉ là vũ khí. Chúng còn giữ một phần cấu trúc của thế giới này.||.3
+l24|m|confused|Nói cách khác, phá chúng có thể khiến thế giới sụp đổ?||.3
+l25|qa|deadpan|Không phải toàn bộ. Nhưng nếu phá sai cách, hậu quả có thể rất lớn.||.5
+## scene04
+l1|qa|deadpan|Con cần dừng việc tìm kiếm dữ liệu gốc của WESTWARD.||.3
+l2|m|confused|Tại sao?||.3
+l3|qa|deadpan|Vì càng tiến gần đến nguồn gốc của nó, con càng khiến những thứ đang ngủ thức dậy.||.3
+l4|m|rage|Nhưng nếu không tìm hiểu, làm sao con biết cách ngăn chúng?||.3
+l5|qa|deadpan|Có những cánh cửa không nên mở.||.4
+l6|m|rage|Con đã bị kéo vào thế giới này, bị biến thành Đường Tăng, bị cuốn vào một hệ thống mà con không hiểu. Giờ Bồ Tát lại bảo con đừng tìm hiểu?||.3
+l7|qa|sad|Ta đang muốn bảo vệ con.||.3
+l8|m|rage|Hay bảo vệ bí mật của người khác?||.6
+l9|w|plead|Đường Tăng, bình tĩnh.||.3
+l10|m|rage|Không. Con cần câu trả lời.||.4
+l11|qa|deadpan|Con có biết vì sao Như Lai chưa trực tiếp can thiệp không?||.3
+l12|m|confused|Vì ông ấy muốn để con đi thỉnh kinh?||.3
+l13|qa|deadpan|Không. Vì ngay cả Như Lai cũng chưa xác định được thứ đang vận hành phía sau WESTWARD là gì.||.3
+l14|tk|sad|Vậy là ngài cũng không biết hết.||.3
+l15|qa|sad|Đúng. Ta biết một phần. Nhưng không phải toàn bộ.||.3
+l16|m|deadpan|Ít nhất lần này Bồ Tát nói thật.||.3
+l17|qa|deadpan|Ta chưa từng nói dối con.||.3
+l18|m|rage|Không nói hết cũng là một cách khiến người khác hiểu sai.||.5
+l19|b|panic|Con thấy chuyện này hơi phức tạp. Hay chúng ta cứ đi thỉnh kinh trước, chuyện thế giới sụp đổ để sau tính?||.3
+l20|hh|smug|Ngươi đúng là có khả năng sống sót bằng cách không suy nghĩ.||.3
+l21|b|rage|Đó gọi là trí tuệ sinh tồn!||.5
+## scene05
+l1|qa|deadpan|Cho ta xem hệ thống.||.3
+l2|m|confused|Bồ Tát định làm gì?||.3
+l3|qa|deadpan|Kiểm tra xem nó đã bị xâm nhập đến mức nào.||.4
+l4|s|sys|Cảnh báo. Phát hiện yêu cầu truy cập cấp cao.||.3
+l5|qa|deadpan|Mở giao diện chẩn đoán.||.3
+l6|s|sys|Không đủ quyền.||.3
+l7|qa|deadpan|Ta không yêu cầu quyền quản trị. Ta chỉ muốn xem trạng thái.||.3
+l8|s|sys|Từ chối.||.3
+l9|m|smug|Nó còn không cho con xem, nói gì đến Bồ Tát.||.3
+l10|qa|deadpan|Vậy ta sẽ dùng cách khác.||.8
+l11|qa|shock|Không thể nào...||.5
+l12|m|confused|Bồ Tát nhìn thấy gì?||.3
+l13|qa|deadpan|Không có gì.||.3
+l14|m|rage|Lại không có gì?||.3
+l15|s|sys|Cảnh báo. Phát hiện truy cập trái phép vào bộ nhớ khóa. Khởi động giao thức bảo vệ.||.5
+l16|hh|panic|Nó tấn công Bồ Tát?||.3
+l17|w|panic|Không giống bình thường rồi!||.3
+l18|qa|rage|Lùi lại!||.8
+l19|y|sys|Người can thiệp... đã được ghi nhận.||.6
+l20|qa|confused|Thứ này không phải lỗi thông thường.||.5
+## scene06
+l1|m|confused|Bồ Tát vừa làm gì hệ thống của con?||.3
+l2|qa|deadpan|Ta đã tạm ngăn nó tiếp tục truy cập bộ nhớ khóa.||.3
+l3|m|confused|Nó có hoạt động lại được không?||.3
+l4|qa|deadpan|Có. Nhưng từ giờ, con không nên để nó tự ý kết nối với các thiết bị cổ đại.||.3
+l5|tk|scheme|Bồ Tát, ta muốn hỏi một chuyện.||.3
+l6|qa|deadpan|Con cứ nói.||.3
+l7|tk|sad|Bảy năm trước, ngài có từng nhìn thấy một người khác ngoài ta không? Một người cũng đến từ thế giới hiện đại.||.4
+l8|qa|deadpan|Ta từng phát hiện một dấu vết. Nhưng không nhìn thấy người đó.||.3
+l9|tk|sad|Dấu vết ở đâu?||.3
+l10|qa|deadpan|Trong vùng cấm phía bắc.||.4
+l11|tk|sad|Vậy ta đã không nhầm.||.4
+l12|m|deadpan|Bồ Tát, con muốn đến vùng cấm.||.3
+l13|qa|deadpan|Ta không thể ngăn con.||.3
+l14|m|confused|Vậy tại sao lại cảnh báo?||.3
+l15|qa|deadpan|Vì ta muốn con hiểu rằng, khi bước qua cánh cửa đó, con có thể không còn là người nắm quyền quyết định.||.3
+l16|m|deadpan|Con đã quen với chuyện đó rồi.||.4
+l17|qa|deadpan|Nếu con vẫn quyết định đi, hãy nhớ ba điều. Một, không kích hoạt thiết bị chưa xác định. Hai, không tin hoàn toàn những dữ liệu WESTWARD cung cấp. Ba, đừng để Trần Kha tiếp xúc riêng với lõi trung tâm.||.3
+l18|tk|shock|Tại sao lại là ta?||.3
+l19|qa|deadpan|Vì con có liên quan đến nó nhiều hơn con nghĩ.||.4
+l20|m|scheme|Anh đang giấu ta chuyện gì?||.3
+l21|tk|deadpan|Ta sẽ nói khi ta biết chắc.||.3
+l22|m|rage|Ta không thích câu trả lời đó.||.3
+l23|tk|rage|Ta cũng không thích việc mình không nhớ được một phần quá khứ.||.5
+## scene07
+l1|m|confused|Con còn một câu hỏi.||.3
+l2|qa|deadpan|Con hỏi đi.||.3
+l3|m|confused|Bồ Tát có biết Lê Minh trước khi con xuyên không không?||.5
+l4|qa|sad|Ta từng thấy cái tên đó trong một bản ghi cổ.||.3
+l5|m|confused|Bản ghi nào?||.3
+l6|qa|deadpan|Một bản ghi được lưu giữ từ trước khi thế giới này có Thiên Đình.||.5
+l7|m|shock|Không thể nào. Con chỉ là một kỹ sư phần mềm bình thường ở thế giới hiện đại.||.3
+l8|qa|sad|Có thể. Nhưng có thể con không chỉ là người mà con vẫn nghĩ.||.6
+l9|w|confused|Quan Âm, ngươi đang nói điều gì?||.3
+l10|qa|deadpan|Ta không thể nói thêm.||.3
+l11|m|plead|Bồ Tát!||.3
+l12|qa|sad|Hãy nhớ, Lê Minh. Không phải mọi thứ gọi con là người điều khiển đều muốn con sống sót.||.6
+l13|b|panic|Bồ Tát! Khoan đã! Con còn chưa xin được linh đan!||.3
+l14|qa|smug|Lần sau đi.||.3
+l15|b|plead|Lần sau là khi nào ạ?||.3
+l16|qa|smug|Khi con bớt ăn.||.6
+l17|b|sad|Thế thì chắc không còn lần sau rồi...||.3
+l18|w|joy|Ha ha ha ha!||.5
+## scene08
+l1|y|sys|Quan Âm đã can thiệp.||.4
+l2|o|sys|Bà ta đã nhìn thấy dữ liệu nào?||.3
+l3|y|sys|Một phần bộ nhớ của người điều khiển.||.3
+l4|o|sys|Có cần xóa toàn bộ không?||.3
+l5|y|sys|Không. Chưa đến lúc.||.5
+l6|o|sys|Nếu cả hai cùng đến vùng cấm thì sao?||.3
+l7|y|sys|Đó chính là điều chúng ta đang chờ.||.8
+l8|s|sys|Khởi động hoàn tất. Phát hiện dữ liệu mới.||.3
+l9|m|confused|Lần này là gì?||.3
+l10|s|sys|Nhiệm vụ mới. Đến vùng cấm phía bắc.||.3
+l11|m|rage|Ta chưa yêu cầu ngươi tạo nhiệm vụ.||.3
+l12|s|sys|Nhiệm vụ được khởi tạo từ nguồn bên ngoài.||.3
+l13|m|confused|Nguồn nào?||.3
+l14|s|sys|Không thể xác định.||.4
+l15|s|sys|WELCOME BACK, ORIGINAL OPERATOR.|Quen bách, Ô-ri-gi-nồ Ô-pơ-rây-tơ.|.6
+l16|tk|panic|Không được... Chúng ta không nên đến đó.||.3
+l17|m|confused|Tại sao?||.3
+l18|tk|sad|Vì ta đã từng đến đó một lần. Và ta suýt không thể trở về.||.8

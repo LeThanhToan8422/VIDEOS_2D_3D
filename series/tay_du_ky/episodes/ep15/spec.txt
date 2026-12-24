@@ -1,0 +1,161 @@
+## scene01
+l1|b|rage|Ta nói thật, đi Tây Thiên kiểu này chẳng khác gì đi công trường. Hết núi lửa, núi yêu, giờ lại núi động đất. Có ai trả phụ cấp độc hại không?||.3
+l2|hh|smug|Ngươi có thể ở nhà.||.3
+l3|b|rage|Ta mà ở nhà thì ai quản lý tài chính cho đội?||.3
+l4|w|smug|Ngươi quản lý tài chính kiểu gì mà quỹ đội còn đúng ba đồng?||.3
+l5|b|smug|Đó là chiến lược giữ dòng tiền.||.3
+l6|m|confused|Chiến lược gì?||.3
+l7|b|joy|Không có tiền thì không có gì để tiêu. Đơn giản, hiệu quả!||.3
+l8|w|rage|Ta muốn đánh hắn.||.3
+l9|m|deadpan|Không được. Đánh nhân viên là vi phạm nội quy lao động.||.3
+l10|s|sys|Thông báo: công ty Trư Thị Công Nghệ hiện có dòng tiền âm. Khả năng phá sản trong vòng ba mươi ngày: chín mươi mốt phần trăm.||.3
+l11|b|rage|Câm miệng! Ta chưa phá sản!||.3
+l12|s|sys|Hiệu chỉnh: khả năng phá sản trong vòng ba mươi ngày sau khi nghe thông báo này: chín mươi hai phần trăm.||.3
+l13|l|deadpan|Không ổn. Linh khí ở khu vực này đang bị kéo về một điểm.||.3
+l14|m|confused|Core Regulator?||.3
+l15|s|sys|Có khả năng cao. Tín hiệu tương đồng với thiết bị được ghi nhận tại Hỏa Vân Sơn.||.3
+l16|hh|rage|Lại là cái thứ máy móc cổ đại đó?||.3
+l17|m|deadpan|Đúng. Và nếu ta đoán không nhầm, có người đang nghịch nó.||.3
+l18|w|rage|Vậy còn chờ gì nữa? Lên đó đập!||.3
+l19|m|deadpan|Khoan. Lần trước ngươi đập trước, hỏi sau, suýt nữa chúng ta mất cả đội.||.3
+l20|w|rage|Lần trước là lỗi kỹ thuật!||.3
+l21|m|deadpan|Lần nào ngươi chẳng gọi là lỗi kỹ thuật?||.5
+## scene02
+l1|nm|rage|Đường Tăng! Cuối cùng các ngươi cũng đến.||.3
+l2|m|confused|Tình hình thế nào?||.3
+l3|nm|sad|Ba ngày nay, linh mạch dưới núi liên tục dao động. Suối cạn, cây khô, một số yêu binh mất sức. Ta đã cho người tìm nguồn phát năng lượng nhưng chưa có kết quả.||.3
+l4|t|deadpan|Dân cư đã được sơ tán chưa?||.3
+l5|nm|deadpan|Ta đã chuyển những hộ ở gần khu vực nguy hiểm đến phía bắc. Nhưng nếu linh mạch tiếp tục sụp, cả vùng này sẽ không còn nơi an toàn.||.3
+l6|m|deadpan|Chúng ta sẽ tìm thiết bị và ngăn nó hoạt động sai cách.||.3
+l7|b|scheme|Khoan đã! Trước tiên nói chuyện công nợ.||.3
+l8|nm|rage|Ngươi vẫn nhớ khoản nợ ba nghìn bảy trăm lượng chứ?||.3
+l9|b|smug|Nhớ chứ! Nhớ đến mức đêm ngủ còn mơ thấy ngươi cầm sổ nợ đuổi theo.||.3
+l10|nm|deadpan|Ta đã tạm dừng tính lãi. Theo thỏa thuận, nếu tìm được Core Regulator nguyên vẹn, khoản nợ sẽ được xóa.||.3
+l11|b|scheme|Ta đề nghị bổ sung điều khoản: tìm được thiết bị thì xóa cả lịch sử nợ xấu.||.3
+l12|nm|deadpan|Không.||.3
+l13|b|scheme|Xóa cả lãi tương lai?||.3
+l14|nm|deadpan|Không có lãi tương lai vì ta đã dừng tính.||.3
+l15|b|plead|Thế ít nhất cho ta một cái giấy chứng nhận công dân tốt?||.3
+l16|nm|rage|Ngươi im miệng là được.||.3
+l17|w|smug|Đường đường Thiên Bồng Nguyên Soái mà sống như con nợ chạy trốn.||.3
+l18|b|rage|Ngươi từng bị nhốt dưới núi năm trăm năm, đừng lên mặt với ta!||.3
+l19|m|deadpan|Được rồi. Tạm dừng họp cổ đông. Cho ta xem bản đồ khu vực xảy ra rung chấn.||.3
+l20|s|sys|Phát hiện ba điểm dao động năng lượng. Một điểm nằm sâu dưới lòng núi. Hai điểm còn lại có dấu hiệu thiết bị nhân tạo.||.3
+l21|m|deadpan|Hắc Phong đang ở đây.||.3
+l22|nm|deadpan|Ta cũng nghĩ vậy.||.5
+## scene03
+l1|hp|rage|Đặt nó vào.||.3
+l2|i|plead|Đại vương, thiết bị này đang phát ra năng lượng rất mạnh. Chúng ta chưa biết nó có thể gây ra chuyện gì.||.3
+l3|hp|deadpan|Ta không cần biết nó muốn làm gì. Ta chỉ cần biết nó có thể cho ta thứ gì.||.3
+l4|i|plead|Nhưng linh mạch bên ngoài đang cạn dần.||.3
+l5|hp|rage|Một ngọn núi có thể thay thế. Một cơ hội để kiểm soát cả mạng lưới cổ đại thì không.||.3
+l6|y|sys|Project Guardian. Core network. Partial connection. Core Regulator detected. Energy flow unstable.|Project Guardian. Core network. Kết nối một phần. Phát hiện Core Regulator. Dòng năng lượng không ổn định.|.3
+l7|hp|joy|Ha ha! Cuối cùng! Mở khóa cấp năng lượng thứ nhất!||.3
+l8|y|sys|Cảnh báo. Dòng năng lượng vượt giới hạn an toàn. Yêu cầu xác nhận người điều khiển.||.3
+l9|hp|rage|Không đầy đủ cũng được. Khởi động!||.3
+l10|y|sys|Core network active. Guardian unit standby.|Core network đã kích hoạt. Guardian unit ở chế độ chờ.|.3
+l11|hp|shock|Thứ này còn lớn hơn ta tưởng.||.5
+## scene04
+l1|i|panic|Đại vương! Phía đông có khe nứt! Một số nhà dân bị sụp mái!||.3
+l2|nm|rage|Lập tức đưa dân đến khu vực an toàn! Không ai được tiến vào vùng rung chấn!||.3
+l3|e|sys|Cảnh báo. Độ ổn định địa chất giảm. Khuyến nghị rời khỏi khu vực.||.3
+l4|m|panic|Không thể rời đi. Dân ở đây chưa sơ tán hết.||.3
+l5|s|sys|Nguồn phát năng lượng nằm sâu dưới núi. Nếu tiếp tục vận hành, linh mạch có thể mất ổn định hoàn toàn.||.3
+l6|nm|rage|Ta sẽ dẫn quân xuống hang.||.3
+l7|m|deadpan|Không. Nếu cả đội cùng xuống, ai bảo vệ dân? Chia thành ba nhóm.||.3
+l8|m|scheme|Nhóm một, Ngộ Không và Ngao Liệt. Hai người tiếp cận cửa hang, ngăn Hắc Phong đưa thêm yêu binh vào.||.3
+l9|w|joy|Được!||.3
+l10|l|deadpan|Ta sẽ hỗ trợ từ trên cao.||.3
+l11|m|scheme|Nhóm hai, Sa Tăng, Bát Giới và yêu binh của Ngưu Ma Vương. Bảo vệ dân cư, mở đường sơ tán.||.3
+l12|t|deadpan|Đã rõ.||.3
+l13|b|plead|Khoan. Ta là giám đốc công ty, sao lại phải làm vận chuyển?||.3
+l14|m|deadpan|Vì ngươi có sức khỏe, có kinh nghiệm quản lý kho và đang nợ người ta ba nghìn bảy trăm lượng.||.3
+l15|b|rage|Lý do cuối cùng nghe có vẻ xúc phạm nhất.||.3
+l16|m|scheme|Nhóm ba, ta, Hồng Hài Nhi và R001. Tiến vào khu điều khiển, tìm cách tách Core Regulator khỏi mạng lưới.||.3
+l17|hh|rage|Nếu cái máy lại hút lửa của ta thì sao?||.3
+l18|m|deadpan|Chỉ dùng khi cần thiết và phải có tín hiệu của ta.||.3
+l19|hh|rage|Ta không thích bị ra lệnh.||.3
+l20|m|deadpan|Vậy coi như đề nghị hợp tác.||.3
+l21|hh|smug|Hừ. Được.||.3
+l22|s|sys|Đánh giá chiến thuật: có thể thực hiện. Tỷ lệ thành công dự kiến: bốn mươi sáu phần trăm.||.3
+l23|m|confused|Có phương án nào tốt hơn không?||.3
+l24|s|sys|Có. Rời khỏi núi.||.3
+l25|m|rage|Bỏ đi!||.5
+## scene05
+l1|w|rage|Muốn vào đây thì bước qua Lão Tôn trước!||.3
+l2|l|rage|Đừng để chúng tiến về khu dân cư!||.3
+l3|w|rage|Ta biết rồi! Ngươi cứ lo phần trên trời!||.3
+l4|hp|rage|Tôn Ngộ Không! Ngươi vẫn thích dùng nắm đấm giải quyết mọi chuyện nhỉ?||.3
+l5|w|smug|Còn ngươi vẫn thích trốn sau đám lính à?||.3
+l6|w|joy|Ồ? Có chút tiến bộ đấy.||.3
+l7|hp|rage|Đây mới chỉ là phần nhỏ sức mạnh của thứ ta vừa đánh thức!||.3
+l8|b|panic|Bên trái! Có người mắc kẹt!||.3
+l9|b|rage|Mọi người đi theo ta! Ai chạy chậm thì ta kéo! Ai không chạy thì ta cũng kéo!||.3
+l10|n|sad|Cảm ơn chú heo.||.3
+l11|b|rage|Gọi ta là Trư đại ca! Chú heo nghe già quá!||.3
+l12|e|sys|Bản đồ khu vực không ổn định. Cảm biến trái mất kết nối.||.3
+l13|m|deadpan|Ngươi chỉ cần giữ bản đồ hoạt động là được. Đừng cố làm anh hùng.||.3
+l14|e|sys|Tôi không có chức năng anh hùng.||.3
+l15|hh|smug|Ít nhất nó còn biết mình là cái gì.||.5
+## scene06
+l1|hp|joy|Đường Tăng! Ngươi đến nhanh hơn ta nghĩ.||.3
+l2|m|smug|Ta cũng không ngờ ngươi lại có sở thích chơi đồ điện cổ.||.3
+l3|hp|confused|Ngươi biết thứ này là gì?||.3
+l4|m|deadpan|Biết đủ để hiểu ngươi đang làm sai cách.||.3
+l5|hp|rage|Ta đã kiểm soát được nó!||.3
+l6|s|sys|Phát hiện sai lệch. Quyền điều khiển hiện tại chỉ đạt mức tạm thời. Thiết bị đang hút năng lượng từ linh mạch xung quanh.||.3
+l7|m|smug|Ngươi nghe thấy chưa? Cái máy còn không công nhận ngươi là chủ.||.3
+l8|hp|rage|Im miệng!||.3
+l9|y|sys|Cảnh báo. Quá tải. Kích hoạt cơ chế ổn định khẩn cấp.||.3
+l10|hh|panic|Lại nữa! Nó đang hút lửa của ta!||.3
+l11|m|panic|Lùi lại! Đừng phóng hỏa!||.3
+l12|hh|panic|Ta đang cố đây!||.3
+l13|s|sys|Trường hấp thụ có ba điểm dẫn. Trụ bên trái, trụ phía sau, và ngay dưới lõi trung tâm.||.3
+l14|m|panic|R001, đánh dấu ba điểm đó!||.3
+l15|e|sys|Đang đánh dấu. Khả năng cảm biến hoạt động liên tục: mười tám giây.||.3
+l16|m|rage|Mười tám giây là đủ!||.3
+l17|hp|joy|Ngươi nghĩ vài món đồ chơi có thể ngăn được thứ này sao?||.3
+l18|m|rage|Không. Nhưng nó có thể giúp ta tìm đúng chỗ để phá!||.5
+## scene07
+l1|m|rage|Ngộ Không! Phá trụ dẫn bên trái! Ngao Liệt, dùng nước ép luồng năng lượng ở phía trên! Sa Tăng, giữ đường hầm! Bát Giới, tìm đường vào từ phía sau!||.3
+l2|w|rage|Rõ!||.3
+l3|l|panic|Ta chỉ giữ được trong chốc lát!||.3
+l4|t|rage|Mau lên! Không giữ được lâu!||.3
+l5|b|joy|Ta đến rồi! Có ai cần cứu trợ không?||.3
+l6|m|rage|Đập trụ phía sau!||.3
+l7|b|panic|Đập cái nào? Ở đây cái nào chẳng phát sáng?!||.3
+l8|s|sys|Trụ dẫn thứ hai nằm ngay phía trên đầu ngươi.||.3
+l9|b|rage|À, thấy rồi!||.3
+l10|hp|rage|Lũ khốn!||.3
+l11|b|panic|Đánh lén à! Không có đạo đức nghề nghiệp gì cả!||.3
+l12|s|sys|Ba điểm dẫn đã suy yếu. Ngắt nguồn năng lượng chính trước khi tháo lõi. Thời gian an toàn dự kiến: bốn giây.||.3
+l13|m|panic|Bốn giây? Ngươi không thể cho ta bốn phút à?||.3
+l14|s|sys|Nếu có bốn phút, tôi đã không cần nhắc ngài chạy.||.3
+l15|hh|rage|Ta có thể dùng lửa đánh lệch dòng năng lượng.||.3
+l16|m|deadpan|Được. Chỉ một luồng ngắn. Khi ta ra hiệu thì dừng.||.3
+l17|m|rage|Ngay bây giờ!||.3
+l18|s|sys|Bốn. Ba. Hai. Một.||.3
+l19|b|plead|Xong chưa?||.3
+l20|m|deadpan|Tạm thời.||.3
+l21|b|plead|Thế nợ ta được xóa chưa?||.3
+l22|w|rage|Ngươi vừa suýt chết mà vẫn nhớ tiền?||.3
+l23|b|joy|Chính vì suýt chết nên ta càng trân trọng cuộc sống không nợ nần!||.5
+## scene08
+l1|i|joy|Đại vương! Rung chấn đã dừng! Các khu dân cư cơ bản an toàn!||.3
+l2|s|sys|Core Regulator đã được thu hồi. Tình trạng: hư hại nhẹ. Không khuyến nghị kích hoạt lại trước khi hoàn tất kiểm tra.||.3
+l3|nm|deadpan|Các ngươi đã cứu được núi Tích Lôi. Ta sẽ giữ lời hứa. Khoản nợ ba nghìn bảy trăm lượng của ngươi được xóa.||.3
+l4|b|shock|Thật sao? Có giấy không?||.3
+l5|nm|deadpan|Có.||.3
+l6|b|joy|Cuối cùng! Từ nay ta là người tự do! Ta có thể ngủ ngon mà không sợ chủ nợ đến đòi!||.3
+l7|w|smug|Ngươi vừa được xóa nợ, không có nghĩa là ngươi giàu lên.||.3
+l8|b|rage|Đừng phá hỏng khoảnh khắc lịch sử!||.3
+l9|m|deadpan|Đây là một phần của mạng lưới lớn hơn. Có người đang cố khôi phục cả hệ thống này.||.3
+l10|y|sys|Core Regulator đã bị lấy đi?|Core Regulator đã bị lấy đi?|.3
+l11|hp|deadpan|Đúng. Nhưng ta đã thu được dữ liệu kết nối trước khi nó bị ngắt.||.3
+l12|y|sys|Tốt. Mục tiêu tiếp theo không phải Core Regulator. Mà là hệ thống Westward. Nó không đơn giản là một công cụ. Nó là chìa khóa.||.3
+l13|hp|confused|Lê Minh, rốt cuộc ngươi là ai?||.3
+l14|s|sys|Cảnh báo. Phát hiện dữ liệu không tương thích. Lỗi truy cập bộ nhớ.||.3
+l15|m|confused|Ngươi bị sao vậy?||.3
+l16|s|sys|Tôi không nhận diện được.||.3
+l17|y|sys|Chào mừng trở lại, người điều khiển.||.3
+l18|s|sys|Không thể nào.||.4

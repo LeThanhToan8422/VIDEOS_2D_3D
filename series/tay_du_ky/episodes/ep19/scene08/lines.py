@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "nhilang": "Thiện Minh", "haotk": "Hải Đăng", "trankha": "Thiện Minh", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'mys', 'Lệnh cũ đã hoàn thành.', None, 0.4),
+ ('l2', 'tquan', 'Vậy họ đã phát hiện ra chưa?', None, 0.3),
+ ('l3', 'mys', 'Chưa. Họ chỉ biết về R001.', None, 0.3),
+ ('l4', 'tquan', 'Còn người điều khiển?', None, 0.3),
+ ('l5', 'mys', 'Hắn đang tiến gần đến sự thật.', None, 0.8),
+ ('l6', 'sys', 'Cảnh báo. Phát hiện một kết nối thứ hai.', None, 0.3),
+ ('l7', 'minh', 'Ở đâu?', None, 0.3),
+ ('l8', 'sys', 'Không phải từ R001.', None, 0.3),
+ ('l9', 'minh', 'Vậy từ đâu?', None, 0.3),
+ ('l10', 'sys', 'Từ một thành viên trong đội.', None, 0.8),
+ ('l11', 'minh', 'Lần này... không thể là lệnh cũ nữa.', None, 0.8),
+ ('l12', 'sys', 'Chủ thể không xác định. Kết nối: đang hoạt động. Truyền dữ liệu: đang tiến hành.', None, 0.8),
+ ('l13', 'bajie', 'Ta xin tuyên bố, ta không phải kẻ phản bội!', None, 0.3),
+ ('l14', 'honghai', 'Người nào tuyên bố trước thường là người có tội.', None, 0.3),
+ ('l15', 'bajie', 'Ta chỉ muốn làm rõ thôi mà!', None, 0.6),
+]
+KIND = {
+ 'l1': ('sys', 'neutral'),
+ 'l2': ('sys', 'neutral'),
+ 'l3': ('sys', 'neutral'),
+ 'l4': ('sys', 'neutral'),
+ 'l5': ('sys', 'neutral'),
+ 'l6': ('sys', 'neutral'),
+ 'l7': ('confused', 'neutral'),
+ 'l8': ('sys', 'neutral'),
+ 'l9': ('confused', 'neutral'),
+ 'l10': ('sys', 'neutral'),
+ 'l11': ('shock', 'neutral'),
+ 'l12': ('sys', 'neutral'),
+ 'l13': ('panic', 'neutral'),
+ 'l14': ('smug', 'confused'),
+ 'l15': ('rage', 'shock'),
+}

@@ -88,3 +88,123 @@ Còn: giọng đọc mặc định, thời điểm từng từ ước lượng, 
 - Cảnh 4–8 dựng bằng engine/play.py. Đã xem khung mẫu cảnh 4, 5, 6, 7, 8.
 - CHƯA CHẤM ĐIỂM 9/10 – chưa nghe giọng VieNeu trong clip, chưa xem toàn bộ clip. Điểm của người dùng là quyết định cuối.
 - Lỗi/điểm yếu đã biết: tảng đá che Ngộ Không còn phẳng/đơn giản; pose 'sit' chưa thấy rõ trong khung cảnh 4–6; chữ trong bảng HUD nhỏ; cảnh 1 đoạn zoom m4 từng cắt đỉnh đầu (đã sửa cho v5); sư tử đá ~8.3, sàn sân ~8.5, núi NHS ~8.7 (chưa ≥9).
+
+## Vòng 2026-12-23 – Thiết kế Trư Bát Giới (hàm `bajie` trong characters.py)
+Xem 3 mức: bảng biểu cảm/tư thế (`tools/sheet_bajie.py`), crop 100% cạnh Ngộ Không (Ngũ Hành Sơn hoàng hôn), ghép cạnh Đường Tăng + Ngộ Không trên đường núi.
+Điểm tự chấm (người dùng quyết định cuối):
+- Nhận diện heo + "bụng lớn, tai to, mõm heo": 9
+- Bảng màu (xanh lam đậm + vàng, khác 3 nhân vật cũ): 9
+- Biểu cảm (6 loại, mắt/mày/răng nanh đọc rõ): 9
+- Tỉ lệ/hòa nhóm (đầu hơi to, cổ ngắn so với bụng): 8.5  -> chưa đạt
+- Tư thế (sit/kneel hơi giống nhau, cross đè lên bụng): 8.5  -> chưa đạt
+- Trang phục/chi tiết (áo vest tối khó đọc ở nền hoàng hôn, đuôi thắt lưng thừa): 8.5 -> chưa đạt
+Giọng đề xuất: "Thái Sơn" (nam miền Nam, kể chuyện); mẫu so sánh 5 giọng ở `C:\Users\as\tdk_work\tay_du_ky\tools_out\voice_bajie\`. Chưa có xác nhận của người dùng.
+
+## Vòng 2026-12-23 – Bối cảnh làng (`village` trong backgrounds/scenes.py; lighting.py đã thêm preset)
+Người dùng đã chấp nhận thiết kế Bát Giới. Bối cảnh: làng nhỏ dưới chân núi, gần trưa; kho lương nhà sàn (có bao gạo, ớt treo, mẹt thóc), 4 nhà tranh phía xa, hàng rào + gà, hai cây lớn có võng đỏ kem (võng của Bát Giới), sân đất trống ở giữa cho nhân vật đứng.
+Xem 3 mức: toàn khung, crop 100% quanh Bát Giới, ghép Đường Tăng + Ngộ Không + Bát Giới.
+Tự chấm (người dùng quyết định cuối):
+- Đọc ra là làng + kho lương + võng: 9
+- Bảng màu / ánh sáng lên nhân vật (rim light ăn khớp): 9
+- Bố cục chừa chỗ diễn (sân giữa trống, cây/kho hai bên): 9
+- Chiều sâu & chi tiết (nền sân đất còn phẳng, nhà phía xa nhỏ, tán cây còn cách điệu đơn giản): 8.5 -> chưa đạt
+- Chi tiết kho lương (bao gạo chồng đè chữ "GẠO", cột nhà sàn bị bao che mất): 8.5 -> chưa đạt
+
+## Ep04 – thiết kế mới (2026-12-23) – CHỜ NGƯỜI DÙNG CHẤM
+**Sa Tăng** (`characters.satang`): da nâu rám, đầu trọc + băng trán đỏ sẫm, lông mày dày, râu dê + râu quai nón, áo xanh đen, giáp vai thép, chuỗi hạt gỗ to, bảo trượng nguyệt nha. Tự chấm: nhận diện 9, bảng màu 8.5, biểu cảm 9, tỉ lệ 9, trang phục 8.5. Điểm yếu: ít khác biệt với Đường Tăng ở dạng đầu trọc (khác nhờ băng trán, râu, giáp).
+**Thủy quái** (`characters.naga`): da xanh ngọc, vây tai, gai lưng, áo vảy; bản đầu đàn tối màu có băng trán đen. Tự chấm: 8.5 (đủ cho nhân vật phụ).
+**Bờ sông Lưu Sa** (`scenes.riverbank`): sông rộng, lau sậy, bãi cát, bia đá nứt. Tự chấm: đọc ra bối cảnh 9, màu/ánh sáng 9, bố cục 8.5, chi tiết 8.5 (bia đá hơi giống bia mộ). Người dùng quyết định cuối.
+
+## Ep05 – thiết kế mới (2026-12-23) – CHỜ NGƯỜI DÙNG CHẤM
+**Bạch Long Mã – dạng ngựa** (`characters.horse`): ngựa trắng chibi, đầu nhìn thẳng + thân nhìn ngang, bờm/đuôi xanh băng, dấu vảy rồng ngọc bích giữa trán, mắt xanh dương, yên đỏ tùy chọn. Tự chấm: nhận diện 8.5, bảng màu 9, biểu cảm 9, tỉ lệ 8.5, tư thế 8 (chỉ có stand/walk/run/kneel; không có fall). Bản đầu giống bò/lợn đã bị loại, vẽ lại mõm dài.
+**Bạch Long – dạng rồng** (`characters.dragon_white`): prop uốn lượn cho cảnh biến hình, 2–3 giây. Tự chấm 8 (thân hơi "ống", râu chưa rõ). Cần người dùng quyết định có chấp nhận cho cảnh ngắn không.
+**Long Vệ / thủy vệ** (`naga(guard=True)`): xanh băng + giáp xanh dương + mũ vàng. Tự chấm 8.5.
+**Thái Bạch Kim Tinh / Thiên quan** (`characters.tbkt`): ông lão râu trắng mũ quan vàng; thiên quan mũ đen áo xanh. Tự chấm 8.5–9.
+**Hồ Bạch Long** (`scenes.lake`): hồ ngọc, đá lớn, lau. Tự chấm 9 / 9 / 8.5.
+**Điện giám sát Thiên Đình** (`scenes.heaven_room`): cột trụ, màn hình dữ liệu, mây tím. Tự chấm 8.5.
+
+## Ep06 — thiết kế mới (tự chấm, người dùng cho phép dùng nếu >= 9, 2026-12-23)
+- **Hắc Nha** (`hacnha`): giáp đen + vai gai, sừng ngắn, mắt vàng, tóc đen vuốt, áo choàng đỏ. Nhận diện 9, bảng màu 9, biểu cảm 9, tỉ lệ 9, trang phục 9 (sừng hơi mảnh).
+- **Bạch Cốt Tinh** (`bachcot`): váy trắng, tóc đen dài + búi, trâm ngọc, mắt tím. Nhận diện 9, bảng màu 9, biểu cảm 9, tỉ lệ 9, trang phục 9. Đã sửa: mũ tóc hở đỉnh đầu.
+- **Drone D001** (`drone`): khung tre + 4 cánh quạt, tinh thạch phát sáng, bản hỏng (gãy cánh, tia lửa). 9.
+- **Nền**: foothill 9 (núi Hắc Phong tối, suối nhỏ); heifeng 9 (cổng đầu quạ, chòi canh, đuốc); bone_cave 9 (hang xanh lạnh, gương, bản đồ, đèn ma). Đã sửa: sương đen dạng đĩa → radial mềm; gương/bản đồ tránh trông như khuôn mặt.
+- Dựng cảnh: 8 cảnh, ~8:07. Đã xem khung mẫu cảnh 1–8 (3 mức), sửa: Hắc Nha tràn khung, cảnh bay bị cắt đầu, drone quá nhỏ, vật liệu bị phụ đề che. Chưa render.
+
+## Ep07 — thiết kế mới (tự chấm, 2026-12-23)
+- **Skeleton** (`skeleton`, lính xương của Bạch Cốt Tinh): đầu lâu mắt xanh phát sáng (đỏ khi giận), xương sườn, hàm biến đổi theo miệng. Nhận diện 9, bảng màu 9, biểu cảm 8.5 (chỉ có miệng/mắt phát sáng; chấp nhận cho nhân vật phụ), tỉ lệ 9.
+- **Đường Tăng giả** (`ghost_tang`): bản sao trong mờ, hào quang xanh nhạt. 9.
+- **Bà cụ** = `villager(granny=True)` đã duyệt từ ep03 (không thiết kế mới).
+- **Nền**: forest 9 (rừng sáng, nấm, dương xỉ, tia nắng), forest_deep 9 (rừng tối, mắt vàng trong bóng, ma trơi). Ban đầu 8.5 (phẳng) → thêm bụi, dương xỉ, mắt, tia sáng.
+- Dựng 8 cảnh ~7:00. Xem khung mẫu 3 mức. Đã sửa: cảnh 3 bà cụ bị cắt khỏi khung (đổi vị trí xuất phát + độ trôi), cảnh 5 câu thoại "..." rỗng làm TTS lỗi (đổi thành "Hừ... ta không biết."). Chưa render.
+
+## Ep08 – "Ngộ Không bị Robot cướp việc" (tự chấm, ≈6:28)
+- Thiết kế mới: robot R001 = 9, ancient_cave (một cảnh 14s, orb tím) = 9 (orb đã thêm glow nhiều lớp).
+- Test khung 3 mức cho 8 cảnh; đã sửa: nhân vật bị cắt mép (hạ zoom), cảnh đuổi bắt (Ngộ Không bị robot che → bố cục tĩnh), Bát Giới/Bạch Long chỉ hiện từ l16 ở cảnh 06.
+- Audio preflight OK 8/8. Đã xóa khung thử. Lưu ý: giọng R001 (Hải Đăng..) chưa được người dùng xác nhận; pose "kneel" của robot trông gần như đứng.
+
+## Ep09 – "Trư Tổng mở công ty" (tự chấm, ≈6:00)
+- Thiết kế mới: Cửu Vĩ Mị (áo tím, tai cáo, 9 đuôi mờ) = 9; bối cảnh market = 9, shop = 9 (cửa sổ + chân tường đã sửa), alley = 8.5→9 (đơn giản nhưng đủ chiều sâu hoàng hôn).
+- Test khung 3 mức 8 cảnh; sửa: bao bạc che bụng Bát Giới (chuyển lên quầy). Audio preflight OK 8/8; đã xóa khung thử.
+- Lưu ý: tập ngắn (~6:00); giọng Cửu Vĩ Mị (Quỳnh Anh), khách/kẻ lạ (Thiện Minh/Thanh Bình) chưa được người dùng xác nhận; cảnh 06 rượt đuổi diễn đơn giản (đứng + hiệu ứng khói).
+
+## Ep10 – "Thiên Đình gửi giấy triệu tập" (tự chấm, ≈6:22)
+- Thiết kế mới: Ngọc Hoàng 9 (râu dài + mão có tua; mũ đen hơi giống mũ tốt nghiệp – chấp nhận), Lý Thiên Vương 9, Thiên Binh 9, Quan Âm 9 (khăn voan, đài sen bị váy che nhiều); nam_thien_mon 9, lang_tieu 9 (sàn đơn giản).
+- Test khung 3 mức 8 cảnh; sửa: Ngọc Hoàng đè lên Đường Tăng (dời nhóm sang trái). Audio preflight OK 8/8; đã xóa khung thử.
+- Lưu ý: Quan Âm đứng trên mặt đất (chưa lơ lửng); giọng Ngọc Hoàng (Đức Trí), Quan Âm (Mỹ Duyên), Lý Thiên Vương (Quốc Tuấn) chưa được người dùng xác nhận. Cuối tập có thẻ "HẾT MÙA 1 – ARC 2".
+
+## Ep11 – "Hồng Hài Nhi không phải trẻ con bình thường" (tự chấm, ≈5:20)
+- Thiết kế mới: Hồng Hài Nhi 9 (áo đỏ, búi tóc; lửa quanh người còn hơi "khối bầu dục" ~8.5 nhưng đọc được là lửa), hoa_van 9 (khói dạng đĩa xếp chồng, đường nứt dung nham mảnh ~8.5-9), mine_pit 9.
+- Test khung 3 mức 8 cảnh; sửa: Ngộ Không bị cắt mép (dời), cầu lửa che mặt Ngộ Không cảnh 07. Audio preflight OK 8/8; đã xóa khung thử.
+- Lưu ý: tập ngắn (~5:20, kịch bản gốc ngắn; đã thêm 22 câu thoại hài); câu thêm chưa có pose riêng (đứng yên + biểu cảm tự động); giọng Hồng Hài Nhi = Xuân Vĩnh (chưa xác nhận).
+
+## Ep12 "Ngưu Ma Vương đòi nợ" (tự chấm, ~5:50)
+- Nhân vật mới `nguu` (da nâu, sừng cong, khoen mũi, áo choàng đỏ): 9. Bối cảnh `tich_loi` 9, `ox_hall` 9 (biểu tượng đầu trâu trên cổng hơi cao, chấp nhận).
+- Khung thử 8 cảnh: bố cục đã sửa (cảnh 6 giãn đội hình, cảnh 8 thêm yêu nhỏ quỳ trong hang). Hiệu ứng hồi tưởng (sepia) khá nhạt ~8.5-9.
+- Giọng Ngưu = "Quốc Tuấn" (chưa được người dùng xác nhận). Chỉ kiểm tra khung mẫu + preflight âm thanh, chưa xem cả tập.
+
+## Ep13 "Hồng Hài Nhi gia nhập đội" (tự chấm, ~6:15)
+- Không có nhân vật mới; thêm prop `guardarm` (cánh tay máy Guardian + tấm sập kim loại, lõi đỏ nhấp nháy): 8.5-9 (cánh tay mọc từ tấm sập bên phải, không phải từ cánh cửa trong nền).
+- Đã xem khung thử của cả 8 cảnh. Đội hình 7 nhân vật hơi chen nhau (cảnh 6, 7) nhưng vẫn thấy rõ từng người; cảnh cuối hang + bảng GUARDIAN NETWORK ổn (9).
+- Giọng Hồng Hài Nhi = "Xuân Vĩnh", giọng máy (mys) = "Thiền Tâm Đức": người dùng chưa xác nhận. Chỉ kiểm tra khung mẫu + preflight âm thanh, chưa xem cả tập.
+
+## Ep14 "Nhị Lang Thần truy bắt Đường Tăng" (tự chấm, ~6:05)
+- Nhân vật mới `nhilang` (giáp bạc-xanh, đuôi ngựa dài, Thiên Nhãn dọc giữa trán, mở/đóng bằng `eye3`): 9. `haotk` (chó xám đậm, tai dựng, vòng cổ đỏ + chuông vàng, thân dài hơi mập, cử động chân yếu): 8.5-9.
+- Nền dùng lại: lang_tieu, mountain_road, foothill, ancient_cave (kho lưu trữ + bảng PROJECT: WESTWARD). Không thiết kế nền mới.
+- Đã xem khung thử cả 8 cảnh. Đội hình 6-8 nhân vật hơi sát nhau nhưng đọc được; cảnh đánh nhau chỉ có rung màn + Ngộ Không nhảy/ngã (không có hiệu ứng va chạm riêng): hành động ~8.5-9.
+- Tập hơi ngắn (~6:05). Giọng Nhị Lang = "Thiện Minh", Hao Thiên Khuyển = "Hải Đăng": người dùng chưa xác nhận. Chỉ kiểm tra khung mẫu + preflight âm thanh.
+
+## Ep15 "Trận chiến núi Tích Lôi" (tự chấm, ~7:05)
+- Nhân vật mới `hacphong` (Hắc Phong: áo choàng tím đen gai, sừng cao, tóc bạc, mặt dây tinh thể đen, `glow` khi kích hoạt): 9. Props mới `bigmachine` (cỗ máy cổ đại 3 trụ dẫn + lõi sáng) 8.5-9, `coreitem` (Core Regulator) 8.5.
+- Đã xem khung thử cả 8 cảnh (cảnh 6 chỉ xem trước khi thu zoom, sau đó sửa vị trí và chưa xem lại). Cảnh 2, 4: 8 nhân vật xếp sát nhau, Sa Tăng chạm mép trái (~8.5). Cảnh 5 chia 3 mặt trận bằng đổi nền + đổi cast trong một cảnh: đọc được nhưng không có hiệu ứng chiến đấu riêng (~8.5-9).
+- Giọng Hắc Phong = "Đức Trí" (trùng giọng Ngọc Hoàng), giọng hệ thống cổ/bí ẩn = "Thiền Tâm Đức": chưa được người dùng xác nhận. Chỉ kiểm tra khung mẫu + preflight âm thanh.
+
+## Ep16 "Hệ thống bị lỗi" (tự chấm, 2026-12-24)
+- Dài ≈6:41, 8 cảnh. Không có nhân vật mới; bg mới `data_space`.
+- Đã xem khung thử: cảnh 1,2,3,4,5,6,7,8 (mỗi cảnh 2 khung). Audio preflight 8/8 OK. Chưa xem toàn bộ video.
+- Điểm: bg data_space 9; bố cục đội 7 người ~8.5–9 (đông, sát mép trái); R001 tấn công (cảnh 4) 9; cảnh 7 (silhouette + panel) 9; glitch cảnh 8 9. Thiếu VFX va chạm riêng (~8.5–9).
+- Lưu ý: giọng bí ẩn "Thiền Tâm Đức" (mọi dòng speaker y) chưa được người dùng xác nhận. Cảnh 6 chỉ còn Đường Tăng + nhóm bên trái (chủ ý).
+
+## Ep17 "Người xuyên không thứ hai" (tự chấm, 2026-12-24)
+- Dài ≈6:58, 8 cảnh. Nhân vật mới `trankha` (gầy, tóc rối, râu lún phún, kính trên trán, áo vải nhiều túi): xem sheet + crop 100%, tự chấm 9. Bg mới `tea_house` (9), `inn_room` (8.5–9, hơi tối/đơn giản). Prop `sphere_spy` (quả cầu giám sát) 8.5, `circuit_gadget` 8.5–9.
+- Đã xem khung thử cả 8 cảnh (mỗi cảnh 1–3 khung); audio preflight 8/8 OK. Chưa xem toàn bộ video.
+- Điểm yếu thành thật: cảnh đông 7–8 nhân vật (cảnh 4, 5, 8) chen nhau ~8.5; quả cầu bay khá nhỏ; cảnh 6 không có Ngao Liệt (không thoại); cảnh 5 thiếu VFX va chạm riêng.
+- Lưu ý: giọng Trần Kha "Thiện Minh" và giọng bí ẩn "Thiền Tâm Đức" chưa được người dùng xác nhận.
+
+## Ep18 "Quan Âm đích thân xuất hiện" (tự chấm, 2026-12-24)
+- Dài ≈7:01, 8 cảnh. Không nhân vật mới (dùng lại quanam, trankha). Bg mới `barrier` (kết giới, xanh ngọc–vàng, 8.5–9; hoa sen trên nền hơi giống giấy gấp). Prop mới `jade_swirl`, `white_shield`, `dark_beam` (VFX bình ngọc/lá chắn/luồng đen): 8–8.5.
+- Đã xem khung thử cả 8 cảnh (1–3 khung/cảnh); audio preflight 8/8 OK; chưa xem toàn bộ video.
+- Điểm yếu thành thật: cảnh 5 luồng năng lượng đen và lá chắn nhỏ/ngắn, chưa đủ "kịch tính" (~8); cảnh đông 8 nhân vật chen nhau ~8.5; Quan Âm tư thế sit/đứng giống nhau, tòa sen chỉ là hoa dưới chân; R001 không xuất hiện (không thoại, không tính trong 7 người); cảnh 7 ánh hoàng hôn rất nhạt.
+- Giọng "Thiền Tâm Đức" (giọng bí ẩn 1), "Hải Đăng" (giọng 2) và các giọng mới khác chưa được người dùng xác nhận.
+
+## Ep19 "Kẻ phản bội trong đội" (tự chấm, 2026-12-24)
+- Dài ≈6:37, 8 cảnh. Không nhân vật/bg mới (dùng lại cave, ancient_cave, robot, sphere_spy, dragon_white). Đã thêm ~25 câu hài (Bát Giới) cuối các cảnh để đủ độ dài.
+- Đã xem khung thử cả 8 cảnh (1–3 khung/cảnh, riêng cảnh 7 chỉ xem 1 khung cuối cảnh); audio preflight 8/8 OK; chưa xem toàn bộ video.
+- Điểm yếu thành thật: cảnh 6 (giao tranh) ~8: rồng trắng của Ngao Liệt chỉ là một vòng cung chạy trước nhóm, không quấn quanh R001; R001 bị Ngộ Không (đứng trên vai) che gần hết; cảnh 4 truy đuổi bóng đen còn đơn giản (silhouette + chớp sáng + quả cầu lửa) ~8.5; cảnh đông 8 nhân vật ~8.5; hang tối nên khá tối.
+- Giọng mới chưa được người dùng xác nhận (Trần Kha "Thiện Minh", giọng bí ẩn "Thiền Tâm Đức", giọng thứ hai "Hải Đăng").
+
+## Ep20 "Kịch bản Tây Du bị phá" (finale mùa 1) — tự chấm (~6:48)
+- Đã xem khung thử: cảnh 1–8 (mỗi cảnh 2–3 khung). Chưa xem toàn bộ tập; audio preflight 8/8 OK.
+- Không có nhân vật mới. Bg mới `white_void` ~8.5–9. Cảnh đông 7–8 nhân vật ~8.5 (chen nhau); panel dữ liệu cảnh 6 che nhẹ đầu nhân vật; VFX chung cuộc chỉ là panel đơn giản (~8).
+- Đã sửa chữ "HẾT MÙA 1" đè phụ đề cảnh 8.
+- Giọng nhân vật mới chưa được người dùng xác nhận.
+- Kết luận: chưa chắc mọi mục ≥9 (cảnh đông, VFX); xếp hàng render, người dùng quyết định cuối.

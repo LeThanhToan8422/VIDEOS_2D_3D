@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "nhilang": "Thiện Minh", "haotk": "Hải Đăng", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'sys', 'Thiên Nhãn của đối phương có khả năng nhận diện biến hóa, phân biệt ảo ảnh và phát hiện cấu trúc năng lượng.', None, 0.3),
+ ('l2', 'minh', 'Có điểm yếu không?', None, 0.3),
+ ('l3', 'sys', 'Không thể xác định điểm yếu vật lý. Tuy nhiên, năng lực quét cần tập trung vào mục tiêu.', None, 0.3),
+ ('l4', 'minh', 'Ngộ Không! Đừng dùng phân thân nữa! Dùng địa hình!', None, 0.3),
+ ('l5', 'sys', 'Đã tạo được nhiễu nhận dạng ngắn hạn. Thời gian hiệu quả dự kiến: ba giây.', None, 0.3),
+ ('l6', 'minh', 'Ba giây là đủ!', None, 0.3),
+ ('l7', 'nhilang', 'Các ngươi phối hợp tốt hơn ta tưởng.', None, 0.3),
+ ('l8', 'minh', 'Cảm ơn. Đội ta không mạnh nhất, nhưng ít nhất không ai phải làm tất cả.', None, 0.3),
+ ('l9', 'nhilang', 'Ngươi không có pháp lực đáng kể, nhưng lại có thể điều khiển cả đội.', None, 0.3),
+ ('l10', 'minh', 'Ta gọi đó là quản lý nhân sự.', None, 0.3),
+ ('l11', 'bajie', 'Quản lý gì mà lương vẫn chưa trả?!', None, 0.3),
+ ('l12', 'minh', 'Ngươi vừa hỏi lương giữa trận đánh.', None, 0.3),
+ ('l13', 'bajie', 'Đó là khoảnh khắc ta cảm thấy bị bóc lột nhất!', None, 0.5),
+ ('l14', 'honghai', 'Ta đã bảo là cho ta đốt rồi mà!', None, 0.3),
+ ('l15', 'minh', 'Ba giây vừa rồi cứu mạng cả đội, nhờ ngươi nhịn đấy.', None, 0.3),
+ ('l16', 'honghai', 'Hừ. Lần sau ta sẽ đốt gấp đôi.', None, 0.5),
+]
+KIND = {
+ 'l1': ('sys', 'neutral'),
+ 'l2': ('scheme', 'confused'),
+ 'l3': ('sys', 'neutral'),
+ 'l4': ('rage', 'shock'),
+ 'l5': ('sys', 'neutral'),
+ 'l6': ('rage', 'shock'),
+ 'l7': ('shock', 'neutral'),
+ 'l8': ('smug', 'confused'),
+ 'l9': ('deadpan', 'neutral'),
+ 'l10': ('smug', 'rage'),
+ 'l11': ('rage', 'shock'),
+ 'l12': ('deadpan', 'neutral'),
+ 'l13': ('plead', 'neutral'),
+ 'l14': ('rage', 'shock'),
+ 'l15': ('deadpan', 'neutral'),
+ 'l16': ('smug', 'confused'),
+}

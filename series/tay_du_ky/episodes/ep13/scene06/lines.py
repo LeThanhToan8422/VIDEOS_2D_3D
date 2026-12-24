@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'minh', 'Có bị thương không?', None, 0.3),
+ ('l2', 'honghai', 'Không cần ngươi quan tâm.', None, 0.3),
+ ('l3', 'minh', 'Ta hỏi để biết có cần chữa trị không. Đừng làm như ta đang tỏ tình.', None, 0.3),
+ ('l4', 'honghai', 'Ta đã cố đánh bại nó nhiều lần. Nhưng càng đánh, nó càng mạnh.', None, 0.3),
+ ('l5', 'minh', 'Vì nó không coi ngươi là đối thủ. Nó coi ngươi là nhiên liệu.', None, 0.3),
+ ('l6', 'honghai', 'Ta không muốn bị ai điều khiển.', None, 0.3),
+ ('l7', 'minh', 'Vậy thì đừng để nó điều khiển. Muốn tự quyết thì đôi khi phải biết hợp tác với người khác.', None, 0.3),
+ ('l8', 'honghai', 'Ngươi nói nghe dễ lắm.', None, 0.3),
+ ('l9', 'minh', 'Không dễ. Ta cũng từng nghĩ chỉ cần thông minh là giải quyết được mọi chuyện. Nhưng đến khi gặp các ngươi, ta mới hiểu một mình không thể làm hết mọi thứ.', None, 0.3),
+ ('l10', 'bajie', 'Sư phụ nói rất đúng. Đặc biệt là chuyện không thể làm hết mọi thứ. Ví dụ như ăn hết kho lương.', None, 0.3),
+ ('l11', 'wukong', 'Ngươi im đi!', None, 0.3),
+ ('l12', 'honghai', 'Nếu ta đi cùng các ngươi, ta không gọi ai là sư phụ.', None, 0.3),
+ ('l13', 'minh', 'Không cần. Ta cũng không muốn có thêm một đứa gọi ta là sư phụ rồi bắt ta lo cơm nước.', None, 0.3),
+ ('l14', 'bajie', 'Vậy còn ta? Ta có được gọi là tiền bối không?', None, 0.3),
+ ('l15', 'honghai', 'Không. Ngươi chỉ là con heo béo.', None, 0.3),
+ ('l16', 'bajie', 'Ta phản đối nhân sự mới này!', None, 0.5),
+]
+KIND = {
+ 'l1': ('deadpan', 'neutral'),
+ 'l2': ('sad', 'neutral'),
+ 'l3': ('smug', 'confused'),
+ 'l4': ('sad', 'neutral'),
+ 'l5': ('deadpan', 'neutral'),
+ 'l6': ('rage', 'shock'),
+ 'l7': ('deadpan', 'neutral'),
+ 'l8': ('sad', 'neutral'),
+ 'l9': ('deadpan', 'neutral'),
+ 'l10': ('smug', 'confused'),
+ 'l11': ('rage', 'shock'),
+ 'l12': ('deadpan', 'neutral'),
+ 'l13': ('smug', 'rage'),
+ 'l14': ('plead', 'neutral'),
+ 'l15': ('smug', 'confused'),
+ 'l16': ('panic', 'neutral'),
+}

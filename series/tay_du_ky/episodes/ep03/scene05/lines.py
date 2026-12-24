@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí"}
+LINES = [
+ ('l1', 'impboss', 'Tất cả nghe đây! Giao toàn bộ lương thực trong làng ra! Kẻ nào chống cự, đừng trách bọn ta không khách sáo!', None, 0.3),
+ ('l2', 'villager', 'Đại vương, đây là lương thực cả làng dùng qua mùa đông. Xin các ngài chừa lại một ít!', None, 0.3),
+ ('l3', 'impboss', 'Bọn ta không quan tâm! Lệnh của chủ nhân là phải thu đủ!', None, 0.4),
+ ('l4', 'wukong', 'Chỉ là vài con yêu quái. Để ta xử lý.', None, 0.3),
+ ('l5', 'minh', 'Khoan! Đừng đánh sập cả làng.', None, 0.3),
+ ('l6', 'wukong', 'Ta biết rồi!', None, 0.3),
+ ('l7', 'minh', 'Lần trước ngươi nói biết rồi, ta suýt bay khỏi núi!', None, 0.5),
+ ('l8', 'bajie', 'Khoan đã! Chúng đang định lấy hết thức ăn?', None, 0.3),
+ ('l9', 'minh', 'Đúng.', None, 0.3),
+ ('l10', 'bajie', 'Đồ khốn!', None, 0.3),
+ ('l11', 'minh', 'Ngươi muốn giúp dân làng à?', None, 0.3),
+ ('l12', 'bajie', 'Không! Ta chưa ăn trưa!', None, 0.4),
+ ('l13', 'bajie', 'Đứa nào dám cướp thức ăn của ta?!', None, 0.4),
+ ('l14', 'wukong', 'Ngươi tuyển đúng người rồi đấy.', None, 0.3),
+ ('l15', 'minh', 'Ta cũng bắt đầu thấy vậy.', None, 0.5),
+]
+KIND = {
+ 'l1': ('rage', 'shock'),
+ 'l2': ('plead', 'neutral'),
+ 'l3': ('rage', 'shock'),
+ 'l4': ('smug', 'confused'),
+ 'l5': ('panic', 'neutral'),
+ 'l6': ('rage', 'shock'),
+ 'l7': ('rage', 'shock'),
+ 'l8': ('shock', 'neutral'),
+ 'l9': ('confused', 'neutral'),
+ 'l10': ('rage', 'shock'),
+ 'l11': ('confused', 'neutral'),
+ 'l12': ('rage', 'shock'),
+ 'l13': ('rage', 'shock'),
+ 'l14': ('smug', 'confused'),
+ 'l15': ('joy', 'neutral'),
+}

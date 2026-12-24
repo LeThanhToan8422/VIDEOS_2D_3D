@@ -1,0 +1,130 @@
+## scene01
+l1|b|panic|Trời đất quỷ thần ơi! Đây là đường đi Tây Thiên hay đường xuống bếp lò vậy?||.3
+l2|w|smug|Ngươi béo quá nên nóng thôi.||.3
+l3|b|smug|Ta là người có lớp cách nhiệt tự nhiên!||.3
+l4|l|deadpan|Không bình thường. Nhiệt độ ở đây cao hơn hẳn các vùng núi xung quanh.||.3
+l5|t|deadpan|Đất nóng từ bên dưới. Không phải do ánh nắng.||.3
+l6|e|sys|Cảnh báo. Nhiệt độ môi trường vượt ngưỡng vận hành an toàn.||.3
+l7|b|plead|Ngay cả con sắt cũng biết tránh nóng. Còn ta thì sắp thành heo quay rồi!||.3
+l8|m|deadpan|Hệ thống, phân tích nguồn nhiệt.||.3
+l9|s|sys|Phát hiện năng lượng hỏa hệ tập trung phía trước. Cường độ biến động mạnh. Không giống hoạt động địa nhiệt thông thường.||.3
+l10|n|panic|Các vị đừng lên núi! Trên đó có quái vật phun lửa!||.3
+l11|b|panic|Vậy chúng ta đi đường khác.||.3
+l12|m|smug|Ngươi vừa mới nói muốn kiếm tiền bằng thiết bị chống cháy mà?||.3
+l13|b|plead|Ta muốn bán hàng, không muốn làm hàng mẫu!||.5
+l14|b|plead|Ta đề nghị tạm dừng chuyến đi để mua kem.||.3
+l15|w|deadpan|Kem tan trước khi ngươi kịp mở miệng.||.3
+l16|m|scheme|Ai bỏ cuộc thì tối nay không có cơm.||.3
+l17|b|joy|Vậy ta là người cố gắng nhất đội!||.5
+## scene02
+l1|n|sad|Mấy ngày nay, trên núi hay xuất hiện một đứa trẻ mặc áo đỏ. Nó phun lửa xuống sườn núi, đốt cháy ruộng vườn và làm nước trong giếng nóng lên.||.3
+l2|m|confused|Có ai bị thương không?||.3
+l3|n|sad|Có vài người bị bỏng nhẹ. Nhưng đây là nơi tổ tiên chúng tôi sinh sống. Đi đâu bây giờ? Con đường duy nhất ra khỏi thung lũng cũng bị lửa chặn mất.||.3
+l4|b|plead|Không có nước thì làm sao nấu ăn?||.3
+l5|w|rage|Ngươi chỉ nghĩ đến ăn thôi à?||.3
+l6|b|smug|Không có nước thì cả làng chết khát. Ta đang nghĩ cho cộng đồng!||.3
+l7|t|deadpan|Những vết cháy không lan tự nhiên. Có nhiều điểm bị đốt cùng lúc.||.3
+l8|s|sys|Dấu vết hỏa lực tập trung theo từng đợt. Có khả năng đối tượng đang chủ động kiểm soát khu vực.||.3
+l9|m|deadpan|Nói cách khác, đây không phải cháy rừng ngẫu nhiên.||.3
+l10|hh|smug|Ai muốn lên núi thì cứ lên! Ta đang chờ đây!||.3
+l11|w|smug|Cuối cùng cũng chịu xuất hiện.||.5
+l12|b|plead|Ông ơi, giếng cạn thì ông có bán nước đóng chai không?||.3
+l13|n|sad|Lão đang bị cháy nhà, ngài ạ.||.3
+l14|b|smug|Vậy mai ta quay lại hỏi sau.||.3
+l15|m|rage|Bát Giới!||.3
+l16|s|sys|Ghi nhận: mức vô cảm của ngài Trư Bát Giới đạt tối đa.||.5
+## scene03
+l1|hh|smug|Ồ! Hôm nay có khách mới à?||.3
+l2|b|rage|Nhóc con, ngươi có biết mình đang làm phiền người khác không?||.3
+l3|hh|smug|Heo biết nói?||.3
+l4|b|shock|Ngươi vừa gọi ai là heo?||.3
+l5|hh|smug|Ta gọi thứ đang đứng trước mặt ta.||.3
+l6|w|joy|Ha ha! Lần này có đứa nói đúng đấy!||.3
+l7|b|plead|Đại sư huynh, ngươi đứng về phía nào vậy?||.3
+l8|m|deadpan|Tiểu thí chủ, tại sao ngươi đốt nhà và ruộng của dân làng?||.3
+l9|hh|smug|Ta thích thì đốt. Đất này thuộc về ta.||.3
+l10|m|deadpan|Người dân đã sống ở đây từ trước.||.3
+l11|hh|rage|Thì sao? Ai mạnh hơn thì người đó có quyền.||.3
+l12|w|smug|Miệng lưỡi cũng khá đấy. Muốn thử xem ai mạnh hơn không?||.3
+l13|hh|shock|Tề Thiên Đại Thánh? Ngươi thoát khỏi núi rồi à?||.3
+l14|w|confused|Ngươi biết ta?||.3
+l15|hh|rage|Ai mà chẳng biết con khỉ từng đại náo Thiên Cung. Nhưng ta không sợ ngươi!||.5
+l16|hh|smug|Nói chuyện đủ rồi. Ai lên trước?||.3
+l17|b|joy|Ta xin nhường quyền ưu tiên cho đại sư huynh!||.3
+l18|w|rage|Ngươi đúng là đồng đội đáng tin cậy.||.3
+l19|b|smug|Ta tin ngươi sẽ thắng. Thế là đủ tin cậy rồi.||.5
+## scene04
+l1|w|joy|Lửa khá mạnh đấy!||.3
+l2|hh|joy|Mới khởi động thôi!||.3
+l3|w|panic|Nóng thật! Lông trên tay ta cháy xém rồi!||.3
+l4|b|rage|Để ta dạy nhóc con này bài học!||.3
+l5|b|panic|Ta xin rút lại lời vừa rồi!||.3
+l6|e|sys|Nhiệt độ vượt ngưỡng. Đề nghị rút lui.||.3
+l7|m|panic|Lùi lại! Không được lao vào!||.3
+l8|s|sys|Cảnh báo. Hỏa lực vượt quá khả năng chịu nhiệt của R001. Tiếp tục tiếp xúc có thể làm hỏng lõi năng lượng.|Cảnh báo. Hỏa lực vượt quá khả năng chịu nhiệt của rê không không một. Tiếp tục tiếp xúc có thể làm hỏng lõi năng lượng.|.3
+l9|hh|smug|Thế nào? Còn muốn lên núi nữa không?||.3
+l10|w|deadpan|Thằng nhóc này không đơn giản.||.5
+l11|b|joy|Đại sư huynh, ngươi cháy xém rồi à? Giống con khỉ quay lắm!||.3
+l12|w|rage|Im đi, heo nướng!||.3
+l13|e|sys|Ghi nhận: hai đối tượng đang cãi nhau trong khi bị tấn công.||.3
+l14|m|rage|Tập trung giúp ta với!||.5
+## scene05
+l1|m|confused|Hệ thống, nhận diện loại hỏa diễm vừa rồi.||.3
+l2|s|sys|Hỏa lực có đặc tính tam muội. Nhiệt lượng tập trung cao, khả năng bám mục tiêu lớn. Không phải lửa thông thường.||.3
+l3|m|confused|Có cách chống lại không?||.3
+l4|s|sys|Chưa có dữ liệu đủ tin cậy. Nước thông thường không đảm bảo dập tắt.||.3
+l5|w|deadpan|Ta từng gặp nhiều yêu quái dùng lửa. Nhưng ngọn lửa này khác hẳn.||.3
+l6|t|deadpan|Hắn còn rất trẻ, nhưng sức mạnh đã vượt xa nhiều yêu tướng.||.3
+l7|l|deadpan|Ta còn cảm nhận một nguồn năng lượng khác bên dưới ngọn núi. Không giống long khí hay yêu khí.||.3
+l8|s|sys|Phát hiện tín hiệu tương đồng Project Guardian. Vị trí: sâu bên dưới Hỏa Vân Sơn. Khả năng tương đồng: sáu mươi ba phần trăm.||.3
+l9|b|scheme|Sư phụ, nếu thứ dưới núi làm lửa mạnh hơn, chúng ta có thể lấy nó chế tạo lò nướng không?||.3
+l10|b|plead|Ta chỉ hỏi về mặt nghiên cứu thôi.||.5
+l11|e|sys|Lớp vỏ ngoài bị cháy xém. Lõi năng lượng vẫn hoạt động, hiệu suất giảm bốn mươi phần trăm.||.3
+l12|b|smug|Đó là mức hiệu suất bình thường của ta mỗi buổi sáng.||.3
+l13|w|deadpan|Ngươi thì lúc nào cũng thế.||.5
+## scene06
+l1|m|deadpan|Ta quay lại một mình để nói chuyện.||.3
+l2|w|rage|Ngươi điên à? Hắn vừa suýt thiêu chết cả đội.||.3
+l3|m|deadpan|Nếu hắn muốn giết chúng ta thì đã có cơ hội. Hắn vẫn để dân làng sống dưới núi.||.3
+l4|hh|rage|Ngươi lại đến nộp mạng à?||.3
+l5|m|deadpan|Ta đến nói chuyện. Ngươi đốt làng để làm gì?||.3
+l6|hh|sad|Bọn chúng sợ ta. Nhìn thấy ta là chạy. Có gì khác nhau đâu?||.3
+l7|m|deadpan|Sợ hãi không có nghĩa là ngươi phải làm họ sợ hơn.||.3
+l8|hh|rage|Ngươi tưởng mình hiểu ta à?||.3
+l9|m|deadpan|Không. Nhưng một người càng cố chứng minh mình mạnh, đôi khi càng không muốn ai thấy điểm yếu của mình.||.3
+l10|hh|sad|Bọn chúng đào vào khu vực cấm. Ta đã cảnh cáo rồi. Từ khi chúng đào xuống, ngọn núi bắt đầu nóng lên. Lửa trong người ta cũng không còn ổn định.||.3
+l11|m|scheme|Vậy có thể ngươi không phải nguyên nhân duy nhất.||.3
+l12|hh|rage|Đừng tưởng ta cần ngươi giúp!||.5
+## scene07
+l1|s|sys|Xác nhận cấu trúc nhân tạo cổ đại. Tín hiệu đồng bộ mạnh hơn. Có dấu hiệu một thiết bị đang hoạt động.||.3
+l2|m|confused|Đây không phải đường hầm khai mỏ bình thường.||.3
+l3|hh|rage|Ta đã bảo các ngươi đừng xuống đây!||.3
+l4|w|smug|Vậy sao ngươi không nói rõ từ đầu?||.3
+l5|hh|rage|Ta không có nghĩa vụ giải thích!||.3
+l6|e|sys|Phát hiện cấu trúc cơ khí chưa xác định. Cảnh báo: có chuyển động bên trong.||.3
+l7|y|sys|Kích hoạt nguồn năng lượng.||.3
+l8|m|panic|Tất cả lùi khỏi cánh cửa!||.3
+l9|hh|panic|Không thể nào!||.3
+l10|s|sys|Cấu trúc cổ đại đang hấp thụ năng lượng hỏa hệ. Nguy cơ mất kiểm soát tăng cao.||.5
+l11|b|plead|Cánh cửa này có bảo hành không?||.3
+l12|s|sys|Bảo hành đã hết từ mấy nghìn năm trước.||.3
+l13|b|deadpan|Vậy thì không nên mua.||.5
+## scene08
+l1|y|sys|Năng lượng hỏa hệ được xác nhận. Bắt đầu thu thập.||.3
+l2|hh|panic|Cái quái gì thế này?!||.3
+l3|b|panic|Ta ghét mấy trò hút người! Sao không hút tiền đi?!||.3
+l4|m|panic|Tìm điểm ngắt nguồn!||.3
+l5|s|sys|Có ba đường dẫn năng lượng ở mặt ngoài cánh cửa. Có thể dùng nguồn năng lượng đối nghịch để gây mất ổn định. Rủi ro phản chấn rất cao.||.3
+l6|m|plead|Ngươi có thể điều khiển ngọn lửa của mình không? Không cần phóng lớn. Chỉ cần tập trung vào một điểm.||.3
+l7|hh|panic|Ta... không chắc!||.3
+l8|m|panic|Ngộ Không! Bây giờ!||.3
+l9|hh|sad|Tại sao ngươi lại cứu ta?||.3
+l10|m|deadpan|Vì ngươi đang đứng cùng phía với chúng ta trong chuyện này.||.3
+l11|hh|rage|Ta không phải đồng đội của ngươi!||.3
+l12|w|smug|May quá. Đội này đủ phiền rồi.||.3
+l13|hh|rage|Con khỉ già!||.3
+l14|w|rage|Ngươi vừa gọi ai là già?||.3
+l15|b|joy|Sư phụ, đứa trẻ này có thể làm nhân viên kiểm soát nhiệt độ cho công ty.||.3
+l16|hh|rage|Ta đốt ngươi bây giờ!||.3
+l17|b|joy|Đấy! Phản ứng nhanh, đúng chuyên môn!||.5
+l18|y|sys|Đối tượng hỏa hệ đã xuất hiện. Tiếp tục theo dõi.||.4

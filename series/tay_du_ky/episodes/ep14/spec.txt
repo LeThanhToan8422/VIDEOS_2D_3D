@@ -1,0 +1,159 @@
+## scene01
+l1|ng|rage|Một hòa thượng, một con khỉ, một con heo, một con cá, một con rồng, giờ lại thêm một đứa trẻ phun lửa?||.3
+l2|p|plead|Bẩm bệ hạ, theo báo cáo thì còn có một vật thể cơ khí biết đi.||.3
+l3|ng|rage|Tây Thiên thỉnh kinh hay mở hội chợ công nghệ?||.3
+l4|tv|rage|Bệ hạ, thần đề nghị bắt giữ Đường Tam Tạng để điều tra. Hắn đang sử dụng những thiết bị chưa được Thiên Đình cấp phép.||.3
+l5|p|plead|Nhưng hắn vẫn mang danh người đi thỉnh kinh. Nếu bắt giữ trực tiếp, Linh Sơn có thể phản ứng.||.3
+l6|ng|deadpan|Vậy cử người xuống điều tra. Phải tìm hiểu xem thứ đang điều khiển đám thiết bị kia là gì.||.3
+l7|p|plead|Bẩm bệ hạ, ngân sách điều tra năm nay đã hết.||.3
+l8|ng|rage|Trẫm là Ngọc Hoàng mà cũng hết ngân sách sao?!||.3
+l9|p|plead|Thiên Đình cũng có thâm hụt, thưa bệ hạ.||.3
+l10|nl|deadpan|Bệ hạ triệu thần?||.3
+l11|ng|deadpan|Nhị Lang Thần, ngươi xuống trần. Đưa Đường Tam Tạng về Thiên Đình để điều tra.||.3
+l12|nl|deadpan|Nếu hắn chống đối?||.3
+l13|ng|deadpan|Tùy tình hình xử lý. Nhưng phải giữ hắn sống.||.3
+l14|hk|smug|Lại đi bắt người à? Lần này có được ăn thịt không?||.3
+l15|nl|rage|Im.||.5
+## scene02
+l1|b|smug|Này nhóc, đừng có đốt cây. Cây đó có thể bán củi đấy.||.3
+l2|hh|rage|Ngươi nhìn đâu cũng thấy tiền à?||.3
+l3|b|joy|Đó là tư duy kinh doanh.||.3
+l4|e|sys|Cảnh báo. Lớp vỏ bảo vệ bị hư hại. Khuyến nghị bảo trì.||.3
+l5|m|deadpan|Ta biết rồi. Khi nào có tiền sẽ sửa.||.3
+l6|b|smug|Sư phụ nói như thể công ty có quỹ bảo trì vậy.||.3
+l7|m|confused|Có phát hiện tín hiệu Guardian nào mới không?||.3
+l8|s|sys|Chưa có dữ liệu đủ tin cậy. Tuy nhiên, phát hiện một nguồn năng lượng đang tiếp cận từ phía đông.||.3
+l9|w|confused|Yêu quái?||.3
+l10|s|sys|Không xác định. Dao động năng lượng mang đặc trưng Thiên Đình.||.3
+l11|w|rage|Thiên Đình lại tìm chúng ta?||.3
+l12|m|smug|Ta mới vừa được triệu tập một lần. Chắc họ nhớ ta quá.||.3
+l13|t|deadpan|Có thể lần này không phải giấy triệu tập.||.3
+l14|l|smug|Nếu là giấy phạt, ta đề nghị ghi tên Bát Giới. Hắn gây ra phần lớn chi phí.||.3
+l15|b|rage|Ngươi đừng có đổ lỗi cho người lao động!||.3
+l16|hh|confused|Con chó đó nhìn ta làm gì?||.3
+l17|s|sys|Phát hiện sinh vật có năng lượng Thiên Đình.||.3
+l18|b|panic|Chó à? Đừng để nó ngửi thấy ta! Ta đang rất thơm!||.3
+l19|w|smug|Ngươi thơm mùi xúc xích thì có.||.5
+l20|hh|smug|Con chó đó nhìn ta như nhìn món nướng.||.3
+l21|b|panic|Ê, đừng có nói chữ nướng!||.5
+## scene03
+l1|nl|deadpan|Đường Tam Tạng.||.3
+l2|m|deadpan|Có mặt.||.3
+l3|nl|deadpan|Phụng mệnh Ngọc Hoàng, ta đến đưa ngươi về Thiên Đình điều tra.||.3
+l4|m|scheme|Có giấy mời không?||.3
+l5|nl|rage|Ta mang thánh chỉ.||.3
+l6|m|scheme|Có bản sao không? Ta muốn lưu hồ sơ.||.3
+l7|b|smug|Sư phụ gặp ai cũng đòi giấy tờ. Đúng là bệnh nghề nghiệp.||.3
+l8|hk|smug|Chủ nhân, hắn đòi bản sao kìa. Ta chưa thấy ai dám đòi bản sao thánh chỉ.||.3
+l9|nl|deadpan|Im.||.3
+l10|w|smug|Nhị Lang Thần. Lâu rồi không gặp.||.3
+l11|nl|deadpan|Tôn Ngộ Không. Ngươi lại đi theo Đường Tam Tạng?||.3
+l12|w|smug|Ta thích thì đi.||.3
+l13|nl|rage|Ngươi từng đại náo Thiên Cung. Ta không tin ngươi tự nhiên thay đổi.||.3
+l14|w|rage|Ta cũng không tin ngươi tự nhiên trở nên dễ tính.||.3
+l15|m|deadpan|Hai vị quen nhau thì tốt. Có thể giảm bớt thủ tục không?||.3
+l16|nl|deadpan|Không.||.3
+l17|m|deadpan|Ta đoán vậy.||.3
+l18|b|plead|Đại ca, ta nghĩ tình hình đang xấu. Cho ta lên xe trước được không?||.3
+l19|w|rage|Xe nào? Làm gì có xe!||.3
+l20|b|panic|Thì chạy bộ trước vậy!||.5
+l21|hk|smug|Chủ nhân, ta thấy bọn này không giống kẻ xấu. Ta ngửi thấy mùi bánh bao.||.3
+l22|b|joy|Bánh bao ở đây nè! Ta chia cho chó một nửa!||.3
+l23|nl|rage|Không được nhận đồ ăn của phạm nhân.||.3
+l24|hk|plead|Chủ nhân độc ác quá.||.5
+## scene04
+l1|s|sys|Cảnh báo. Phát hiện năng lực quét nhận dạng cấp cao. Đang cố truy cập dữ liệu danh tính.||.3
+l2|m|panic|Chặn lại!||.3
+l3|s|sys|Đang kích hoạt giao thức bảo mật. Khả năng ngăn chặn không đảm bảo.||.3
+l4|nl|shock|Không đúng.||.3
+l5|m|confused|Có gì không đúng?||.3
+l6|nl|deadpan|Trong thân thể này tồn tại hai dấu ấn danh tính. Ngươi không hoàn toàn là Đường Tam Tạng.||.3
+l7|s|sys|Cảnh báo. Thiên Nhãn đã tiếp cận vùng dữ liệu bị khóa.||.3
+l8|nl|confused|Thứ gì đang che giấu ngươi?||.3
+l9|m|deadpan|Nếu ta biết thì đã không phải hỏi rồi.||.3
+l10|nl|deadpan|Ngươi là ai?||.3
+l11|m|deadpan|Ta là người đang cố sống sót trên con đường này.||.3
+l12|b|smug|Còn ta là người đang cố sống sót qua tiền ăn của cả đội.||.3
+l13|b|plead|Được rồi. Không đúng thời điểm.||.3
+l14|w|deadpan|Ngươi nói đúng một lần cuối cùng đấy.||.3
+l15|hk|smug|Chủ nhân, thằng heo này có vẻ rất ngon.||.3
+l16|b|panic|Ta đã nói ta không ngon!||.5
+l17|m|deadpan|Hai lớp danh tính nghe có vẻ như một gói combo.||.3
+l18|b|smug|Hời quá, hai người trong một giá.||.3
+l19|w|rage|Ngươi im đi, tập trung!||.5
+## scene05
+l1|w|rage|Muốn đưa sư phụ ta đi, phải bước qua ta trước.||.3
+l2|nl|deadpan|Ngươi vẫn thích gây rắc rối.||.3
+l3|w|smug|Ta học từ ngươi đấy.||.3
+l4|nl|deadpan|Trò cũ rồi.||.3
+l5|w|rage|Vậy thử trò mới!||.3
+l6|b|panic|Ê! Đánh nhau thì đánh người, đừng cắn đồng đội!||.3
+l7|b|panic|Ta không ngon đâu! Nhiều mỡ lắm, ăn vào tăng cholesterol!||.3
+l8|hh|rage|Để ta đốt con chó đó!||.3
+l9|m|panic|Không được dùng lửa! Chúng ta chưa biết tình hình!||.3
+l10|hh|rage|Ngươi thật là phiền phức!||.3
+l11|l|panic|Ta bay lên quan sát! Phía trên có thể có hỗ trợ!||.3
+l12|t|rage|Giữ đội hình!||.3
+l13|nl|rage|Thiên Nhãn mở!||.3
+l14|w|panic|Phân thân của ta!||.5
+l15|b|panic|Sa Tăng! Cứu ta! Con chó nó cắn mông ta!||.3
+l16|t|deadpan|Huynh trưởng, mông của huynh là phần dễ thấy nhất.||.3
+l17|b|rage|Đây là lời an ủi hả?!||.3
+l18|hk|rage|Gâu! Ta chỉ ngửi thôi! Ta không cắn!||.3
+l19|w|smug|Chó mà nói chuyện thì đừng có nói dối!||.3
+l20|hk|panic|Chủ nhân, nó chửi ta là chó!||.3
+l21|nl|deadpan|Ngươi vốn là chó.||.5
+## scene06
+l1|s|sys|Thiên Nhãn của đối phương có khả năng nhận diện biến hóa, phân biệt ảo ảnh và phát hiện cấu trúc năng lượng.||.3
+l2|m|scheme|Có điểm yếu không?||.3
+l3|s|sys|Không thể xác định điểm yếu vật lý. Tuy nhiên, năng lực quét cần tập trung vào mục tiêu.||.3
+l4|m|rage|Ngộ Không! Đừng dùng phân thân nữa! Dùng địa hình!||.3
+l5|s|sys|Đã tạo được nhiễu nhận dạng ngắn hạn. Thời gian hiệu quả dự kiến: ba giây.||.3
+l6|m|rage|Ba giây là đủ!||.3
+l7|nl|shock|Các ngươi phối hợp tốt hơn ta tưởng.||.3
+l8|m|smug|Cảm ơn. Đội ta không mạnh nhất, nhưng ít nhất không ai phải làm tất cả.||.3
+l9|nl|deadpan|Ngươi không có pháp lực đáng kể, nhưng lại có thể điều khiển cả đội.||.3
+l10|m|smug|Ta gọi đó là quản lý nhân sự.||.3
+l11|b|rage|Quản lý gì mà lương vẫn chưa trả?!||.3
+l12|m|deadpan|Ngươi vừa hỏi lương giữa trận đánh.||.3
+l13|b|plead|Đó là khoảnh khắc ta cảm thấy bị bóc lột nhất!||.5
+l14|hh|rage|Ta đã bảo là cho ta đốt rồi mà!||.3
+l15|m|deadpan|Ba giây vừa rồi cứu mạng cả đội, nhờ ngươi nhịn đấy.||.3
+l16|hh|smug|Hừ. Lần sau ta sẽ đốt gấp đôi.||.5
+## scene07
+l1|nl|deadpan|Ta có thể tiếp tục chiến đấu. Nhưng nhiệm vụ của ta là đưa ngươi về điều tra, không phải tiêu diệt cả đội.||.3
+l2|m|deadpan|Vậy chúng ta có thể nói chuyện.||.3
+l3|nl|deadpan|Ta đã nhìn thấy một phần ký ức của ngươi. Ngươi đến từ một thế giới khác.||.3
+l4|nl|deadpan|Nhưng thứ khiến ta lo ngại không phải ngươi. Mà là hệ thống đang liên kết với ngươi.||.3
+l5|s|sys|Thông tin chưa được xác minh.||.3
+l6|nl|deadpan|Ta từng thấy những dấu ấn tương tự trong một hồ sơ cổ của Thiên Đình. Đó không phải pháp khí thông thường.||.3
+l7|m|confused|Ngươi biết Westward?||.3
+l8|nl|deadpan|Ta chỉ biết có một loại công nghệ từng xuất hiện trước khi Thiên Đình được thiết lập. Sau đó toàn bộ hồ sơ bị niêm phong.||.3
+l9|s|sys|Cảnh báo. Phát hiện dữ liệu trùng khớp. Quyền truy cập bị từ chối.||.3
+l10|nl|deadpan|Nó cũng đang giấu ngươi.||.3
+l11|m|deadpan|Ta biết.||.3
+l12|nl|deadpan|Ta sẽ báo cáo rằng ngươi từ chối hợp tác, nhưng chưa có đủ căn cứ để bắt giữ.||.3
+l13|m|confused|Ngươi đang giúp ta?||.3
+l14|nl|deadpan|Không. Ta đang trì hoãn một quyết định mà chính ta cũng chưa hiểu rõ.||.3
+l15|hk|smug|Vậy có được về ăn không?||.3
+l16|nl|rage|Đi.||.5
+## scene08
+l1|w|confused|Hôm nay hắn dễ tính bất thường.||.3
+l2|m|deadpan|Không. Hắn đang nghi ngờ thứ khác.||.3
+l3|b|smug|Ta chỉ mong lần sau Thiên Đình gửi giấy mời ăn tiệc, đừng gửi người xuống đánh nhau.||.3
+l4|hh|confused|Hắn biết ngươi không phải Đường Tam Tạng?||.3
+l5|m|deadpan|Biết một phần.||.3
+l6|hh|confused|Vậy sao hắn không bắt ngươi?||.3
+l7|m|deadpan|Có lẽ vì hắn cũng muốn biết sự thật.||.3
+l8|m|confused|Ngươi có thể giải thích chuyện vừa rồi không?||.3
+l9|s|sys|Một phần dữ liệu danh tính đã bị Thiên Nhãn tiếp cận. Tuy nhiên, giao thức bảo mật đã tự động khóa.||.3
+l10|m|rage|Ta hỏi về nguồn gốc của ngươi.||.3
+l11|s|sys|Không đủ quyền truy cập.||.3
+l12|m|rage|Lại không đủ quyền truy cập? Ta khuyến nghị ngươi bớt giấu chuyện!||.3
+l13|ng|deadpan|Đã bắt được Đường Tam Tạng chưa?||.3
+l14|nl|deadpan|Chưa. Đối tượng có khả năng sử dụng một hệ thống công nghệ chưa xác định. Thiên Nhãn phát hiện hai lớp danh tính trong cùng một thân thể.||.3
+l15|ng|shock|Hai lớp danh tính?||.3
+l16|nl|deadpan|Một là Đường Tam Tạng. Một là Lê Minh.||.3
+l17|p|panic|Bệ hạ, hình như chuyện này vượt quá phạm vi quản lý của Thiên Đình rồi.||.3
+l18|ng|deadpan|Triệu tập Thái Thượng Lão Quân. Ta muốn biết công nghệ đó từ đâu xuất hiện.||.3
+l19|y|sys|Project Westward. Original operator: unknown.|Project Westward. Người điều hành gốc: không xác định.|.4

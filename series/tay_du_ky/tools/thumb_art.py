@@ -18,10 +18,26 @@ OKEYS = ('eyes', 'mouth', 'brow', 'sweat', 'fang')
 
 # (hàm nhân vật, x, cỡ R trên khung 720 cao, biểu cảm, lật?) ; nhân vật vẽ từ trái sang phải = từ sau ra trước
 SPEC = {
- 1: dict(bg='temple_morning', hook='XUYÊN KHÔNG?!', chars=[('system_orb', .80, 1.0, 'smug', 0), ('tang', .36, 1.0, 'shock', 0)]),
- 2: dict(bg='ngu_hanh_son', hook='KHÔNG CẦN SƯ PHỤ', chars=[('tang', .22, .78, 'panic', 0), ('wukong', .68, 1.0, 'rage', 0)]),
- 3: dict(bg='village', hook='TUYỂN NHÂN VIÊN', chars=[('tang', .16, .72, 'smug', 0), ('wukong', .36, .8, 'smug', 0), ('bajie', .72, 1.0, 'scheme', 0)]),
- 4: dict(bg='riverbank', hook='CÚ ĐẬP LỊCH SỬ', chars=[('bajie', .2, .8, 'panic', 0), ('satang', .66, 1.0, 'shock', 0)]),
+ 1: dict(bg='temple_morning', hook='TỈNH DẬY LÀ... SƯ?!', chars=[('system_orb', .80, 1.0, 'smug', 0), ('tang', .36, 1.0, 'shock', 0)]),
+ 2: dict(bg='ngu_hanh_son', hook='KÝ HỢP ĐỒNG ĐI!', chars=[('tang', .22, .78, 'panic', 0), ('wukong', .68, 1.0, 'rage', 0)]),
+ 3: dict(bg='village', hook='ỨNG VIÊN LÀ... HEO?', chars=[('tang', .16, .72, 'smug', 0), ('wukong', .36, .8, 'smug', 0), ('bajie', .72, 1.0, 'scheme', 0)]),
+ 4: dict(bg='riverbank', hook='SA TĂNG NỔI ĐIÊN!', chars=[('bajie', .2, .8, 'panic', 0), ('satang', .66, 1.0, 'shock', 0)]),
+ 5: dict(bg='lake', hook='ĐÒI LƯƠNG!', chars=[('tang', .22, .8, 'plead', 0), ('horse', .68, .85, 'rage', 0)]),
+ 6: dict(bg='foothill', hook='DRONE TẤN CÔNG!', chars=[('imp', .2, .75, 'panic', 0), ('tang', .52, .85, 'smug', 0), ('imp', .82, .8, 'panic', 0)]),
+ 7: dict(bg='bone_cave', hook='BỊ LỪA RỒI!', chars=[('tang', .22, .85, 'shock', 0), ('bachcot', .7, 1.0, 'scheme', 0)]),
+ 8: dict(bg='forest', hook='THẤT NGHIỆP?!', chars=[('wukong', .26, 1.0, 'rage', 0), ('robot', .74, .95, 'smug', 0)]),
+ 9: dict(bg='market', hook='GIÁM ĐỐC HEO', chars=[('villager', .16, .7, 'joy', 0), ('bajie', .56, 1.0, 'smug', 0), ('villager', .88, .7, 'joy', 0)]),
+ 10: dict(bg='heaven_room', hook='LỆNH TRIỆU TẬP!', chars=[('tang', .24, .85, 'confused', 0), ('thienvuong', .72, 1.0, 'rage', 0)]),
+ 11: dict(bg='hoa_van', hook='KHÔNG PHẢI TRẺ CON', chars=[('tang', .24, .8, 'panic', 0), ('honghai', .7, 1.0, 'scheme', 0)]),
+ 12: dict(bg='ox_hall', hook='TRẢ NỢ ĐI!', chars=[('bajie', .24, .8, 'plead', 0), ('nguu', .7, 1.05, 'rage', 0)]),
+ 13: dict(bg='courtyard', hook='THÀNH VIÊN MỚI', chars=[('wukong', .18, .8, 'confused', 0), ('honghai', .5, .9, 'joy', 0), ('tang', .82, .85, 'smug', 0)]),
+ 14: dict(bg='nam_thien_mon', hook='BỊ TRUY BẮT!', chars=[('tang', .22, .85, 'panic', 0), ('nhilang', .7, 1.0, 'rage', 0)]),
+ 15: dict(bg='tich_loi', hook='ĐỘNG ĐẤT!', chars=[('wukong', .22, .9, 'rage', 0), ('hacphong', .72, 1.0, 'rage', 0)]),
+ 16: dict(bg='data_space', hook='HỆ THỐNG LỖI!', chars=[('tang', .24, .85, 'panic', 0), ('system_orb', .78, 1.0, 'shock', 0)]),
+ 17: dict(bg='tea_house', hook='AI LÀ NGƯỜI THỨ HAI?', chars=[('tang', .24, .85, 'shock', 0), ('trankha', .7, 1.0, 'scheme', 0)]),
+ 18: dict(bg='barrier', hook='QUAN ÂM ĐẾN!', chars=[('tang', .24, .8, 'plead', 0), ('quanam', .7, 1.0, 'smug', 0)]),
+ 19: dict(bg='ancient_cave', hook='ĐỒNG ĐỘI PHẢN BỘI?', chars=[('wukong', .2, .85, 'shock', 0), ('tang', .5, .85, 'confused', 0), ('bajie', .82, .85, 'scheme', 0)]),
+ 20: dict(bg='white_void', hook='KỊCH BẢN SỤP ĐỔ', chars=[('tang', .24, .9, 'shock', 0), ('system_orb', .74, 1.0, 'smug', 0)]),
 }
 
 

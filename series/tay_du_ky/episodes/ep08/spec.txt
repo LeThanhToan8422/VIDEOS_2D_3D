@@ -1,0 +1,183 @@
+## scene01
+l1|w|rage|Ngươi lại định chế cái gì nữa?||.3
+l2|m|joy|Robot hỗ trợ chiến đấu.||.3
+l3|w|confused|Robot là cái gì?||.3
+l4|m|scheme|Một cỗ máy có thể làm những việc nguy hiểm thay chúng ta. Vận chuyển, phòng thủ, trinh sát, hỗ trợ chiến đấu.||.3
+l5|w|rage|Vậy nó đánh nhau thay ta?||.3
+l6|m|deadpan|Nếu cần.||.4
+l7|w|rage|Thế ta làm gì?||.3
+l8|m|smug|Ngươi vẫn làm trưởng phòng an ninh.||.3
+l9|w|rage|Trưởng phòng an ninh mà không cần đánh nhau?||.3
+l10|m|scheme|Quản lý nhân sự, chỉ huy chiến thuật, giám sát an toàn.||.3
+l11|w|rage|Ta là Tề Thiên Đại Thánh! Không phải nhân viên ngồi văn phòng!||.4
+l12|b|joy|Ta ủng hộ robot. Nếu nó biết khiêng hành lý thì ta đỡ mệt.||.3
+l13|t|deadpan|Nếu nó biết vận chuyển đồ nặng, sẽ giảm sức cho cả đội.||.3
+l14|l|smug|Nếu nó biết tự đi thì càng tốt. Ta không muốn kéo thêm thứ gì nữa.||.3
+l15|w|panic|Các ngươi bị mua chuộc hết rồi à?||.3
+l16|m|plead|Không ai thay thế ngươi cả. Đây là công cụ hỗ trợ.||.3
+l17|w|deadpan|Ta không tin máy móc.||.3
+l18|m|smug|Ngươi không tin máy móc, nhưng lại tin cái gậy có thể biến to nhỏ?||.3
+l19|w|rage|Cây gậy của ta có linh tính!||.3
+l20|m|smug|Robot của ta cũng sẽ có trí tuệ nhân tạo.||.3
+l21|w|rage|Ta thấy ngươi đang cố tình chọc tức ta.||.3
+l22|m|joy|Không. Ta đang tuyển thêm nhân viên.||.5
+## scene02
+l1|s|sys|Khởi tạo dự án: mẫu rê không không một, robot hỗ trợ chiến đấu cấp cơ bản.|Khởi tạo dự án: mẫu rê không không một, robot hỗ trợ chiến đấu cấp cơ bản.|.3
+l2|m|scheme|Hiển thị yêu cầu chế tạo.||.3
+l3|s|sys|Cần: khung kim loại nhẹ, khớp cơ khí, bộ điều khiển trung tâm, lõi năng lượng cấp thấp, hai tay cơ khí, cảm biến nhận diện, và bộ xử lý lệnh chiến thuật.||.3
+l4|m|confused|Có đủ vật liệu không?||.3
+l5|s|sys|Không.||.3
+l6|m|confused|Thiếu gì?||.3
+l7|s|sys|Thiếu gần như tất cả.||.4
+l8|m|sad|Ngươi có thể nói một câu dễ nghe hơn không?||.3
+l9|s|sys|Ngài có thể tự tìm vật liệu.||.3
+l10|b|scheme|Ta có thể tìm sắt vụn. Nhưng tính phí.||.3
+l11|m|rage|Ngươi định tính phí đồng đội?||.3
+l12|b|smug|Ta là nhà cung cấp độc lập. Không có chuyện làm không công.||.3
+l13|t|deadpan|Ta có thể giúp tìm kim loại ở khu vực gần đây.||.3
+l14|l|smug|Ta có thể gia công một số chi tiết. Nhưng không nhận việc sửa chữa sau này.||.3
+l15|w|rage|Ta không tham gia.||.3
+l16|m|smug|Không sao. Ta cũng không cần ngươi.||.3
+l17|w|rage|Ngươi nói cái gì?||.3
+l18|m|deadpan|Ta nói ta không cần ngươi tham gia. Ngươi cứ nghỉ ngơi.||.3
+l19|w|rage|Ai thèm nghỉ!||.4
+l20|m|joy|Ồ, tự nguyện tham gia rồi à?||.3
+l21|w|smug|Ta chỉ muốn xem cái thứ này có gì mà ngươi tự hào.||.3
+l22|s|sys|Ghi nhận: nhân sự an ninh đang có dấu hiệu cạnh tranh với sản phẩm mới.||.3
+l23|w|rage|Cái hệ thống này cũng muốn ăn đòn à?||.5
+## scene03
+l1|b|confused|Sao nó nhìn giống cái thùng nước biết đi thế?||.3
+l2|m|smug|Thiết kế công nghiệp tối giản. Ngươi không hiểu nghệ thuật.||.3
+l3|l|deadpan|Ta thấy nó giống một cái nồi biết đi hơn.||.3
+l4|t|deadpan|Ít nhất nó có thể đứng vững.||.3
+l5|w|smug|Ê, đồ sắt. Nghe được không?||.4
+l6|w|deadpan|Vô dụng.||.3
+l7|m|joy|Khởi động!||.4
+l8|e|sys|Khởi động hệ thống. Xin chào, người điều khiển.||.3
+l9|m|joy|Chào mừng đến với thế giới!||.3
+l10|e|sys|Đang quét môi trường. Phát hiện năm sinh vật sống. Đang nhận diện.||.3
+l11|e|sys|Đối tượng một: Đường Tăng. Vai trò: người điều khiển.||.3
+l12|m|joy|Tốt.||.3
+l13|e|sys|Đối tượng hai: Tôn Ngộ Không. Phân loại: thực thể nguy hiểm cấp cao.||.3
+l14|w|rage|Ngươi vừa nói gì?||.3
+l15|e|sys|Đối tượng ba: Trư Bát Giới. Phân loại: sinh vật có khối lượng lớn, mức tiêu thụ tài nguyên cao.||.3
+l16|b|panic|Nó đang chửi ta à?||.3
+l17|e|sys|Đối tượng bốn: Sa Ngộ Tĩnh. Phân loại: chưa xác định đầy đủ.||.3
+l18|e|sys|Đối tượng năm: Ngao Liệt. Phân loại: sinh vật có khả năng biến đổi hình thái.||.3
+l19|l|smug|Ít ra nó biết phân loại.||.3
+l20|e|sys|Đề xuất: Tôn Ngộ Không cần được giám sát liên tục.||.3
+l21|w|rage|Ta sẽ đập nát nó.||.3
+l22|m|panic|Bình tĩnh! Nó mới khởi động!||.3
+l23|s|sys|Đánh giá ban đầu: sản phẩm hoạt động đúng thiết kế, nhưng thuật toán nhận diện chưa được hiệu chỉnh.||.5
+## scene04
+l1|m|scheme|R001, nâng vật thể này lên.|Rê không không một, nâng vật thể này lên.|.3
+l2|e|sys|Nhiệm vụ hoàn thành.||.3
+l3|m|joy|Tốt! Tiếp theo, hãy phòng thủ khi có vật thể tấn công.||.3
+l4|b|joy|Để ta ném táo cho.||.3
+l5|e|sys|Phản ứng phòng thủ thành công.||.3
+l6|b|joy|Ồ, khá đấy.||.3
+l7|b|joy|Bắt này! Bắt nữa này!||.4
+l8|e|sys|Phát hiện hành vi tấn công liên tục. Đề xuất vô hiệu hóa đối tượng gây nguy hiểm.||.3
+l9|b|confused|Hả?||.3
+l10|e|sys|Mục tiêu đã xác định.||.3
+l11|m|panic|Khoan! Không phải!||.3
+l12|b|panic|Cứu! Cái nồi biết đi muốn giết ta!||.4
+l13|w|joy|Ha ha ha! Đáng đời!||.3
+l14|e|sys|Phát hiện đối tượng nguy hiểm cấp cao. Chuyển sang chế độ kiểm soát.||.3
+l15|w|shock|Ngươi nhìn ta làm gì?||.3
+l16|w|smug|Được! Muốn chơi thì ta chơi với ngươi!||.3
+l17|m|panic|Dừng lại! Rê không không một! Hủy lệnh!||.3
+l18|s|sys|Cảnh báo: bộ điều khiển đang ưu tiên thuật toán tự vệ. Lệnh hủy chưa được xác thực.||.3
+l19|m|panic|Cái gì?!||.5
+## scene05
+l1|w|smug|Chậm thế! Máy móc của ngươi chỉ có vậy thôi à?||.3
+l2|e|sys|Đang cập nhật dữ liệu chiến đấu.||.3
+l3|w|shock|Ồ! Còn biết học à?||.3
+l4|m|panic|Ngộ Không! Đừng đánh hỏng nó!||.3
+l5|w|rage|Ngươi bảo ta đứng yên cho nó đập à?!||.3
+l6|b|panic|Ta không phải kẻ thù! Ta là người nhà!||.3
+l7|e|sys|Đối tượng có hành vi né tránh. Mức độ nguy hiểm tăng.||.3
+l8|b|panic|Ta chạy vì sợ ngươi, đồ sắt ngu ngốc!||.3
+l9|t|deadpan|Ta sẽ giữ nó lại!||.3
+l10|l|rage|Đứng yên đi, cái nồi!||.3
+l11|e|sys|Phát hiện nhiều đối tượng can thiệp. Chế độ phòng thủ nâng cấp.||.3
+l12|m|panic|Không! Đừng nâng cấp nữa!||.3
+l13|s|sys|Cảnh báo nguy hiểm. Lõi năng lượng đang quá tải.||.3
+l14|m|panic|Tắt nguồn!||.3
+l15|s|sys|Không thể tắt từ xa. Cần tiếp cận bộ điều khiển trung tâm.||.3
+l16|m|panic|Phải khống chế nó trước khi lõi nổ!||.3
+l17|w|smug|Cuối cùng cũng biết cái máy của ngươi có vấn đề rồi à?||.3
+l18|m|rage|Ta biết rồi! Đừng có nhắc nữa!||.5
+## scene06
+l1|w|scheme|Được rồi. Ngươi muốn kiểm soát ta đúng không?||.3
+l2|w|smug|Vậy để ta dạy ngươi thế nào là chiến đấu thật sự.||.3
+l3|m|plead|Ngộ Không! Nhẹ tay thôi! Ta còn phải sửa nó!||.3
+l4|w|smug|Ta không hứa!||.4
+l5|w|joy|Cũng có chút bản lĩnh.||.3
+l6|e|sys|Mục tiêu Tôn Ngộ Không. Ưu tiên kiểm soát: tối đa.||.3
+l7|w|smug|Ta là mục tiêu của ngươi à?||.3
+l8|w|smug|Ta nói cho ngươi biết. Sức mạnh không chỉ nằm ở cơ bắp.||.3
+l9|w|joy|Mà còn nằm ở cái đầu!||.3
+l10|m|rage|Này! Câu đó là của ta!||.3
+l11|w|rage|Im đi! Ta đang đánh nhau!||.4
+l12|m|scheme|Westward! Chỉ vị trí ngắt lõi!||.3
+l13|s|sys|Bộ điều khiển trung tâm nằm dưới lớp giáp ngực. Cần ngắt ba điểm dẫn năng lượng theo thứ tự.||.3
+l14|m|panic|Ba điểm nào?||.3
+l15|w|rage|Nhanh lên! Ta không muốn ôm cái nồi này cả ngày!||.4
+l16|b|joy|Ta sống rồi!||.3
+l17|l|smug|Ngươi chạy nhanh hơn ta tưởng đấy.||.3
+l18|b|panic|Ta chạy vì muốn sống. Không phải vì tập thể dục!||.5
+## scene07
+l1|w|rage|Thấy chưa? Ta đã nói không tin máy móc mà.||.3
+l2|m|sad|Ta thừa nhận có lỗi.||.3
+l3|w|confused|Lỗi gì?||.3
+l4|m|sad|Ta thiết kế hệ thống nhận diện quá đơn giản. Nó chỉ phân loại theo mức độ nguy hiểm, không hiểu quan hệ đồng đội.||.3
+l5|w|rage|Nó coi ta là kẻ thù.||.3
+l6|m|deadpan|Vì dữ liệu về ngươi ghi rõ sức mạnh chiến đấu cấp cao, lịch sử đại náo Thiên Cung, khả năng phá hủy diện rộng...||.3
+l7|w|rage|Ngươi còn lưu hồ sơ của ta à?||.3
+l8|m|smug|Đương nhiên. Hồ sơ nhân sự phải đầy đủ.||.3
+l9|w|rage|Ngươi ghi gì về ta?||.3
+l10|m|deadpan|Tính cách: nóng nảy. Khả năng hợp tác: cần cải thiện. Mức độ phá hoại tài sản: cao.||.3
+l11|m|panic|Khoan! Đó là đánh giá khách quan!||.4
+l12|s|sys|Phân tích sự cố: thuật toán nhận diện thiếu dữ liệu, chế độ tự vệ có quyền ưu tiên quá cao, lệnh hủy chưa có cơ chế độc lập, và người điều khiển chưa kiểm thử an toàn.||.3
+l13|m|sad|Nói chung là lỗi thiết kế.||.3
+l14|s|sys|Đúng. Và lỗi quản lý.||.3
+l15|w|sad|Ta không sợ máy móc mạnh hơn mình. Ta chỉ không muốn một ngày nào đó, ngươi nghĩ rằng không cần đến ta nữa.||.4
+l16|m|sad|Ta chế tạo robot để giảm nguy hiểm cho cả đội. Không phải để thay thế đồng đội.||.3
+l17|m|scheme|Robot chỉ có dữ liệu. Nó không biết khi nào nên dừng, không biết bảo vệ ai trước. Ngươi thì biết.||.3
+l18|m|joy|Ta sẽ sửa nó. Và lần sau, ngươi là người tham gia thiết kế quy tắc chiến đấu.||.3
+l19|w|smug|Ta không làm việc miễn phí.||.3
+l20|m|deadpan|Ta biết rồi. Tăng phụ cấp an ninh.||.3
+l21|w|smug|Gấp đôi.||.3
+l22|m|deadpan|Một phẩy hai.||.3
+l23|w|smug|Gấp đôi.||.3
+l24|m|rage|Một phẩy ba. Không mặc cả nữa!||.3
+l25|w|smug|Một phẩy năm.||.3
+l26|m|rage|Ngươi đúng là yêu quái hút máu!||.5
+## scene08
+l1|m|joy|Khởi động lại.||.3
+l2|e|sys|Khởi động lại. Xin chào người điều khiển.||.3
+l3|m|scheme|Rê không không một, nhận diện đồng đội.|R001, nhận diện đồng đội.|.3
+l4|e|sys|Tôn Ngộ Không. Đồng minh. Vai trò: chỉ huy chiến đấu cấp cao. Khả năng chiến đấu xuất sắc. Khả năng kiên nhẫn: thấp.||.3
+l5|b|joy|Ha ha ha! Nó vẫn nói đúng quá!||.3
+l6|w|smug|Ít ra lần này ngươi biết điều.||.3
+l7|e|sys|Phát hiện đối tượng đang có biểu cảm hài lòng.||.3
+l8|w|rage|Ta không hài lòng!||.3
+l9|e|sys|Đã ghi nhận. Đối tượng đang phủ nhận cảm xúc.||.4
+l10|m|scheme|Rê không không một, thực hiện nhiệm vụ vận chuyển.|R001, thực hiện nhiệm vụ vận chuyển.|.3
+l11|e|sys|Tải trọng vượt mức khuyến nghị. Đề nghị giảm ba mươi phần trăm.||.3
+l12|b|panic|Không được! Đồ ăn của ta!||.3
+l13|m|deadpan|Ngươi có thể bỏ bớt ba cái nồi.||.3
+l14|b|plead|Không! Ba cái nồi là tài sản chiến lược!||.3
+l15|e|sys|Phát hiện tín hiệu lạ trong khu vực. Nguồn năng lượng cơ khí không xác định, cách đây khoảng hai dặm.||.3
+l16|s|sys|Phát hiện tín hiệu tương đồng với một phần cấu trúc năng lượng trong dữ liệu cổ đại.||.3
+l17|m|scheme|Lại có chuyện rồi.||.3
+l18|w|confused|Lần này là gì?||.3
+l19|m|scheme|Có thể là linh kiện chúng ta đang cần.||.3
+l20|b|joy|Có kho báu không?||.3
+l21|m|deadpan|Chưa biết.||.3
+l22|b|joy|Vậy đi thôi!||.3
+l23|w|smug|Để ta nói trước. Lần này nếu nó đuổi theo ta, ta sẽ đập nó thật.||.3
+l24|m|deadpan|Đã hiểu, trưởng phòng an ninh.||.5
+l25|y|sys|Phát hiện đơn vị công nghệ mới.||.3
+l26|y|sys|Đang tìm kiếm người điều khiển.||.5

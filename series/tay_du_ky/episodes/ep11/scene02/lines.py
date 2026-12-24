@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'villager', 'Mấy ngày nay, trên núi hay xuất hiện một đứa trẻ mặc áo đỏ. Nó phun lửa xuống sườn núi, đốt cháy ruộng vườn và làm nước trong giếng nóng lên.', None, 0.3),
+ ('l2', 'minh', 'Có ai bị thương không?', None, 0.3),
+ ('l3', 'villager', 'Có vài người bị bỏng nhẹ. Nhưng đây là nơi tổ tiên chúng tôi sinh sống. Đi đâu bây giờ? Con đường duy nhất ra khỏi thung lũng cũng bị lửa chặn mất.', None, 0.3),
+ ('l4', 'bajie', 'Không có nước thì làm sao nấu ăn?', None, 0.3),
+ ('l5', 'wukong', 'Ngươi chỉ nghĩ đến ăn thôi à?', None, 0.3),
+ ('l6', 'bajie', 'Không có nước thì cả làng chết khát. Ta đang nghĩ cho cộng đồng!', None, 0.3),
+ ('l7', 'satang', 'Những vết cháy không lan tự nhiên. Có nhiều điểm bị đốt cùng lúc.', None, 0.3),
+ ('l8', 'sys', 'Dấu vết hỏa lực tập trung theo từng đợt. Có khả năng đối tượng đang chủ động kiểm soát khu vực.', None, 0.3),
+ ('l9', 'minh', 'Nói cách khác, đây không phải cháy rừng ngẫu nhiên.', None, 0.3),
+ ('l10', 'honghai', 'Ai muốn lên núi thì cứ lên! Ta đang chờ đây!', None, 0.3),
+ ('l11', 'wukong', 'Cuối cùng cũng chịu xuất hiện.', None, 0.5),
+ ('l12', 'bajie', 'Ông ơi, giếng cạn thì ông có bán nước đóng chai không?', None, 0.3),
+ ('l13', 'villager', 'Lão đang bị cháy nhà, ngài ạ.', None, 0.3),
+ ('l14', 'bajie', 'Vậy mai ta quay lại hỏi sau.', None, 0.3),
+ ('l15', 'minh', 'Bát Giới!', None, 0.3),
+ ('l16', 'sys', 'Ghi nhận: mức vô cảm của ngài Trư Bát Giới đạt tối đa.', None, 0.5),
+]
+KIND = {
+ 'l1': ('sad', 'neutral'),
+ 'l2': ('confused', 'neutral'),
+ 'l3': ('sad', 'neutral'),
+ 'l4': ('plead', 'neutral'),
+ 'l5': ('rage', 'shock'),
+ 'l6': ('smug', 'confused'),
+ 'l7': ('deadpan', 'neutral'),
+ 'l8': ('sys', 'neutral'),
+ 'l9': ('deadpan', 'neutral'),
+ 'l10': ('smug', 'confused'),
+ 'l11': ('smug', 'confused'),
+ 'l12': ('plead', 'neutral'),
+ 'l13': ('sad', 'neutral'),
+ 'l14': ('smug', 'confused'),
+ 'l15': ('rage', 'shock'),
+ 'l16': ('sys', 'neutral'),
+}

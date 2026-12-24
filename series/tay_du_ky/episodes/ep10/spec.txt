@@ -1,0 +1,140 @@
+## scene01
+l1|r|panic|Trư Tổng! Có thư gửi ngài!||.3
+l2|b|joy|Đơn hàng mới à? Đưa đây!||.3
+l3|b|panic|Sao lại có chữ Thiên Đình?||.3
+l4|w|smug|Chắc họ muốn đặt hàng.||.3
+l5|l|smug|Thiên Đình mà mua hàng của ngươi? Chắc họ muốn mua cả công ty để đóng cửa.||.3
+l6|s|sys|Giấy triệu tập số bốn trăm lẻ bốn, Thiên Đình. Đối tượng: Đường Tam Tạng và đồng hành. Thời hạn có mặt: trong vòng ba ngày.|Giấy triệu tập số bốn không bốn, Thiên Đình. Đối tượng: Đường Tam Tạng và đồng hành. Thời hạn có mặt: trong vòng ba ngày.|.3
+l7|m|panic|Lý do: tự ý giải phóng Ngộ Không, tập hợp đối tượng bất thường, dùng công nghệ chưa đăng ký.||.3
+l8|b|panic|Số bốn không bốn? Không tìm thấy người chịu trách nhiệm à?||.3
+l9|s|sys|Mã lỗi bốn không bốn thường có nghĩa là không tìm thấy tài nguyên.||.3
+l10|w|smug|Ta thấy hợp với cái bộ máy này đấy.||.3
+l11|b|plead|Sư phụ, chúng ta có thể xin hoãn không?||.3
+l12|m|deadpan|Đây không phải lịch họp công ty.||.3
+l13|b|plead|Thế có được thanh toán chi phí đi lại không?||.5
+## scene02
+l1|tv|rage|Đường Tam Tạng ở đâu?||.3
+l2|b|joy|Có phải ngài đến đặt hàng không? Bên con đang có chương trình ưu đãi...||.3
+l3|p|deadpan|Ta đến truyền chỉ dụ.||.3
+l4|b|joy|À... khách hàng cấp nhà nước.||.3
+l5|m|deadpan|Bần tăng là Đường Tam Tạng. Không biết Thiên Đình có điều gì chỉ giáo?||.3
+l6|p|deadpan|Ngọc Hoàng muốn gặp ngươi để làm rõ một số vấn đề. Hôm nay ta đến xác nhận các ngươi đã nhận được giấy triệu tập.||.3
+l7|m|scheme|Chúng ta đã nhận. Nhưng trong giấy không ghi rõ hồ sơ chứng cứ.||.3
+l8|p|panic|Chứng cứ... sẽ được trình bày tại buổi làm việc.||.3
+l9|m|confused|Vậy ta có quyền xem trước nội dung cáo buộc không?||.3
+l10|p|rage|Ngươi đang thỉnh kinh hay đang làm luật sư?||.3
+l11|m|deadpan|Ta đang cố hiểu mình bị gọi lên vì chuyện gì.||.3
+l12|w|rage|Nếu muốn hỏi chuyện ta, cứ hỏi trực tiếp. Đừng vòng vo.||.3
+l13|p|panic|Tôn... Tôn Đại Thánh. Lâu rồi không gặp.||.3
+l14|w|smug|Lâu đến mức các ngươi quên mất ta vẫn còn sống à?||.3
+l15|b|joy|Có được mang người đại diện pháp lý không?||.3
+l16|p|confused|Ngươi có luật sư?||.3
+l17|b|scheme|Chưa. Nhưng nếu cần, ta có thể thuê một con cáo.||.5
+## scene03
+l1|m|scheme|Chúng ta không biết Thiên Đình muốn gì. Vì vậy, không được tự ý gây sự.||.3
+l2|w|smug|Nếu chúng gây sự trước thì sao?||.3
+l3|m|deadpan|Thì cũng không được tự ý gây sự.||.3
+l4|w|rage|Vậy ta đứng nhìn à?||.3
+l5|m|scheme|Ngươi đứng đó và để ta nói chuyện.||.3
+l6|w|rage|Ta ghét nhất là phải đứng im nghe người khác nói.||.3
+l7|b|joy|Ta có thể mang bảng quảng cáo lên Thiên Đình không?||.3
+l8|m|rage|Không.||.3
+l9|b|plead|Nhưng đó là thị trường tiềm năng! Thiên binh cần thiết bị cảnh báo, Thiên Tướng cần thiết bị quản lý quân nhu...||.3
+l10|l|smug|Ngươi định bán hàng cho người đang điều tra mình?||.3
+l11|b|smug|Đó gọi là khai thác khách hàng mục tiêu.||.3
+l12|e|sys|Yêu cầu xác nhận nhiệm vụ.||.3
+l13|m|deadpan|Đi cùng để hỗ trợ vận chuyển và phòng vệ. Không tự ý tấn công.||.3
+l14|e|sys|Đã ghi nhận. Ưu tiên: bảo vệ đồng minh, tuân thủ lệnh ngắt khẩn cấp.||.3
+l15|w|smug|Nếu lên đó có ai đụng vào sư phụ, ngươi biết phải làm gì chứ?||.3
+l16|e|sys|Chờ lệnh chỉ huy chiến đấu.||.3
+l17|w|joy|Được. Cũng biết điều đấy.||.3
+l18|s|sys|Cảnh báo: môi trường Thiên Đình có mật độ pháp lực cao. Các thiết bị công nghệ có thể bị nhiễu.||.3
+l19|m|confused|Có cách chống nhiễu không?||.3
+l20|s|sys|Có. Không mang thiết bị điện tử lên.||.3
+l21|m|rage|Ngươi nói như không nói.||.3
+l22|s|sys|Ta đang tối ưu hóa sự an toàn bằng cách giảm số lượng thứ có thể phát nổ.||.5
+## scene04
+l1|tv|deadpan|Người đến làm việc phải xuất trình giấy triệu tập.||.3
+l2|tv|panic|Tôn Ngộ Không? Đối tượng đã từng bị giam giữ tại Ngũ Hành Sơn?||.3
+l3|w|rage|Ngươi muốn kiểm tra luôn cái núi không?||.3
+l4|p|panic|Đừng gây chuyện. Tiếp tục đi.||.3
+l5|tv|deadpan|Trư Bát Giới. Hồ sơ cũ ghi từng giữ chức Thiên Bồng Nguyên Soái. Lý do bị giáng chức?||.3
+l6|b|smug|Chuyện cá nhân. Không tiện chia sẻ trong giờ hành chính.||.3
+l7|tv|deadpan|Sa Ngộ Tĩnh... hồ sơ không đầy đủ.||.3
+l8|t|deadpan|...Không sao.|Không sao.|.3
+l9|tv|deadpan|Ngao Liệt, Long tộc Tây Hải. Tự ý rời Long Cung.||.3
+l10|l|rage|Ta có quyền đi đâu là chuyện của ta.||.3
+l11|tv|panic|Còn vật thể này?||.3
+l12|e|sys|Xin chào. Tôi là robot hỗ trợ R001. Tôi không có ý định xâm lược Thiên Đình.|Xin chào. Tôi là robot hỗ trợ rê không không một. Tôi không có ý định xâm lược Thiên Đình.|.3
+l13|tv|panic|Nó vừa nói?||.3
+l14|b|joy|Nói được, làm được, không đòi ăn cơm. Ngài có muốn đặt một chiếc không?||.3
+l15|p|panic|Đi tiếp!||.5
+## scene05
+l1|ng|deadpan|Đường Tam Tạng, ngươi có biết vì sao mình được triệu tập không?||.3
+l2|m|deadpan|Bần tăng có đọc giấy triệu tập. Nhưng nội dung cáo buộc chưa rõ ràng.||.3
+l3|ng|deadpan|Ngươi đã tự ý giải phóng Tôn Ngộ Không khỏi Ngũ Hành Sơn.||.3
+l4|m|scheme|Ngộ Không hiện tại là người đồng hành của ta. Việc giải phong ấn được thực hiện thông qua giao ước tự nguyện.||.3
+l5|tv|rage|Hắn từng gây náo loạn Thiên Đình. Ngươi lấy gì bảo đảm hắn không tái phạm?||.3
+l6|w|rage|Ta không cần ai bảo đảm cho ta.||.3
+l7|m|deadpan|Ngộ Không. Ta sẽ trả lời.||.3
+l8|m|scheme|Nếu Thiên Đình cho rằng việc hắn được tự do là nguy cơ, xin hãy nêu rõ hành vi vi phạm hiện tại. Không thể chỉ dựa vào quá khứ để kết tội một người ở hiện tại.||.3
+l9|tv|rage|Ngươi đang chất vấn Thiên Đình?||.3
+l10|m|deadpan|Ta đang đề nghị làm rõ cáo buộc.||.3
+l11|b|joy|Sư phụ nói chuyện giống luật sư thật.||.3
+l12|t|deadpan|Ngươi nên học theo.||.3
+l13|b|smug|Ta chỉ học phần đòi tiền.||.3
+l14|ng|deadpan|Theo báo cáo, ngươi đã chế tạo thiết bị phát hiện và truyền tín hiệu năng lượng. Những thứ đó có thể ảnh hưởng đến cân bằng Tam Giới.||.3
+l15|m|scheme|Đó là thiết bị dân sự, phạm vi hạn chế. Xin Thiên Đình cho kiểm định kỹ thuật độc lập. Nếu vi phạm, ta chịu trách nhiệm.||.3
+l16|s|sys|Phát hiện dữ liệu hồ sơ Thiên Đình bị chỉnh sửa. Một số thông tin về Sa Ngộ Tĩnh đã bị xóa.||.5
+## scene06
+l1|tv|rage|Đây là tín hiệu phát ra từ thiết bị của các ngươi. Nó đã gây nhiễu nhiều pháp khí trong khu vực.||.3
+l2|m|scheme|Tín hiệu đó đã bị một bên thứ ba can thiệp. Chúng ta cũng là nạn nhân.||.3
+l3|tv|rage|Có bằng chứng không?||.3
+l4|m|deadpan|Đây là bộ phát lại tín hiệu. Nó không thuộc sản phẩm ban đầu của chúng ta.||.3
+l5|ng|deadpan|Ngươi có biết ai đứng sau không?||.3
+l6|m|deadpan|Chưa. Kẻ đó đã bỏ trốn.||.3
+l7|p|panic|Bệ hạ, có thể thiết bị này liên quan đến những vật thể cổ đại từng được ghi nhận trong hồ sơ mật.|Bệ hạ, có thể thiết bị này liên quan đến những vật thể cổ đại từng được ghi nhận trong hồ sơ mật.|.3
+l8|ng|rage|Không cần nói thêm.||.3
+l9|m|scheme|Xem ra Thiên Đình biết nhiều hơn những gì đang nói.||.3
+l10|ng|rage|Ngươi đến đây để trả lời câu hỏi, không phải để hỏi ngược lại.||.3
+l11|w|rage|Nếu các ngươi biết chuyện gì đang xảy ra mà vẫn giấu, đừng trách ta không nể mặt.||.3
+l12|tv|rage|Tôn Ngộ Không! Đây là Điện Lăng Tiêu!||.3
+l13|w|smug|Ta biết. Ta từng đến đây rồi.||.3
+l14|m|plead|Chúng ta đến để làm rõ sự việc. Không phải để đánh nhau.||.5
+## scene07
+l1|ng|deadpan|Đường Tam Tạng, Thiên Đình chưa đủ chứng cứ kết luận ngươi có ý đồ chống đối. Nhưng việc dùng công nghệ chưa kiểm định ở yêu giới là vấn đề nghiêm trọng.||.3
+l2|m|deadpan|Ta sẵn sàng phối hợp kiểm định.||.3
+l3|ng|deadpan|Từ nay, mọi thiết bị công nghệ do ngươi chế tạo phải được đăng ký.||.3
+l4|b|plead|Bệ hạ, đăng ký có mất phí không?||.3
+l5|ng|confused|Ngươi là ai?||.3
+l6|b|joy|Trư Bát Giới, giám đốc kinh doanh Trư Thị Công Nghệ.||.3
+l7|tv|rage|Ngươi còn mở công ty?||.3
+l8|b|smug|Dạ. Có giấy phép kinh doanh nội bộ.||.3
+l9|w|deadpan|Giấy phép do hắn tự viết.||.3
+l10|b|plead|Đó là giai đoạn khởi nghiệp!||.3
+l11|ng|sad|Đưa họ ra ngoài.||.3
+l12|m|scheme|Bần tăng xin tiếp nhận yêu cầu kiểm định. Nhưng cũng đề nghị Thiên Đình điều tra kẻ dùng thiết bị của chúng ta để phát tín hiệu giả.||.3
+l13|ng|deadpan|Thiên Đình sẽ xem xét.||.3
+l14|s|sys|Phân tích ngôn ngữ: sẽ xem xét có xác suất không hành động trong thời gian ngắn là tám mươi bảy phần trăm.||.3
+l15|m|deadpan|Ta biết rồi. Ngươi đừng nói nữa.||.5
+## scene08
+l1|b|joy|May quá. Ta tưởng hôm nay bị bắt ở lại làm công chức.||.3
+l2|l|smug|Với tính cách của ngươi, chắc chưa hết một ngày đã bị đuổi.||.3
+l3|w|rage|Thiên Đình vẫn như cũ. Chỉ giỏi ra lệnh và đổ trách nhiệm.||.3
+l4|qa|deadpan|Đường Tam Tạng.||.3
+l5|m|deadpan|Quan Âm Đại Sĩ. Nếu ngài đến để nhắc ta đi thỉnh kinh đúng lộ trình, ta nghe câu đó đủ nhiều rồi.||.3
+l6|qa|deadpan|Ngươi vẫn thích nói những lời không giống một người tu hành.||.3
+l7|m|smug|Ta đang cố thích nghi với thế giới này.||.3
+l8|qa|deadpan|Có những chuyện không nên tùy tiện đào sâu.||.3
+l9|m|scheme|Ngài đang nói đến công nghệ cổ đại?||.3
+l10|qa|sad|Ngươi đã nhìn thấy thứ không nên nhìn thấy.||.3
+l11|s|sys|Cảnh báo cấp cao. Phát hiện tín hiệu đồng bộ với dữ liệu bị khóa.||.3
+l12|m|plead|Rốt cuộc Westward là thứ gì? Ai đã tạo ra nó?||.3
+l13|qa|deadpan|Có những câu trả lời, nếu biết quá sớm, sẽ khiến ngươi không thể quay đầu.||.3
+l14|m|deadpan|Ta đã không thể quay đầu từ lúc tỉnh dậy trong cái đầu trọc này rồi.||.3
+l15|qa|deadpan|Hãy tiếp tục hành trình. Nhưng từ giờ, đừng tin tất cả những gì Thiên Đình và Linh Sơn nói với ngươi.||.3
+l16|b|plead|Sư phụ... vậy chúng ta còn đi thỉnh kinh không?||.3
+l17|m|deadpan|Đi chứ. Nhưng có vẻ chuyến này không chỉ có chuyện lấy kinh nữa rồi.||.3
+l18|s|sys|Nhiệm vụ chính cập nhật. Tiếp tục thỉnh kinh. Điều tra nguồn gốc Project Guardian. Xác minh dữ liệu bị chỉnh sửa. Cảnh báo: có thế lực đang theo dõi người xuyên không.||.5
+l19|y|sys|Hắn đã tiếp xúc với Quan Âm?||.3
+l20|y|sys|Vậy là cánh cửa bắt đầu mở rồi.||.4

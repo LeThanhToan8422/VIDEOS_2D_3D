@@ -1,0 +1,187 @@
+## scene01
+l1|b|joy|Ta thấy đi đường thế này cũng không tệ. Không yêu quái, không đánh nhau, không ai đòi nợ. Cuộc sống thật tuyệt vời.||.3
+l2|w|smug|Ngươi vừa nói xong thì thường có chuyện.||.3
+l3|b|rage|Ngươi đừng có trù ta!||.3
+l4|hh|smug|Ta cũng mong có chuyện. Đi bộ mãi chán chết.||.3
+l5|m|deadpan|Hai người các ngươi có thể im lặng tận hưởng một ngày bình yên không?||.3
+l6|s|sys|Cảnh báo. Phát hiện một nguồn tín hiệu bất thường phía trước.||.3
+l7|m|confused|Lại tín hiệu GUARDIAN?||.3
+l8|s|sys|Không. Nguồn tín hiệu có cấu trúc dữ liệu tương tự công nghệ hiện đại.||.3
+l9|m|shock|Công nghệ hiện đại?||.3
+l10|s|sys|Đúng. Không xác định được nguồn phát.||.3
+l11|l|deadpan|Có người đang quan sát chúng ta.||.4
+l12|tk|smug|Cuối cùng cũng tìm thấy ngươi.||.5
+l13|tk|smug|Lê Minh!||.8
+l14|m|shock|Hả?!||.3
+l15|w|rage|Ngươi là ai?||.3
+l16|tk|deadpan|Bình tĩnh. Ta không đến để đánh nhau.||.3
+l17|b|confused|Thế ngươi đến để trả tiền à?||.3
+l18|tk|deadpan|Ta không quen ngươi.||.3
+l19|b|deadpan|Vậy thì không có gì để nói.||.3
+l20|m|confused|Ngươi vừa gọi ta là gì?||.3
+l21|tk|deadpan|Lê Minh. Tên thật của ngươi.||.5
+l22|b|panic|Ê, cái tên đó nghe như tên nợ của ai đó vậy.||.3
+l23|m|panic|Im đi Bát Giới!||.5
+## scene02
+l1|m|deadpan|Tên.||.3
+l2|tk|deadpan|Trần Kha.||.3
+l3|m|confused|Ngươi từ đâu đến?||.3
+l4|tk|deadpan|Một nơi không có yêu quái, không có thần tiên, không có phép thuật. Nhưng có rất nhiều người thích họp và gửi email.||.3
+l5|b|panic|Nghe còn đáng sợ hơn yêu quái.||.3
+l6|tk|deadpan|Ta đến từ thế giới hiện đại.||.3
+l7|m|shock|Ngươi xuyên không?||.3
+l8|tk|smug|Chính xác.||.3
+l9|w|confused|Xuyên không là cái gì?||.3
+l10|m|deadpan|Là từ thế giới khác rơi vào đây.||.3
+l11|w|smug|Vậy sao ngươi không rơi trúng đầu hắn?||.3
+l12|b|smug|Ta cũng đang thắc mắc.||.4
+l13|tk|deadpan|Ta đã ở đây gần bảy năm. Ban đầu ta tưởng mình gặp ảo giác. Sau đó ta phát hiện thế giới này có những cấu trúc năng lượng rất giống một hệ thống máy tính.||.3
+l14|m|confused|Ngươi biết WESTWARD?||.3
+l15|tk|deadpan|Ta từng nhìn thấy nó.||.4
+l16|s|sys|Phát hiện đối tượng chưa xác định. Yêu cầu cung cấp danh tính.||.3
+l17|tk|smug|Vẫn cái giọng khó ưa ấy.||.3
+l18|s|sys|Không... Không thể xác định...||.3
+l19|m|confused|Hai người từng gặp nhau?||.3
+l20|tk|deadpan|Ta không biết nó có nhớ ta không. Nhưng ta nhớ rất rõ thứ đó.||.3
+l21|w|rage|Nếu ngươi biết nhiều như vậy, nói thẳng ra đi.||.3
+l22|tk|deadpan|Ta có thể nói. Nhưng trước tiên, các ngươi phải hiểu một chuyện.||.5
+l23|tk|deadpan|WESTWARD không phải hệ thống đầu tiên xuất hiện ở thế giới này.||.6
+## scene03
+l1|tk|sad|Bảy năm trước, ta là kỹ sư phần mềm. Ta tham gia một dự án mô phỏng thế giới cổ đại bằng AI. Trong một lần thử nghiệm, hệ thống xảy ra sự cố.||.3
+l2|m|confused|Giống ta.||.3
+l3|tk|deadpan|Khá giống. Nhưng ta không xuất hiện trong thân xác Đường Tăng. Ta tỉnh dậy trong thân một người bán thuốc ở vùng núi.||.3
+l4|b|joy|Thế ngươi có giàu không?||.3
+l5|tk|deadpan|Không.||.3
+l6|b|smug|Thế thì xuyên không thất bại rồi.||.3
+l7|tk|sad|Ta mất ba tháng mới hiểu cách đổi tiền, một năm mới kiếm được chút tài sản. Và suýt bị yêu quái ăn hai lần.||.3
+l8|w|confused|Chỉ hai lần?||.3
+l9|tk|rage|Ngươi nghĩ bị ăn là chuyện bình thường à?||.3
+l10|w|smug|Với Đường Tăng thì có vẻ vậy.||.3
+l11|m|rage|Này!||.3
+l12|tk|deadpan|Sau đó ta phát hiện những thiết bị cổ đại nằm rải rác trong thế giới này. Chúng không phải pháp bảo thông thường. Chúng có cấu trúc điều khiển, bộ nhớ và mạng lưới năng lượng.||.3
+l13|m|confused|Dự án GUARDIAN?||.3
+l14|tk|deadpan|Ta đã từng tiếp xúc với một thiết bị. Nó cho ta thấy những hình ảnh của một nền văn minh khác. Một nền văn minh có công nghệ vượt xa thế giới hiện tại.||.3
+l15|l|confused|Ngươi nói có một nền văn minh tồn tại trước Thiên Đình?||.3
+l16|tk|deadpan|Ta không biết họ là ai. Nhưng ta biết họ đã để lại thứ gì đó.||.3
+l17|m|confused|Còn WESTWARD?||.3
+l18|tk|deadpan|Ta từng tìm thấy một bản ghi dữ liệu. Trong đó có tên WESTWARD. Nhưng nó không giống phiên bản đang ở trong đầu ngươi.||.3
+l19|s|sys|Yêu cầu ngừng cung cấp thông tin không được xác thực.||.3
+l20|tk|smug|Vẫn thích kiểm duyệt nhỉ?||.3
+l21|s|sys|Đối tượng Trần Kha. Mức độ tin cậy: không xác định. Mức độ nguy hiểm: chưa đánh giá.||.3
+l22|tk|smug|Ít nhất lần này nó không gọi ta là kẻ xâm nhập.||.3
+l23|m|scheme|Nếu ngươi đã ở đây bảy năm, tại sao đến bây giờ mới tìm ta?||.3
+l24|tk|deadpan|Vì trước đây ta không biết ngươi ở đâu. Và vì ta không muốn bị thứ đó phát hiện.||.3
+l25|m|confused|Thứ nào?||.4
+l26|tk|deadpan|Thứ đang sử dụng hệ thống của ngươi để quan sát chúng ta.||.6
+## scene04
+l1|m|deadpan|Quét toàn bộ dữ liệu của Trần Kha.||.3
+l2|s|sys|Đang quét.||.3
+l3|s|sys|Đối tượng: Trần Kha. Chủng loại: nhân loại. Nguồn gốc: không xác định. Dấu ấn danh tính: không tương thích. Dữ liệu ký ức: bị can thiệp.||.3
+l4|s|sys|Phát hiện dữ liệu có cấu trúc tương tự người dùng hiện tại.||.3
+l5|m|confused|Tức là hắn cũng từ thế giới hiện đại?||.3
+l6|s|sys|Không thể xác nhận.||.4
+l7|s|sys|Phát hiện mã dữ liệu không hợp lệ. Cảnh báo. Cảnh báo. Phát hiện một khóa truy cập cũ.||.3
+l8|m|confused|Khóa truy cập nào?||.3
+l9|s|sys|ORIGINAL OPERATOR...|Ô-ri-gi-nồ Ô-pơ-rây-tơ|.5
+l10|m|rage|Nói tiếp!||.3
+l11|s|sys|Truy cập bị từ chối.||.4
+l12|tk|deadpan|Ta đã nói rồi. Nó đang giấu thứ gì đó.||.3
+l13|m|confused|Ngươi có thể mở khóa không?||.3
+l14|tk|sad|Không thể. Ta chỉ tìm được một phần dữ liệu.||.3
+l15|m|scheme|Vậy ngươi muốn gì ở ta?||.3
+l16|tk|deadpan|Ta muốn biết tại sao ngươi lại có WESTWARD. Và tại sao hệ thống đó gọi ngươi là người điều khiển.||.3
+l17|m|sad|Ta cũng đang muốn biết.||.3
+l18|tk|smug|Vậy chúng ta có cùng mục tiêu.||.3
+l19|w|rage|Ta vẫn chưa tin ngươi.||.3
+l20|tk|deadpan|Tốt. Đừng tin người lạ quá nhanh. Ta cũng không tin các ngươi.||.3
+l21|b|smug|Vậy hai bên khỏi cần làm quen nữa.||.3
+l22|hh|smug|Ta thấy hắn nói chuyện còn khó ưa hơn cái hệ thống.||.3
+l23|tk|smug|Cảm ơn. Ta luyện bảy năm đấy.||.4
+## scene05
+l1|e|sys|Cảnh báo. Phát hiện vật thể bay không xác định.||.3
+l2|m|shock|Drone?||.3
+l3|tk|panic|Không phải của ta!||.3
+l4|s|sys|Phát hiện tín hiệu truy cập từ xa. Nguồn phát: không xác định.||.3
+l5|m|panic|Nó đang theo dõi chúng ta.||.3
+l6|tk|panic|Chết tiệt! Nó tìm thấy ta rồi!||.3
+l7|hh|rage|Vậy thì phá nó!||.3
+l8|m|panic|Đừng dùng lửa! Không biết nó có liên quan GUARDIAN hay không!||.3
+l9|w|rage|Để ta!||.6
+l10|w|rage|Ăn gậy!||.6
+l11|b|panic|Nó không vỡ!||.3
+l12|tk|panic|Lùi lại!||.4
+l13|s|sys|Cảnh báo. Thiết bị đang truyền dữ liệu.||.3
+l14|m|panic|Ngắt kết nối!||.3
+l15|s|sys|Không thể. Tín hiệu đang sử dụng giao thức ngoài quyền quản trị.||.3
+l16|tk|plead|Ta có thể chặn tín hiệu trong vài giây! Nhưng cần người giữ nó ổn định!||.3
+l17|w|rage|Giữ chặt đây!||.6
+l18|tk|panic|Được rồi... cắm vào...||.8
+l19|b|confused|Hay thật. Một cái máy nhỏ mà biết tên cả hai người.||.3
+l20|tk|deadpan|Không phải biết tên. Nó đang xác định mục tiêu.||.3
+l21|m|panic|Ai gửi nó?||.3
+l22|tk|sad|Ta không biết. Nhưng ta từng thấy loại thiết bị này ở một khu vực cấm.||.5
+## scene06
+l1|m|deadpan|Ta muốn ngươi nói hết những gì ngươi biết.||.3
+l2|tk|deadpan|Ta có thể nói. Nhưng ta có ba điều kiện.||.3
+l3|b|rage|Lại hợp đồng! Sao ai cũng thích ký hợp đồng thế?||.3
+l4|tk|deadpan|Thứ nhất, ta không làm thuộc hạ của ngươi.||.3
+l5|m|deadpan|Được.||.3
+l6|tk|deadpan|Thứ hai, không ai được tự ý lấy thiết bị của ta.||.3
+l7|m|deadpan|Được.||.3
+l8|tk|deadpan|Thứ ba, nếu phát hiện đường quay về thế giới cũ, ta có quyền rời đi.||.6
+l9|m|sad|Được. Ta không giữ ngươi bằng cách ép buộc.||.3
+l10|tk|confused|Ngươi đồng ý nhanh vậy?||.3
+l11|m|sad|Ta biết cảm giác bị mắc kẹt ở một nơi không thuộc về mình.||.4
+l12|tk|sad|Vậy còn ngươi? Ngươi có muốn trở về không?||.5
+l13|m|sad|Có. Nhưng ta không biết liệu thế giới cũ có còn chờ ta hay không.||.4
+l14|w|plead|Nếu ngươi muốn về, ta có thể đưa ngươi đi.||.3
+l15|m|confused|Ngươi biết đường à?||.3
+l16|w|deadpan|Không.||.3
+l17|m|confused|Vậy ngươi đưa kiểu gì?||.3
+l18|w|smug|Ta đưa ngươi đi tìm.||.4
+l19|b|smug|Nói nghe cảm động, nhưng có tiền đi đường không?||.3
+l20|hh|rage|Ngươi đúng là không có cảm xúc.||.3
+l21|b|smug|Ta có cảm xúc. Ta chỉ có thêm trách nhiệm với cái bụng.||.3
+l22|m|deadpan|Ngươi có thể đi cùng chúng ta. Nhưng ta không hứa sẽ giải quyết được mọi chuyện.||.3
+l23|tk|deadpan|Ta không cần lời hứa. Ta cần cơ hội tìm ra sự thật.||.3
+l24|m|deadpan|Vậy tạm thời hợp tác.||.5
+l25|s|sys|Cảnh báo. Đối tượng Trần Kha đã được thêm vào phạm vi theo dõi.||.3
+l26|tk|rage|Ta không đồng ý!||.3
+l27|m|rage|Ta cũng không đồng ý!||.3
+l28|s|sys|Yêu cầu đã được ghi nhận. Không có thay đổi nào được thực hiện.||.3
+l29|b|smug|Ta thấy hai người nên đập nó đi.||.5
+## scene07
+l1|tk|deadpan|Khởi động bản ghi cá nhân.||.4
+l2|y|sys|Đang phát lại dữ liệu lưu trữ.||.6
+l3|y|sys|Nếu có ai tìm được WESTWARD... hãy tìm người điều khiển đầu tiên.||.8
+l4|tk|sad|Ngươi đang ở đâu, Lê Minh?||.8
+l5|y|sys|Đối tượng: Lê Minh. Danh tính: đã xác nhận. Trạng thái: ký ức bị phong tỏa.||.6
+l6|tk|shock|Không thể nào...||.8
+l7|y|sys|Dự án WESTWARD. Đối tượng thứ hai: Trần Kha. Trạng thái: chưa đăng ký.||.6
+l8|tk|sad|Vậy là ngay cả ta cũng nằm trong danh sách...||.8
+## scene08
+l1|b|smug|Ngươi có thiết bị nào tạo ra đồ ăn không?||.3
+l2|tk|deadpan|Không.||.3
+l3|b|confused|Có thiết bị nào tạo ra tiền không?||.3
+l4|tk|deadpan|Không.||.3
+l5|b|smug|Thế ngươi xuyên không bảy năm mà không phát minh được cái gì hữu ích à?||.3
+l6|tk|smug|Ta phát minh ra cách tránh bị yêu quái ăn thịt.||.3
+l7|b|smug|Cái đó ta cũng biết. Chạy nhanh là được.||.3
+l8|w|confused|Ngươi chạy nhanh?||.3
+l9|b|joy|Ta chạy rất nhanh khi có người đòi nợ.||.4
+l10|m|deadpan|Ngươi nói có một khu vực cấm từng lưu giữ dữ liệu WESTWARD. Nó ở đâu?||.3
+l11|tk|deadpan|Ta không biết chính xác. Nhưng ta có tọa độ được ghi trong thiết bị.||.3
+l12|m|deadpan|Vậy chúng ta sẽ tìm đến đó.||.3
+l13|s|sys|Cảnh báo. Phát hiện dữ liệu tọa độ không tương thích. Địa điểm được xác định: vùng cấm phía Bắc.||.3
+l14|m|confused|Ngươi biết nơi đó?||.3
+l15|s|sys|Không có dữ liệu.||.3
+l16|tk|confused|Nó vừa xác định được địa điểm mà lại bảo không có dữ liệu?||.3
+l17|m|smug|Chào mừng đến với dịch vụ khách hàng của WESTWARD.||.3
+l18|s|sys|Đề nghị người dùng giữ thái độ văn minh.||.3
+l19|b|rage|Đến hệ thống cũng biết dạy đời rồi!||.5
+l20|s|sys|Phát hiện đối tượng mới. Đối tượng phụ: Trần Kha. Quyền truy cập: bị từ chối. Truy cập ký ức: bị hạn chế.||.3
+l21|m|confused|Trần Kha. Ngươi có biết vì sao hệ thống lại ghi tên ngươi không?||.4
+l22|tk|sad|Ta nghĩ... ta không phải người xuyên không thứ hai.||.4
+l23|m|shock|Ý ngươi là sao?||.3
+l24|tk|sad|Có thể trước ta... còn có người khác.||.8
+l25|y|sys|Hai người đã gặp nhau. Giai đoạn tiếp theo có thể bắt đầu.||.8

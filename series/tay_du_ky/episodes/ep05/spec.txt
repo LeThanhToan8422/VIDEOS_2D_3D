@@ -1,0 +1,194 @@
+## scene01
+l1|m|rage|Ta tuyên bố! Từ hôm nay, đội thỉnh kinh phải có phương tiện vận chuyển!||.3
+l2|w|smug|Ngươi có thể cưỡi mây của ta.||.3
+l3|m|deadpan|Một đám người chen trên một đám mây? Ta không muốn giữa đường rơi xuống đất.||.3
+l4|b|joy|Ta có thể biến thành ngựa.||.4
+l5|m|confused|Ngươi?||.3
+l6|b|scheme|Đúng vậy! Ta biến thành ngựa, sư phụ cưỡi lên.||.3
+l7|w|smug|Ngươi biến thành ngựa thì ai chở thức ăn?||.3
+l8|b|joy|Ta có thể vừa chở vừa ăn!||.4
+l9|m|deadpan|Thôi. Ta chưa muốn bị đưa vào bệnh viện thú y.||.3
+l10|b|rage|Sư phụ! Người có biết tôn trọng nhân lực không?||.4
+l11|m|sad|Ta chỉ muốn một phương tiện có thể chở người, chở đồ, chạy đường dài, không đòi ăn quá nhiều và không cãi nhau.||.3
+l12|s|sys|Theo dữ liệu hiện tại, yêu cầu của người dùng không thực tế.||.3
+l13|m|confused|Sao lại không thực tế?||.3
+l14|s|sys|Người dùng đang tìm kiếm một phương tiện không có nhu cầu sinh học, không có cảm xúc và không có quyền lợi.||.3
+l15|m|joy|Đúng rồi!||.3
+l16|s|sys|Đề xuất: tự đi bộ.||.4
+l17|m|rage|Mày đúng là hệ thống chuyên phá hoại cuộc sống!||.4
+l18|w|smug|Đi bộ thì đã sao? Ta đi từ đỉnh núi này sang đỉnh núi kia mà không thở dốc.||.3
+l19|m|rage|Vì ngươi là khỉ! Ta là người!||.3
+l20|t|deadpan|Phía trước có hồ nước lớn. Có lẽ chúng ta nên nghỉ một lát.||.3
+l21|b|joy|Có cá không?!||.3
+l22|m|plead|Ta chỉ muốn có nước uống!||.5
+## scene02
+l1|b|shock|Ôi! Ngựa!||.3
+l2|m|joy|Cuối cùng cũng có phương tiện!||.4
+l3|w|confused|Không bình thường.||.3
+l4|m|confused|Ngựa trắng, bốn chân, có bờm. Bình thường mà.||.3
+l5|w|deadpan|Ta nói khí tức của nó.||.5
+l6|m|joy|Ngoan nào. Từ giờ chúng ta sẽ là đồng đội.||.4
+l7|l|rage|Ai cho ngươi tự ý quyết định?||.4
+l8|m|panic|Á! Ngựa biết nói!||.3
+l9|b|panic|Mẹ ơi! Ngựa thành tinh!||.3
+l10|l|smug|Còn ngươi là cái gì? Lợn đi lạc à?||.3
+l11|b|rage|Ngươi nói ai là lợn?!||.3
+l12|l|smug|Ta đang nói chuyện với người có đôi tai dài, cái bụng tròn và mùi thức ăn bám khắp người.||.3
+l13|w|joy|Ha ha ha! Ta thích con ngựa này rồi đấy!||.4
+l14|m|scheme|Quét thông tin!||.3
+l15|s|sys|Đang phân tích. Loài chưa xác định. Huyết thống rồng: cao. Danh tính: Ngao Liệt.||.4
+l16|m|shock|Ngao Liệt?||.3
+l17|l|smug|Ít nhất hòa thượng cũng biết đọc tên ta.||.3
+l18|m|confused|Ngươi là Long tộc?||.3
+l19|l|smug|Ngươi nghĩ một con ngựa bình thường có thể đẹp trai đến thế sao?||.3
+l20|b|smug|Đẹp thì có đẹp. Nhưng hơi tự luyến.||.3
+l21|l|rage|Còn ngươi thì hơi... quá khổ.||.4
+l22|w|joy|Ha ha! Hai con này hợp nhau đấy!||.3
+l23|b|rage|Ta với nó hợp nhau cái gì!||.5
+## scene03
+l1|m|scheme|Được rồi. Ta đang cần một phương tiện vận chuyển. Ngươi đang cần gì?||.3
+l2|l|rage|Đầu tiên, ta không phải phương tiện.||.3
+l3|m|plead|Được. Đồng đội kiêm phương tiện vận chuyển.||.3
+l4|l|rage|Nghe vẫn xúc phạm.||.3
+l5|m|confused|Vậy ngươi muốn gì?||.3
+l6|l|smug|Ta muốn một bản hợp đồng rõ ràng.||.3
+l7|m|scheme|Nói đi.||.3
+l8|l|deadpan|Một: không được gọi ta là ngựa khi ta đang ở dạng người.||.3
+l9|m|deadpan|Hợp lý.||.3
+l10|l|deadpan|Hai: không được bắt ta chở hành lý quá tải. Đặc biệt là cái đống thức ăn của tên kia.||.3
+l11|b|rage|Ngươi nói ai là đống thức ăn?!||.3
+l12|l|smug|Ba: phải có chế độ ăn uống riêng cho Long tộc. Ngọc linh tuyền, linh quả, thức ăn có linh khí. Không ăn cỏ.||.3
+l13|m|rage|Ngươi nghĩ chúng ta là khách sạn năm sao à?||.3
+l14|l|deadpan|Vậy ta không đi.||.4
+l15|m|confused|Có thể trả bằng điểm CP không?||.3
+l16|s|sys|Không thể dùng điểm CP để thanh toán trực tiếp cho sinh vật có ý chí độc lập.||.3
+l17|m|confused|Có thể tạo thức ăn từ hư không không?||.3
+l18|s|sys|Không.||.3
+l19|m|scheme|Có thể biến Bát Giới thành cỏ để tiết kiệm không?||.3
+l20|s|sys|Không khuyến nghị.||.3
+l21|b|panic|Sư phụ! Người đừng có nghĩ linh tinh!||.4
+l22|l|smug|Ta còn có điều kiện thứ tư. Ta được quyền từ chối nếu người cưỡi không biết giữ vệ sinh.||.3
+l23|b|rage|Ta không hề bẩn!||.4
+l24|w|deadpan|Một miếng thức ăn rơi từ miệng ngươi xuống đất kìa.||.3
+l25|b|deadpan|Đó là tai nạn nghề nghiệp.||.4
+l26|m|sad|Được. Ta đồng ý nguyên tắc. Nhưng chế độ ăn uống phải thương lượng theo ngân sách.||.3
+l27|l|deadpan|Không có linh quả thì không có vận chuyển.||.3
+l28|m|scheme|Vậy ta trả bằng cổ phần.||.3
+l29|l|confused|Cổ phần là gì?||.3
+l30|m|joy|Là ngươi được chia lợi ích khi công ty phát triển.||.3
+l31|l|confused|Công ty nào?||.3
+l32|m|deadpan|Công ty thỉnh kinh.||.3
+l33|l|deadpan|Nghe có vẻ sắp phá sản.||.3
+l34|s|sys|Nhận định chính xác.||.3
+l35|m|rage|Mày im!||.5
+## scene04
+l1|l|confused|Không ổn.||.3
+l2|w|confused|Có chuyện gì?||.3
+l3|l|deadpan|Có người đang theo dõi chúng ta.||.3
+l4|t|deadpan|Khí tức dưới nước rất lạ.||.3
+l5|s|sys|Phát hiện tín hiệu pháp lực bất thường. Nguồn phát: dưới hồ.||.4
+l6|v|deadpan|Tam Thái Tử. Cuối cùng cũng tìm thấy ngài.||.4
+l7|l|rage|Ta đã nói không muốn gặp người Long Cung nữa.||.4
+l8|v|deadpan|Điện hạ. Long Vương có lệnh triệu hồi.||.3
+l9|l|rage|Ta không quay về.||.3
+l10|v|deadpan|Chuyện đó không do ngài quyết định.||.4
+l11|m|confused|Khoan đã. Long Vương? Điện hạ? Ngươi là hoàng tử?||.3
+l12|l|sad|Đừng gọi ta như thế.||.3
+l13|b|shock|Trời đất! Ta tưởng ngươi chỉ là con ngựa chảnh. Ai ngờ còn là thiếu gia Long Cung!||.3
+l14|l|rage|Ta không phải thiếu gia của các ngươi.||.3
+l15|m|confused|Vậy tại sao ngươi bỏ nhà đi?||.4
+l16|l|sad|Vì Long Cung đang che giấu một chuyện.||.3
+l17|w|confused|Chuyện gì?||.3
+l18|l|sad|Một số vùng biển phía đông đang cạn linh khí. Long Cung nói đó là thiên tai. Nhưng ta từng thấy những thiết bị cổ đại hút năng lượng từ long mạch.||.3
+l19|s|sys|Phát hiện từ khóa liên quan: cổ đại, hút năng lượng, long mạch.||.3
+l20|m|shock|Lại là công nghệ cổ đại?||.3
+l21|l|sad|Ta đã điều tra. Nhưng trước khi tìm được câu trả lời, ta bị buộc tội làm mất một bảo vật của Long Cung.||.3
+l22|m|confused|Ngươi có lấy không?||.3
+l23|l|deadpan|Không.||.3
+l24|b|confused|Thế sao không giải thích?||.3
+l25|l|sad|Vì người ra lệnh điều tra chính là người ta từng tin tưởng.||.6
+## scene05
+l1|v|deadpan|Điện hạ. Xin đừng làm khó chúng tôi.||.3
+l2|l|rage|Ta đã nói. Ta không về.||.3
+l3|v|rage|Nếu ngài chống lệnh, chúng tôi buộc phải sử dụng vũ lực.||.3
+l4|w|smug|Một mình ngươi mà cũng đòi bắt người?||.3
+l5|v|smug|Ta không đến một mình.||.5
+l6|b|panic|Sư phụ! Có đông không?||.3
+l7|m|deadpan|Đông.||.3
+l8|b|plead|Vậy chúng ta thương lượng đi!||.3
+l9|w|rage|Ngươi lúc nào cũng chỉ biết chạy!||.3
+l10|b|rage|Đó gọi là bảo toàn nhân lực!||.4
+l11|t|deadpan|Không cần đánh nếu có thể nói chuyện.||.3
+l12|m|plead|Chờ đã! Ta là Đường Tam Tạng. Chúng ta đang trên đường đi Tây Thiên thỉnh kinh. Nếu Long Cung có vấn đề, chúng ta có thể tìm cách giải quyết.||.3
+l13|v|deadpan|Vậy ngươi càng không nên can dự vào chuyện nội bộ Long Cung.||.3
+l14|m|deadpan|Ta cũng không muốn. Nhưng nếu các ngươi định bắt người ngay trước mặt ta, thì khó mà giả vờ không thấy.||.4
+l15|v|rage|Bắt lấy!||.5
+l16|l|confused|Các ngươi không cần vì ta mà đánh nhau.||.3
+l17|m|plead|Ta không đánh vì ngươi. Ta đang bảo vệ nhân viên tương lai.||.3
+l18|l|confused|Nhân viên?||.3
+l19|m|joy|Chưa ký hợp đồng thì vẫn còn là ứng viên!||.5
+l20|b|panic|Mẹ ơi! Rồng!||.3
+l21|w|joy|Cuối cùng cũng chịu lộ nguyên hình!||.4
+l22|l|rage|Ta không còn là người của Long Cung nữa!||.5
+## scene06
+l1|v|sad|Điện hạ. Chuyện hôm nay chưa kết thúc.||.3
+l2|l|deadpan|Ta không còn là điện hạ của ngươi.||.3
+l3|v|deadpan|Ta sẽ báo cáo với Long Vương.||.5
+l4|m|plead|Thế nào? Đã hết giận chưa?||.3
+l5|l|deadpan|Ta không giận.||.3
+l6|w|smug|Ngươi vừa biến thành rồng quật cả đám xuống nước.||.3
+l7|l|smug|Đó là hành động tự vệ.||.4
+l8|m|scheme|Ta đề nghị một hợp đồng mới. Ngươi đồng hành cùng chúng ta. Chúng ta không ép ngươi quay về Long Cung. Ngươi có quyền tự quyết định khi nào muốn rời đi.||.3
+l9|l|confused|Còn quyền lợi?||.3
+l10|m|plead|Có chỗ nghỉ, được tôn trọng, không chở quá tải, được ưu tiên chăm sóc khi bị thương.||.3
+l11|l|confused|Thức ăn?||.3
+l12|m|plead|Ta sẽ tìm cách cung cấp linh quả và nước có linh khí trong khả năng tài chính.||.3
+l13|l|confused|Trong khả năng tài chính là bao nhiêu?||.3
+l14|s|sys|Ngân sách hiện tại: âm một trăm hai mươi tám lượng.||.3
+l15|m|panic|Đừng quan tâm mấy con số nhỏ nhặt.||.3
+l16|s|sys|Đây không phải con số nhỏ.||.3
+l17|m|rage|Mày im!||.4
+l18|l|joy|Được. Ta đồng ý.||.3
+l19|m|joy|Thật sao?||.3
+l20|l|smug|Nhưng ta có một điều kiện cuối. Không ai được tự ý cưỡi ta khi chưa hỏi.||.3
+l21|m|deadpan|Đồng ý.||.3
+l22|b|plead|Ta có thể cưỡi thử không?||.3
+l23|l|deadpan|Không.||.3
+l24|b|rage|Sao lại không?!||.3
+l25|l|smug|Ta không chở hàng hóa quá khổ.||.5
+## scene07
+l1|m|joy|Kiểm tra đội hình!||.3
+l2|w|deadpan|Có.||.3
+l3|b|joy|Có!||.3
+l4|t|deadpan|Có.||.3
+l5|l|smug|Ta không phải lính của ngươi.||.3
+l6|m|deadpan|Được rồi. Kiểm tra đội hình đồng hành!||.3
+l7|l|deadpan|Nghe còn tạm được.||.4
+l8|s|sys|Cập nhật đội hình. Đường Tăng: chỉ huy, chiến lược. Tôn Ngộ Không: tiên phong, chiến đấu. Trư Bát Giới: cận chiến, hậu cần. Sa Tăng: phòng thủ, hộ vệ. Bạch Long Mã: vận chuyển, trinh sát, Long tộc.||.3
+l9|s|sys|Đội hình cơ bản đã hoàn thành.||.3
+l10|m|joy|Tốt! Từ hôm nay chúng ta chính thức thành lập đội thỉnh kinh bốn chấm không!||.3
+l11|b|plead|Vậy bao giờ có lương?||.3
+l12|m|deadpan|Khi nào có doanh thu!||.3
+l13|b|confused|Doanh thu ở đâu?||.3
+l14|m|panic|Đang tìm!||.3
+l15|w|smug|Ta thấy đội này sớm muộn cũng chết đói.||.3
+l16|t|deadpan|Ít nhất chúng ta có thể cùng nhau đi tiếp.||.3
+l17|l|sad|Ta mới gia nhập một ngày mà đã thấy tương lai mù mịt.||.3
+l18|m|plead|Không sao! Chúng ta có sức mạnh, có trí tuệ, có đồng đội...||.3
+l19|b|joy|Và có một cái bụng đói!||.4
+l20|m|joy|Tây Thiên! Chờ chúng ta!||.5
+## scene08
+l1|o|plead|Bẩm! Đường Tam Tạng đã tập hợp đủ bốn người đồng hành.||.3
+l2|p|confused|Bốn người?||.3
+l3|o|deadpan|Tôn Ngộ Không, Trư Bát Giới, Sa Ngộ Tĩnh và Tam Thái Tử Ngao Liệt.||.3
+l4|p|shock|Ngao Liệt? Không phải nó đang bị Long Cung quản thúc sao?||.3
+l5|o|deadpan|Đã rời khỏi hồ Bạch Long. Hiện đang đi cùng Đường Tam Tạng.||.3
+l6|p|confused|Tôn Ngộ Không được giải thoát sớm hơn dự kiến. Sa Ngộ Tĩnh cũng rời khỏi nơi ẩn náu. Tên hòa thượng này rốt cuộc đang làm cái gì vậy?||.3
+l7|h|scheme|Hắn đang thay đổi kịch bản.||.4
+l8|p|shock|Ngươi là ai?||.5
+l9|s|sys|Kết nối WESTWARD SYSTEM được phát hiện.||.5
+l10|p|panic|Không ổn rồi...||.4
+l11|s|sys|Người dùng. Chúng ta đang bị theo dõi.||.3
+l12|m|confused|Ai?||.3
+l13|s|sys|Chưa xác định.||.3
+l14|m|sad|Mới đi được có vài bước mà đã có người soi. Đúng là đi làm thời nay cũng không yên.||.6

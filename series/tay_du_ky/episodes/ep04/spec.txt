@@ -1,0 +1,191 @@
+## scene01
+l1|m|deadpan|Tổng kết tài chính ngày hôm qua.||.3
+l2|m|confused|Tiền ăn: 30 lượng. Tiền thuê chỗ ngủ: 5 lượng. Sửa túi hành lý: 2 lượng. Chi phí phát sinh...|Tiền ăn: ba mươi lượng. Tiền thuê chỗ ngủ: năm lượng. Sửa túi hành lý: hai lượng. Chi phí phát sinh...|.4
+l3|m|sad|Chi phí phát sinh chủ yếu là một con heo.||.3
+l4|b|shock|Sư phụ! Người nói ai là heo?||.3
+l5|m|smug|Ta đang nói đến một nhân vật có khả năng tiêu thụ lương thực bằng cả một đội quân.||.3
+l6|b|rage|Đó là nhu cầu dinh dưỡng cần thiết của người lao động!||.3
+l7|m|rage|Ngươi mới làm việc được có một ngày!||.3
+l8|b|plead|Nhưng ta đã cống hiến rất nhiều về mặt tinh thần.||.3
+l9|w|smug|Tinh thần của ngươi nằm hết trong cái bụng rồi.||.3
+l10|b|rage|Khỉ kia! Ngươi có giỏi thì đừng ăn!||.3
+l11|w|shock|Ta có ăn đâu!||.3
+l12|b|smug|Thế cái bánh bao trên tay ngươi là gì?||.3
+l13|w|deadpan|Đây là... vật chứng.||.5
+l14|s|sys|Thông báo tài chính. Quỹ đội thỉnh kinh: âm một trăm hai mươi tám lượng.||.3
+l15|m|panic|Âm?!||.3
+l16|s|sys|Chính xác. Đội đang có khoản nợ chưa thanh toán.||.3
+l17|m|rage|Mới có ba người mà đã âm ngân sách. Đúng là quản lý nhân sự thất bại!||.3
+l29|w|smug|Ta đã bảo rồi, thỉnh kinh không cần sổ sách.||.3
+l30|m|rage|Không có sổ sách thì ngươi lấy gì mà ăn?||.3
+l31|w|deadpan|Ăn... vật chứng.||.4
+l18|b|plead|Sư phụ, trưa nay ăn gì?||.3
+l19|m|deadpan|Ăn không khí.||.3
+l20|b|confused|Có thịt không?||.3
+l21|m|scheme|Có. Thịt trong tưởng tượng.||.4
+l26|b|sad|Sư phụ, ta chỉ nghĩ đến thịt thôi là bụng đã tự kêu rồi.||.3
+l27|w|smug|Bụng ngươi kêu to hơn cả tiếng sấm.||.3
+l28|m|deadpan|Vậy tiết kiệm được khoản chuông báo thức.||.4
+l22|s|sys|Phát hiện nguồn nước và dấu hiệu năng lượng bất thường phía trước.||.3
+l23|m|joy|Tốt. Có nước thì có cá. Có cá thì...||.3
+l24|b|joy|Có bữa ăn!||.3
+l25|m|panic|Khoan! Ta chưa nói xong!||.5
+## scene02
+l1|b|joy|Ôi mẹ ơi! Thiên đường!||.3
+l2|w|smug|Ngươi xuống đó mà bắt cá. Ta xem ngươi bắt được con nào không.||.3
+l3|b|scheme|Để đó cho ta!||.5
+l4|b|confused|Ơ? Cá gì mà to thế?||.4
+l5|b|panic|Á á á! Có cá ăn thịt người!||.4
+l6|w|rage|Buông hắn ra!||.5
+l7|b|sad|Khụ khụ... Ngươi là ai?! Sao lại kéo ta xuống nước?!||.4
+l8|t|deadpan|Tôn Ngộ Không.||.4
+l9|w|confused|Ngươi biết ta?||.3
+l10|t|deadpan|Biết.||.3
+l11|w|confused|Thế ngươi là ai?||.5
+l21|b|sad|Ta nghi ngờ hắn là một tên bán cá bị mất việc.||.3
+l22|t|deadpan|Ta không bán cá.||.3
+l23|b|sad|Vậy ta ăn gì?||.4
+l12|m|confused|Xin hỏi thí chủ có phải người địa phương không?||.3
+l13|t|deadpan|Ta ở đây đã lâu.||.3
+l14|m|confused|Lâu là bao lâu?||.3
+l15|t|sad|Đủ lâu để quên mất ngày tháng.||.4
+l24|m|plead|Ngươi sống ở dưới sông à? Không lạnh sao?||.3
+l25|t|deadpan|Quen rồi.||.4
+l16|m|scheme|Quét thông tin người này.||.3
+l17|s|sys|Đang phân tích...||.5
+l18|s|sys|Không thể xác định đầy đủ danh tính. Có dữ liệu bị xóa hoặc phong tỏa.||.3
+l19|m|shock|Sao? Người này không có hồ sơ à?||.3
+l20|w|confused|Lạ thật...||.5
+## scene03
+l1|m|plead|Ta đang trên đường đi Tây Thiên. Nếu thí chủ biết đường, có thể chỉ giúp một chút không?||.3
+l2|t|deadpan|Tây Thiên? Ngươi là Đường Tam Tạng?||.3
+l3|m|shock|Đúng. Sao ngươi biết?||.5
+l4|x|rage|Tên phản đồ! Ngươi còn dám trốn ở đây?||.3
+l5|x|rage|Giao thứ đó ra!||.3
+l6|t|deadpan|Ta đã nói rồi. Ta không giữ thứ các ngươi tìm.||.3
+l7|x|rage|Nói dối!||.6
+l8|b|shock|Ôi! Da hắn làm bằng đá à?||.3
+l9|w|smug|Không tệ.||.5
+l21|w|smug|Hắn cũng biết đánh đấy. Ta muốn thử vài gậy.||.3
+l22|m|panic|Không được thử! Hắn là nhân chứng sống!||.4
+l10|x|rage|Chết đi!||.6
+l11|s|sys|Phát hiện dữ liệu cổ đại!||.3
+l12|s|sys|Đang giải mã...||.6
+l13|m|shock|Khoan! Đó là...||.4
+l14|w|shock|Không thể nào...||.5
+l23|b|confused|Sao họ cứ nhìn lên không trung? Đang chiếu phim à?||.3
+l24|m|panic|Phim gì mà có hàng vạn thiên binh?!||.5
+## scene04
+l1|s|sys|Tên định danh: Sa Ngộ Tĩnh.||.3
+l2|m|confused|Sa Ngộ Tĩnh?||.3
+l3|t|sad|Đừng gọi cái tên đó.||.4
+l4|w|confused|Ta nhớ ra rồi...||.3
+l5|b|confused|Ngươi nhớ ra ai?||.3
+l6|w|deadpan|Hắn từng là người của Thiên Đình.||.3
+l7|t|deadpan|Ngươi vẫn còn nhớ?||.3
+l8|w|deadpan|Không rõ. Nhưng ta từng nghe cái tên này trong quân doanh.||.3
+l9|w|confused|Hắn không phải thủy quái bình thường. Hắn từng là một chiến tướng.||.3
+l10|m|shock|Chiến tướng Thiên Đình?||.3
+l11|w|deadpan|Nhưng sau một trận chiến, hồ sơ của hắn bị xóa sạch.||.3
+l12|b|confused|Bị xóa hồ sơ? Sao nghe giống bị công ty cho nghỉ việc mà xóa luôn tài khoản vậy?||.4
+l22|w|confused|Ngươi lại hiểu chuyện công ty hơn cả ta.||.3
+l23|b|smug|Ta từng đọc báo tuyển dụng.||.4
+l13|t|sad|Ta không còn liên quan đến Thiên Đình.||.3
+l14|m|confused|Vậy tại sao đám thủy quái kia lại tìm ngươi?||.3
+l15|t|sad|Vì thứ ta từng bảo vệ.||.3
+l16|m|confused|Thứ gì?||.4
+l17|t|sad|Một bí mật mà đáng lẽ không ai được phép nhớ đến.||.4
+l24|m|confused|Bí mật nào mà phải xóa cả hồ sơ?||.3
+l25|t|sad|Nếu ta nói, các ngươi sẽ không ngủ ngon.||.4
+l18|s|sys|Cảnh báo. Dữ liệu về đối tượng bị khóa cấp cao.||.3
+l19|m|rage|Lại bị khóa? Ở đây ai cũng có bí mật thế?||.3
+l20|s|sys|Có vẻ người dùng đang thu hút những đối tượng bất thường.||.3
+l21|m|panic|Tao chỉ muốn đi thỉnh kinh thôi mà!||.5
+## scene05
+l1|m|plead|Ta hỏi thẳng. Ngươi có muốn đi cùng chúng ta không?||.3
+l2|t|deadpan|Không.||.3
+l3|m|confused|Ngươi không cần suy nghĩ à?||.3
+l4|t|deadpan|Không cần.||.3
+l5|b|smug|Từ chối nhanh thế? Sư phụ tuyển người có tâm thật đấy.||.3
+l6|m|rage|Ngươi im đi. Hôm qua ngươi còn đòi phụ cấp ăn uống.||.3
+l7|b|rage|Đó là quyền lợi chính đáng!||.4
+l22|b|plead|Ít nhất cho ta hỏi: ngươi ăn có nhiều không?||.3
+l23|t|deadpan|Ít.||.3
+l24|b|joy|Vậy thì ta rất quý ngươi!||.4
+l8|m|plead|Ta không ép. Nhưng ta thấy ngươi đang bị truy đuổi. Một mình ở đây không an toàn.||.3
+l9|t|deadpan|Ta tự bảo vệ được mình.||.3
+l10|w|smug|Câu đó ta từng nghe. Sau đó ta bị đè dưới núi năm trăm năm.||.3
+l11|m|rage|Ngươi đừng lấy thất bại của mình làm ví dụ tư vấn.||.3
+l12|w|rage|Ngươi muốn ăn gậy à?||.3
+l13|m|panic|Ta đang nói chuyện với nhân sự!||.4
+l14|m|plead|Nếu ngươi đang bảo vệ một bí mật có thể khiến nhiều người gặp nguy hiểm, có lẽ ngươi không nên tiếp tục một mình.||.4
+l15|t|confused|Ngươi không sợ ta sao?||.3
+l16|m|deadpan|Có.||.4
+l17|m|plead|Nhưng ta sợ nhiều thứ lắm rồi. Sợ chết, sợ đói, sợ hết tiền, sợ con heo kia ăn sạch ngân sách.||.3
+l18|b|shock|Sư phụ! Người nói ai là heo?!||.3
+l19|m|smug|Ngươi tự nhận đấy nhé.||.4
+l25|m|plead|Tuyển dụng không phải việc dễ. Ta làm ba ngày mới có hai người.||.3
+l20|t|joy|Các ngươi đúng là một nhóm kỳ lạ.||.3
+l21|w|smug|Ta cũng nghĩ vậy.||.5
+## scene06
+l1|z|rage|Sa Ngộ Tĩnh! Ngươi đã hết đường chạy rồi!||.3
+l2|t|deadpan|Ta không chạy.||.3
+l3|z|rage|Vậy giao bảo vật ra!||.3
+l4|t|deadpan|Ta đã nói. Ta không giữ nó.||.3
+l5|z|rage|Vậy ta sẽ bắt ngươi về!||.3
+l6|m|panic|Tất cả tránh ra!||.3
+l7|w|rage|Để ta!||.5
+l8|b|rage|Đứa nào dám phá bữa ăn của ta?!||.3
+l9|m|panic|Ngươi còn nghĩ đến ăn?!||.3
+l10|b|rage|Đói thì đánh không có sức!||.4
+l11|t|deadpan|Đứng sau ta.||.4
+l12|m|shock|Phòng thủ diện rộng?!||.3
+l13|s|sys|Đúng. Đối tượng có năng lực phòng thủ cực cao.||.3
+l14|z|rage|Chết đi!||.6
+l15|b|panic|Á! Đánh người thì được! Đừng đánh vào túi thức ăn!||.3
+l16|w|rage|Đám này phiền thật!||.3
+l17|s|sys|Phát hiện thiết bị điều khiển thủy lưu. Nguồn năng lượng tập trung tại tù và.||.3
+l18|m|scheme|Vậy chỉ cần phá cái tù và!||.3
+l19|s|sys|Độ chính xác của phân tích: bảy mươi hai phần trăm.||.3
+l20|m|rage|Bảy mươi hai phần trăm cũng được! Ngộ Không! Tạo cho ta một đường trống!||.3
+l21|w|joy|Cuối cùng cũng có việc cho ta!||.5
+l22|b|panic|Á! Ai ném đá?!||.3
+l23|m|plead|Xin lỗi! Trượt tay!||.5
+l24|z|plead|Tha cho ta! Ta chỉ làm theo lệnh!||.3
+l25|t|deadpan|Ai ra lệnh?||.3
+l26|z|sad|Một kẻ... không thể gọi tên.||.4
+l27|w|confused|Lại thêm một bí ẩn nữa.||.5
+## scene07
+l1|m|plead|Ngươi vừa cứu chúng ta.||.3
+l2|t|deadpan|Chỉ là tiện tay.||.3
+l3|m|plead|Vậy ta mời ngươi đi cùng.||.3
+l4|t|sad|Ta không muốn kéo các ngươi vào chuyện của mình.||.3
+l5|m|deadpan|Chúng ta đã bị kéo vào rồi.||.3
+l6|t|sad|Ngươi không hiểu đâu. Có những chuyện nếu biết quá nhiều, sẽ không thể quay đầu.||.4
+l7|m|sad|Ta hiểu. Ta cũng đang có một đống chuyện không thể quay đầu đây.||.3
+l8|m|confused|Một con khỉ từng bị nhốt dưới núi. Một con heo tiêu tiền như nước. Và một hòa thượng không biết vì sao lại xuyên không đến đây.||.3
+l9|b|shock|Sư phụ! Người lại nói ta là heo!||.3
+l10|m|rage|Đó không phải trọng điểm!||.4
+l11|m|plead|Nếu ngươi muốn tìm câu trả lời, chúng ta có thể cùng đi.||.5
+l12|t|deadpan|Được. Ta sẽ đi cùng các ngươi một đoạn.||.3
+l13|m|joy|Một đoạn cũng được. Hợp đồng có thể gia hạn.||.3
+l14|t|deadpan|Ta không cần tiền.||.3
+l15|b|shock|Không cần tiền thật à? Huynh đệ! Ta quý những người như ngươi!||.3
+l16|w|smug|Ngươi chỉ quý người không tranh phần ăn với ngươi thôi.||.4
+l17|t|deadpan|Ta tên Sa Ngộ Tĩnh.||.3
+l18|m|joy|Từ giờ gọi là Sa Tăng cho dễ.||.4
+l19|s|sys|Thành viên mới: Sa Ngộ Tĩnh. Vai trò: phòng thủ, cận chiến, hộ vệ.||.3
+l20|s|sys|Đánh giá: độ tin cậy chưa xác định.||.3
+l21|m|smug|Ít nhất cũng có thêm một người đáng tin hơn con heo kia.||.3
+l22|b|panic|Sư phụ!!!||.5
+l23|t|joy|Các ngươi... ồn ào thật.||.3
+l24|m|joy|Quen đi. Đây là văn hóa công ty.||.3
+l25|b|plead|Sư phụ, tối nay ăn gì?||.4
+## scene08
+l1|x|plead|Đại nhân... Sa Ngộ Tĩnh đã rời khỏi bờ sông.||.3
+l2|h|deadpan|Hắn đi cùng Đường Tam Tạng?||.3
+l3|x|plead|Vâng.||.6
+l6|x|plead|Đại nhân, chúng ta có nên đuổi theo họ không?||.3
+l7|h|scheme|Chưa. Hãy để họ đi tiếp. Chiếc hộp sẽ chỉ đường.||.5
+l4|h|scheme|Bốn người đã bắt đầu tập hợp.||.5
+l5|s|sys|Cảnh báo: phát hiện ký ức bị phong ấn.||.8

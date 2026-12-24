@@ -1,0 +1,38 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'ngochoang', 'Đường Tam Tạng, ngươi có biết vì sao mình được triệu tập không?', None, 0.3),
+ ('l2', 'minh', 'Bần tăng có đọc giấy triệu tập. Nhưng nội dung cáo buộc chưa rõ ràng.', None, 0.3),
+ ('l3', 'ngochoang', 'Ngươi đã tự ý giải phóng Tôn Ngộ Không khỏi Ngũ Hành Sơn.', None, 0.3),
+ ('l4', 'minh', 'Ngộ Không hiện tại là người đồng hành của ta. Việc giải phong ấn được thực hiện thông qua giao ước tự nguyện.', None, 0.3),
+ ('l5', 'thienvuong', 'Hắn từng gây náo loạn Thiên Đình. Ngươi lấy gì bảo đảm hắn không tái phạm?', None, 0.3),
+ ('l6', 'wukong', 'Ta không cần ai bảo đảm cho ta.', None, 0.3),
+ ('l7', 'minh', 'Ngộ Không. Ta sẽ trả lời.', None, 0.3),
+ ('l8', 'minh', 'Nếu Thiên Đình cho rằng việc hắn được tự do là nguy cơ, xin hãy nêu rõ hành vi vi phạm hiện tại. Không thể chỉ dựa vào quá khứ để kết tội một người ở hiện tại.', None, 0.3),
+ ('l9', 'thienvuong', 'Ngươi đang chất vấn Thiên Đình?', None, 0.3),
+ ('l10', 'minh', 'Ta đang đề nghị làm rõ cáo buộc.', None, 0.3),
+ ('l11', 'bajie', 'Sư phụ nói chuyện giống luật sư thật.', None, 0.3),
+ ('l12', 'satang', 'Ngươi nên học theo.', None, 0.3),
+ ('l13', 'bajie', 'Ta chỉ học phần đòi tiền.', None, 0.3),
+ ('l14', 'ngochoang', 'Theo báo cáo, ngươi đã chế tạo thiết bị phát hiện và truyền tín hiệu năng lượng. Những thứ đó có thể ảnh hưởng đến cân bằng Tam Giới.', None, 0.3),
+ ('l15', 'minh', 'Đó là thiết bị dân sự, phạm vi hạn chế. Xin Thiên Đình cho kiểm định kỹ thuật độc lập. Nếu vi phạm, ta chịu trách nhiệm.', None, 0.3),
+ ('l16', 'sys', 'Phát hiện dữ liệu hồ sơ Thiên Đình bị chỉnh sửa. Một số thông tin về Sa Ngộ Tĩnh đã bị xóa.', None, 0.5),
+]
+KIND = {
+ 'l1': ('deadpan', 'neutral'),
+ 'l2': ('deadpan', 'neutral'),
+ 'l3': ('deadpan', 'neutral'),
+ 'l4': ('scheme', 'rage'),
+ 'l5': ('rage', 'shock'),
+ 'l6': ('rage', 'shock'),
+ 'l7': ('deadpan', 'neutral'),
+ 'l8': ('scheme', 'confused'),
+ 'l9': ('rage', 'shock'),
+ 'l10': ('deadpan', 'neutral'),
+ 'l11': ('joy', 'neutral'),
+ 'l12': ('deadpan', 'neutral'),
+ 'l13': ('smug', 'confused'),
+ 'l14': ('deadpan', 'neutral'),
+ 'l15': ('scheme', 'confused'),
+ 'l16': ('sys', 'neutral'),
+}

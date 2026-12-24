@@ -1,0 +1,140 @@
+## scene01
+l1|b|plead|Một, hai, ba... Bốn cái bánh bao. Năm người. Tính ra mỗi người chưa được một cái.||.3
+l2|m|deadpan|Ngươi ăn gần hết rồi còn than?||.3
+l3|b|smug|Ta đang lo cho ngân sách đội ngũ.||.3
+l4|w|smug|Ngươi lo cho cái bụng thì có.||.3
+l5|b|scheme|Sư phụ, con có một ý tưởng làm giàu.||.3
+l6|m|confused|Ngươi muốn bán ta à?||.3
+l7|b|joy|Không. Con muốn kinh doanh công nghệ.||.4
+l8|w|confused|Ngươi?||.3
+l9|b|scheme|Đúng! Yêu giới có hàng nghìn yêu quái, ai cũng cần pháp bảo, thiết bị bảo vệ, công cụ vận chuyển. Chúng ta có công nghệ, tại sao không bán?||.3
+l10|m|scheme|Ý tưởng không tệ. Nhưng sản phẩm, vốn, vận hành, bảo hành đều cần tính toán.||.3
+l11|b|joy|Những chuyện đó để ta lo!||.3
+l12|l|smug|Ngươi từng bán một cái bánh bao mà còn tính nhầm tiền thừa.||.3
+l13|b|plead|Đó là sự cố kế toán.||.3
+l14|t|deadpan|Nếu kinh doanh giúp đội có thêm ngân sách, ta ủng hộ.||.3
+l15|w|deadpan|Ta chỉ có một điều kiện. Đừng bán thứ gì phát nổ vào mặt ta.||.3
+l16|b|smug|Yên tâm. Ta là người làm ăn có đạo đức.||.3
+l17|s|sys|Phát hiện một tuyên bố có độ tin cậy thấp.||.3
+l18|b|rage|Cái hệ thống này có thể im lặng một ngày không?||.3
+l19|m|deadpan|Được. Ngươi muốn mở công ty thì tự chịu trách nhiệm.||.3
+l20|b|joy|Từ hôm nay, ta không còn là Trư Bát Giới bình thường nữa! Ta là Trư Tổng!||.5
+## scene02
+l1|b|joy|Đây rồi! Trụ sở công ty!||.3
+l2|m|deadpan|Đó là cái kho củi.||.3
+l3|b|smug|Mặt bằng kinh doanh giai đoạn đầu phải tối ưu chi phí.||.3
+l4|w|deadpan|Chữ còn viết sai mà đã mở công ty?||.3
+l5|b|smug|Đó là phong cách thương hiệu.||.3
+l6|m|confused|Công ty kinh doanh cái gì?||.3
+l7|b|scheme|Thiết bị vận chuyển tự động, dụng cụ cảnh báo, thiết bị trinh sát, công cụ hỗ trợ lao động.||.3
+l8|m|panic|Khoan. Những thứ đó cần kiểm tra an toàn. Rê không không một không phải hàng thương mại.|Khoan. Những thứ đó cần kiểm tra an toàn. R001 không phải hàng thương mại.|.3
+l9|b|scheme|Vậy ta bán phiên bản đơn giản hơn.||.3
+l10|s|sys|Đề xuất sản phẩm thử nghiệm: đèn cảnh báo năng lượng, thiết bị định vị vật thể trong phạm vi gần, bộ khuếch đại tín hiệu cơ bản.||.3
+l11|m|deadpan|Được. Chỉ bán những thứ đã thử nghiệm.||.3
+l12|b|joy|Rõ! Trư Tổng cam kết chất lượng!||.4
+l13|b|joy|Các vị yêu quái! Có phải các vị thường xuyên bị lạc trong rừng? Có phải các vị muốn phát hiện nguy hiểm trước khi bị đánh?||.3
+l14|r|confused|Có bảo đảm không?||.3
+l15|b|smug|Bảo đảm theo điều kiện sử dụng!||.3
+l16|r|confused|Nếu hỏng thì sao?||.3
+l17|b|joy|Đổi mới trong thời gian bảo hành!||.3
+l18|m|plead|Ngươi có chuẩn bị hàng thay thế chưa?||.3
+l19|b|deadpan|Chưa. Nhưng khách hàng chưa hỏi đến.||.5
+## scene03
+l1|c|scheme|Ta muốn mua thiết bị trinh sát.||.3
+l2|b|joy|Khách quý! Mời ngồi! Mời ngồi!||.3
+l3|m|confused|Ngươi cần thiết bị dùng vào việc gì?||.3
+l4|c|scheme|Theo dõi đường đi của các đoàn vận chuyển. Phát hiện người lạ xâm nhập lãnh địa.||.3
+l5|m|deadpan|Chúng ta chỉ cung cấp thiết bị định vị và cảnh báo cơ bản. Không bán công cụ phục vụ tấn công hoặc xâm nhập trái phép.||.3
+l6|c|smug|Ta trả gấp ba giá.||.3
+l7|b|plead|Sư phụ! Gấp ba đấy! Chúng ta đang thiếu tiền!||.3
+l8|m|rage|Ngươi muốn kiếm tiền hay muốn kéo cả đội vào rắc rối?||.3
+l9|b|deadpan|Hai chuyện đó có thể kết hợp.||.3
+l10|m|rage|Không!||.3
+l11|c|scheme|Ta chỉ cần thiết bị phát hiện nguồn năng lượng ở khoảng cách xa. Không cần vũ khí.||.3
+l12|s|sys|Không thể xác định mục đích cuối cùng. Đề xuất không cung cấp thiết bị có khả năng theo dõi diện rộng.||.3
+l13|m|deadpan|Chúng ta có thiết bị cảnh báo khi có vật thể tiến vào phạm vi gần. Nhưng không thể cung cấp bản theo dõi từ xa.||.3
+l14|c|deadpan|Được. Ta mua mười chiếc.||.3
+l15|b|joy|Mười chiếc! Trư Tổng hôm nay phát tài rồi!||.4
+l16|m|confused|Dấu đen trên cổ tay hắn... Ta đã thấy ở đâu rồi nhỉ?||.5
+## scene04
+l1|b|joy|Một, hai, ba... Trời ơi! Đây là cảm giác làm chủ doanh nghiệp!||.3
+l2|w|deadpan|Ngươi mới bán được mười món đồ đã tưởng mình là đại gia.||.3
+l3|b|joy|Đại nghiệp bắt đầu từ những hợp đồng nhỏ!||.3
+l4|l|confused|Vậy ngươi định dùng tiền làm gì?||.3
+l5|b|scheme|Trước tiên mua đồ ăn. Sau đó mở chi nhánh. Cuối cùng mua một căn nhà lớn.||.3
+l6|t|deadpan|Còn phần lợi nhuận cho đội?||.3
+l7|b|panic|Tất nhiên có. Công ty có chính sách chia lợi nhuận minh bạch.||.3
+l8|m|deadpan|Tỷ lệ bao nhiêu? Nói thẳng.||.3
+l9|b|plead|Năm phần trăm.||.4
+l10|w|rage|Ta đập cái bảng hiệu nhé?||.3
+l11|b|panic|Đàm phán! Chúng ta có thể đàm phán!||.3
+l12|s|sys|Phát hiện tín hiệu bị khuếch đại bất thường. Thiết bị có thể đã bị can thiệp.||.3
+l13|m|panic|Ai bật thiết bị này?||.3
+l14|b|panic|Ta không biết!||.3
+l15|s|sys|Có dấu hiệu một bộ khuếch đại bên ngoài đang phát lại tín hiệu của thiết bị.||.3
+l16|m|rage|Có người đang dùng thiết bị của chúng ta để phát tín hiệu giả!||.5
+## scene05
+l1|r|panic|Có tín hiệu yêu lực bất thường!||.3
+l2|r|panic|Có phải Thiên Đình đang dò xét khu chợ không?||.3
+l3|b|panic|Sư phụ... chuyện này có ảnh hưởng đến công ty không?||.3
+l4|m|deadpan|Ngươi nghĩ sao?||.3
+l5|b|plead|Ta mới mở cửa chưa đầy một ngày!||.3
+l6|q|rage|Ai chịu trách nhiệm về tín hiệu này?||.3
+l7|m|deadpan|Chúng ta đang kiểm tra. Đây là sự cố thiết bị.||.3
+l8|q|rage|Thiết bị của các ngươi đang phát tín hiệu khiến cả khu chợ hỗn loạn. Các ngươi có biết đây là khu vực được bảo vệ không?||.3
+l9|b|plead|Đại nhân, chúng tôi là doanh nghiệp mới thành lập. Có thể thương lượng...||.3
+l10|q|rage|Doanh nghiệp mới thành lập không có nghĩa là được phép gây rối.||.3
+l11|w|rage|Nói chuyện thì nói chuyện. Đừng dọa người của ta.||.3
+l12|m|plead|Để ta xử lý. Chúng ta sẽ chịu trách nhiệm khắc phục. Xin ngài cho chút thời gian xác định nguồn phát.||.3
+l13|q|deadpan|Một nén nhang. Nếu không giải quyết được, toàn bộ hàng hóa của các ngươi sẽ bị niêm phong.||.3
+l14|b|panic|Sư phụ... một nén nhang là bao lâu?||.3
+l15|m|deadpan|Đủ để công ty ngươi phá sản.||.5
+## scene06
+l1|b|plead|Nếu công ty đóng cửa thì tiền của ta sao?||.3
+l2|m|rage|Nếu ngươi còn hỏi tiền, ta sẽ cho ngươi làm kế toán cả đời.||.3
+l3|b|panic|Thôi, con xin tập trung.||.3
+l4|s|sys|Nguồn phát chính không nằm trong cửa hàng. Tín hiệu đang được chuyển tiếp từ mái nhà phía đông, cách đây khoảng một trăm hai mươi bước chân.||.3
+l5|w|joy|Có người! Đứng lại!||.3
+l6|b|rage|Ngươi phá hoại doanh nghiệp của ta!||.3
+l7|w|smug|Đi đâu?||.3
+l8|m|joy|Đây là bộ khuếch đại tín hiệu. Có người đã dùng nó để giả lập nguồn năng lượng lớn hơn thực tế.||.3
+l9|b|rage|Ai thuê ngươi?||.3
+l10|i|smug|Các ngươi nghĩ mình đang bán đồ chơi à? Những thiết bị này có thể thay đổi cách các thế lực theo dõi lãnh địa của nhau.||.3
+l11|w|rage|Lại chạy mất!||.3
+l12|b|deadpan|Không sao. Ít nhất hắn chưa lấy tiền của ta.||.5
+## scene07
+l1|b|plead|Ta vừa mất một nửa lợi nhuận dự kiến.||.3
+l2|m|deadpan|Ngươi còn chưa tính tiền bồi thường.||.3
+l3|b|plead|Sư phụ đừng nói nữa. Tim con yếu.||.3
+l4|l|deadpan|Và biết rằng có người muốn lợi dụng công nghệ của chúng ta.||.3
+l5|j|scheme|Nghe nói nơi này có thể chế tạo những thiết bị rất thú vị.||.3
+l6|b|joy|Kính chào quý khách! Trư Thị Công Nghệ hân hạnh phục vụ!||.3
+l7|j|scheme|Ta muốn mua thiết bị có thể phát hiện năng lượng cổ đại.||.3
+l8|m|confused|Cô cần tìm thứ gì?||.3
+l9|j|scheme|Một món đồ đã thất lạc từ rất lâu. Nó có thể thay đổi quyền lực giữa các thế lực.||.3
+l10|s|sys|Phát hiện dấu hiệu năng lượng tương đồng với dữ liệu Project Guardian.||.3
+l11|m|shock|Cô biết thiết bị cổ đại?||.3
+l12|j|smug|Ta biết nhiều thứ hơn ngươi nghĩ, hòa thượng.||.3
+l13|j|scheme|Ta trả giá gấp mười lần. Chỉ cần các ngươi tìm được thứ ta muốn.||.3
+l14|b|joy|Sư phụ... lần này có thể làm ăn được đấy.||.3
+l15|m|deadpan|Chúng ta cần biết rõ món đồ đó là gì trước khi nhận nhiệm vụ.||.3
+l16|j|smug|Ta sẽ quay lại. Hy vọng lúc đó các ngươi vẫn còn ở đây.||.5
+## scene08
+l1|b|panic|Tiền thuê mặt bằng, tiền sửa hàng, tiền bồi thường, tiền vật liệu... Chết rồi. Công ty chưa kịp lớn đã sắp âm vốn.||.3
+l2|m|deadpan|Kinh doanh không phải cứ bán được hàng là có lãi.||.3
+l3|b|joy|Thất bại là mẹ thành công.||.3
+l4|l|smug|Vậy ngươi định gọi mẹ đến trả nợ à?||.3
+l5|b|rage|Ngươi đừng có xúc phạm doanh nhân!||.3
+l6|t|deadpan|Ta đã ghi lại các khoản thu, chi và hàng hóa còn lại. Chúng ta cần kiểm soát quy trình tốt hơn.||.3
+l7|b|joy|Sa Tăng... ngươi đúng là giám đốc tài chính trời sinh.||.3
+l8|m|deadpan|Từ giờ Sa Tăng phụ trách kho và sổ sách. Ngươi làm giám đốc kinh doanh, nhưng không được tự ý nhận đơn nguy hiểm.||.3
+l9|b|joy|Giám đốc kinh doanh. Nghe được đấy!||.3
+l10|s|sys|Đánh giá: doanh thu có. Lợi nhuận thấp. Rủi ro cao. Quản trị yếu. Khả năng sống sót của doanh nghiệp: chưa xác định.||.3
+l11|b|plead|Ngươi không thể động viên ta một câu à?||.3
+l12|s|sys|Chúc mừng ngài đã phát hiện ra rằng kiếm tiền khó hơn ăn tiền.||.3
+l13|m|deadpan|Ký hiệu trên cái hộp này giống dữ liệu cổ đại. Xem ra chuyện kinh doanh không đơn giản rồi.||.5
+l14|y|sys|Thiết bị của chúng ta đã bị phát hiện?||.3
+l15|i|sys|Vâng. Một nhóm người đã phá hủy bộ khuếch đại tín hiệu.||.3
+l16|y|sys|Có nhận diện được kẻ cầm đầu không?||.3
+l17|i|sys|Một hòa thượng đầu trọc đi cùng Tôn Ngộ Không.||.3
+l18|y|sys|Lại là hắn...||.4

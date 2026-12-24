@@ -1,0 +1,194 @@
+## scene01
+l1|m|sad|Này, Tôn Ngộ Không.||.3
+l2|w|deadpan|Gì?||.3
+l3|m|confused|Chúng ta còn bao nhiêu lương thực?||.3
+l4|w|deadpan|Cái này.||.4
+l5|m|confused|Còn gì nữa không?||.3
+l6|w|deadpan|Không.||.3
+l7|m|confused|Tiền?||.3
+l8|w|deadpan|Không.||.3
+l9|m|confused|Nước?||.3
+l10|w|deadpan|Hết rồi.||.6
+l11|m|sad|Hay lắm. Một người là Tề Thiên Đại Thánh, một người là Đường Tam Tạng. Đội hình nghe thì hoành tráng, thực tế nghèo hơn cả sinh viên cuối tháng.||.4
+l12|w|rage|Ngươi là sư phụ, không biết chuẩn bị lương thực à?||.3
+l13|m|rage|Ta là người xuyên không, không phải người xuyên ví!||.3
+l14|w|confused|Ngươi không có tiền?||.3
+l15|m|plead|Có.||.4
+l16|m|plead|Trong tương lai.||.4
+l17|w|smug|Đúng là đồ hòa thượng nghèo.||.5
+l18|s|sys|Tình trạng đội hình: thành viên hai. Ngân sách không. Lương thực không. Nước uống không. Tinh thần: đang suy giảm.||.3
+l19|s|sys|Khuyến nghị chủ nhân sớm bổ sung thành viên có khả năng tìm kiếm tài nguyên và quản lý hậu cần.||.3
+l20|m|confused|Có nhân vật nào vừa khỏe, vừa chịu khó, vừa không đòi lương không?||.3
+l21|s|sys|Không tồn tại.||.3
+l22|m|plead|Vậy giới thiệu một người khỏe, chịu khó, đòi lương ít cũng được.||.3
+l23|s|sys|Phát hiện mục tiêu phù hợp: Trư Bát Giới. Sản lượng tiêu thụ lương thực ước tính: rất cao.||.3
+l24|m|rage|Thế thì thôi.||.3
+l25|s|sys|Nhưng sức mạnh thể chất và khả năng chịu đòn rất tốt.||.4
+l26|m|joy|Tuyển! Người này nhất định phải tuyển!||.5
+## scene02
+l1|n|plead|Trư gia, hôm nay ngài có định giúp chúng tôi sửa lại hàng rào không?||.3
+l2|b|deadpan|Có chứ.||.3
+l3|n|joy|Thật sao?||.3
+l4|b|smug|Nhưng không phải hôm nay.||.3
+l5|n|plead|Vậy ngày mai?||.3
+l6|b|smug|Ngày mai ta còn phải suy nghĩ xem có nên làm hôm nay không.||.5
+l7|b|smug|Làm việc là để kiếm tiền. Kiếm tiền là để mua thức ăn. Có thức ăn rồi thì việc gì phải làm?||.4
+l8|b|joy|Nhân sinh... thật đơn giản.|Nhân sinh, thật đơn giản.|.6
+l9|b|shock|Hết rồi?||.4
+l10|b|panic|Không được! Đây là khủng hoảng lương thực cấp độ nghiêm trọng!||.4
+l11|b|scheme|Phía đông, có mùi bánh hấp. Phía nam, có mùi thịt quay. Phía tây...||.4
+l12|b|joy|Có người đang cầm túi tiền!||.5
+## scene03
+l1|m|smug|Thí chủ, xin hỏi ở đây có một vị tên Trư Bát Giới không?||.3
+l2|n|confused|Ngài ấy ở đằng kia.||.4
+l3|w|rage|Tên béo đó?||.3
+l4|m|smug|Đúng.||.3
+l5|w|rage|Ngươi định tuyển hắn? Hắn chỉ biết ăn.||.3
+l6|m|scheme|Còn ngươi chỉ biết đánh.||.3
+l7|w|rage|Ngươi muốn đánh nhau à?||.3
+l8|m|plead|Không. Ta muốn cả hai cùng làm việc.||.5
+l9|m|joy|Xin chào. Ta là Đường Tam Tạng.||.3
+l10|b|deadpan|Ừ.||.3
+l11|m|smug|Ta đến đây để mời ngươi tham gia một hành trình lớn.||.3
+l12|b|deadpan|Không đi.||.3
+l13|m|confused|Ta còn chưa nói đi đâu.||.3
+l14|b|deadpan|Nghe giọng là biết không có đồ ăn ngon.||.5
+l15|w|joy|Ha ha! Ta đã nói rồi. Tên này chỉ biết ăn!||.3
+l16|b|rage|Con khỉ kia! Ngươi nói ai chỉ biết ăn?||.3
+l17|w|rage|Nói ngươi đấy!||.3
+l18|b|rage|Ít nhất ta còn biết ăn. Còn ngươi thì biết gì ngoài múa gậy với khoe mình là Đại Thánh?||.3
+l19|m|panic|Hai vị bình tĩnh! Đây là buổi gặp mặt tuyển dụng, không phải chương trình võ đài!||.5
+## scene04
+l1|m|smug|Vị trí: thành viên đội hộ tống và hành trình thỉnh kinh. Nhiệm vụ: bảo vệ đoàn, hỗ trợ chiến đấu, tìm kiếm tài nguyên và hậu cần.||.3
+l2|b|scheme|Lương?||.3
+l3|m|smug|Có.||.3
+l4|b|scheme|Bao nhiêu?||.3
+l5|m|scheme|Trước tiên, ta muốn nghe mức mong muốn của ngươi.||.3
+l6|b|smug|Năm trăm lượng vàng mỗi tháng.||.4
+l7|m|shock|Năm trăm?!||.3
+l8|b|smug|Ít quá à? Ta có thể giảm còn bốn trăm chín mươi chín.||.3
+l9|m|rage|Ngươi giảm đúng một lượng mà tưởng mình đang làm từ thiện à?||.3
+l10|b|smug|Không thì năm trăm năm mươi.||.3
+l11|m|panic|Mới nói chuyện ba câu đã tăng giá!||.3
+l12|b|smug|Ta là nhân tài. Nhân tài phải có giá.||.3
+l13|w|rage|Nhân tài gì? Nhìn ngươi giống cái chum đựng gạo hơn.||.3
+l14|b|rage|Còn hơn con khỉ không có một đồng tiền trong túi!||.3
+l15|w|rage|Hắn chửi ta!||.3
+l16|m|panic|Bỏ gậy xuống!||.3
+l17|m|rage|Ta biết! Nhưng đánh nhau thì ai trả tiền sửa làng?||.5
+l18|m|smug|Ngoài lương cơ bản, có phụ cấp ăn uống. Một bữa mỗi ngày.||.3
+l19|b|shock|Một bữa?!||.3
+l20|m|smug|Một bữa lớn.||.3
+l21|b|rage|Ta ăn năm bữa!||.3
+l22|m|rage|Ngươi là người hay là cái kho chứa lương thực?||.3
+l23|b|rage|Ta từng là Thiên Bồng Nguyên Soái! Ta có tiêu chuẩn sinh hoạt của Thiên Đình!||.3
+l24|m|smug|Giờ ngươi đang nằm võng ở làng người ta ăn khoai.||.5
+l25|b|sad|Đừng nhắc chuyện đau lòng.||.4
+l26|m|scheme|Đề xuất của ta: lương cơ bản thấp, phụ cấp ăn uống theo năng suất, thưởng chiến đấu theo nhiệm vụ.||.3
+l27|b|rage|Không được.||.3
+l28|m|confused|Vậy ngươi đề xuất đi.||.5
+l29|b|scheme|Lương cơ bản cao, phụ cấp ăn uống không giới hạn, thưởng chiến đấu trả trước, tiền thưởng cuối năm gấp ba.||.3
+l30|m|shock|Ngươi muốn đi làm hay muốn mua luôn cái đội này?||.3
+l31|b|smug|Nếu giá hợp lý, ta cũng có thể cân nhắc.||.4
+l32|m|panic|Ông trời ơi, con mới tuyển người thứ hai mà đã gặp cổ đông đòi chi phối công ty!||.5
+## scene05
+l1|q|rage|Tất cả nghe đây! Giao toàn bộ lương thực trong làng ra! Kẻ nào chống cự, đừng trách bọn ta không khách sáo!||.3
+l2|n|plead|Đại vương, đây là lương thực cả làng dùng qua mùa đông. Xin các ngài chừa lại một ít!||.3
+l3|q|rage|Bọn ta không quan tâm! Lệnh của chủ nhân là phải thu đủ!||.4
+l4|w|smug|Chỉ là vài con yêu quái. Để ta xử lý.||.3
+l5|m|panic|Khoan! Đừng đánh sập cả làng.||.3
+l6|w|rage|Ta biết rồi!||.3
+l7|m|rage|Lần trước ngươi nói biết rồi, ta suýt bay khỏi núi!||.5
+l8|b|shock|Khoan đã! Chúng đang định lấy hết thức ăn?||.3
+l9|m|confused|Đúng.||.3
+l10|b|rage|Đồ khốn!||.3
+l11|m|confused|Ngươi muốn giúp dân làng à?||.3
+l12|b|rage|Không! Ta chưa ăn trưa!||.4
+l13|b|rage|Đứa nào dám cướp thức ăn của ta?!||.4
+l14|w|smug|Ngươi tuyển đúng người rồi đấy.||.3
+l15|m|joy|Ta cũng bắt đầu thấy vậy.||.5
+## scene06
+l1|b|rage|Cút khỏi kho lương của ta!||.3
+l2|w|rage|Kho lương của ngươi lúc nào?||.3
+l3|b|rage|Ta đã đánh hơi thấy nó trước!||.3
+l4|w|rage|Đúng là đồ tham ăn!||.3
+l5|b|rage|Còn hơn loại chỉ biết phá hoại!||.5
+l6|m|panic|Ê! Đánh nhau thì đánh nhau! Đừng có nhắm vào người không có kỹ năng chiến đấu!||.4
+l7|s|sys|Cảnh báo: phát hiện nguy hiểm gần. Khả năng tự vệ của chủ nhân: rất thấp.||.3
+l8|m|rage|Tao biết rồi! Đừng có đọc cáo phó sớm!||.5
+l9|q|smug|Tưởng bọn ta không chuẩn bị sao? Đây là pháp khí chuyên dùng để trói yêu vật!||.3
+l10|w|panic|Cái gì?!||.3
+l11|b|rage|Chơi bẩn à?!||.3
+l12|q|smug|Đánh nhau mà còn đòi công bằng?||.4
+l13|s|sys|Phát hiện pháp khí: Hắc Phược Phù. Tác dụng: hạn chế vận động mục tiêu. Điểm yếu: cần duy trì kết nối với vật dẫn.||.3
+l14|m|panic|Ngộ Không! Đừng cố giật!||.3
+l15|w|rage|Ngươi nghĩ ta không biết sao?!||.3
+l16|m|scheme|Bát Giới! Đánh vào lá bùa trên tay hắn!||.3
+l17|b|confused|Tại sao ta phải nghe ngươi?||.3
+l18|m|rage|Vì nếu không làm, chúng sẽ lấy hết thức ăn!||.4
+l19|b|rage|KHÔNG AI ĐƯỢC ĐỤNG VÀO THỨC ĂN CỦA TA!||.8
+l20|b|smug|Đi đâu? Trước khi đi, khai xem các ngươi làm cho ai?||.3
+l21|q|plead|Tha mạng! Bọn ta chỉ làm theo lệnh của một kẻ thu mua lương thực ở vùng núi phía tây!||.3
+l22|m|confused|Hắn tên gì?||.3
+l23|q|plead|Không ai biết tên thật. Mọi người gọi hắn là Hắc Phong.||.3
+l24|w|confused|Hắc Phong?||.3
+l25|b|scheme|Hắn trả tiền cho các ngươi bao nhiêu?||.3
+l26|q|plead|Mười lượng bạc mỗi chuyến.||.3
+l27|b|joy|Ngươi nghe chưa? Mười lượng một chuyến! Ta phải tăng lương!||.3
+l28|m|rage|Đang đánh nhau mà ngươi vẫn nhớ đến lương à?!||.5
+## scene07
+l1|g|joy|Đa tạ các vị đã giúp chúng tôi. Đây là chút thức ăn, xin các vị nhận cho.||.3
+l2|b|joy|Không cần khách sáo!||.5
+l3|m|smug|Ta nghĩ chúng ta có ứng viên phù hợp rồi.||.3
+l4|w|deadpan|Hắn đánh cũng được. Nhưng tính tình thì...|Hắn đánh cũng được. Nhưng tính tình thì.|.3
+l5|m|smug|Ta biết. Một cái bụng biết đi.||.4
+l6|m|scheme|Trư Bát Giới. Ta có đề nghị cuối cùng.||.3
+l7|b|deadpan|Nói đi.||.3
+l8|m|smug|Lương cơ bản: mức vừa phải. Phụ cấp ăn uống: theo khẩu phần hợp lý. Thưởng chiến đấu: tùy nhiệm vụ. Được chia phần chiến lợi phẩm theo đóng góp. Được nghỉ khi bị thương.||.3
+l9|b|confused|Không có tiền thưởng cuối năm?||.3
+l10|m|scheme|Có. Nếu còn sống đến cuối năm.||.3
+l11|b|sad|Ngươi nói chuyện nghe mất hứng thật đấy.||.3
+l12|m|sad|Ta nói thật. Đi cùng ta có thể gặp yêu quái, thần tiên, nguy hiểm và đủ thứ rắc rối. Nhưng ta sẽ không để ngươi phải làm việc mà không được hưởng thành quả.||.4
+l13|b|confused|Còn thức ăn?||.3
+l14|m|smug|Có.||.3
+l15|b|confused|Thịt?||.3
+l16|m|smug|Có thể.||.3
+l17|b|scheme|Rượu?||.3
+l18|m|deadpan|Trong giới hạn.||.4
+l19|b|joy|Được. Ta tham gia.||.5
+l20|s|sys|Thành viên mới đã gia nhập. Tên: Trư Bát Giới. Vai trò: cận chiến, chống chịu, hậu cần, phát hiện tài nguyên. Tiêu thụ lương thực: rất cao. Độ trung thành: chưa xác định.||.4
+l21|m|joy|Chào mừng ngươi đến với đội.||.3
+l22|b|scheme|À, còn một điều nữa. Ta muốn ứng lương ba tháng.||.3
+l23|m|panic|Cái gì?!||.3
+l24|b|smug|Nhân viên mới phải có tiền khởi động chứ.||.3
+l25|m|rage|Ngươi vừa ăn hết thức ăn của cả mâm rồi còn muốn ứng lương?!||.3
+l26|b|smug|Đó là phúc lợi chào mừng.||.5
+## scene08
+l1|w|rage|Ta vẫn không hiểu tại sao ngươi lại tuyển hắn.||.3
+l2|m|smug|Hắn có sức mạnh, biết chiến đấu và có khả năng tìm tài nguyên.||.3
+l3|w|rage|Hắn còn có khả năng ăn hết tài sản của chúng ta.||.3
+l4|m|smug|Đó là vấn đề quản lý ngân sách.||.3
+l5|b|rage|Ta nghe thấy đấy nhé!||.3
+l6|m|deadpan|Ngươi cứ ăn đi.||.3
+l7|b|plead|Ta có thể ăn thêm không?||.3
+l8|m|rage|Không!||.3
+l9|b|rage|Vậy ta nghỉ việc!||.3
+l10|m|panic|Khoan! Chúng ta có thể thương lượng!||.3
+l11|w|joy|Ha ha ha! Lần đầu tiên ta thấy có người bị nhân viên mới bắt nạt ngay ngày đầu tiên!||.5
+l12|s|sys|Tình trạng ngân sách: âm.||.3
+l13|m|confused|Khoan đã. Sao ngân sách lại âm?||.3
+l14|s|sys|Chi phí ăn uống của thành viên mới vượt quá ngân sách hiện có.||.3
+l15|m|panic|Mới có một ngày thôi mà?!||.3
+l16|s|sys|Chính xác. Không khuyến nghị chủ nhân xem chi tiết.||.3
+l17|m|rage|Mở ra!||.3
+l18|s|sys|Bánh bao: hai mươi bảy cái. Thịt quay: tám phần. Bánh hấp: mười sáu cái. Trái cây: bốn mươi hai quả. Các loại thức ăn khác: không thể thống kê.||.4
+l19|m|rage|Trư... Bát... Giới...||.3
+l20|b|plead|Dạ?||.3
+l21|m|rage|Từ ngày mai ngươi tự kiếm tiền nuôi thân!||.3
+l22|b|smug|Được thôi. Ta có thể mở quán ăn.||.3
+l23|m|panic|Không! Ngươi mà mở quán ăn thì khách chưa kịp vào đã hết sạch nguyên liệu!||.8
+l24|r|plead|Đại nhân, chuyến thu lương ở ngôi làng phía đông đã thất bại.||.3
+l25|h|deadpan|Ai làm?||.3
+l26|r|plead|Một con khỉ, một con heo và một hòa thượng.||.4
+l27|h|deadpan|Hòa thượng?||.5
+l28|h|scheme|Hòa thượng đi cùng yêu quái... chuyện này thú vị đấy.|Hòa thượng đi cùng yêu quái. Chuyện này thú vị đấy.|.5

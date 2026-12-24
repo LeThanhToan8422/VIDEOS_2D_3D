@@ -1,0 +1,192 @@
+## scene01
+l1|w|rage|Nói đi! Kẻ nào đang gửi dữ liệu?||.3
+l2|s|sys|Đang xác định danh tính.||.3
+l3|m|panic|Nhanh lên!||.3
+l4|s|sys|Kết quả truy xuất...||.8
+l5|s|sys|SUBJECT 04.|Subject không bốn.|.6
+l6|b|shock|Lão Sa?||.3
+l7|w|shock|Ngươi?||.3
+l8|t|sad|Ta không biết.||.3
+l9|hh|confused|Không biết là sao?||.3
+l10|t|sad|Ta không gửi dữ liệu.||.4
+l11|w|rage|Vậy tại sao hệ thống lại nhận diện ngươi?||.3
+l12|m|panic|Đừng ai động thủ!||.5
+l13|t|sad|Ta... hình như đã từng nhìn thấy ký hiệu này.||.6
+l14|y|sys|SUBJECT 04. Đã đến lúc trở về.|Subject không bốn. Đã đến lúc trở về.|.6
+l15|t|panic|Đừng... gọi ta bằng cái tên đó!||.8
+## scene02
+l1|tk|deadpan|Đây không phải dấu hiệu bị cài phần mềm thông thường.||.3
+l2|m|confused|Nói dễ hiểu hơn được không?||.3
+l3|tk|deadpan|Có người đã can thiệp vào ký ức và cấu trúc nhận diện của Sa Tăng.||.3
+l4|b|confused|Tức là có người sửa não lão Sa?||.3
+l5|tk|deadpan|Có thể hiểu như vậy.||.3
+l6|b|plead|Vậy có sửa được tính cách không?||.3
+l7|hh|confused|Ngươi muốn sửa cái gì?||.3
+l8|b|plead|Ta muốn giảm cảm giác đói.||.3
+l9|w|smug|Cái đó phải phá não mới sửa được.||.3
+l10|m|rage|Im lặng!||.4
+l11|s|sys|Đang truy xuất hồ sơ SUBJECT 04.|Đang truy xuất hồ sơ subject không bốn.|.5
+l12|s|sys|Tên gốc: Sa Ngộ Tĩnh. Chức vụ: chiến tướng bảo vệ Core Network. Trạng thái: ký ức bị phân mảnh.||.4
+l13|m|confused|Vậy trước đây ngươi từng bảo vệ hệ thống này?||.3
+l14|t|sad|Ta không nhớ.||.3
+l15|s|sys|Phát hiện lệnh truyền dữ liệu được thiết lập trong ký ức gốc.||.3
+l16|m|confused|Ai thiết lập?||.3
+l17|s|sys|Không xác định.||.4
+l18|t|shock|Ta nhớ rồi... Ngày đó, ta đã nhận một mệnh lệnh. Phải bảo vệ thứ nằm bên dưới Thiên Đình.||.4
+l19|tk|confused|Sau đó thì sao?||.3
+l20|t|sad|Có một vụ nổ. Ta tỉnh dậy bên bờ sông Lưu Sa. Không nhớ mình đã chiến đấu với ai.||.4
+l21|m|sad|Vậy ngươi không cố ý phản bội chúng ta.||.3
+l22|t|sad|Ta không biết. Nhưng dữ liệu đã được gửi đi từ cơ thể ta.||.6
+l23|m|deadpan|Ta tin ngươi.||.3
+l24|w|confused|Ngươi chắc chứ?||.3
+l25|m|deadpan|Nếu muốn phản bội, lão Sa đã có rất nhiều cơ hội. Hắn không cần đợi đến lúc chúng ta ngủ.||.3
+l26|t|sad|Đường Tăng...||.3
+l27|m|deadpan|Nhưng từ giờ, ngươi không được giấu chúng ta bất cứ chuyện gì liên quan đến ký ức đó.||.3
+l28|t|sad|Ta hứa.||.5
+## scene03
+l1|m|scheme|Kẻ kia đã lấy dữ liệu của chúng ta. Vậy chúng ta sẽ cho hắn thứ hắn muốn.||.3
+l2|w|confused|Ngươi định làm gì?||.3
+l3|m|scheme|Gửi một bộ dữ liệu giả.||.3
+l4|tk|confused|Nếu hắn nhận ra thì sao?||.3
+l5|m|smug|Vậy chúng ta biết hắn đang theo dõi ở đâu.||.3
+l6|s|sys|Có thể tạo dữ liệu giả. Tuy nhiên, cần một thiết bị truyền tín hiệu.||.3
+l7|m|deadpan|R001.||.3
+l8|e|sys|Xác nhận.||.3
+l9|m|confused|Ngươi còn hoạt động được không?||.3
+l10|e|sys|Khả năng hoạt động hiện tại: bốn mươi hai phần trăm.||.3
+l11|b|smug|Nghe còn khỏe hơn ta.||.3
+l12|e|sys|Xác nhận. Hiệu suất của Bát Giới: mười tám phần trăm.||.3
+l13|b|rage|Con robot này ngày càng mất dạy!||.3
+l14|hh|joy|Ta thích nó rồi đấy.||.3
+l15|tk|deadpan|Ta có thể dùng thiết bị của mình làm bộ khuếch đại. Nhưng chỉ duy trì được tín hiệu khoảng ba phút.||.3
+l16|m|deadpan|Đủ rồi. Ngộ Không và Ngao Liệt bảo vệ cửa hang. Bát Giới và Hồng Hài Nhi giữ thiết bị truyền. Sa Tăng ở lại trung tâm, theo dõi tín hiệu. Trần Kha hỗ trợ kết nối. Ta trực tiếp điều khiển WESTWARD.||.4
+l17|w|confused|Còn nếu có kẻ tấn công?||.3
+l18|m|deadpan|Thì đánh.||.3
+l19|w|joy|Cuối cùng cũng có một mệnh lệnh hợp lý!||.3
+l20|m|deadpan|Nhưng nhớ đừng phá thiết bị.||.3
+l21|w|deadpan|...|Hừm...|.3
+l22|m|smug|Ta biết ngươi đang nghĩ gì.||.3
+l23|w|panic|Ta chưa nói gì.||.3
+l24|m|smug|Mặt ngươi viết rõ hai chữ: đập nát.||.5
+## scene04
+l1|m|deadpan|Bắt đầu truyền.||.3
+l2|s|sys|Đang gửi dữ liệu giả.||.6
+l3|s|sys|Core Regulator: hư hại. Vùng phía bắc: tọa độ đã khóa. Original Operator: không xác định.||.5
+l4|s|sys|Có phản hồi từ nguồn bên ngoài.||.3
+l5|m|joy|Bắt được rồi!||.3
+l6|tk|panic|Tín hiệu đang mở một cổng kết nối!||.3
+l7|m|panic|Định vị!||.5
+l8|s|sys|Phát hiện cổng dữ liệu nguyên bản. Original Westward Archive. Vị trí: vùng cấm phía bắc.||.3
+l9|m|joy|Vậy là tìm được nơi cần đến.||.5
+l10|s|sys|Cảnh báo. Kết nối vượt quá giới hạn an toàn.||.3
+l11|tk|panic|Ngắt đi!||.3
+l12|m|plead|Chờ đã! Ta cần biết ai đang ở đầu bên kia!||.6
+l13|m|shock|Không thể nào...||.4
+l14|tk|confused|Ngươi biết người đó?||.3
+l15|m|shock|Đó là...||.6
+l16|s|sys|Original Operator: Lê Minh. Độ khớp danh tính: một trăm phần trăm.||.6
+l17|b|panic|Cái gì đang hút chúng ta vậy?!||.3
+l18|hh|panic|Bám chặt vào!||.8
+## scene05
+l1|b|confused|Đây là đâu?||.3
+l2|hh|smug|Có vẻ như chúng ta bị hút vào bên trong hệ thống.||.3
+l3|b|plead|Có đồ ăn bên trong không?||.3
+l4|w|rage|Ngươi có thể nghĩ chuyện khác được không?||.4
+l5|s|sys|Chào mừng người điều khiển.||.3
+l6|m|confused|Ngươi gọi ai là người điều khiển?||.3
+l7|s|sys|Lê Minh. Original Operator.||.5
+l8|m|shock|Đây là phòng nghiên cứu của ta...||.4
+l9|tk|confused|Ngươi từng tạo ra hệ thống này?||.3
+l10|m|sad|Không. Ta chỉ thử nghiệm một mô hình AI mô phỏng Tây Du.||.3
+l11|s|sys|Xác nhận. Người điều khiển đã tham gia thử nghiệm phiên bản đầu tiên.||.3
+l12|m|sad|Ta nhớ rồi. Đêm đó ta đang chạy một mô phỏng. Sau đó toàn bộ máy tính mất điện... Rồi ta tỉnh dậy trong thân xác Đường Tăng.||.3
+l13|s|sys|Dữ liệu ký ức chưa đầy đủ.||.5
+l14|y|sys|Mô phỏng hoàn tất. Chờ xác nhận người điều khiển.||.4
+l15|m|deadpan|Khởi động thử nghiệm.||.5
+l16|m|panic|Không... Ta chưa từng nhìn thấy thiết bị đó.||.3
+l17|tk|scheme|Có thể ký ức của ngươi đã bị chỉnh sửa.||.3
+l18|s|sys|Xác nhận. Có nhiều đoạn ký ức đã bị khóa.||.3
+l19|m|confused|Vậy ai khóa?||.3
+l20|s|sys|Không xác định.||.6
+l21|y|sys|Cuối cùng... ngươi cũng trở về.||.8
+## scene06
+l1|m|shock|Đây là những sự kiện trong hành trình của chúng ta.||.3
+l2|s|sys|Đây là dữ liệu kịch bản gốc.||.3
+l3|s|sys|Hành trình gốc. Đường Tăng: đệ tử. Tôn Ngộ Không: người bảo hộ. Trư Bát Giới: bạn đồng hành. Sa Tăng: bạn đồng hành. Bạch Long Mã: vật cưỡi.||.4
+l4|m|confused|Khoan. Đây là kịch bản Tây Du ban đầu?||.3
+l5|s|sys|Xác nhận.||.3
+l6|m|confused|Vậy tại sao mọi chuyện lại khác?||.5
+l7|s|sys|Phát hiện sai lệch kịch bản. Tôn Ngộ Không: đối tác hợp đồng. Trư Bát Giới: chủ doanh nghiệp. Sa Tăng: ký ức được khôi phục. Bạch Long Mã: đồng minh độc lập. Hồng Hài Nhi: liên minh mới. Trần Kha: đối tượng phụ.||.4
+l8|m|shock|Ta đã thay đổi tất cả?||.3
+l9|s|sys|Xác nhận. Người điều khiển đã tạo ra các biến số ngoài dự kiến.||.3
+l10|w|confused|Nói dễ hiểu đi.||.3
+l11|m|deadpan|Có nghĩa là hành trình Tây Du vốn đã được lập trình. Nhưng từ lúc ta xuất hiện, mọi thứ bắt đầu lệch khỏi kịch bản.||.3
+l12|b|confused|Vậy ta vốn không được mở công ty à?||.3
+l13|s|sys|Không có dữ liệu về công ty.||.3
+l14|b|rage|Một kịch bản thiếu tầm nhìn!||.3
+l15|hh|confused|Ta vốn không được đi cùng các ngươi?||.3
+l16|s|sys|Xác nhận.||.3
+l17|hh|joy|Vậy càng tốt. Ta thích phá kịch bản.||.4
+l18|w|deadpan|Còn ngươi? Ngươi có biết trước mọi chuyện sẽ xảy ra không?||.3
+l19|m|sad|Ta chỉ biết một phần câu chuyện Tây Du. Ta không biết thế giới này thực sự vận hành như thế nào.||.3
+l20|w|deadpan|Vậy ngươi cũng chỉ là một kẻ bị cuốn vào đây?||.3
+l21|m|sad|Có lẽ vậy.||.3
+l22|w|deadpan|Thế thì từ giờ đừng tự quyết định mọi chuyện một mình.||.4
+l23|m|sad|Được.||.5
+## scene07
+l1|tk|shock|Ta đã từng thấy nơi này.||.3
+l2|m|confused|Anh từng đến đây?||.3
+l3|tk|sad|Bảy năm trước. Ta bị mắc kẹt trong một khu vực tương tự. Có một người đã giúp ta thoát ra.||.3
+l4|m|confused|Ai?||.3
+l5|tk|sad|Ta không nhớ rõ khuôn mặt. Nhưng người đó đã nói: đừng để hệ thống quyết định ngươi là ai.||.4
+l6|t|sad|Ta cũng từng nghe câu đó.||.3
+l7|m|confused|Ngươi nhớ được gì?||.3
+l8|t|sad|Ta từng bảo vệ lõi này. Nhưng có một người ra lệnh cho ta phá hủy nó.||.3
+l9|s|sys|Cảnh báo. Phát hiện dữ liệu bị can thiệp.||.5
+l10|y|sys|Các ngươi đã đi quá xa.||.3
+l11|w|rage|Ngươi là ai?||.3
+l12|y|sys|Ta là người đã giữ cho kịch bản này tiếp tục vận hành.||.3
+l13|m|rage|Ngươi đã đưa ta vào đây?||.3
+l14|y|sys|Không hoàn toàn.||.3
+l15|m|confused|Ngươi biết ta từ trước?||.3
+l16|y|sys|Ngươi đã từng mở cánh cửa. Nhưng ngươi không nhớ.||.6
+l17|y|sys|Ngươi nghĩ mình đang phá vỡ Tây Du? Không. Ngươi chỉ đang tiếp tục một hành trình đã bị gián đoạn.||.4
+l18|s|sys|Giai đoạn tiếp theo: tái thiết.||.3
+l19|y|sys|Khi cánh cửa cuối cùng mở ra, ngươi sẽ biết mình thực sự là ai.||.4
+l20|hh|rage|Nói chuyện vòng vo quá! Có gan thì bước ra đây!||.3
+l21|w|rage|Để ta đập cái màn hình này!||.3
+l22|s|sys|Cảnh báo. Không thể phá hủy lõi dữ liệu.||.3
+l23|m|deadpan|Không. Đừng phá.||.4
+l24|m|deadpan|Ta không cần biết ngươi là ai ngay lúc này. Nhưng có một chuyện ta muốn nói.||.5
+l25|m|rage|Ta không còn đi theo kịch bản của ngươi nữa.||.8
+## scene08
+l1|b|confused|Ta còn sống không?||.3
+l2|hh|smug|Nếu còn nói được thì chưa chết.||.3
+l3|b|joy|May quá. Ta tưởng phải nhịn ăn ở thế giới bên kia.||.3
+l4|w|confused|Đường Tăng đâu?||.4
+l5|tk|confused|Ngươi ổn chứ?||.3
+l6|m|sad|Ta vừa nhìn thấy một phần ký ức của mình.||.3
+l7|tk|confused|Vậy ngươi nhớ được gì?||.3
+l8|m|sad|Ta nhớ mình từng khởi động một dự án. Nhưng ta không nhớ tại sao nó lại liên quan đến thế giới này.||.3
+l9|s|sys|Khôi phục dữ liệu thành công. Mở khóa một phần Memory Block Bảy.||.3
+l10|s|sys|Original Operator: Lê Minh. Dự án: bị gián đoạn. Giai đoạn tái thiết: đang hoạt động.||.3
+l11|m|deadpan|Ít nhất giờ chúng ta biết mình đang đối đầu với thứ gì.||.3
+l12|s|sys|Đính chính. Người dùng chưa xác định được đối tượng đối đầu.||.3
+l13|m|rage|Ngươi có thể im lặng một phút không?||.3
+l14|s|sys|Đang tính toán...||.8
+l15|s|sys|Không.||.5
+l16|w|deadpan|Vậy tiếp theo chúng ta đi đâu?||.3
+l17|m|deadpan|Tiếp tục đi Tây Thiên.||.3
+l18|b|confused|Sau tất cả chuyện này mà vẫn đi thỉnh kinh?||.3
+l19|m|smug|Chứ ngươi muốn về mở công ty tiếp à?||.3
+l20|b|smug|Thực ra cũng được...||.4
+l21|hh|deadpan|Ta muốn biết ai đang điều khiển chúng ta.||.3
+l22|tk|deadpan|Ta muốn tìm đường về thế giới cũ.||.3
+l23|t|deadpan|Ta muốn biết quá khứ của mình.||.3
+l24|l|smug|Ta chỉ muốn hành trình này đừng làm hỏng bộ vảy của ta.||.3
+l25|w|smug|Còn ta muốn đánh một trận ra trò.||.4
+l26|m|deadpan|Được. Mỗi người có một mục tiêu. Vậy thì cùng đi.||.6
+l27|s|sys|Mùa một: hoàn thành. Độ lệch kịch bản: tám mươi bảy phần trăm. Hành trình gốc: không ổn định. Giai đoạn tiếp theo: không xác định.||.8
+l28|y|sys|Họ đã mở được một phần ký ức.||.4
+l29|o|sys|Vậy thì đã đến lúc đánh thức người thứ ba.||.8
+l30|y|sys|Lê Minh... Lần này đừng để ta phải tìm ngươi nữa.||.8

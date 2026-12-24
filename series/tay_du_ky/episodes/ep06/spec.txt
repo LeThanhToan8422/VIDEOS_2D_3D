@@ -1,0 +1,212 @@
+## scene01
+l1|m|sad|Mẹ nó... Đi thêm một ngày nữa chắc chân ta tự viết đơn xin nghỉ việc mất.||.3
+l2|b|joy|Sư phụ, con có một đề xuất rất hợp lý.||.3
+l3|m|deadpan|Nói.||.2
+l4|b|scheme|Hay chúng ta mua một cái xe?||.3
+l5|w|smug|Mua bằng tiền nào?||.3
+l6|b|joy|Thì sư phụ trả.||.3
+l7|m|rage|Ngươi nghĩ tiền mọc trên đầu ta à?||.3
+l8|b|deadpan|Đầu sư phụ trơn thế kia, có mọc được cái gì đâu.||.3
+l9|w|joy|Ha ha ha ha!||.3
+l10|m|rage|Cười cái gì? Ngươi là trưởng phòng an ninh, sao không nghĩ cách bảo vệ nhân sự?||.3
+l11|w|rage|Ta bảo vệ người, không bảo vệ cái chân của ngươi!||.3
+l12|l|smug|Ta đã nói rồi. Muốn cưỡi ta thì phải có phụ cấp vận chuyển. Không thể thấy ngựa là nghĩ nó chạy miễn phí.||.3
+l13|m|rage|Ngươi đã ký hợp đồng rồi mà!||.3
+l14|l|deadpan|Ký hợp đồng đồng hành, không phải ký hợp đồng làm xe ôm.||.3
+l15|b|sad|Ôi cái bụng của ta... nó réo to hơn cả cái xe.||.3
+l16|t|deadpan|Nếu cần, ta có thể cõng sư phụ.||.3
+l17|m|joy|Cuối cùng cũng có người biết nghĩ cho lãnh đạo!||.3
+l18|t|deadpan|Nhưng chỉ được một đoạn.||.3
+l19|m|sad|Thôi, tình cảm này ta xin ghi nhận.||.3
+l20|w|smug|Một đoạn là bao xa?||.3
+l21|t|deadpan|Đến hết cái cây kia.||.3
+l22|m|confused|Khoan đã...||.3
+l23|m|scheme|Không có xe thì ta tự chế phương tiện trinh sát.||.3
+l24|w|confused|Ngươi định chế cái gì?||.3
+l25|m|joy|Một thứ có thể bay, nhìn từ trên cao, truyền hình ảnh về đây.||.3
+l26|b|confused|Bay được, nhìn được, lại truyền hình được... Sư phụ định chế chim à?||.3
+l27|m|smug|Không. Ta định chế drone.||.5
+## scene02
+l1|w|confused|Đây là pháp bảo của ngươi?||.3
+l2|m|smug|Đây là công nghệ.||.3
+l3|w|deadpan|Trông giống đống rác.||.3
+l4|m|sad|Công nghệ thời kỳ đầu thường bị người đời đánh giá thấp.||.3
+l5|b|confused|Vậy ta cũng là công nghệ thời kỳ đầu à?||.3
+l6|m|deadpan|Ngươi là sản phẩm lỗi chưa được thu hồi.||.3
+l7|b|sad|Sư phụ nói chuyện thật tổn thương.||.3
+l8|s|sys|Phát hiện ý định chế tạo thiết bị bay không người lái.||.3
+l9|m|scheme|Đúng. Mở bản thiết kế.||.3
+l10|s|sys|Đề xuất: drone trinh sát cơ bản, mẫu đê không không một.|Đề xuất: drone trinh sát cơ bản, mẫu đê không không một.|.3
+l11|s|sys|Yêu cầu: khung nhẹ bằng tre, bốn bộ cánh quạt cân bằng, mạch dẫn năng lượng, tinh thạch cấp thấp làm nguồn điện, và dây dẫn truyền tín hiệu.||.3
+l12|m|joy|Có thể chế tạo ngay không?||.3
+l13|s|sys|Có thể. Tuy nhiên, vật liệu hiện tại chỉ đủ tạo phiên bản thử nghiệm.||.3
+l14|m|confused|Giới hạn?||.3
+l15|s|sys|Bay sáu đến tám phút. Chống nhiễu pháp lực gần như bằng không. Không chống nước. Không tự sửa chữa.|Bay sáu đến tám phút. Chống nhiễu pháp lực gần như bằng không. Không chống nước. Không tự sửa chữa.|.3
+l16|m|deadpan|Nói chung là đồ chơi dễ hỏng?||.3
+l17|s|sys|Chính xác. Giống như quyết định tuyển dụng nhân sự của ngài.||.3
+l18|m|rage|Con AI mất dạy.||.3
+l19|s|sys|Quản Trị Viên Tối Cao đề nghị ngài giữ thái độ chuyên nghiệp.||.4
+l20|w|rage|Ta đường đường là Tề Thiên Đại Thánh, giờ ngồi mài cái cánh bé tí này?||.3
+l21|m|rage|Ngươi muốn có công cụ trinh sát hay muốn đi bộ vào ổ yêu quái rồi hỏi đường?||.3
+l22|w|sad|Thôi được, ta mài.||.3
+l23|l|deadpan|Cánh này lệch rồi. Nếu bay lên, nó sẽ quay như con lừa say rượu.||.3
+l24|m|plead|Vậy ngươi chỉnh lại đi.||.3
+l25|l|smug|Ta là Long tộc, không phải thợ sửa máy.||.3
+l26|m|scheme|Nhưng ngươi có kinh nghiệm bay.||.3
+l27|l|deadpan|Lý do này nghe còn tạm chấp nhận được.||.3
+l28|b|joy|Sư phụ ơi, con tìm được thêm một khúc tre. Hình như là cái đũa của ta.||.3
+l29|m|rage|Trả lại cái đũa đây! À không, cứ giữ, ta đang thiếu vật liệu.||.4
+## scene03
+l1|m|joy|Các đồng chí! Hôm nay chúng ta đánh dấu một cột mốc lịch sử. Công nghệ hàng không không người lái chính thức xuất hiện tại Tây Du Ký!||.3
+l2|b|confused|Có ăn được không?||.3
+l3|m|deadpan|Không.||.3
+l4|b|deadpan|Vậy lịch sử này không liên quan đến ta.||.3
+l5|m|scheme|Khởi động!||.4
+l6|m|panic|Ổn định! Ổn định! Bay thẳng!||.3
+l7|b|panic|Á! Cái gì cắn đầu ta?!||.3
+l8|w|joy|Ha ha ha! Pháp bảo của ngươi biết tự tìm mục tiêu đấy!||.3
+l9|m|rage|Im! Đây là lỗi hiệu chỉnh.||.3
+l10|s|sys|Phát hiện độ lệch trọng tâm mười hai phần trăm. Cánh quạt số ba quay không đồng bộ.||.3
+l11|m|plead|Sửa!||.3
+l12|s|sys|Ngài cần tự sửa. Hệ thống không có chức năng biến rác thành kỳ tích.||.3
+l13|m|sad|Cái hệ thống này đúng là biết cách an ủi người ta.||.3
+l14|t|deadpan|Để ta giữ cánh, sư phụ vặn ốc.||.3
+l15|m|joy|Được rồi! Lần hai!||.4
+l16|m|joy|Bay rồi! Ổn định rồi! Có hình ảnh rồi! Nhìn này!||.3
+l17|w|confused|Sao ta lại thấy cái đầu trọc của ngươi to thế?||.3
+l18|m|deadpan|Đó là camera đang nhìn xuống chúng ta.||.3
+l19|b|joy|Ta có đẹp trai không?||.3
+l20|m|deadpan|Camera không hỗ trợ chỉnh sửa ngoại hình.||.3
+l21|b|sad|Vậy công nghệ này còn kém.||.3
+l22|l|smug|Ngươi mà đẹp trai thì camera nào cũng bị nứt ống kính.||.3
+l23|s|sys|Phát hiện khu vực có hoạt động sinh vật tập trung. Nhiều nguồn năng lượng bất thường.||.3
+l24|m|shock|Một dãy núi phủ sương đen... có cổng khắc hình đầu quạ.||.3
+l25|m|confused|Có vẻ là một ổ yêu quái.||.3
+l26|w|rage|Để ta qua đó đập một trận.||.3
+l27|m|rage|Không! Trinh sát trước, chiến đấu sau. Làm việc có quy trình đi!||.5
+## scene04
+l1|r|confused|Ê, trên trời có con gì kìa.||.3
+l2|i|confused|Chim à?||.3
+l3|r|confused|Chim gì có bốn cánh, giữa bụng phát sáng?||.3
+l4|i|deadpan|Có khi là chim bị bệnh.||.3
+l5|r|shock|Khoan! Nó đang nhìn chúng ta!||.3
+l6|i|panic|Không lẽ là pháp khí giám sát?||.3
+l7|r|panic|Báo động! Đánh chuông đi!||.4
+l8|c|deadpan|Chuyện gì?||.3
+l9|r|panic|Báo cáo! Có một pháp khí lạ đang bay trên trời!||.3
+l10|c|confused|Hình dạng?||.3
+l11|i|panic|Bốn cánh, thân nhỏ, có ánh sáng ở giữa. Nó cứ nhìn xuống chúng ta!||.3
+l12|c|deadpan|Không giống pháp bảo của yêu giới. Cũng không giống chim linh thú.||.3
+l13|r|panic|Tướng quân! Thiết bị phát ra tín hiệu rất lạ. Có thể đang truyền hình ảnh về nơi khác!||.3
+l14|c|rage|Thiên Đình!||.3
+l15|r|confused|Ngài chắc chắn chứ?||.3
+l16|c|rage|Ai ngoài Thiên Đình lại rảnh rỗi chế tạo thứ quái quỷ này để nhìn trộm lãnh địa của chúng ta?||.3
+l17|i|plead|Có thể là người làm đồ chơi?||.3
+l18|c|rage|Ngươi muốn làm đồ chơi trong lò luyện đan không?||.3
+l19|i|sad|Thuộc hạ xin im lặng.||.3
+l20|r|sad|Tướng quân, thế còn ván cờ dở của bọn thuộc hạ?||.3
+l21|c|deadpan|Ván cờ để sau. Chuẩn bị đón khách.||.4
+## scene05
+l1|m|joy|Tốt! Có thể nhìn thấy cả cổng núi. Công nghệ đúng là cứu tinh của nhân loại!||.3
+l2|s|sys|Cảnh báo! Phát hiện nhiều nguồn năng lượng pháp lực đang tập trung về vị trí drone.||.3
+l3|m|confused|Sao?||.3
+l4|s|sys|Thiết bị có khả năng đã bị phát hiện.||.3
+l5|m|smug|Bị phát hiện thì sao? Ta chỉ đang khảo sát địa hình.||.3
+l6|s|sys|Đối tượng bên dưới đang chuẩn bị tấn công.||.3
+l7|m|panic|Thu hồi! Thu hồi ngay!||.3
+l8|s|sys|Tín hiệu đang bị nhiễu. Khả năng điều khiển giảm bốn mươi ba phần trăm.||.3
+l9|m|panic|Ta bảo thu hồi!||.3
+l10|s|sys|Ngài có thể thử cầu nguyện.||.3
+l11|m|rage|Ta mà cầu nguyện được thì đã không phải làm việc với ngươi!||.3
+l12|c|rage|Bắn hạ nó!||.4
+l13|w|shock|Nó đang gặp chuyện!||.3
+l14|m|plead|Ngươi bay lên bắt nó được không?||.3
+l15|w|smug|Đương nhiên!||.3
+l16|m|panic|Khoan! Đừng đánh người ta! Chỉ lấy drone về!||.3
+l17|w|joy|Ta biết rồi!||.4
+l18|b|confused|Sư phụ, con nghĩ chúng ta vừa gây chiến với ai đó rồi.||.3
+l19|m|panic|Không thể nào. Ta chỉ cho một cái máy bay đi ngắm cảnh thôi mà!||.3
+l20|t|deadpan|Có lẽ họ nghĩ chúng ta đang do thám.||.3
+l21|l|deadpan|Đúng là phong cách làm việc của ngươi. Chưa gặp mặt đã khiến người ta muốn đánh.||.3
+l22|m|rage|Ta đang phát triển công nghệ, không phải phát triển thù địch!||.3
+l23|s|sys|Hai khái niệm này, trong trường hợp của ngài, hiện có mối tương quan đáng kể.||.4
+## scene06
+l1|w|rage|Đứng lại! Cái hộp biết bay kia!||.3
+l2|w|smug|Nhìn cái gì? Ta đẹp trai hơn chủ ngươi đấy!||.3
+l3|c|rage|Kẻ nào dám xâm nhập lãnh địa Hắc Phong?||.3
+l4|w|deadpan|Ta chỉ đi nhặt đồ.||.3
+l5|c|rage|Ngươi nghĩ ta tin sao?||.3
+l6|w|smug|Không tin thì thôi. Ta cũng chẳng cần ngươi tin.||.3
+l7|c|shock|Tôn Ngộ Không?||.3
+l8|w|smug|Ồ, còn biết tên ta à?||.3
+l9|c|rage|Đại náo Thiên Cung, bị đè dưới Ngũ Hành Sơn... Ngươi đáng lẽ vẫn phải nằm đó!||.3
+l10|w|smug|Ta cũng từng nghĩ vậy. Nhưng giờ ta được tự do rồi. Ngươi có ý kiến gì không?||.3
+l11|c|rage|Bắt sống hắn! Có thể đây là kẻ đứng sau pháp khí giám sát!||.4
+l12|w|sad|Ta chỉ muốn lấy cái máy bay thôi mà. Sao ai cũng thích gây chuyện thế?||.3
+l13|r|panic|Á! Hắn đánh bay hai thằng rồi!||.3
+l14|i|panic|Ai bảo ngươi đứng gần cái gậy!||.3
+l15|w|joy|Được rồi! Ta bắt được ngươi rồi!||.3
+l16|w|sad|Sư phụ mà biết chắc lại bắt ta viết báo cáo.||.4
+l17|m|panic|Không! Drone của ta!||.3
+l18|b|sad|Sư phụ đừng buồn. Nó cũng đã sống một cuộc đời ý nghĩa.||.3
+l19|m|rage|Nó mới bay được có mấy phút!||.3
+l20|l|deadpan|Ít ra nó đã chết khi làm nhiệm vụ. Còn ngươi thì đang đứng đây than khóc vì một đống tre.||.3
+l21|m|rage|Đó là tài sản công ty!||.4
+## scene07
+l1|m|panic|Drone của ta! Trời ơi, cánh gãy rồi! Khung cong rồi! Viên tinh thạch đâu?||.3
+l2|w|rage|Ta vừa đánh nhau với một đám yêu quái để lấy nó về. Ngươi không hỏi ta có bị thương không à?||.3
+l3|m|confused|Ngươi bị thương à?||.3
+l4|w|deadpan|Không đáng kể.||.3
+l5|m|joy|Vậy tốt. Đưa drone đây.||.3
+l6|w|sad|Ta đúng là làm thuê cho nhầm người.||.3
+l7|t|deadpan|Có vết xước. Để ta xử lý.||.3
+l8|m|joy|Cảm ơn Sa Tăng. Ít nhất trong đội vẫn có người biết chăm sóc đồng nghiệp.||.3
+l9|b|confused|Nó hỏng thế này còn bán được không?||.3
+l10|m|rage|Ngươi đừng nghĩ đến tiền trong mọi hoàn cảnh được không?||.3
+l11|b|sad|Không nghĩ đến tiền thì lấy gì ăn?||.3
+l12|c|rage|Đứng lại!||.3
+l13|w|rage|Lại nữa?||.3
+l14|c|rage|Ngươi là kẻ điều khiển pháp khí kia?||.3
+l15|m|plead|Bình tĩnh. Chúng ta có thể nói chuyện.||.3
+l16|c|rage|Các ngươi dùng pháp khí bay vào lãnh địa Hắc Phong, theo dõi quân đội của chúng ta. Giờ còn muốn nói chuyện?||.3
+l17|m|smug|Nói chính xác thì đó là thiết bị trinh sát dân sự. Không vũ khí, không tấn công.||.3
+l18|c|confused|Vậy tại sao nó nhìn vào chòi canh?||.3
+l19|m|panic|Vì camera hướng xuống dưới!||.3
+l20|c|rage|Ngươi nghĩ ta ngu à?||.3
+l21|m|deadpan|Ta không nói thế. Nhưng nếu ngươi đã hỏi...||.3
+l22|w|rage|Ngươi muốn chết thật à?||.4
+l23|m|plead|Khoan! Không cần đánh nhau!||.3
+l24|c|rage|Vậy chứng minh các ngươi không phải người của Thiên Đình.||.3
+l25|m|scheme|Ta muốn hỏi trước: tại sao các ngươi lại sợ bị Thiên Đình giám sát đến vậy?||.3
+l26|c|shock|Đó không phải chuyện của ngươi.||.3
+l27|m|smug|Có vẻ ta vừa chạm đúng vấn đề rồi.||.4
+## scene08
+l1|c|deadpan|Ta chưa tin các ngươi. Nhưng nếu thật sự không phải Thiên Đình, hãy rời khỏi lãnh địa ngay.||.3
+l2|m|scheme|Được. Nhưng thiết bị của ta ghi nhận nguồn năng lượng bất thường quanh núi. Nếu các ngươi gặp sự cố, có thể chúng ta trao đổi lợi ích.||.3
+l3|c|confused|Một hòa thượng biết chế tạo pháp khí, đi cùng Tôn Ngộ Không, Trư Bát Giới, Sa Ngộ Tĩnh và Long tộc... Ngươi rốt cuộc là ai?||.3
+l4|m|smug|Người làm kinh doanh.||.3
+l5|b|deadpan|Sư phụ nói thế nghe mất uy tín ngành kinh doanh quá.||.3
+l6|c|rage|Ta sẽ báo chuyện này cho đại vương. Nếu các ngươi còn quay lại do thám, đừng trách núi Hắc Phong không khách khí.||.3
+l7|w|smug|Ta cũng đang muốn biết ai sẽ không khách khí với ai đây.||.3
+l8|m|panic|Đi! Đi ngay! Đừng có châm dầu vào lửa!||.4
+l9|i|sad|Bẩm nương nương, tiền tuyến núi Hắc Phong vừa phát hiện một nhóm người kỳ lạ.||.3
+l10|u|deadpan|Kỳ lạ thế nào?||.3
+l11|i|plead|Một hòa thượng đầu trọc có ria mép, đi cùng một con khỉ, một con heo, một người cầm bảo trượng và một con rồng. Họ dùng một pháp khí bay có thể quan sát từ trên cao.||.3
+l12|u|confused|Hòa thượng đầu trọc... đi cùng Tôn Ngộ Không?||.3
+l13|i|plead|Đúng vậy. Nghe nói Tôn Ngộ Không đã thoát khỏi Ngũ Hành Sơn.||.3
+l14|u|scheme|Thú vị. Kịch bản đáng lẽ không diễn ra như thế này.||.3
+l15|u|scheme|Một hòa thượng biết chế tạo pháp khí... Có vẻ chuyến thỉnh kinh lần này sẽ không còn nhàm chán nữa.||.4
+l16|m|sad|Hết pin, gãy cánh, mất tín hiệu, còn suýt gây chiến. Đúng là sản phẩm công nghệ đầu tiên của ta.||.3
+l17|s|sys|Đánh giá dự án đê không không một: thành công một phần.|Đánh giá dự án D001: thành công một phần.|.3
+l18|m|confused|Thành công chỗ nào?||.3
+l19|s|sys|Ngài đã chứng minh rằng công nghệ hiện đại có thể gây ra hiểu lầm ngoại giao ở quy mô liên vùng.||.3
+l20|m|rage|Ta muốn chế tạo drone, không muốn lập bộ ngoại giao!||.3
+l21|w|deadpan|Lần sau ngươi chế thứ gì thì báo trước cho ta.||.3
+l22|b|joy|Lần sau làm cái gì có thể chở thức ăn nhé.||.3
+l23|t|deadpan|Ta nghĩ nên sửa chiếc này trước.||.3
+l24|l|smug|Và lần sau đừng bay vào lãnh địa người khác mà không xin phép.||.3
+l25|m|scheme|Không. Lần sau phải làm tốt hơn. Có hệ thống chống nhiễu, có bản đồ, có mã nhận diện.||.3
+l26|s|sys|Đã ghi nhận mục tiêu nâng cấp. Cảnh báo: có một đối tượng vừa ghi nhận dữ liệu về ngài.||.3
+l27|m|shock|Ai?||.3
+l28|s|sys|Không xác định. Nhưng đối tượng có khả năng truy cập một phần dữ liệu cổ đại.||.3
+l29|u|scheme|Đường Tăng... Ta muốn biết ngươi đang giấu thứ gì.||.5

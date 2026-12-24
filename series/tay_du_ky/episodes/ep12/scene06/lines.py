@@ -1,0 +1,36 @@
+# (id, speaker, subtitle text, spoken text or None, pause_after)
+VOICE = {"minh": "Adam bựa", "monk": "Xuân Vĩnh", "sys": "Minh Đức", "wukong": "Quang Sơn", "mys": "Thiền Tâm Đức", "bajie": "Thái Sơn", "villager": "Thanh Bình", "granny": "Ngọc Linh", "impboss": "Quốc Tuấn", "impscout": "Hải Đăng", "hacphong": "Đức Trí", "satang": "Minh Triết", "wboss": "Quốc Tuấn", "wimp": "Hải Đăng", "bachlong": "Adam", "cuuvi": "Quỳnh Anh", "nguu": "Quốc Tuấn", "honghai": "Xuân Vĩnh", "ngochoang": "Đức Trí", "quanam": "Mỹ Duyên", "thienvuong": "Quốc Tuấn", "longve": "Quốc Tuấn", "tbkt": "Phạm Tuyên", "tquan": "Hải Đăng", "hacnha": "Thiện Minh", "bachcot": "Ngọc Huyền", "impb": "Thanh Bình", "fakem": "Adam bựa", "r001": "Quốc Tuấn"}
+LINES = [
+ ('l1', 'nguu', 'Trước khi giao nhiệm vụ, ta muốn xem các ngươi có đủ năng lực không. Tôn Ngộ Không, ta muốn xem ngươi còn giữ được bao nhiêu bản lĩnh.', None, 0.3),
+ ('l2', 'wukong', 'Ngươi muốn thử thì cứ tới.', None, 0.3),
+ ('l3', 'bajie', 'Đánh đi đại sư huynh! Nhớ đừng phá tài sản của chủ nợ!', None, 0.3),
+ ('l4', 'bajie', 'Ê! Đánh nhau thì đánh, đừng có động vào giám đốc!', None, 0.3),
+ ('l5', 'r001', 'Cảnh báo. Khả năng chiến đấu hiện tại bị giới hạn.', None, 0.3),
+ ('l6', 'minh', 'Ngươi đứng ngoài.', None, 0.3),
+ ('l7', 'nguu', 'Còn ngươi? Một hòa thượng không biết võ, định làm gì?', None, 0.3),
+ ('l8', 'minh', 'Ta không cần đánh nhau để chứng minh mình có ích. Ngộ Không, bên trái. Sa Tăng giữ lối sau. Ngao Liệt, đừng để ai tiến đến thiết bị. Bát Giới, đừng có chạy lung tung!', None, 0.3),
+ ('l9', 'bajie', 'Ta đang bảo vệ tài sản công ty!', None, 0.3),
+ ('l10', 'nguu', 'Được. Các ngươi có thực lực và biết phối hợp.', None, 0.5),
+ ('l11', 'bajie', 'Ta thấy hai tên kia ngã rồi! Tính là ta thắng nhé?', None, 0.3),
+ ('l12', 'wukong', 'Ngươi đứng sau lưng ta cả buổi mà thắng?', None, 0.3),
+ ('l13', 'bajie', 'Ta đã tạo không khí tinh thần cho tập thể.', None, 0.3),
+ ('l14', 'nguu', 'Ghi nhận. Đã trừ mười lượng cho phần tinh thần.', None, 0.3),
+ ('l15', 'bajie', 'Mười lượng! Đây mới là kinh doanh!', None, 0.5),
+]
+KIND = {
+ 'l1': ('smug', 'confused'),
+ 'l2': ('smug', 'confused'),
+ 'l3': ('joy', 'neutral'),
+ 'l4': ('panic', 'neutral'),
+ 'l5': ('sys', 'neutral'),
+ 'l6': ('deadpan', 'neutral'),
+ 'l7': ('confused', 'neutral'),
+ 'l8': ('scheme', 'confused'),
+ 'l9': ('panic', 'neutral'),
+ 'l10': ('smug', 'confused'),
+ 'l11': ('joy', 'neutral'),
+ 'l12': ('rage', 'shock'),
+ 'l13': ('smug', 'confused'),
+ 'l14': ('deadpan', 'neutral'),
+ 'l15': ('joy', 'neutral'),
+}

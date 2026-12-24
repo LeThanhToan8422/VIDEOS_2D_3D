@@ -1,0 +1,157 @@
+## scene01
+l1|b|smug|Từ hôm nay ta phải thay đổi chiến lược kinh doanh. Không vay nóng, không đầu tư mù quáng, không ký hợp đồng khi chưa đọc kỹ.||.3
+l2|w|smug|Ngươi nói được ba câu rồi. Ta tưởng hôm nay mặt trời mọc đằng Tây.||.3
+l3|b|joy|Ta đang trưởng thành về tài chính!||.3
+l4|l|smug|Vậy bao giờ ngươi trưởng thành về nhân cách?||.3
+l5|b|rage|Ngươi đừng có công kích cá nhân!||.3
+l6|e|sys|Cảnh báo. Tình trạng thân thể sáu mươi ba phần trăm. Khả năng chiến đấu hạn chế.||.3
+l7|m|deadpan|Biết rồi. Đừng nhắc nữa. Ngươi nói nhiều hơn cả kế toán.||.3
+l8|t|deadpan|Sư phụ, ta thấy lớp vỏ của R001 trông cũng khá phong cách.||.3
+l9|e|sys|Nhận xét không có giá trị kỹ thuật.||.3
+l10|w|rage|Kẻ nào?!||.3
+l11|hh|smug|Lâu rồi không gặp, mấy người còn sống à?||.3
+l12|b|panic|Lại là thằng nhóc phun lửa! Ta vừa mới chữa cháy xong đấy!||.3
+l13|hh|smug|Ngươi béo như vậy mà cũng sợ nóng à?||.3
+l14|b|rage|Ta không sợ nóng! Ta chỉ không thích bị nướng!||.3
+l15|m|deadpan|Lần này ngươi đến để đánh nhau hay nói chuyện?||.3
+l16|hh|rage|Ta đến để cảnh báo. Cái thứ dưới núi lần trước, nó đang thức tỉnh.||.5
+l17|b|plead|Mà nhóc này, cháy nhà xong ngươi còn bắt ta trả tiền chữa cháy nữa à?||.3
+l18|hh|smug|Ta đâu có bắt. Ta chỉ đốt thôi.||.3
+l19|m|deadpan|Đó chính là vấn đề.||.5
+## scene02
+l1|hh|sad|Từ sau lần các ngươi đóng cánh cửa kia, ta thường xuyên nghe thấy tiếng động dưới lòng đất.||.3
+l2|m|confused|Tiếng gì?||.3
+l3|hh|sad|Giống như có thứ gì đó đang gọi ta.||.3
+l4|b|smug|Có khi nó gọi ngươi xuống ăn cơm.||.3
+l5|hh|rage|Ngươi muốn bị nướng thành heo quay không?||.3
+l6|b|panic|Ta xin rút lại ý kiến!||.3
+l7|hh|shock|Nó lại xuất hiện.||.3
+l8|s|sys|Phát hiện dao động năng lượng bất thường. Nguồn phát tương đồng với cấu trúc Project Guardian tại Hỏa Vân Sơn.||.3
+l9|m|confused|Nó đang kết nối với năng lượng của ngươi?||.3
+l10|s|sys|Có khả năng. Dữ liệu hiện tại chưa đủ để xác định mục đích.||.3
+l11|w|confused|Nếu nó muốn hút pháp lực của ngươi, tại sao không phá hủy nó?||.3
+l12|hh|rage|Ta đã thử. Nhưng mỗi lần ta tấn công, nó lại hấp thụ một phần lửa rồi mạnh hơn.||.3
+l13|m|confused|Tức là càng đánh càng nuôi nó?||.3
+l14|hh|sad|Đúng.||.3
+l15|m|scheme|Vậy lần này chúng ta không đánh bằng cách cũ.||.3
+l16|w|smug|Ngươi lại định lấy mấy món đồ chơi ra à?||.3
+l17|m|smug|Ít nhất đồ chơi của ta không đòi ăn ba bữa một ngày.||.3
+l18|b|rage|Sư phụ! Câu đó có cần thiết không?!||.5
+l19|b|smug|Sư phụ, hay là ta đứng xa xa làm công tác giám sát?||.3
+l20|w|smug|Ngươi đứng xa xa để chạy cho nhanh thì có.||.3
+l21|b|joy|Đó gọi là tư duy chiến lược!||.5
+## scene03
+l1|m|scheme|Thông báo tuyển dụng. Vị trí chuyên viên hỏa lực.||.3
+l2|hh|rage|Ngươi đang làm gì?||.3
+l3|m|smug|Tuyển dụng.||.3
+l4|hh|rage|Ta không làm thuê cho ngươi!||.3
+l5|m|smug|Ta chưa nói lương mà.||.3
+l6|hh|confused|Bao nhiêu?||.3
+l7|m|joy|À, bắt đầu quan tâm rồi đấy.||.3
+l8|b|scheme|Lương thì phải theo hiệu quả công việc. Ăn ở tự túc, không có thưởng nóng, không có phụ cấp.||.3
+l9|hh|rage|Ta đốt ngươi bây giờ!||.3
+l10|b|panic|Sư phụ! Nhân viên mới có thái độ không hợp tác!||.3
+l11|m|deadpan|Ta không yêu cầu ngươi làm đồ đệ, cũng không bắt ngươi gọi ta là sư phụ. Ngươi chỉ cần hợp tác với nhóm để tìm hiểu thiết bị đang nhắm vào ngươi.||.3
+l12|hh|rage|Ta không cần ai bảo vệ.||.3
+l13|m|deadpan|Ta biết. Nhưng nếu nó hút cạn năng lượng của ngươi, ngươi sẽ không còn cơ hội tự bảo vệ mình nữa.||.3
+l14|w|deadpan|Ta từng thấy nhiều kẻ mạnh tự tin rằng mình không cần ai. Cuối cùng vẫn có lúc bị nhốt dưới núi.||.3
+l15|hh|confused|Ngươi đang nói chính ngươi đấy à?||.3
+l16|w|smug|Ta đang nói một người rất đẹp trai.||.3
+l17|b|rage|Đẹp trai chỗ nào? Ta thấy giống con khỉ!||.3
+l18|w|rage|Ngươi muốn thử gậy không?||.3
+l19|m|deadpan|Tóm lại, ngươi có thể hợp tác. Không ai ép ngươi phải gia nhập.||.3
+l20|hh|deadpan|Ta chỉ đồng ý nếu không ai ra lệnh cho ta vô lý.||.3
+l21|m|smug|Được. Nhưng ngươi cũng không được tự ý đốt đồng đội.||.3
+l22|b|joy|Điều khoản này rất quan trọng! Đặc biệt là với ta!||.5
+## scene04
+l1|e|sys|Phát hiện nguồn năng lượng lớn. Khuyến nghị giữ khoảng cách.||.3
+l2|m|deadpan|Ta cũng muốn giữ khoảng cách. Nhưng có người cứ thích dẫn cả đội đến chỗ nguy hiểm.||.3
+l3|hh|rage|Ngươi đang nói ta à?||.3
+l4|m|smug|Không. Ta đang nói số phận.||.3
+l5|y|sys|Fire unit. Tín hiệu được phát hiện.|Fai-ơ diu-nít. Tín hiệu được phát hiện.|.3
+l6|s|sys|Xác nhận tín hiệu. Đối tượng tương thích: Hồng Hài Nhi.||.3
+l7|hh|panic|Ta không phải thứ mà nó gọi!||.3
+l8|t|panic|Mọi người lùi lại!||.3
+l9|b|panic|Ta mới ăn no! Đừng bắt ta bay!||.3
+l10|l|rage|Bám chắc vào! Ta giữ được!||.3
+l11|hh|panic|Không... dừng lại!||.5
+l12|b|panic|Sư phụ! Có ai tính bảo hiểm tai nạn cho nhân viên không?||.3
+l13|m|panic|Ngươi có mua bảo hiểm đâu mà đòi!||.3
+l14|b|plead|Thì giờ ta mua! Mua ở đâu cũng được!||.3
+l15|e|sys|Cảnh báo. Lực hút tăng. Khuyến nghị: chạy.||.3
+l16|w|rage|Ngươi nói sớm hơn một chút có chết ai không?!||.3
+l17|e|sys|Xác suất tử vong tăng ba mươi phần trăm.||.5
+## scene05
+l1|m|panic|Westward! Phân tích cơ chế hút năng lượng!||.3
+l2|s|sys|Cấu trúc đang tạo trường hấp thụ. Tấn công bằng hỏa lực sẽ làm tăng công suất thiết bị.||.3
+l3|m|panic|Vậy điểm yếu?||.3
+l4|s|sys|Chưa xác định. Tuy nhiên, hệ thống có ba điểm dẫn năng lượng nằm ở hai bên và phía dưới cửa.||.3
+l5|m|rage|Ngộ Không! Phá hai điểm dẫn bên trái và bên phải!||.3
+l6|w|rage|Rõ!||.3
+l7|w|panic|Khá cứng đấy!||.3
+l8|m|panic|Đừng đánh trực diện vào lõi! Chỉ phá phần dẫn!||.3
+l9|t|rage|Đã thấy điểm dẫn!||.3
+l10|b|rage|Tránh ra! Để giám đốc kỹ thuật xử lý!||.3
+l11|m|panic|Ngươi là giám đốc kinh doanh!||.3
+l12|b|rage|Hôm nay công ty thiếu người!||.3
+l13|m|panic|Hồng Hài Nhi! Đừng để nó hút ngọn lửa đang phát ra ngoài. Thu toàn bộ hỏa lực về một điểm, giữ nó trong cơ thể!||.3
+l14|s|sys|Cảnh báo. Biện pháp này có thể gây quá tải kinh mạch của đối tượng.||.3
+l15|m|panic|Ta biết! Hồng Hài Nhi, ngươi làm được không?||.3
+l16|hh|rage|Tập trung... tập trung...||.3
+l17|m|rage|Bây giờ!||.5
+l18|w|joy|Gãy rồi! Xong! Ai khen ta đi!||.3
+l19|b|joy|Công ty thành công, ta xin nhận hết công lao!||.3
+l20|w|rage|Ngươi chỉ đứng đó hô khẩu hiệu thôi!||.5
+## scene06
+l1|m|deadpan|Có bị thương không?||.3
+l2|hh|sad|Không cần ngươi quan tâm.||.3
+l3|m|smug|Ta hỏi để biết có cần chữa trị không. Đừng làm như ta đang tỏ tình.||.3
+l4|hh|sad|Ta đã cố đánh bại nó nhiều lần. Nhưng càng đánh, nó càng mạnh.||.3
+l5|m|deadpan|Vì nó không coi ngươi là đối thủ. Nó coi ngươi là nhiên liệu.||.3
+l6|hh|rage|Ta không muốn bị ai điều khiển.||.3
+l7|m|deadpan|Vậy thì đừng để nó điều khiển. Muốn tự quyết thì đôi khi phải biết hợp tác với người khác.||.3
+l8|hh|sad|Ngươi nói nghe dễ lắm.||.3
+l9|m|deadpan|Không dễ. Ta cũng từng nghĩ chỉ cần thông minh là giải quyết được mọi chuyện. Nhưng đến khi gặp các ngươi, ta mới hiểu một mình không thể làm hết mọi thứ.||.3
+l10|b|smug|Sư phụ nói rất đúng. Đặc biệt là chuyện không thể làm hết mọi thứ. Ví dụ như ăn hết kho lương.||.3
+l11|w|rage|Ngươi im đi!||.3
+l12|hh|deadpan|Nếu ta đi cùng các ngươi, ta không gọi ai là sư phụ.||.3
+l13|m|smug|Không cần. Ta cũng không muốn có thêm một đứa gọi ta là sư phụ rồi bắt ta lo cơm nước.||.3
+l14|b|plead|Vậy còn ta? Ta có được gọi là tiền bối không?||.3
+l15|hh|smug|Không. Ngươi chỉ là con heo béo.||.3
+l16|b|panic|Ta phản đối nhân sự mới này!||.5
+## scene07
+l1|m|scheme|Thỏa thuận hợp tác. Đội Thỉnh Kinh bốn chấm không.||.3
+l2|hh|confused|Lại giấy tờ?||.3
+l3|m|deadpan|Đây là nguyên tắc. Không có giấy tờ thì sau này ai cũng nói mình không biết.||.3
+l4|b|smug|Chính xác! Kinh nghiệm làm ăn nhiều năm của ta!||.3
+l5|w|smug|Kinh nghiệm vay nợ thì có.||.3
+l6|m|scheme|Một, Hồng Hài Nhi tham gia với tư cách cộng sự, không phải tù binh hay thuộc hạ. Hai, không tự ý tấn công dân thường, đồng đội hoặc người vô tội.||.3
+l7|m|scheme|Ba, không sử dụng Tam Muội Chân Hỏa khi chưa kiểm soát được tình hình. Bốn, khi phát hiện nguy hiểm liên quan đến năng lượng cổ đại, phải thông báo cho cả nhóm.||.3
+l8|hh|confused|Còn quyền lợi?||.3
+l9|m|smug|Có phần ăn, chỗ nghỉ, hỗ trợ nghiên cứu năng lực và chia thưởng nhiệm vụ.||.3
+l10|b|rage|Khoan! Phần ăn phải tính riêng! Ngân sách đội đang âm!||.3
+l11|m|rage|Ngươi lo quản lý công ty đi!||.3
+l12|hh|deadpan|Ta muốn thêm một điều. Không ai được tự ý sử dụng lửa của ta để thử nghiệm máy móc.||.3
+l13|m|smug|Điều khoản hợp lý. Thêm vào.||.3
+l14|s|sys|Đã cập nhật hồ sơ thành viên mới. Vai trò: hỏa lực. Mức độ phối hợp: thấp. Rủi ro: cao.||.3
+l15|hh|rage|Tại sao mức độ phối hợp của ta lại thấp?||.3
+l16|s|sys|Dữ liệu quan sát cho thấy đối tượng có xu hướng không nghe lời.||.3
+l17|hh|rage|Ta đốt cái hệ thống này được không?||.3
+l18|m|panic|Không! Nó là tài sản trí tuệ của ta!||.3
+l19|b|plead|Công ty này ngày càng đông người, mà người nào cũng khó quản!||.3
+l20|m|joy|Chào mừng đến với đội.||.5
+## scene08
+l1|b|smug|Này nhóc, đã vào đội thì phải có trách nhiệm đóng góp.||.3
+l2|hh|smug|Ta đóng góp bằng sức mạnh.||.3
+l3|b|smug|Còn tiền ăn?||.3
+l4|hh|rage|Ngươi ăn nhiều nhất thì ngươi trả!||.3
+l5|e|sys|Xin chào. Tôi là đơn vị hỗ trợ chiến đấu R001.||.3
+l6|hh|smug|Ngươi trông như cái nồi bị cháy.||.3
+l7|e|sys|Nhận xét không có giá trị kỹ thuật.||.3
+l8|b|joy|Ha ha! Robot cũng biết tự ái!||.3
+l9|s|sys|Phát hiện tín hiệu Guardian thứ hai. Vị trí chưa xác định chính xác.|Phát hiện tín hiệu Guardian thứ hai. Vị trí chưa xác định chính xác.|.3
+l10|m|confused|Còn bao nhiêu thứ như vậy nữa?||.3
+l11|s|sys|Không thể xác định. Dữ liệu lưu trữ bị khóa.||.3
+l12|hh|rage|Ta muốn biết thứ đó là gì. Và tại sao nó lại nhắm vào ta.||.3
+l13|m|deadpan|Được. Từ giờ chuyện đó cũng là mục tiêu của cả đội.||.3
+l14|y|sys|Đối tượng thứ sáu đã được xác nhận. Tiếp tục theo dõi người điều khiển Westward. Danh tính: Lê Minh.||.4
