@@ -40,10 +40,18 @@ def secret(n): return jload(SEC/f'{n}.json') or sys.exit(f'Chưa có secrets/{n}
 # ---------------------------------------------------------------- metadata
 def ep_meta(n):
     f = next(iter(sorted(SCRIPTS.glob(f'TAP_{n:02d}_*.md'))), None)
-    if not f: return f'Tập {n}', ''
+    META = PUB/'meta.json'
+    if not f:
+        m = json.loads(META.read_text(encoding='utf-8')) if META.exists() else {}
+        x = m.get(str(n)) or {}
+        return x.get('name') or f'Tập {n}', x.get('genre', '')
     txt = f.read_text(encoding='utf-8')
     m = re.search(r'TẬP\s*\d+\s*[:–—-]\s*(.+)', txt); name = (m.group(1).strip() if m else '').title()
     g = re.search(r'THỂ LOẠI:\s*(.+)', txt); genre = g.group(1).strip().capitalize() if g else ''
+    try:
+        m = json.loads(META.read_text(encoding='utf-8')) if META.exists() else {}
+        m[str(n)] = {'name': name, 'genre': genre}; PUB.mkdir(exist_ok=True); META.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding='utf-8')
+    except OSError: pass
     return name, genre
 
 
