@@ -1,0 +1,43 @@
+name: publish-tdk
+# Mỗi ngày đăng 1 tập (full + shorts) lên YouTube / Facebook / TikTok.
+# Video nằm ở GitHub Release 'tdk-media' (chạy `publish.py push` ở máy local sau khi render).
+on:
+  schedule:
+    - cron: '30 1 * * *'   # 08:30 giờ VN
+  workflow_dispatch:
+    inputs:
+      go:
+        description: 'Đăng thật (false = chạy thử)'
+        default: 'false'
+concurrency: publish-tdk
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests
+      - name: Ghi secrets
+        env:
+          YOUTUBE_JSON: ${{ secrets.YOUTUBE_JSON }}
+          BUFFER_JSON: ${{ secrets.BUFFER_JSON }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p secrets
+          printf '%s' "$YOUTUBE_JSON" > secrets/youtube.json
+          printf '%s' "$BUFFER_JSON" > secrets/buffer.json
+          python -c "import json,os;json.dump({'token':os.environ['GH_TOKEN']},open('secrets/github.json','w'))"
+      - name: Đăng tập kế tiếp
+        env: { PYTHONUTF8: '1' }
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.go }}" = "true" ]; then GO=--go; else GO=; fi
+          python series/tay_du_ky/tools/publish.py run --one-ep $GO
+      - name: Lưu trạng thái
+        run: |
+          rm -rf secrets
+          git config user.name "tdk-bot"; git config user.email "tdk-bot@users.noreply.github.com"
+          git add series/tay_du_ky/publish
+          git diff --cached --quiet || (git commit -m "publish: state" && git pull --rebase && git push)
