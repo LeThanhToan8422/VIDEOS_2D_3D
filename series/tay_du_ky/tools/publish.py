@@ -97,6 +97,7 @@ def cmd_push(a):
         if not page: break
         have.update({x['name']: x for x in page}); pg += 1
     for it in items():
+        if a.ep and it['ep'] not in a.ep: continue
         f = local(it['file'])
         if not f.exists(): continue
         name = asset_name(it['file']); size = f.stat().st_size; x = have.get(name)
@@ -259,6 +260,6 @@ def cmd_run(a):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
-    sp.add_parser('plan'); sp.add_parser('auth'); p = sp.add_parser('push'); p.add_argument('--dry', action='store_true')
+    sp.add_parser('plan'); sp.add_parser('auth'); p = sp.add_parser('push'); p.add_argument('--dry', action='store_true'); p.add_argument('--ep', nargs='*', help='chỉ các tập này, vd ep01')
     r = sp.add_parser('run'); r.add_argument('--one-ep', action='store_true'); r.add_argument('--go', action='store_true'); r.add_argument('--platforms', nargs='+', default=['youtube', 'facebook', 'tiktok'])
     a = ap.parse_args(); {'plan': cmd_plan, 'push': cmd_push, 'auth': cmd_auth, 'run': cmd_run}[a.cmd](a)
