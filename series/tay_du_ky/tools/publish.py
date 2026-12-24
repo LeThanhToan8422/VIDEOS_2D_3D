@@ -233,7 +233,7 @@ def caption(it):
 
 def up_buffer(it, plat, due):
     ch = secret('buffer')['channels'][plat]['id']
-    v = {'channelId': ch, 'text': caption(it), 'assets': [{'video': {'url': asset_url(it['file']), 'metadata': {'thumbnailOffset': 100}}}], 'mode': 'customScheduled',
+    v = {'channelId': ch, 'text': caption(it), 'assets': [{'video': {'url': asset_url(it['file']) + '?v=' + str(manifest().get(it['file'], 0)), 'metadata': {'thumbnailOffset': 100}}}], 'mode': 'customScheduled',
          'dueAt': due.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'schedulingType': 'automatic', 'needsApproval': False, 'aiAssisted': True,
          'metadata': ({'tiktok': {'title': it['title'].replace(' #Shorts', '')[:90], 'isAiGenerated': True}} if plat == 'tiktok'
                       else {'facebook': {'type': 'post' if it['kind'] == 'long' else 'reel'}})}
