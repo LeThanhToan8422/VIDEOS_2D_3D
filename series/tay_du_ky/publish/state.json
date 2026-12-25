@@ -1,7 +1,8 @@
 {
  "days": {
   "ep01": "2026-12-24",
-  "ep02": "2026-12-25"
+  "ep02": "2026-12-25",
+  "ep03": "2026-12-26"
  },
  "ep01-full": {
   "youtube": {
@@ -154,6 +155,91 @@
    "state": "queued",
    "id": "6b2df7b89150bd720a1b5f45",
    "dueAt": "2026-12-25T05:00:00.000Z"
+  }
+ },
+ "ep03-full": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "UFYIJYKJQfQ",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b2e219320526577bb40ab2e",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b2e21941190b2fe847fa558",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  }
+ },
+ "ep03-s1": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "LWvbONGHu9Y",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b2e219bb153ef714d12e9ca",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b2e219c20526577bb40ab6b",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  }
+ },
+ "ep03-s2": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "hBHaqkBT8Us",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b2e21a19150bd720a27cdb1",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b2e21a29150bd720a27cdce",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  }
+ },
+ "ep03-s3": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "IosrYlP79rQ",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b2e21a91444d0e1aa3434ba",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b2e21aa9150bd720a27d1b5",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  }
+ },
+ "ep03-s4": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "o6s1RXlmZ9k",
+   "thumb": "không có ảnh"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b2e21ae1190b2fe847faa92",
+   "dueAt": "2026-12-26T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b2e21afb153ef714d12eccf",
+   "dueAt": "2026-12-26T05:00:00.000Z"
   }
  }
 }
