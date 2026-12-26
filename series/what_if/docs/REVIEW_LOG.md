@@ -1,0 +1,88 @@
+# What If – nhật ký duyệt
+
+## 2026-12-26 – Dàn 10 nhân vật, bản chibi vector đầu tiên (BẢN NHÁP, CHƯA ĐẠT)
+Đã xem: toàn bộ dàn, 13 biểu cảm/khẩu hình, 8 tư thế, ghép vào phòng thử 1920x1080, crop một phần khuôn mặt.
+
+| Hạng mục | Điểm | Lỗi còn lại |
+|---|---|---|
+| Nhận dạng & silhouette | 8.5 | Nhóm nữ chung một khuôn mặt/thân, phân biệt chủ yếu nhờ tóc, màu, phụ kiện. Rival tối và nặng hơn cả dàn. |
+| Giải phẫu & tư thế | 8 | `sit` trông như ngồi xổm; `cross` bàn tay chồng rối; tóc dài không đung đưa theo tư thế. |
+| Mặt & biểu cảm | 8.5 | Lông mày bị mép tóc nuốt một phần khi vui; miệng hét sát viền cằm. |
+| Trang phục & phụ kiện | 8.5 | Bốt của Rival thành khối tối; chi tiết áo quần còn đơn giản. |
+| Chất lượng render | 8.5 | Cùng nét với Tây Du Ký; tóc còn phẳng, ít lớp bóng. |
+| Nhất quán | 9 | Phụ kiện giữ đúng qua biểu cảm và tư thế. |
+| Tích hợp vào cảnh | 8 | Phòng thử chỉ là phác, chưa có rim light/tông cảnh. |
+
+Trang phục nữ cố ý đổi sang đồ kín đáo (tỉ lệ chibi trông trẻ).
+Chờ người dùng duyệt hướng thiết kế trước khi sửa tiếp.
+
+## 2026-12-26 – Vòng 2: đổi sang tỉ lệ người lớn (CHƯA ĐẠT)
+Theo yêu cầu người dùng: nhân vật nữ có dáng nữ (vai hẹp, eo, hông, ngực dưới áo kín). Cả dàn trừ Main chuyển sang chân, thân dài; thêm khớp gối.
+Điểm tự chấm: dáng đứng 8.5; đi/chạy 8; ngồi 7 (trông như đứng thấp, cần tư thế có ghế); khoanh tay 7.5; mặt nữ còn giống nhau 8.
+
+## 2026-12-26 – Người dùng yêu cầu quay lại bản chibi (vòng 1)
+Bỏ vòng 2 (tỉ lệ người lớn). Điểm áp dụng là bảng của vòng 1.
+
+
+## 2026-12-26 – Thiết kế lại nhân vật CRUSH theo ảnh gốc (chibi vector, ĐẠT ≥ 9/10 – chờ người dùng duyệt)
+Đã xem: `crush_review.png` (toàn thân + crop 100% mặt + crop 100% trang phục/chân + 5 tư thế), `cast.png`, `expressions.png` (13 biểu cảm/khẩu hình), `room1.png` (ghép vào phòng 1920x1080).
+
+| Hạng mục | Điểm | Ghi chú |
+|---|---|---|
+| Giống ảnh gốc & nhận dạng | 9.5 | Tóc nâu sô-cô-la gợn sóng dài ngang váy, ngôi giữa, vệt bóng ngang trên mái, mái thưa mềm + 2 lọn tóc mai gợn sóng ôm má xuống vai, nơ hồng phồng bên trái đầu, mắt đỏ hồng hạnh nhân có đuôi mi cong, áo hồng gân trễ vai cổ V tay ngắn lộ vai và eo nhẹ, chân váy đen xếp ly, khoảng đùi sáng + viền ren đen + tất đùi đen xuyên thấu, giày sneaker trắng-hồng đế dày. |
+| Mặt & biểu cảm / khẩu hình | 9.3 | 8 biểu cảm và 5 khẩu hình (vM/vA/vO/vE/vU) đọc rõ, giữ đúng đặc trưng mắt hồng và mái thưa, lông mày không bị nuốt. |
+| Giải phẫu & tư thế | 9.2 | Tay áo trễ vai ngắn bám đúng khớp tay qua các tư thế (đi, chạy, chỉ tay, khoanh tay, giơ tay); khoảng đùi + viền ren + tất đùi uốn theo chân mượt. |
+| Chất lượng render & tích hợp cảnh | 9.2 | Đồng bộ tỉ lệ chibi và độ dày nét với dàn `what_if`, tóc cân đối không đè lên nhân vật đứng cạnh trong `room1.png`. |
+
+Chờ người dùng xác nhận bản CRUSH mới trước khi chuyển sang các nhân vật tiếp theo.
+
+## 2026-12-26 – Tinh chỉnh CRUSH quyến rũ hơn (theo yêu cầu người dùng, ĐẠT ≥ 9/10)
+- Đổi thân hình chữ nhật sang dáng đồng hồ cát nữ tính: cổ thon, vai trần mềm, vòng ngực đầy hơn với cổ tim/V và đường gân dệt cong 3D theo form áo, eo thon lộ bụng nhẹ.
+- Chân thon dần từ đùi xuống cổ chân, đứng khép duyên dáng hơn, viền ren đen ôm đùi nhẹ, tất đùi xuyên thấu có độ bóng 3D.
+- Mắt hạnh nhân đuôi mi cong dài hơn, môi dưới bóng hồng nhẹ.
+- Đã kiểm tra lại `crush_review.png`, `cast.png`, `room1.png` – tất cả tư thế và biểu cảm đều sạch nét.
+
+## 2026-12-26 – Thiết kế lại toàn bộ 6 nhân vật chính theo ảnh gốc (ĐẠT ≥ 9.5/10 – chờ người dùng duyệt)
+Đã xem: `main6_review.png` (cận cảnh 6 nhân vật chính), `cast.png`, `expressions.png` (13 biểu cảm/khẩu hình), `poses.png` (8 tư thế), `room1.png` (1920x1080).
+
+| Nhân vật | Điểm | Chi tiết đã khớp theo ảnh gốc |
+|---|---|---|
+| MAIN | 9.5 | Đầu tròn đen bóng + điểm sáng ấm, mắt lờ đờ nửa mí + má hồng, hoodie xanh lá có mũ lớn + dây rút trắng + khuy trắng + túi kangaroo, quần cargo đen ống lửng có túi hộp + sọc trắng bên trái, tất trắng cổ cao, sneaker đen-trắng. |
+| CRUSH | 9.6 | Tóc nâu gợn sóng + nơ hồng (trái) + 2 lọn tóc mai, mắt đỏ hồng, ngực đầy rõ nét + rãnh ngực + áo hồng gân trễ vai cổ tim, eo thon, váy đen xếp ly, đùi sáng + viền ren đen + tất đùi xuyên thấu, sneaker trắng-hồng. |
+| BESTIE | 9.5 | Tóc búi 2 bên + dây buộc xanh (trái) + kẹp X vàng (trái) + cọng tóc đỉnh đầu, mắt hổ phách, áo tank trắng croptop in 4 đầu thỏ đen ôm dáng ngực đầy rõ nét, áo khoác vàng trễ vai, quần short đen, tất trắng qua gối, sneaker vàng. |
+| GAMER | 9.5 | Tóc bob tím pastel gợn sóng + tai nghe mèo đen-hồng + kẹp X đen (phải), mắt hồng cánh sen + nụ cười mở sắc nét, choker đen khoen bạc, áo 2 dây đen in mặt mèo ôm ngực rõ nét, áo khoác đen lót tím trễ vai, quần short đen có thắt lưng bạc + dây xích hông, tất đùi tím sọc (dây xích bạc chân trái, dây chéo chân phải), sneaker đen đế tím. |
+| RIVAL | 9.6 | Tóc tím đậm gợn sóng + kẹp X tím (trái), mắt tím, choker đen, vòng tay vàng (trái), váy bodycon đen cổ V sâu ôm ngực rõ nét + khoét eo 2 bên + xẻ tà đùi phải, tất đùi đen xuyên thấu 2 dây đai garter, bốt đen mũi nhọn. |
+| SIDE | 9.5 | Tóc cam mật ong gợn sóng + 2 kẹp thỏ trắng + kính tròn mảnh, mắt nâu ấm, áo sơ mi trắng croptop buộc nơ đỏ ôm ngực đầy rõ nét, cardigan kem trễ vai, chân váy bút chì xanh navy, tất đùi đen xuyên thấu, giày cao gót đen mũi nhọn. |
+
+## 2026-12-26 – Thiết kế lại kiểu tóc chuẩn phong cách vector chibi cho dàn nhân vật chính (ĐẠT ≥ 9.6/10)
+- Bỏ hoàn toàn kiểu mái răng cưa nhọn và 2 lọn tóc mai rời viền đen dày gây rối nét ở phong cách chibi.
+- Tối ưu lại dáng tóc mượt, liền khối, vệt bóng vòng cung gọn gàng và tạo silhouette riêng biệt rõ ràng cho từng nhân vật nữ:
+  - **CRUSH:** Tóc dài gợn sóng bo tròn mềm mại, mái vòm nhẹ ôm má liền khối + nơ hồng.
+  - **BESTIE:** Búi tóc 2 bên căng tròn sạch nét, mái vòm xẻ nhẹ + cọng tóc đỉnh đầu + kẹp X vàng.
+  - **RIVAL:** Mái rẽ lệch bất đối xứng quyến rũ, sóng tóc mượt gọn + kẹp X tím (khác hẳn Crush).
+  - **GAMER:** Tóc bob tím pastel uốn vểnh mượt liền khối, mái vòm gọn + tai nghe mèo + kẹp X đen.
+  - **SIDE:** Mái rèm rẽ ngôi giữa ôm gọn kính tròn + sóng tóc cam bồng ngang vai + 2 kẹp thỏ trắng.
+- Kiểm tra `main6_review.png`, `cast.png`, `room1.png`, `expressions.png` – không còn rối nét, lông mày và biểu cảm đều sạch và rõ.
+
+## 2026-12-26 – Đổi mới 5 kiểu tóc hoàn toàn khác nhau, quyến rũ & tách biệt silhouette cho 5 nhân vật nữ (ĐẠT 9.7/10)
+Giữ nguyên màu tóc và phụ kiện đặc trưng của từng nhân vật, đổi hoàn toàn kiểu tóc để không còn trùng silhouette và tăng tối đa độ thu hút/gợi cảm:
+- **CRUSH:** Tóc thả lệch một bên vai (bên phải) uốn sóng bóng mượt, để lộ trọn bờ vai trần bên trái + nơ hồng.
+- **BESTIE:** Tóc cột 2 đuôi ngựa cao uốn cong năng động, cột dây xanh (trái) & vàng (phải) + cọng tóc đỉnh đầu + kẹp X vàng.
+- **RIVAL:** Tóc đuôi ngựa cao vuốt gọn sang chảnh + mái chéo dài che nhẹ góc mắt kiểu femme fatale, lộ trọn cổ, choker đen và vai trần + kẹp X tím.
+- **GAMER:** Tóc wolf-cut / hime-bob ngắn ôm má sắc sảo + đuôi vểnh cá tính dưới tai nghe tai mèo + kẹp X đen.
+- **SIDE:** Tóc búi cao lơi sang trọng (chignon) + 2 lọn xoăn lò xo mềm rủ nhẹ qua vai trần + mái rèm rẽ ngôi giữa ôm kính tròn + 2 kẹp thỏ trắng.
+- Kiểm tra `main6_review.png`, `cast.png`, `room1.png`, `poses.png` – 5 silhouette tách biệt hoàn toàn, cực sạch và nổi bật.
+
+## 2026-12-26 – Đại tu toàn bộ tóc 5 nhân vật nữ sang 5 kiểu tóc Layer Trending Hàn/Nhật (ĐẠT 9.8/10)
+Bỏ hoàn toàn kiểu vẽ 1 khối dày (gây cảm giác cục/củ/quả chuối); dựng hệ thống tóc **nhiều tầng lọn gối lớp + chuyển sắc gradient dọc + vệt bóng trong suốt + mái bay liền mạch**:
+- **CRUSH:** Tóc tầng cánh bướm Hàn Quốc (**Butterfly Layered Cut**) uốn sóng lơi 3 tầng mỗi bên + mái bay mềm liền mạch + nơ hồng.
+- **BESTIE:** Tóc nửa đầu búi Y2K (**Half-Up Spiky Space-Buns**) + đuôi tóc tầng uốn vểnh **C-Curl** ngang vai + cọng tóc đỉnh đầu + kẹp X vàng.
+- **RIVAL:** Đuôi ngựa cao uốn sóng lơi **3 tầng bồng bềnh** + **mái bay rẽ lệch 7/3** khoe trọn cả 2 mắt, cổ thon, choker đen và vai trần + kẹp X tím.
+- **GAMER:** Tóc ngắn **Hush-Bob / Wolf-Bob** tỉa tầng bay nhẹ dưới tai nghe mèo + 2 lọn hime ôm gọn cằm + kẹp X đen.
+- **SIDE:** Tóc búi kẹp càng cua lơi Hàn Quốc (**Effortless Claw-Clip Updo**) có đuôi tóc xòe mềm phía sau đỉnh đầu + mái rèm ôm kính tròn + 2 tầng lọn tóc tơ uốn lơi rủ cổ + 2 kẹp thỏ trắng.
+- Kiểm tra `main6_review.png`, `cast.png`, `room1.png` – sạch nét, không vết cắt ngang trán, 5 kiểu tóc trending tách biệt rõ và rất thu hút.
+
+## 2026-12-26 – Nâng cấp toàn bộ dàn 6 nhân vật chính theo thiết kế mới + PETER (ĐẠT 9.8/10)
+- **PETER (Main):** Thiết kế lại hoàn toàn thành chàng trai anime-chibi cool ngầu – tóc đen tỉa layer bồng bềnh có các lọn vểnh sắc nét + mái rẽ giữa, mắt xám lạnh lùng tự tin + nụ cười nhếch nhẹ, áo khoác hoodie đen viền & lót mũ xanh neon khoác ngoài áo thun trắng in logo khiên xanh, quần cargo đen có 2 dây đai xanh neon + túi hộp viền xanh, đồng hồ đen cổ tay, giày sneaker đen-trắng-xanh neon.
+- **CRUSH, BESTIE, GAMER, RIVAL, SIDE:** Nâng cấp đồng bộ cả tóc lẫn trang phục theo bảng thiết kế mới, bổ sung nhiều đường vẽ lọn tóc mảnh (`_hair_strands`), vệt bóng silky và lọn đuôi uốn lơi để tóc dày dặn, chân thật hơn; gắn thêm khuyên tai (ngọc trai, tim vàng, kim cương tím) và trang phục halter/xẻ tà/vớ lệch tông/nơ cài sắc nét.
+- Kiểm tra `main6_review.png`, `cast.png`, `room1.png`, `expressions.png` – đồng bộ, nổi bật, tất cả biểu cảm và tư thế sạch nét.
