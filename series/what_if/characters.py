@@ -10,6 +10,27 @@ _t = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_t)
 posed, arms2, hb, he = _t.posed, _t.arms2, _t.hb, _t.he
 
 WHITE = (1, 1, 1)
+_HAIR_DIR = pathlib.Path(__file__).resolve().parent / 'assets' / 'hair'
+_HAIR_CACHE = {}
+
+def _hair_png(cr, name, cx, cy, w_px, h_px):
+    """Draw a cached transparent RGBA hair PNG sprite centered at (cx, cy). Returns True if drawn."""
+    surf = _HAIR_CACHE.get(name)
+    if surf is None:
+        fp = _HAIR_DIR / f'{name}.png'
+        surf = cairo.ImageSurface.create_from_png(str(fp)) if fp.exists() else False
+        _HAIR_CACHE[name] = surf
+    if not surf:
+        return False
+    sw, sh_ = surf.get_width(), surf.get_height()
+    cr.save()
+    cr.translate(cx - w_px / 2, cy - h_px / 2)
+    cr.scale(w_px / sw, h_px / sh_)
+    cr.set_source_surface(surf, 0, 0)
+    cr.get_source().set_filter(cairo.FILTER_BEST)
+    cr.paint()
+    cr.restore()
+    return True
 POSES.setdefault('cheer_w', dict(arms={-1: (-1.02, -.78), 1: (1.02, -.78)}, layer='late'))
 
 def torso(cr, cx, y, R, w, h, col):
@@ -239,20 +260,20 @@ def _peter_eye(cr, x, y, R, kind='open', look=(0, 0), s=1.0, side=1):
 def _peter_face(cr, cx, cy, R, e):
     kind = e.get('eyes', 'open'); look = e.get('look', (0, 0))
     for s in (-1, 1):
-        x = cx + s * R * .33
-        _peter_eye(cr, x, cy + R * .06, R, kind, look, 1.0, s)
+        x = cx + s * R * .32
+        _peter_eye(cr, x, cy + R * .15, R, kind, look, 1.0, s)
         if e.get('blush'):
-            ell(cr, x + s * R * .08, cy + R * .28, R * .12, R * .055); cr.set_source_rgba(.94, .42, .48, .32); cr.fill()
+            ell(cr, x + s * R * .08, cy + R * .35, R * .12, R * .055); cr.set_source_rgba(.94, .42, .48, .32); cr.fill()
     # crisp anime male nose dot/flick
-    dot(cr, cx, cy + R * .30, R * .026, R * .020, H('#B68272'))
+    dot(cr, cx, cy + R * .36, R * .026, R * .020, H('#B68272'))
     m = e.get('mouth', 'smirk')
     if m in ('smile', 'smirk'):
         # cool confident slight smirk
-        my = cy + R * .50
+        my = cy + R * .54
         stroke_curve(cr, [(cx - R * .14, my + R * .02), (cx - R * .04, my + R * .08),
                           (cx + R * .08, my + R * .06), (cx + R * .17, my - R * .03)], R * .042, INK)
     else:
-        mouth(cr, cx, cy + R * mouth_y(m), R, m, e.get('mop', .5), e.get('fang', False))
+        mouth(cr, cx, cy + R * (mouth_y(m) + .04), R, m, e.get('mop', .5), e.get('fang', False))
     if e.get('sweat'): sweat(cr, cx + R * .74, cy - R * .3, R, e['sweat'])
 
 @posed
@@ -265,13 +286,13 @@ def main(cr, cx, fy, R, e, body='down'):
     P = pose_of(e); _lay = (P or {}).get('layer', 'back'); _nom = (fy - R * .12) - ly; _dr = (P or {}).get('drop', 0) * R
     ly += _dr; ty += _dr; cy += _dr
 
-    # 1) Trimmer back hair nape + chunky black hoodie collar with bright neon-green inner lining
+    # 1) Slim nape hair + chunky black hoodie collar with bright neon-green inner lining
     hb(cr, cx, ty, R, e)
     shape(cr, cx, cy, R, [
-        'M -.72 -.78', 'C -1.06 -.46 -1.10 .12 -.96 .52',
-        'C -.84 .72 -.66 .82 -.46 .80', 'L .46 .80',
-        'C .66 .82 .84 .72 .96 .52', 'C 1.10 .12 1.06 -.46 .72 -.78'
-    ], hair_d, R * .048)
+        'M -.62 -.74', 'C -.94 -.42 -.96 .12 -.84 .50',
+        'C -.74 .68 -.58 .78 -.40 .76', 'L .40 .76',
+        'C .58 .78 .74 .68 .84 .50', 'C .96 .12 .94 -.42 .62 -.74'
+    ], hair_d, R * .044)
     # chunky open hoodie collar behind neck
     shape(cr, cx, ty, R, [
         'M -.76 .16', 'C -.94 -.12 -.78 -.38 -.42 -.32', 'L .42 -.32',
@@ -360,46 +381,47 @@ def main(cr, cx, fy, R, e, body='down'):
     # 5) Head, cute ears, sharp cool slate eyes, confident smirk & fluffy layered black Korean hair!
     hb(cr, cx, ty, R, e)
     for s in (-1, 1):
-        dot(cr, cx + s * R * .96, cy + R * .14, R * .10, R * .16, skin, R * .046)
-    head_shape(cr, cx, cy, R, skin, .98, .92)
+        dot(cr, cx + s * R * .90, cy + R * .16, R * .09, R * .15, skin, R * .044)
+    head_shape(cr, cx, cy, R, skin, .92, .88)
     _peter_face(cr, cx, cy, R, e)
     ba = e.get('brow', (0, 0))
     for s in (-1, 1):
-        brow(cr, cx + s * R * .33, cy - R * .22, R, ba[0] * .8, ba[1] + .18, s, 1.15, hair_d, .21)
+        brow(cr, cx + s * R * .31, cy - R * .10, R, ba[0] * .8, ba[1] + .18, s, 1.15, hair_d, .20)
 
-    # Crisp, cool tapered spiky-soft layered black Korean anime-boy hair!
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -1.00 .22',
-        'C -1.18 .02 -1.26 -.24 -1.36 -.42',     # sharp left cheek tuft
-        'C -1.16 -.44 -1.10 -.56 -1.30 -.80',    # sharp upper-left tuft
-        'C -1.04 -.86 -.94 -.96 -1.02 -1.16',    # sharp crown-left feather
-        'C -.76 -1.10 -.60 -1.22 -.48 -1.42',    # sharp top-left spike
-        'C -.26 -1.26 -.08 -1.26 .06 -1.44',     # hero top center tuft
-        'C .24 -1.26 .44 -1.24 .64 -1.36',       # sharp top-right spike
-        'C .72 -1.14 .86 -1.06 1.10 -1.08',      # sharp crown-right feather
-        'C 1.02 -.86 1.12 -.74 1.34 -.64',       # sharp upper-right tuft
-        'C 1.14 -.46 1.18 -.26 1.32 -.12',       # sharp right side tuft
-        'C 1.14 .02 1.08 .14 1.00 .24',
-        # right temple & cool tapered center-parted Korean bangs
-        'C .98 -.06 .90 -.26 .78 -.36',
-        'C .70 -.16 .58 -.04 .50 -.02',
-        'C .50 -.22 .46 -.42 .36 -.52',
-        'C .24 -.28 .12 -.10 .02 -.04',
-        'C .04 -.28 .00 -.50 -.06 -.66',
-        'C -.16 -.38 -.26 -.14 -.38 -.06',
-        'C -.40 -.26 -.48 -.44 -.58 -.50',
-        'C -.66 -.26 -.76 -.10 -.84 -.08',
-        'C -.92 -.20 -.96 -.02 -1.00 .22'
-    ], hair, H('#382E32'), -1.44, .3, lw=.048)
-    # rich inner strand lines & cool glossy ash-grey anime highlight bands!
-    for pts in (
-        [(-.06, -.66), (-.32, -.98), (-.74, -.94), (-1.04, -.54)],
-        [(-.04, -.66), (.26, -1.02), (.72, -.94), (1.04, -.50)],
-        [(-.54, -.98), (-.42, -.76), (-.36, -.52), (-.38, -.28)],
-        [(.50, -.96), (.38, -.74), (.32, -.50), (.34, -.26)],
-    ):
-        line(cr, cx, cy, R, pts, hair_d, .022)
-    _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.80)
+    if not _hair_png(cr, 'peter_front', cx + R * .03, cy - R * .07, R * 3.28, R * 3.22):
+        # Crisp, cool tapered spiky-soft layered black Korean anime-boy hair!
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M -1.00 .22',
+            'C -1.18 .02 -1.26 -.24 -1.36 -.42',     # sharp left cheek tuft
+            'C -1.16 -.44 -1.10 -.56 -1.30 -.80',    # sharp upper-left tuft
+            'C -1.04 -.86 -.94 -.96 -1.02 -1.16',    # sharp crown-left feather
+            'C -.76 -1.10 -.60 -1.22 -.48 -1.42',    # sharp top-left spike
+            'C -.26 -1.26 -.08 -1.26 .06 -1.44',     # hero top center tuft
+            'C .24 -1.26 .44 -1.24 .64 -1.36',       # sharp top-right spike
+            'C .72 -1.14 .86 -1.06 1.10 -1.08',      # sharp crown-right feather
+            'C 1.02 -.86 1.12 -.74 1.34 -.64',       # sharp upper-right tuft
+            'C 1.14 -.46 1.18 -.26 1.32 -.12',       # sharp right side tuft
+            'C 1.14 .02 1.08 .14 1.00 .24',
+            # right temple & cool tapered center-parted Korean bangs
+            'C .98 -.06 .90 -.26 .78 -.36',
+            'C .70 -.16 .58 -.04 .50 -.02',
+            'C .50 -.22 .46 -.42 .36 -.52',
+            'C .24 -.28 .12 -.10 .02 -.04',
+            'C .04 -.28 .00 -.50 -.06 -.66',
+            'C -.16 -.38 -.26 -.14 -.38 -.06',
+            'C -.40 -.26 -.48 -.44 -.58 -.50',
+            'C -.66 -.26 -.76 -.10 -.84 -.08',
+            'C -.92 -.20 -.96 -.02 -1.00 .22'
+        ], hair, H('#382E32'), -1.44, .3, lw=.048)
+        # rich inner strand lines & cool glossy ash-grey anime highlight bands!
+        for pts in (
+            [(-.06, -.66), (-.32, -.98), (-.74, -.94), (-1.04, -.54)],
+            [(-.04, -.66), (.26, -1.02), (.72, -.94), (1.04, -.50)],
+            [(-.54, -.98), (-.42, -.76), (-.36, -.52), (-.38, -.28)],
+            [(.50, -.96), (.38, -.74), (.32, -.50), (.34, -.26)],
+        ):
+            line(cr, cx, cy, R, pts, hair_d, .022)
+        _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.80)
 
     he(cr)
     if _lay == 'late': _arms()
@@ -459,21 +481,22 @@ def _anime_eye(cr, x, y, R, kind='open', look=(0, 0), s=1.0, side=1,
     cr.set_source_rgb(*INK); cr.set_line_width(lw * 2.6); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
     stroke_curve(cr, [(x + side * w * .94, y + h * .14), (x + side * w * 1.08, y + h * .10), (x + side * w * 1.18, y + h * .02), (x + side * w * 1.26, y - h * .08)], lw * 1.1)
 
-def _anime_face(cr, cx, cy, R, e, eye_cols, ex=.32, smile_kind='sweet'):
+def _anime_face(cr, cx, cy, R, e, eye_cols, ex=.32, smile_kind='sweet', y_off=0.0):
     kind = e.get('eyes', 'open'); look = e.get('look', (0, 0))
+    dy = R * y_off
     for s in (-1, 1):
         x = cx + s * R * ex
-        _anime_eye(cr, x, cy + R * .04, R, kind, look, 1.0, s, *eye_cols)
+        _anime_eye(cr, x, cy + R * .04 + dy, R, kind, look, 1.0, s, *eye_cols)
         if e.get('blush', True):
-            bx, by = x + s * R * .06, cy + R * .26
+            bx, by = x + s * R * .06, cy + R * .26 + dy
             ell(cr, bx, by, R * .16, R * .076); cr.set_source_rgba(.96, .42, .52, .42); cr.fill()
             ell(cr, bx, by, R * .095, R * .044); cr.set_source_rgba(.96, .34, .46, .28); cr.fill()
             for dx in (-.05, .02):
                 limb(cr, (bx + dx * R, by + R * .028), (bx + (dx + .04) * R, by - R * .028), R * .015, H('#E8647A'))
-    dot(cr, cx, cy + R * .29, R * .026, R * .018, H('#C27D6E'))
+    dot(cr, cx, cy + R * .29 + dy, R * .026, R * .018, H('#C27D6E'))
     m = e.get('mouth', 'smile')
     if m == 'smile':
-        my = cy + R * .48
+        my = cy + R * .48 + dy * .75
         if smile_kind == 'open':
             # bright playful open anime smile (Gamer) with crisp dark outline
             w, h = R * .18, R * .11
@@ -491,7 +514,7 @@ def _anime_face(cr, cx, cy, R, e, eye_cols, ex=.32, smile_kind='sweet'):
             ell(cr, cx, my + R * .115, R * .075, R * .028); cr.set_source_rgba(.96, .52, .62, .52); cr.fill()
             ell(cr, cx - R * .015, my + R * .11, R * .028, R * .011); cr.set_source_rgba(1, 1, 1, .65); cr.fill()
     else:
-        mouth(cr, cx, cy + R * mouth_y(m), R, m, e.get('mop', .5), e.get('fang', False))
+        mouth(cr, cx, cy + R * mouth_y(m) + dy * .75, R, m, e.get('mop', .5), e.get('fang', False))
     if e.get('sweat'): sweat(cr, cx + R * .74, cy - R * .3, R, e['sweat'])
 
 def _fem_body_path(cr, cx, ty, R):
@@ -761,37 +784,38 @@ def crush(cr, cx, fy, R, e, body='down'):
     P = pose_of(e); _lay = (P or {}).get('layer', 'back'); _nom = (fy - R * .11) - ly; _dr = (P or {}).get('drop', 0) * R
     ly += _dr; ty += _dr; cy += _dr
 
-    # 1) HUGE, billowing glamorous Hollywood chocolate-brown waves cascading down both sides
     hb(cr, cx, ty, R, e)
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -.52 -1.24',
-        'C -1.32 -1.04 -1.44 -.26 -1.36 .42',
-        'C -1.68 .88 -1.64 1.48 -1.32 1.88',
-        'C -1.52 2.16 -1.32 2.40 -.96 2.34',
-        'C -.76 2.28 -.64 2.02 -.54 1.66',
-        'L .54 1.66',
-        'C .64 2.02 .78 2.28 1.02 2.34',
-        'C 1.40 2.38 1.64 2.08 1.46 1.76',
-        'C 1.78 1.32 1.74 .70 1.46 .26',
-        'C 1.50 -.44 1.28 -1.06 .52 -1.24',
-        'C .18 -1.36 -.18 -1.36 -.52 -1.24'
-    ], hair, hair_d, -1.3, 2.35, lw=.054)
-    for s in (-1, 1):
-        # delicate curled flyaway wisp at bottom outer wave
+    if not _hair_png(cr, 'crush_back', cx, cy + R * .52, R * 3.55, R * 3.85):
+        # 1) HUGE, billowing glamorous Hollywood chocolate-brown waves cascading down both sides
         _hair_grad_shape(cr, cx, cy, R, [
-            f'M {s*1.34} 1.66', f'C {s*1.58} 1.84 {s*1.66} 2.10 {s*1.44} 2.26',
-            f'C {s*1.36} 2.08 {s*1.30} 1.92 {s*1.20} 1.78'
-        ], hair, hair_tip, 1.6, 2.3, lw=.034)
-        _hair_strands(cr, cx, cy, R, [
-            [(s*1.02, -.12), (s*1.32, .48), (s*1.04, 1.12), (s*1.24, 1.78)],
-            [(s*1.18, .12), (s*1.48, .72), (s*1.18, 1.34), (s*1.36, 1.98)],
-            [(s*.86, .66), (s*1.08, 1.18), (s*.84, 1.68), (s*.98, 2.16)],
-            [(s*1.28, .92), (s*1.52, 1.32), (s*1.30, 1.76), (s*1.18, 2.18)],
-        ], hair_d, .020)
-        _hair_strands(cr, cx, cy, R, [
-            [(s*1.26, .46), (s*1.48, .92), (s*1.24, 1.44), (s*1.34, 1.96)],
-            [(s*.94, .92), (s*1.12, 1.36), (s*.92, 1.78), (s*1.02, 2.12)],
-        ], hair_hi, .026)
+            'M -.52 -1.24',
+            'C -1.32 -1.04 -1.44 -.26 -1.36 .42',
+            'C -1.68 .88 -1.64 1.48 -1.32 1.88',
+            'C -1.52 2.16 -1.32 2.40 -.96 2.34',
+            'C -.76 2.28 -.64 2.02 -.54 1.66',
+            'L .54 1.66',
+            'C .64 2.02 .78 2.28 1.02 2.34',
+            'C 1.40 2.38 1.64 2.08 1.46 1.76',
+            'C 1.78 1.32 1.74 .70 1.46 .26',
+            'C 1.50 -.44 1.28 -1.06 .52 -1.24',
+            'C .18 -1.36 -.18 -1.36 -.52 -1.24'
+        ], hair, hair_d, -1.3, 2.35, lw=.054)
+        for s in (-1, 1):
+            # delicate curled flyaway wisp at bottom outer wave
+            _hair_grad_shape(cr, cx, cy, R, [
+                f'M {s*1.34} 1.66', f'C {s*1.58} 1.84 {s*1.66} 2.10 {s*1.44} 2.26',
+                f'C {s*1.36} 2.08 {s*1.30} 1.92 {s*1.20} 1.78'
+            ], hair, hair_tip, 1.6, 2.3, lw=.034)
+            _hair_strands(cr, cx, cy, R, [
+                [(s*1.02, -.12), (s*1.32, .48), (s*1.04, 1.12), (s*1.24, 1.78)],
+                [(s*1.18, .12), (s*1.48, .72), (s*1.18, 1.34), (s*1.36, 1.98)],
+                [(s*.86, .66), (s*1.08, 1.18), (s*.84, 1.68), (s*.98, 2.16)],
+                [(s*1.28, .92), (s*1.52, 1.32), (s*1.30, 1.76), (s*1.18, 2.18)],
+            ], hair_d, .020)
+            _hair_strands(cr, cx, cy, R, [
+                [(s*1.26, .46), (s*1.48, .92), (s*1.24, 1.44), (s*1.34, 1.96)],
+                [(s*.94, .92), (s*1.12, 1.36), (s*.92, 1.78), (s*1.02, 2.12)],
+            ], hair_hi, .026)
     he(cr)
 
     # 2) Shapely bare legs + sleek white ankle-strap heels
@@ -866,46 +890,47 @@ def crush(cr, cx, fy, R, e, body='down'):
         _earring(cr, cx + s * R * 1.00, cy + R * .32, R, 'pearl')
     head_shape(cr, cx, cy, R, skin, .98, .92)
     ee = dict(e); ee.setdefault('blush', True)
-    _anime_face(cr, cx, cy, R, ee, eye_cols)
+    _anime_face(cr, cx, cy, R, ee, eye_cols, y_off=.07)
     ba = ee.get('brow', (0, 0))
     for s in (-1, 1):
-        brow(cr, cx + s * R * .32, cy - R * .27, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
+        brow(cr, cx + s * R * .32, cy - R * .20, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
 
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -1.04 .36',
-        'C -1.24 -.14 -1.20 -.88 -.72 -1.26',
-        'C -.36 -1.52 .16 -1.50 .42 -1.26',
-        'C .76 -1.32 1.08 -1.00 1.18 -.46',
-        'C 1.24 -.08 1.18 .32 1.02 .52',
-        'C .94 .24 .96 -.08 .88 -.30',
-        'C .76 -.48 .58 -.60 .42 -.80',
-        'C .26 -.54 -.06 -.46 -.36 -.44',
-        'C -.66 -.42 -.86 -.24 -.90 .08',
-        'C -.92 .24 -.96 .34 -1.04 .36'
-    ], hair, hair_tip, -1.5, .5, lw=.052)
-    _hair_strands(cr, cx, cy, R, [
-        [(.38, -.82), (.04, -1.20), (-.56, -1.06), (-.98, -.28)],
-        [(.34, -.78), (-.12, -1.02), (-.64, -.86), (-.94, -.04)],
-        [(.28, -.74), (-.18, -.82), (-.58, -.64), (-.88, .12)],
-        [(.46, -.84), (.74, -.98), (.98, -.72), (1.06, -.18)],
-        [(.44, -.80), (.68, -.84), (.88, -.56), (.98, -.02)],
-    ], hair_d, .018)
-    _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.88)
+    if not _hair_png(cr, 'crush_front', cx - R * .03, cy + R * .11, R * 3.15, R * 3.10):
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M -1.04 .36',
+            'C -1.24 -.14 -1.20 -.88 -.72 -1.26',
+            'C -.36 -1.52 .16 -1.50 .42 -1.26',
+            'C .76 -1.32 1.08 -1.00 1.18 -.46',
+            'C 1.24 -.08 1.18 .32 1.02 .52',
+            'C .94 .24 .96 -.08 .88 -.30',
+            'C .76 -.48 .58 -.60 .42 -.80',
+            'C .26 -.54 -.06 -.46 -.36 -.44',
+            'C -.66 -.42 -.86 -.24 -.90 .08',
+            'C -.92 .24 -.96 .34 -1.04 .36'
+        ], hair, hair_tip, -1.5, .5, lw=.052)
+        _hair_strands(cr, cx, cy, R, [
+            [(.38, -.82), (.04, -1.20), (-.56, -1.06), (-.98, -.28)],
+            [(.34, -.78), (-.12, -1.02), (-.64, -.86), (-.94, -.04)],
+            [(.28, -.74), (-.18, -.82), (-.58, -.64), (-.88, .12)],
+            [(.46, -.84), (.74, -.98), (.98, -.72), (1.06, -.18)],
+            [(.44, -.80), (.68, -.84), (.88, -.56), (.98, -.02)],
+        ], hair_d, .018)
+        _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.88)
 
-    bx, by = cx + R * .98, cy - R * .54
-    for k in range(5):
-        dot(cr, bx + R * (.05 + k * .05), by + R * (.18 + k * .11), R * .045, R * .045, WHITE, R * .022)
-    cr.save(); cr.translate(bx, by); cr.rotate(.52)
-    poly(cr, [(-R*.04, R*.04), (-R*.14, R*.32), (R*.0, R*.24)], pink_d, R*.034)
-    poly(cr, [(R*.04, R*.04), (R*.16, R*.32), (R*.02, R*.24)], pink_d, R*.034)
-    for s in (-1, 1):
-        cr.new_path(); cr.move_to(0, 0)
-        cr.curve_to(s*R*.14, -R*.24, s*R*.40, -R*.22, s*R*.38, R*.02)
-        cr.curve_to(s*R*.36, R*.20, s*R*.14, R*.18, 0, R*.04); cr.close_path()
-        fs(cr, pink, R * .044)
-        dot(cr, s*R*.20, -R*.05, R*.065, R*.032, pink_hi, rot=s*-.2)
-    dot(cr, 0, R*.01, R*.088, R*.082, pink, R*.042)
-    cr.restore()
+        bx, by = cx + R * .98, cy - R * .54
+        for k in range(5):
+            dot(cr, bx + R * (.05 + k * .05), by + R * (.18 + k * .11), R * .045, R * .045, WHITE, R * .022)
+        cr.save(); cr.translate(bx, by); cr.rotate(.52)
+        poly(cr, [(-R*.04, R*.04), (-R*.14, R*.32), (R*.0, R*.24)], pink_d, R*.034)
+        poly(cr, [(R*.04, R*.04), (R*.16, R*.32), (R*.02, R*.24)], pink_d, R*.034)
+        for s in (-1, 1):
+            cr.new_path(); cr.move_to(0, 0)
+            cr.curve_to(s*R*.14, -R*.24, s*R*.40, -R*.22, s*R*.38, R*.02)
+            cr.curve_to(s*R*.36, R*.20, s*R*.14, R*.18, 0, R*.04); cr.close_path()
+            fs(cr, pink, R * .044)
+            dot(cr, s*R*.20, -R*.05, R*.065, R*.032, pink_hi, rot=s*-.2)
+        dot(cr, 0, R*.01, R*.088, R*.082, pink, R*.042)
+        cr.restore()
 
     he(cr)
     if _lay == 'late': _arms()
@@ -926,27 +951,28 @@ def bestie(cr, cx, fy, R, e, body='down'):
     ly += _dr; ty += _dr; cy += _dr
 
     hb(cr, cx, ty, R, e)
-    for s in (-1, 1):
-        _hair_grad_shape(cr, cx, cy, R, [
-            f'M {s*.78} -.94',
-            f'C {s*1.38} -1.16 {s*1.68} -.54 {s*1.52} .18',
-            f'C {s*1.38} .72 {s*1.74} 1.14 {s*1.46} 1.56',
-            f'C {s*1.26} 1.78 {s*.96} 1.66 {s*1.04} 1.32',
-            f'C {s*1.12} .96 {s*.94} .54 {s*1.08} .08',
-            f'C {s*1.16} -.34 {s*.96} -.68 {s*.68} -.66'
-        ], hair, hair_tip, -1.1, 1.7, lw=.052)
-        _hair_grad_shape(cr, cx, cy, R, [
-            f'M {s*1.14} .14',
-            f'C {s*1.44} .54 {s*1.52} 1.06 {s*1.28} 1.44',
-            f'C {s*1.10} 1.52 {s*.96} 1.32 {s*1.06} .98',
-            f'C {s*1.12} .68 {s*1.08} .36 {s*1.02} .16'
-        ], hair_d, hair, .1, 1.5, lw=.038)
-        _hair_strands(cr, cx, cy, R, [
-            [(s*1.04, -.76), (s*1.36, -.24), (s*1.16, .48), (s*1.30, 1.22)],
-            [(s*1.22, -.52), (s*1.52, .08), (s*1.34, .76), (s*1.44, 1.42)],
-            [(s*1.12, .42), (s*1.32, .84), (s*1.18, 1.26), (s*1.22, 1.56)],
-        ], hair_d, .018)
-        line(cr, cx, cy, R, [(s*1.20, -.68), (s*1.44, -.10), (s*1.24, .56), (s*1.36, 1.24)], hair_hi, .028)
+    if not _hair_png(cr, 'bestie_back', cx - R * .02, cy + R * .54, R * 3.55, R * 3.70):
+        for s in (-1, 1):
+            _hair_grad_shape(cr, cx, cy, R, [
+                f'M {s*.78} -.94',
+                f'C {s*1.38} -1.16 {s*1.68} -.54 {s*1.52} .18',
+                f'C {s*1.38} .72 {s*1.74} 1.14 {s*1.46} 1.56',
+                f'C {s*1.26} 1.78 {s*.96} 1.66 {s*1.04} 1.32',
+                f'C {s*1.12} .96 {s*.94} .54 {s*1.08} .08',
+                f'C {s*1.16} -.34 {s*.96} -.68 {s*.68} -.66'
+            ], hair, hair_tip, -1.1, 1.7, lw=.052)
+            _hair_grad_shape(cr, cx, cy, R, [
+                f'M {s*1.14} .14',
+                f'C {s*1.44} .54 {s*1.52} 1.06 {s*1.28} 1.44',
+                f'C {s*1.10} 1.52 {s*.96} 1.32 {s*1.06} .98',
+                f'C {s*1.12} .68 {s*1.08} .36 {s*1.02} .16'
+            ], hair_d, hair, .1, 1.5, lw=.038)
+            _hair_strands(cr, cx, cy, R, [
+                [(s*1.04, -.76), (s*1.36, -.24), (s*1.16, .48), (s*1.30, 1.22)],
+                [(s*1.22, -.52), (s*1.52, .08), (s*1.34, .76), (s*1.44, 1.42)],
+                [(s*1.12, .42), (s*1.32, .84), (s*1.18, 1.26), (s*1.22, 1.56)],
+            ], hair_d, .018)
+            line(cr, cx, cy, R, [(s*1.20, -.68), (s*1.44, -.10), (s*1.24, .56), (s*1.36, 1.24)], hair_hi, .028)
     he(cr)
     poly(cr, [(cx - R * .66, ty + R * .26), (cx + R * .66, ty + R * .26),
               (cx + R * .58, ty + R * .90), (cx - R * .58, ty + R * .90)], yel_d, R * .048)
@@ -1013,49 +1039,50 @@ def bestie(cr, cx, fy, R, e, body='down'):
 
     hb(cr, cx, ty, R, e)
     for s in (-1, 1):
-        dot(cr, cx + s * R * .96, cy + R * .16, R * .10, R * .16, skin, R * .044)
-        _earring(cr, cx + s * R * 1.00, cy + R * .32, R, 'heart')
-    head_shape(cr, cx, cy, R, skin, .98, .92)
+        dot(cr, cx + s * R * .92, cy + R * .18, R * .09, R * .15, skin, R * .044)
+        _earring(cr, cx + s * R * .96, cy + R * .34, R, 'heart')
+    head_shape(cr, cx, cy, R, skin, .94, .89)
     ee = dict(e); ee.setdefault('blush', True)
-    _anime_face(cr, cx, cy, R, ee, eye_cols)
+    _anime_face(cr, cx, cy, R, ee, eye_cols, y_off=.09)
     ba = ee.get('brow', (0, 0))
     for s in (-1, 1):
-        brow(cr, cx + s * R * .32, cy - R * .27, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
+        brow(cr, cx + s * R * .32, cy - R * .17, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
 
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -1.04 .34',
-        'C -1.24 -.16 -1.18 -.94 -.72 -1.26',
-        'C -.40 -1.42 -.10 -1.32 .00 -1.16',
-        'C .10 -1.32 .40 -1.42 .72 -1.26',
-        'C 1.18 -.94 1.24 -.16 1.04 .34',
-        'C .94 .16 .94 -.10 .86 -.30',
-        'C .72 -.48 .46 -.54 .22 -.62',
-        'C .10 -.68 .04 -.82 .00 -.94',
-        'C -.04 -.82 -.10 -.68 -.22 -.62',
-        'C -.46 -.54 -.72 -.48 -.86 -.30',
-        'C -.94 -.10 -.94 .16 -1.04 .34'
-    ], hair, hair_tip, -1.4, .4, lw=.052)
-    for s in (-1, 1):
-        _hair_strands(cr, cx, cy, R, [
-            [(s*.04, -.96), (s*.34, -1.14), (s*.72, -.92), (s*.94, -.34)],
-            [(s*.06, -.90), (s*.36, -.96), (s*.68, -.74), (s*.88, -.16)],
-            [(s*.12, -.82), (s*.40, -.76), (s*.68, -.58), (s*.84, -.04)],
-        ], hair_d, .018)
-    _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.84)
-    # 2 big bright yellow satin ribbon bows drawn cleanly ON TOP of twin-tail bases!
-    for s in (-1, 1):
-        bx, by = cx + s * R * .88, cy - R * .98
-        cr.save(); cr.translate(bx, by); cr.rotate(s * .52)
-        poly(cr, [(0, R*.06), (s*R*.14, R*.44), (s*R*.02, R*.36)], yel_d, R*.036)
-        poly(cr, [(0, R*.06), (-s*R*.10, R*.38), (s*R*.02, R*.30)], yel_d, R*.034)
-        for bs in (-1, 1):
-            cr.new_path(); cr.move_to(0, 0)
-            cr.curve_to(bs*R*.12, -R*.24, bs*R*.38, -R*.22, bs*R*.36, R*.02)
-            cr.curve_to(bs*R*.34, R*.18, bs*R*.12, R*.16, 0, R*.04); cr.close_path()
-            fs(cr, yel, R * .044)
-            dot(cr, bs*R*.18, -R*.05, R*.06, R*.03, yel_hi)
-        dot(cr, 0, R*.01, R*.085, R*.08, yel, R*.040)
-        cr.restore()
+    if not _hair_png(cr, 'bestie_front', cx - R * .01, cy - R * .05, R * 3.38, R * 3.35):
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M -1.04 .34',
+            'C -1.24 -.16 -1.18 -.94 -.72 -1.26',
+            'C -.40 -1.42 -.10 -1.32 .00 -1.16',
+            'C .10 -1.32 .40 -1.42 .72 -1.26',
+            'C 1.18 -.94 1.24 -.16 1.04 .34',
+            'C .94 .16 .94 -.10 .86 -.30',
+            'C .72 -.48 .46 -.54 .22 -.62',
+            'C .10 -.68 .04 -.82 .00 -.94',
+            'C -.04 -.82 -.10 -.68 -.22 -.62',
+            'C -.46 -.54 -.72 -.48 -.86 -.30',
+            'C -.94 -.10 -.94 .16 -1.04 .34'
+        ], hair, hair_tip, -1.4, .4, lw=.052)
+        for s in (-1, 1):
+            _hair_strands(cr, cx, cy, R, [
+                [(s*.04, -.96), (s*.34, -1.14), (s*.72, -.92), (s*.94, -.34)],
+                [(s*.06, -.90), (s*.36, -.96), (s*.68, -.74), (s*.88, -.16)],
+                [(s*.12, -.82), (s*.40, -.76), (s*.68, -.58), (s*.84, -.04)],
+            ], hair_d, .018)
+        _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.84)
+        # 2 big bright yellow satin ribbon bows drawn cleanly ON TOP of twin-tail bases!
+        for s in (-1, 1):
+            bx, by = cx + s * R * .88, cy - R * .98
+            cr.save(); cr.translate(bx, by); cr.rotate(s * .52)
+            poly(cr, [(0, R*.06), (s*R*.14, R*.44), (s*R*.02, R*.36)], yel_d, R*.036)
+            poly(cr, [(0, R*.06), (-s*R*.10, R*.38), (s*R*.02, R*.30)], yel_d, R*.034)
+            for bs in (-1, 1):
+                cr.new_path(); cr.move_to(0, 0)
+                cr.curve_to(bs*R*.12, -R*.24, bs*R*.38, -R*.22, bs*R*.36, R*.02)
+                cr.curve_to(bs*R*.34, R*.18, bs*R*.12, R*.16, 0, R*.04); cr.close_path()
+                fs(cr, yel, R * .044)
+                dot(cr, bs*R*.18, -R*.05, R*.06, R*.03, yel_hi)
+            dot(cr, 0, R*.01, R*.085, R*.08, yel, R*.040)
+            cr.restore()
 
     he(cr)
     if _lay == 'late': _arms()
@@ -1075,34 +1102,35 @@ def rival(cr, cx, fy, R, e, body='down'):
     P = pose_of(e); _lay = (P or {}).get('layer', 'back'); _nom = (fy - R * .11) - ly; _dr = (P or {}).get('drop', 0) * R
     ly += _dr; ty += _dr; cy += _dr
 
-    # 1) HUGE dramatic plum-violet high ponytail arching from high crown (-1.56*R) & cascading past hips
     hb(cr, cx, ty, R, e)
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M .12 -1.14',
-        'C .58 -1.70 1.48 -1.52 1.62 -.66',
-        'C 1.76 .04 1.54 .74 1.70 1.38',
-        'C 1.82 1.84 1.46 2.24 1.08 2.22',
-        'C .90 2.02 1.08 1.58 1.00 1.04',
-        'C .92 .44 1.14 -.20 1.04 -.74',
-        'C .94 -1.04 .50 -1.08 .10 -1.02'
-    ], hair, hair_d, -1.65, 2.25, lw=.054)
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M 1.48 1.64', 'C 1.74 1.84 1.72 2.14 1.44 2.26', 'C 1.40 2.06 1.38 1.90 1.30 1.78'
-    ], hair, hair_tip, 1.6, 2.3, lw=.034)
-    _hair_strands(cr, cx, cy, R, [
-        [(.62, -1.36), (1.26, -1.04), (1.40, -.16), (1.48, 1.12)],
-        [(.88, -1.16), (1.28, -.52), (1.20, .38), (1.36, 1.56)],
-        [(1.08, -.78), (1.44, -.04), (1.32, .88), (1.48, 1.84)],
-        [(1.06, .66), (1.24, 1.24), (1.18, 1.74), (1.10, 2.10)],
-    ], hair_d, .020)
-    _hair_strands(cr, cx, cy, R, [
-        [(.52, -1.42), (1.18, -1.20), (1.42, -.38), (1.44, .78)],
-        [(1.16, .48), (1.34, 1.08), (1.28, 1.66), (1.18, 2.04)],
-    ], hair_hi, .028)
-    # thick black ponytail tie
-    cr.save(); cr.translate(cx + R * .34, cy - R * 1.14); cr.rotate(.52)
-    rrect(cr, -R * .20, -R * .08, R * .40, R * .16, R * .07); fs(cr, H('#1E1B24'), R * .042)
-    cr.restore()
+    if not _hair_png(cr, 'rival_back', cx - R * .16, cy + R * .46, R * 3.65, R * 3.85):
+        # 1) HUGE dramatic plum-violet high ponytail arching from high crown (-1.56*R) & cascading past hips
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M .12 -1.14',
+            'C .58 -1.70 1.48 -1.52 1.62 -.66',
+            'C 1.76 .04 1.54 .74 1.70 1.38',
+            'C 1.82 1.84 1.46 2.24 1.08 2.22',
+            'C .90 2.02 1.08 1.58 1.00 1.04',
+            'C .92 .44 1.14 -.20 1.04 -.74',
+            'C .94 -1.04 .50 -1.08 .10 -1.02'
+        ], hair, hair_d, -1.65, 2.25, lw=.054)
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M 1.48 1.64', 'C 1.74 1.84 1.72 2.14 1.44 2.26', 'C 1.40 2.06 1.38 1.90 1.30 1.78'
+        ], hair, hair_tip, 1.6, 2.3, lw=.034)
+        _hair_strands(cr, cx, cy, R, [
+            [(.62, -1.36), (1.26, -1.04), (1.40, -.16), (1.48, 1.12)],
+            [(.88, -1.16), (1.28, -.52), (1.20, .38), (1.36, 1.56)],
+            [(1.08, -.78), (1.44, -.04), (1.32, .88), (1.48, 1.84)],
+            [(1.06, .66), (1.24, 1.24), (1.18, 1.74), (1.10, 2.10)],
+        ], hair_d, .020)
+        _hair_strands(cr, cx, cy, R, [
+            [(.52, -1.42), (1.18, -1.20), (1.42, -.38), (1.44, .78)],
+            [(1.16, .48), (1.34, 1.08), (1.28, 1.66), (1.18, 2.04)],
+        ], hair_hi, .028)
+        # thick black ponytail tie
+        cr.save(); cr.translate(cx + R * .34, cy - R * 1.14); cr.rotate(.52)
+        rrect(cr, -R * .20, -R * .08, R * .40, R * .16, R * .07); fs(cr, H('#1E1B24'), R * .042)
+        cr.restore()
     he(cr)
     # flowing black maxi gown back tail behind legs
     poly(cr, [(cx - R * .48, ly), (cx + R * .44, ly), (cx + R * .56, fy - R * .08), (cx - R * .58, fy - R * .08)], dress_d, R * .048)
@@ -1164,31 +1192,32 @@ def rival(cr, cx, fy, R, e, body='down'):
         _earring(cr, cx + s * R * 1.00, cy + R * .32, R, 'diamond')
     head_shape(cr, cx, cy, R, skin, .98, .92)
     ee = dict(e); ee.setdefault('blush', True)
-    _anime_face(cr, cx, cy, R, ee, eye_cols)
+    _anime_face(cr, cx, cy, R, ee, eye_cols, y_off=.09)
     ba = ee.get('brow', (0, 0))
     for s in (-1, 1):
-        brow(cr, cx + s * R * .32, cy - R * .27, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
+        brow(cr, cx + s * R * .32, cy - R * .18, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
 
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -1.04 .58',
-        'C -1.24 .06 -1.24 -.74 -.76 -1.16',
-        'C -.42 -1.40 .10 -1.42 .50 -1.24',
-        'C .92 -1.06 1.14 -.64 1.16 -.10',
-        'C 1.18 .14 1.12 .34 1.00 .44',
-        'C .92 .18 .92 -.10 .82 -.32',
-        'C .66 -.56 .38 -.72 .18 -.90',
-        'C .02 -.54 -.30 -.26 -.66 .06',       # long dramatic diagonal sweeping bang (mai xeo) framing left cheek!
-        'C -.84 .26 -.92 .54 -.96 .88',
-        'C -1.06 .82 -1.08 .70 -1.04 .58'
-    ], hair, hair_tip, -1.4, .9, lw=.052)
-    _hair_strands(cr, cx, cy, R, [
-        [(.18, -.92), (-.26, -1.14), (-.84, -.76), (-1.00, .24)],
-        [(.16, -.88), (-.20, -.92), (-.68, -.56), (-.96, .44)],
-        [(.12, -.82), (-.16, -.66), (-.52, -.32), (-.88, .58)],
-        [(.22, -.92), (.62, -.98), (.94, -.64), (1.02, -.10)],
-        [(.24, -.86), (.56, -.84), (.82, -.50), (.94, .06)],
-    ], hair_d, .018)
-    _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.84)
+    if not _hair_png(cr, 'rival_front', cx, cy - R * .06, R * 3.08, R * 3.00):
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M -1.04 .58',
+            'C -1.24 .06 -1.24 -.74 -.76 -1.16',
+            'C -.42 -1.40 .10 -1.42 .50 -1.24',
+            'C .92 -1.06 1.14 -.64 1.16 -.10',
+            'C 1.18 .14 1.12 .34 1.00 .44',
+            'C .92 .18 .92 -.10 .82 -.32',
+            'C .66 -.56 .38 -.72 .18 -.90',
+            'C .02 -.54 -.30 -.26 -.66 .06',       # long dramatic diagonal sweeping bang (mai xeo) framing left cheek!
+            'C -.84 .26 -.92 .54 -.96 .88',
+            'C -1.06 .82 -1.08 .70 -1.04 .58'
+        ], hair, hair_tip, -1.4, .9, lw=.052)
+        _hair_strands(cr, cx, cy, R, [
+            [(.18, -.92), (-.26, -1.14), (-.84, -.76), (-1.00, .24)],
+            [(.16, -.88), (-.20, -.92), (-.68, -.56), (-.96, .44)],
+            [(.12, -.82), (-.16, -.66), (-.52, -.32), (-.88, .58)],
+            [(.22, -.92), (.62, -.98), (.94, -.64), (1.02, -.10)],
+            [(.24, -.86), (.56, -.84), (.82, -.50), (.94, .06)],
+        ], hair_d, .018)
+        _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.84)
 
     he(cr)
     if _lay == 'late': _arms()

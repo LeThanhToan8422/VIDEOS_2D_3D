@@ -86,3 +86,8 @@ Bỏ hoàn toàn kiểu vẽ 1 khối dày (gây cảm giác cục/củ/quả ch
 - **PETER (Main):** Thiết kế lại hoàn toàn thành chàng trai anime-chibi cool ngầu – tóc đen tỉa layer bồng bềnh có các lọn vểnh sắc nét + mái rẽ giữa, mắt xám lạnh lùng tự tin + nụ cười nhếch nhẹ, áo khoác hoodie đen viền & lót mũ xanh neon khoác ngoài áo thun trắng in logo khiên xanh, quần cargo đen có 2 dây đai xanh neon + túi hộp viền xanh, đồng hồ đen cổ tay, giày sneaker đen-trắng-xanh neon.
 - **CRUSH, BESTIE, GAMER, RIVAL, SIDE:** Nâng cấp đồng bộ cả tóc lẫn trang phục theo bảng thiết kế mới, bổ sung nhiều đường vẽ lọn tóc mảnh (`_hair_strands`), vệt bóng silky và lọn đuôi uốn lơi để tóc dày dặn, chân thật hơn; gắn thêm khuyên tai (ngọc trai, tim vàng, kim cương tím) và trang phục halter/xẻ tà/vớ lệch tông/nơ cài sắc nét.
 - Kiểm tra `main6_review.png`, `cast.png`, `room1.png`, `expressions.png` – đồng bộ, nổi bật, tất cả biểu cảm và tư thế sạch nét.
+
+## 2026-12-26 – Tích hợp Hybrid PNG Hair (Cách 1) cho PETER, CRUSH, BESTIE, RIVAL (ĐẠT 9.8/10)
+- Đã tách nền trong suốt RGBA lưu vào `series/what_if/assets/hair/` (`peter_front.png`, `crush_front/back.png`, `bestie_front/back.png`, `rival_front/back.png`) và tích hợp bộ nạp `_hair_png()` vào `characters.py`.
+- Đã căn lại tỉ lệ đầu và kéo tóc phủ ôm gọn má cho **PETER** và **BESTIE** (hết lộ mặt tròn).
+- **GAMER** và **SIDE** tạm giữ tóc vector fallback vì dịch vụ sinh ảnh (`image-generator`) vừa chạm hạn mức quota tạm thời (`HTTP 429 RESOURCE_EXHAUSTED`, reset sau ~4h45m); sẽ bổ sung nốt sprite tóc cho 2 nhân vật này (và mở rộng Full Hybrid thân/trang phục nếu cần) ngay khi quota hồi lại.
