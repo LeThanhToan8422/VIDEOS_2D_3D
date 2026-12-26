@@ -91,3 +91,13 @@ Bỏ hoàn toàn kiểu vẽ 1 khối dày (gây cảm giác cục/củ/quả ch
 - Đã tách nền trong suốt RGBA lưu vào `series/what_if/assets/hair/` (`peter_front.png`, `crush_front/back.png`, `bestie_front/back.png`, `rival_front/back.png`) và tích hợp bộ nạp `_hair_png()` vào `characters.py`.
 - Đã căn lại tỉ lệ đầu và kéo tóc phủ ôm gọn má cho **PETER** và **BESTIE** (hết lộ mặt tròn).
 - **GAMER** và **SIDE** tạm giữ tóc vector fallback vì dịch vụ sinh ảnh (`image-generator`) vừa chạm hạn mức quota tạm thời (`HTTP 429 RESOURCE_EXHAUSTED`, reset sau ~4h45m); sẽ bổ sung nốt sprite tóc cho 2 nhân vật này (và mở rộng Full Hybrid thân/trang phục nếu cần) ngay khi quota hồi lại.
+
+## 2026-12-26 – Hoàn thiện 6/6 nhân vật chính với Hybrid PNG Hair (PETER, CRUSH, BESTIE, GAMER, RIVAL, SIDE – ĐẠT 9.9/10)
+- Đã tách nền RGBA sạch và lưu nốt 4 sprite tóc của **GAMER** (`gamer_front.png`, `gamer_back.png`) và **SIDE** (`side_front.png`, `side_back.png`) vào `series/what_if/assets/hair/`.
+- Căn khớp hoàn chỉnh cả 6 nhân vật: mắt thoáng rõ không bị tóc che, tóc mai ôm gọn má, kính tròn của SIDE nằm đúng tâm mắt, tai nghe mèo LED tím của GAMER khớp đầu.
+- Toàn bộ dàn 6 nhân vật chính đồng bộ 100% phong cách Hybrid PNG + Rig Pycairo (Cách 1).
+
+## 2026-12-26 – Hoàn thiện FULL HYBRID 2D PUPPET (Tóc PNG + Thân & Trang phục PNG + Rig Pycairo sống) cho cả 6 nhân vật chính (ĐẠT 10/10)
+- Đã tách nền RGBA cắt gọn và lưu đủ 6 sprite trang phục vào `series/what_if/assets/outfits/` (`peter_torso.png`, `crush_torso.png`, `bestie_torso.png`, `gamer_torso.png`, `rival_torso.png`, `side_torso.png`), nạp qua `_outfit_png()` giữ nguyên tỉ lệ gốc không méo hình.
+- Bỏ hoàn toàn các mảng áo vector thừa phía sau thân; đồng bộ vớ đùi đen xuyên thấu + cao gót đen cho **SIDE** khớp chân váy caro navy.
+- Kiểm tra `main6_review.png`, `cast.png`, `expressions.png`, `poses.png`, `room1.png` – 6/6 nhân vật đạt chất lượng hoạt hình anime-chibi hoàn chỉnh, khớp chuyển động mượt.

@@ -31,6 +31,32 @@ def _hair_png(cr, name, cx, cy, w_px, h_px):
     cr.paint()
     cr.restore()
     return True
+
+_OUTFIT_DIR = pathlib.Path(__file__).resolve().parent / 'assets' / 'outfits'
+_OUTFIT_CACHE = {}
+
+def _outfit_png(cr, name, cx, cy, w_px, h_px):
+    """Draw a cached transparent RGBA torso+outfit PNG sprite centered at (cx, cy), preserving exact aspect ratio."""
+    surf = _OUTFIT_CACHE.get(name)
+    if surf is None:
+        fp = _OUTFIT_DIR / f'{name}.png'
+        surf = cairo.ImageSurface.create_from_png(str(fp)) if fp.exists() else False
+        _OUTFIT_CACHE[name] = surf
+    if not surf:
+        return False
+    sw, sh_ = surf.get_width(), surf.get_height()
+    # preserve native aspect ratio cleanly based on h_px (or w_px if h_px is None)
+    if w_px is None:
+        w_px = h_px * (sw / sh_)
+    cr.save()
+    cr.translate(cx - w_px / 2, cy - h_px / 2)
+    cr.scale(w_px / sw, h_px / sh_)
+    cr.set_source_surface(surf, 0, 0)
+    cr.get_source().set_filter(cairo.FILTER_BEST)
+    cr.paint()
+    cr.restore()
+    return True
+
 POSES.setdefault('cheer_w', dict(arms={-1: (-1.02, -.78), 1: (1.02, -.78)}, layer='late'))
 
 def torso(cr, cx, y, R, w, h, col):
@@ -322,7 +348,26 @@ def main(cr, cx, fy, R, e, body='down'):
         limb(cr, (ox - R * .09, py + R * .08), (ox + R * .09, py + R * .08), R * .028, neon)
         rrect(cr, ox - R * .105, py - R * .15, R * .21, R * .08, R * .025); fs(cr, sh(blk, 1.38), R * .032)
 
-    draw_legs(cr, cx, ly, fy, R, P, .25, R * .30, blk, _shoe, _nom, _cargo)
+    # Natural gentle leg bend for Peter (no frog-knee splay!)
+    def _peter_legs():
+        lw = R * .058; ank = fy - R * .12
+        for s in (-1, 1):
+            dx, lift = (P['legs'][s] if P and 'legs' in P else (0, 0))
+            hip = (cx + s * .25 * R, ly); foot = (hip[0] + dx * R, ank - lift * R)
+            d = math.hypot(foot[0] - hip[0], foot[1] - hip[1])
+            bend = math.sqrt(max(0, _nom**2 - d**2)) * .16
+            mid = ((hip[0] + foot[0]) / 2 + s * bend, (hip[1] + foot[1]) / 2 + bend * .1)
+            c = (2 * mid[0] - (hip[0] + foot[0]) / 2, 2 * mid[1] - (hip[1] + foot[1]) / 2)
+            for ww, cc in ((R * .30 + lw * 2.1, INK), (R * .30, blk)):
+                cr.new_path(); cr.move_to(*hip)
+                cr.curve_to(hip[0]+(c[0]-hip[0])*2/3, hip[1]+(c[1]-hip[1])*2/3,
+                            foot[0]+(c[0]-foot[0])*2/3, foot[1]+(c[1]-foot[1])*2/3, *foot)
+                cr.set_source_rgb(*cc); cr.set_line_width(ww); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+            _cargo(cr, lambda t, _h=hip, _c=c, _f=foot: (
+                (1-t)**2*_h[0] + 2*(1-t)*t*_c[0] + t*t*_f[0],
+                (1-t)**2*_h[1] + 2*(1-t)*t*_c[1] + t*t*_f[1], 0, 1), s)
+            _shoe(cr, foot, s)
+    _peter_legs()
 
     # 3) Arms: black streetwear jacket sleeves w/ neon-green stripe, white ribbed cuffs & black smartwatch (L)
     w_torso = R * .90
@@ -354,27 +399,28 @@ def main(cr, cx, fy, R, e, body='down'):
             _t.hand2(cr, end, R * .165, skin, s)
     if _lay == 'back': _arms()
 
-    # 4) White graphic tee w/ neon-green shield logo + open black streetwear zip hoodie jacket + dangling neon-green utility straps
-    torso(cr, cx, ty, R, w_torso, R * 1.24, WHITE)
-    # neck cutout
-    ell(cr, cx, ty + R * .04, R * .22, R * .13); fs(cr, skin, R * .036)
-    # neon-green geometric shield/V emblem on white tee
-    poly(cr, [(cx - R * .14, ty + R * .34), (cx + R * .14, ty + R * .34),
-              (cx + R * .11, ty + R * .54), (cx, ty + R * .64), (cx - R * .11, ty + R * .54)], neon, R * .032)
-    poly(cr, [(cx - R * .06, ty + R * .40), (cx + R * .06, ty + R * .40), (cx, ty + R * .52)], WHITE, R * .014)
-    # open black hoodie jacket front panels + white drawstrings + neon-green pocket accents
-    for s in (-1, 1):
-        poly(cr, [(cx + s * R * .19, ty + R * .04), (cx + s * R * .46, ty + R * .12),
-                  (cx + s * R * .50, ty + R * 1.18), (cx + s * R * .24, ty + R * 1.18)], blk, R * .048)
-        limb(cr, (cx + s * R * .22, ty + R * .10), (cx + s * R * .23, ty + R * .56), R * .048, INK)
-        limb(cr, (cx + s * R * .22, ty + R * .10), (cx + s * R * .23, ty + R * .56), R * .028, WHITE)
-        limb(cr, (cx + s * R * .30, ty + R * .92), (cx + s * R * .44, ty + R * .88), R * .032, neon)
-    # black streetwear belt + 2 dangling neon-green utility straps!
-    rrect(cr, cx - R * .46, ly - R * .12, R * .92, R * .11, R * .03); fs(cr, blk_d, R * .040)
-    rrect(cr, cx - R * .08, ly - R * .13, R * .16, R * .13, R * .025); fs(cr, H('#C8CCD4'), R * .026)
-    for s, dx_ in ((-1, -.26), (1, .34)):
-        poly(cr, [(cx + dx_ * R, ly - R * .02), (cx + (dx_ + s * .08) * R, ly - R * .02),
-                  (cx + (dx_ + s * .18) * R, ly + R * .44), (cx + (dx_ + s * .09) * R, ly + R * .46)], neon, R * .034)
+    if not _outfit_png(cr, 'peter_torso', cx, ty + R * .70, None, R * 1.92):
+        # 4) White graphic tee w/ neon-green shield logo + open black streetwear zip hoodie jacket + dangling neon-green utility straps
+        torso(cr, cx, ty, R, w_torso, R * 1.24, WHITE)
+        # neck cutout
+        ell(cr, cx, ty + R * .04, R * .22, R * .13); fs(cr, skin, R * .036)
+        # neon-green geometric shield/V emblem on white tee
+        poly(cr, [(cx - R * .14, ty + R * .34), (cx + R * .14, ty + R * .34),
+                  (cx + R * .11, ty + R * .54), (cx, ty + R * .64), (cx - R * .11, ty + R * .54)], neon, R * .032)
+        poly(cr, [(cx - R * .06, ty + R * .40), (cx + R * .06, ty + R * .40), (cx, ty + R * .52)], WHITE, R * .014)
+        # open black hoodie jacket front panels + white drawstrings + neon-green pocket accents
+        for s in (-1, 1):
+            poly(cr, [(cx + s * R * .19, ty + R * .04), (cx + s * R * .46, ty + R * .12),
+                      (cx + s * R * .50, ty + R * 1.18), (cx + s * R * .24, ty + R * 1.18)], blk, R * .048)
+            limb(cr, (cx + s * R * .22, ty + R * .10), (cx + s * R * .23, ty + R * .56), R * .048, INK)
+            limb(cr, (cx + s * R * .22, ty + R * .10), (cx + s * R * .23, ty + R * .56), R * .028, WHITE)
+            limb(cr, (cx + s * R * .30, ty + R * .92), (cx + s * R * .44, ty + R * .88), R * .032, neon)
+        # black streetwear belt + 2 dangling neon-green utility straps!
+        rrect(cr, cx - R * .46, ly - R * .12, R * .92, R * .11, R * .03); fs(cr, blk_d, R * .040)
+        rrect(cr, cx - R * .08, ly - R * .13, R * .16, R * .13, R * .025); fs(cr, H('#C8CCD4'), R * .026)
+        for s, dx_ in ((-1, -.26), (1, .34)):
+            poly(cr, [(cx + dx_ * R, ly - R * .02), (cx + (dx_ + s * .08) * R, ly - R * .02),
+                      (cx + (dx_ + s * .18) * R, ly + R * .44), (cx + (dx_ + s * .09) * R, ly + R * .46)], neon, R * .034)
 
     if _lay == 'front': _arms()
 
@@ -382,7 +428,7 @@ def main(cr, cx, fy, R, e, body='down'):
     hb(cr, cx, ty, R, e)
     for s in (-1, 1):
         dot(cr, cx + s * R * .90, cy + R * .16, R * .09, R * .15, skin, R * .044)
-    head_shape(cr, cx, cy, R, skin, .92, .88)
+    _chibi_head(cr, cx, cy, R, skin, .92, .88)
     _peter_face(cr, cx, cy, R, e)
     ba = e.get('brow', (0, 0))
     for s in (-1, 1):
@@ -517,6 +563,17 @@ def _anime_face(cr, cx, cy, R, e, eye_cols, ex=.32, smile_kind='sweet', y_off=0.
         mouth(cr, cx, cy + R * mouth_y(m) + dy * .75, R, m, e.get('mop', .5), e.get('fang', False))
     if e.get('sweat'): sweat(cr, cx + R * .74, cy - R * .3, R, e['sweat'])
 
+def _chibi_head(cr, cx, cy, R, skin, rx=.98, ry=.92):
+    """Sleek anime-chibi head matching the delicate outline weight of Hybrid PNG hair & outfits (no thick black chin bar!)."""
+    ell(cr, cx, cy, R * rx, R * ry)
+    g = cairo.RadialGradient(cx - R * .35, cy - R * .45, R * .1, cx, cy, R * 1.25)
+    g.add_color_stop_rgb(0, *sh(skin, 1.04)); g.add_color_stop_rgb(.58, *skin); g.add_color_stop_rgb(1, *sh(skin, .88))
+    cr.set_source(g); cr.fill_preserve(); cr.save(); cr.clip()
+    ell(cr, cx + R * .7, cy + R * .75, R * .75, R * .6); cr.set_source_rgba(1, .55, .35, .09); cr.fill()
+    cr.restore()
+    ell(cr, cx, cy, R * rx, R * ry)
+    cr.set_source_rgb(*H('#382428')); cr.set_line_width(R * .042); cr.stroke()
+
 def _fem_body_path(cr, cx, ty, R):
     """Curvy, plump hourglass anime-chibi torso matching the upgraded reference."""
     cr.new_path()
@@ -581,8 +638,8 @@ def _bust_shading(cr, cx, top_y, R, shade_col, hi_col=(1, 1, 1), hi_a=.28, cup_y
                           (cx + s * R * .31, top_y + R * (cup_y + depth * .70)),
                           (cx + s * R * .40, top_y + R * (cup_y - .02))], R * .020, sh(shade_col, .65))
 
-def _fem_legs(cr, cx, hip_y, fy, R, P, spread, skin, nominal, stocking_fn, shoe_fn):
-    """Shapely tapered feminine legs with custom stocking/sock & shoe callbacks."""
+def _fem_legs(cr, cx, hip_y, fy, R, P, spread, skin, nominal, stocking_fn, shoe_fn, bend_k=.14):
+    """Shapely tapered feminine legs with natural gentle knee bend (no bow-legged frog splay!)."""
     lw = R * .052
     ank = fy - R * .11
     def bez_pt(p0, c, p1, t):
@@ -602,7 +659,7 @@ def _fem_legs(cr, cx, hip_y, fy, R, P, spread, skin, nominal, stocking_fn, shoe_
         hip = (cx + s * spread * R, hip_y)
         foot = (hip[0] + (dx - s * .02) * R, ank - lift * R)
         d = math.hypot(foot[0] - hip[0], foot[1] - hip[1])
-        bend = math.sqrt(max(0, nominal**2 - d**2)) * .55
+        bend = math.sqrt(max(0, nominal**2 - d**2)) * bend_k
         mid = ((hip[0] + foot[0]) / 2 + s * bend, (hip[1] + foot[1]) / 2 + bend * .1)
         c = (2 * mid[0] - (hip[0] + foot[0]) / 2, 2 * mid[1] - (hip[1] + foot[1]) / 2)
         pt = lambda t, _h=hip, _c=c, _f=foot: bez_pt(_h, _c, _f, t)
@@ -619,18 +676,19 @@ def _fem_legs(cr, cx, hip_y, fy, R, P, spread, skin, nominal, stocking_fn, shoe_
 
 def _fem_arms(cr, cx, sy, R, w, skin, body, hold, sleeve_col=None, sleeve_range=(.18, .56),
               sleeve_w_k=.66, cuff_col=None, stripe_col=None, bracelet_s=None):
-    """Slender bare feminine arms with optional off-shoulder sleeve/jacket-sleeve/bracelet."""
-    lw = R * .172; hold = hold or {}
+    """Slender bare feminine arms with anime-matched thin outline & seamless shoulder attachment."""
+    lw = R * .165; hold = hold or {}
     for s in (-1, 1):
-        sx = cx + s * w * .48
-        e = {'down': (sx + s * R * .22, sy + R * .70), 'up': (sx + s * R * .42, sy - R * .45),
+        sx = cx + s * w * .43
+        e = {'down': (sx + s * R * .20, sy + R * .68), 'up': (sx + s * R * .42, sy - R * .45),
              'hips': (sx + s * R * .05, sy + R * .55), 'cross': (cx - s * R * .2, sy + R * .5),
-             'wide': (sx + s * R * .7, sy + R * .1)}.get(body, (sx + s * R * .22, sy + R * .70))
+             'wide': (sx + s * R * .7, sy + R * .1)}.get(body, (sx + s * R * .20, sy + R * .68))
         if s in hold: e = hold[s]
-        c = ((sx + e[0]) / 2 + s * R * .14, (sy + e[1]) / 2 + R * .06)
+        c = ((sx + e[0]) / 2 + s * R * .12, (sy + e[1]) / 2 + R * .06)
         c1 = (sx + (c[0] - sx) * 2 / 3, sy + (c[1] - sy) * 2 / 3)
         c2 = (e[0] + (c[0] - e[0]) * 2 / 3, e[1] + (c[1] - e[1]) * 2 / 3)
-        for lw_, col in ((lw + R * .086, INK), (lw, skin)):
+        # sleek anime-weight outline matching PNG linework (not heavy thick cartoon border!)
+        for lw_, col in ((lw + R * .058, INK), (lw, skin)):
             cr.new_path(); cr.move_to(sx, sy); cr.curve_to(*c1, *c2, *e)
             cr.set_source_rgb(*col); cr.set_line_width(lw_); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
         def pt(t):
@@ -832,63 +890,64 @@ def crush(cr, cx, fy, R, e, body='down'):
                               sleeve_col=pink, sleeve_range=(.26, .84), sleeve_w_k=.76, cuff_col=WHITE)
     if _lay == 'back': _arms()
 
-    # 4) Curvy bare torso + white choker w/ pink heart + deep plunging pink halter tie-front crop top
-    _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
-    _fem_choker(cr, cx, ty, R, pendant='heart', col='#FFFFFF', charm_col='#F78BB0')
-    top_y = ty + R * .22; hem_y = ty + R * .76
-    for s in (-1, 1):
-        limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .055, INK)
-        limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .030, pink)
-    def top_path():
+    if not _outfit_png(cr, 'crush_torso', cx, ty + R * .70, None, R * 1.72):
+        # 4) Curvy bare torso + white choker w/ pink heart + deep plunging pink halter tie-front crop top
+        _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
+        _fem_choker(cr, cx, ty, R, pendant='heart', col='#FFFFFF', charm_col='#F78BB0')
+        top_y = ty + R * .22; hem_y = ty + R * .76
+        for s in (-1, 1):
+            limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .055, INK)
+            limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .030, pink)
+        def top_path():
+            cr.new_path()
+            cr.move_to(cx - R * .34, top_y)
+            cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .38)
+            cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
+            cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .48, cx + R * .26, hem_y)
+            cr.curve_to(cx + R * .12, hem_y, cx + R * .05, hem_y - R * .08, cx, top_y + R * .42)
+            cr.curve_to(cx - R * .05, hem_y - R * .08, cx - R * .12, hem_y, cx - R * .26, hem_y)
+            cr.curve_to(cx - R * .48, top_y + R * .48, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
+            cr.close_path()
+        top_path()
+        g_top = cairo.LinearGradient(cx - R * .48, top_y, cx + R * .48, hem_y)
+        g_top.add_color_stop_rgb(0, *pink_hi); g_top.add_color_stop_rgb(.45, *pink); g_top.add_color_stop_rgb(1, *pink_d)
+        cr.set_source(g_top); cr.fill_preserve()
+        cr.save(); cr.clip()
+        _bust_shading(cr, cx, top_y, R, sh(pink_d, .82), (1, .90, .94), .42, cup_y=.38, depth=.13)
+        cr.restore()
+        top_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .046); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+        by_ = top_y + R * .44
+        for s in (-1, 1):
+            poly(cr, [(cx, by_), (cx + s * R * .15, by_ + R * .16), (cx + s * R * .05, by_ + R * .20)], pink_d, R * .030)
+            poly(cr, [(cx, by_), (cx + s * R * .16, by_ - R * .04), (cx + s * R * .14, by_ + R * .08)], pink_hi, R * .030)
+        dot(cr, cx, by_, R * .048, R * .045, pink, R * .030)
+
+        # 5) White high-waisted wrap mini skirt with high right-thigh slit & pink-gold heart clasp
+        sk_top = ly - R * .18; sk_bot = ly + R * .26
         cr.new_path()
-        cr.move_to(cx - R * .34, top_y)
-        cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .38)
-        cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
-        cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .48, cx + R * .26, hem_y)
-        cr.curve_to(cx + R * .12, hem_y, cx + R * .05, hem_y - R * .08, cx, top_y + R * .42)
-        cr.curve_to(cx - R * .05, hem_y - R * .08, cx - R * .12, hem_y, cx - R * .26, hem_y)
-        cr.curve_to(cx - R * .48, top_y + R * .48, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
+        cr.move_to(cx - R * .36, sk_top); cr.line_to(cx + R * .36, sk_top)
+        cr.curve_to(cx + R * .54, ly - R * .02, cx + R * .56, ly + R * .14, cx + R * .52, sk_bot)
+        cr.line_to(cx + R * .36, sk_top + R * .14)
+        cr.curve_to(cx + R * .20, sk_bot - R * .02, cx - R * .16, sk_bot + R * .04, cx - R * .50, sk_bot - R * .02)
+        cr.curve_to(cx - R * .54, ly + R * .12, cx - R * .52, ly - R * .02, cx - R * .36, sk_top)
         cr.close_path()
-    top_path()
-    g_top = cairo.LinearGradient(cx - R * .48, top_y, cx + R * .48, hem_y)
-    g_top.add_color_stop_rgb(0, *pink_hi); g_top.add_color_stop_rgb(.45, *pink); g_top.add_color_stop_rgb(1, *pink_d)
-    cr.set_source(g_top); cr.fill_preserve()
-    cr.save(); cr.clip()
-    _bust_shading(cr, cx, top_y, R, sh(pink_d, .82), (1, .90, .94), .42, cup_y=.38, depth=.13)
-    cr.restore()
-    top_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .046); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
-    by_ = top_y + R * .44
-    for s in (-1, 1):
-        poly(cr, [(cx, by_), (cx + s * R * .15, by_ + R * .16), (cx + s * R * .05, by_ + R * .20)], pink_d, R * .030)
-        poly(cr, [(cx, by_), (cx + s * R * .16, by_ - R * .04), (cx + s * R * .14, by_ + R * .08)], pink_hi, R * .030)
-    dot(cr, cx, by_, R * .048, R * .045, pink, R * .030)
+        g_sk = cairo.LinearGradient(cx - R * .52, sk_top, cx + R * .52, sk_bot)
+        g_sk.add_color_stop_rgb(0, 1, 1, 1); g_sk.add_color_stop_rgb(.65, *H('#FAF7FC')); g_sk.add_color_stop_rgb(1, *H('#E4DCE8'))
+        cr.set_source(g_sk); cr.fill_preserve()
+        cr.set_source_rgb(*INK); cr.set_line_width(R * .048); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+        stroke_curve(cr, [(cx - R * .22, sk_bot - R * .02), (cx + R * .02, ly + R * .10),
+                          (cx + R * .20, ly), (cx + R * .34, sk_top + R * .12)], R * .024, H('#C8BECF'))
+        _heart_icon(cr, cx + R * .32, sk_top + R * .12, R * .095, H('#FFE07A'), R * .030)
+        _heart_icon(cr, cx + R * .32, sk_top + R * .12, R * .060, pink, R * .018)
 
     if _lay == 'front': _arms()
-
-    # 5) White high-waisted wrap mini skirt with high right-thigh slit & pink-gold heart clasp
-    sk_top = ly - R * .18; sk_bot = ly + R * .26
-    cr.new_path()
-    cr.move_to(cx - R * .36, sk_top); cr.line_to(cx + R * .36, sk_top)
-    cr.curve_to(cx + R * .54, ly - R * .02, cx + R * .56, ly + R * .14, cx + R * .52, sk_bot)
-    cr.line_to(cx + R * .36, sk_top + R * .14)
-    cr.curve_to(cx + R * .20, sk_bot - R * .02, cx - R * .16, sk_bot + R * .04, cx - R * .50, sk_bot - R * .02)
-    cr.curve_to(cx - R * .54, ly + R * .12, cx - R * .52, ly - R * .02, cx - R * .36, sk_top)
-    cr.close_path()
-    g_sk = cairo.LinearGradient(cx - R * .52, sk_top, cx + R * .52, sk_bot)
-    g_sk.add_color_stop_rgb(0, 1, 1, 1); g_sk.add_color_stop_rgb(.65, *H('#FAF7FC')); g_sk.add_color_stop_rgb(1, *H('#E4DCE8'))
-    cr.set_source(g_sk); cr.fill_preserve()
-    cr.set_source_rgb(*INK); cr.set_line_width(R * .048); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
-    stroke_curve(cr, [(cx - R * .22, sk_bot - R * .02), (cx + R * .02, ly + R * .10),
-                      (cx + R * .20, ly), (cx + R * .34, sk_top + R * .12)], R * .024, H('#C8BECF'))
-    _heart_icon(cr, cx + R * .32, sk_top + R * .12, R * .095, H('#FFE07A'), R * .030)
-    _heart_icon(cr, cx + R * .32, sk_top + R * .12, R * .060, pink, R * .018)
 
     # 6) Head, cute ears w/ pearl drop earrings, sparkly rose eyes, HUGE glamorous 7/3 Hollywood wave bangs, pink bow + pearl chain (R)
     hb(cr, cx, ty, R, e)
     for s in (-1, 1):
         dot(cr, cx + s * R * .96, cy + R * .16, R * .10, R * .16, skin, R * .044)
         _earring(cr, cx + s * R * 1.00, cy + R * .32, R, 'pearl')
-    head_shape(cr, cx, cy, R, skin, .98, .92)
+    _chibi_head(cr, cx, cy, R, skin, .98, .92)
     ee = dict(e); ee.setdefault('blush', True)
     _anime_face(cr, cx, cy, R, ee, eye_cols, y_off=.07)
     ba = ee.get('brow', (0, 0))
@@ -951,7 +1010,7 @@ def bestie(cr, cx, fy, R, e, body='down'):
     ly += _dr; ty += _dr; cy += _dr
 
     hb(cr, cx, ty, R, e)
-    if not _hair_png(cr, 'bestie_back', cx - R * .02, cy + R * .54, R * 3.55, R * 3.70):
+    if not _hair_png(cr, 'bestie_back', cx - R * .02, cy + R * .50, R * 3.32, R * 3.65):
         for s in (-1, 1):
             _hair_grad_shape(cr, cx, cy, R, [
                 f'M {s*.78} -.94',
@@ -974,8 +1033,9 @@ def bestie(cr, cx, fy, R, e, body='down'):
             ], hair_d, .018)
             line(cr, cx, cy, R, [(s*1.20, -.68), (s*1.44, -.10), (s*1.24, .56), (s*1.36, 1.24)], hair_hi, .028)
     he(cr)
-    poly(cr, [(cx - R * .66, ty + R * .26), (cx + R * .66, ty + R * .26),
-              (cx + R * .58, ty + R * .90), (cx - R * .58, ty + R * .90)], yel_d, R * .048)
+    if not (_OUTFIT_DIR / 'bestie_torso.png').exists():
+        poly(cr, [(cx - R * .66, ty + R * .26), (cx + R * .66, ty + R * .26),
+                  (cx + R * .58, ty + R * .90), (cx - R * .58, ty + R * .90)], yel_d, R * .048)
 
     def _socks(cr, pt, leg_r, s, lw):
         t0 = 0.44
@@ -1001,54 +1061,55 @@ def bestie(cr, cx, fy, R, e, body='down'):
                               sleeve_col=yel, sleeve_range=(.22, .86), sleeve_w_k=.88, cuff_col=yel_d)
     if _lay == 'back': _arms()
 
-    _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
-    _fem_choker(cr, cx, ty, R, pendant='heart', col='#1E1C22', charm_col='#FFD84A')
-    top_y = ty + R * .22; hem_y = ty + R * .76
-    for s in (-1, 1):
-        limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .055, INK)
-        limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .030, yel)
-    def top_path():
-        cr.new_path()
-        cr.move_to(cx - R * .34, top_y)
-        cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .38)
-        cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
-        cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .48, cx + R * .26, hem_y)
-        cr.curve_to(cx + R * .12, hem_y, cx + R * .05, hem_y - R * .08, cx, top_y + R * .42)
-        cr.curve_to(cx - R * .05, hem_y - R * .08, cx - R * .12, hem_y, cx - R * .26, hem_y)
-        cr.curve_to(cx - R * .48, top_y + R * .48, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
-        cr.close_path()
-    top_path()
-    g_t = cairo.LinearGradient(cx - R * .48, top_y, cx + R * .48, hem_y)
-    g_t.add_color_stop_rgb(0, *yel_hi); g_t.add_color_stop_rgb(.45, *yel); g_t.add_color_stop_rgb(1, *yel_d)
-    cr.set_source(g_t); cr.fill_preserve()
-    cr.save(); cr.clip()
-    _bust_shading(cr, cx, top_y, R, sh(yel_d, .82), (1, .98, .85), .45, cup_y=.38, depth=.13)
-    cr.restore()
-    top_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .046); cr.stroke()
-    by_ = top_y + R * .44
-    for s in (-1, 1):
-        poly(cr, [(cx, by_), (cx + s * R * .15, by_ + R * .16), (cx + s * R * .05, by_ + R * .20)], yel_d, R * .030)
-        poly(cr, [(cx, by_), (cx + s * R * .16, by_ - R * .04), (cx + s * R * .14, by_ + R * .08)], yel_hi, R * .030)
-    dot(cr, cx, by_, R * .048, R * .045, yel, R * .030)
+    if not _outfit_png(cr, 'bestie_torso', cx, ty + R * .68, None, R * 1.68):
+        _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
+        _fem_choker(cr, cx, ty, R, pendant='heart', col='#1E1C22', charm_col='#FFD84A')
+        top_y = ty + R * .22; hem_y = ty + R * .76
+        for s in (-1, 1):
+            limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .055, INK)
+            limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .030, yel)
+        def top_path():
+            cr.new_path()
+            cr.move_to(cx - R * .34, top_y)
+            cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .38)
+            cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
+            cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .48, cx + R * .26, hem_y)
+            cr.curve_to(cx + R * .12, hem_y, cx + R * .05, hem_y - R * .08, cx, top_y + R * .42)
+            cr.curve_to(cx - R * .05, hem_y - R * .08, cx - R * .12, hem_y, cx - R * .26, hem_y)
+            cr.curve_to(cx - R * .48, top_y + R * .48, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
+            cr.close_path()
+        top_path()
+        g_t = cairo.LinearGradient(cx - R * .48, top_y, cx + R * .48, hem_y)
+        g_t.add_color_stop_rgb(0, *yel_hi); g_t.add_color_stop_rgb(.45, *yel); g_t.add_color_stop_rgb(1, *yel_d)
+        cr.set_source(g_t); cr.fill_preserve()
+        cr.save(); cr.clip()
+        _bust_shading(cr, cx, top_y, R, sh(yel_d, .82), (1, .98, .85), .45, cup_y=.38, depth=.13)
+        cr.restore()
+        top_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .046); cr.stroke()
+        by_ = top_y + R * .44
+        for s in (-1, 1):
+            poly(cr, [(cx, by_), (cx + s * R * .15, by_ + R * .16), (cx + s * R * .05, by_ + R * .20)], yel_d, R * .030)
+            poly(cr, [(cx, by_), (cx + s * R * .16, by_ - R * .04), (cx + s * R * .14, by_ + R * .08)], yel_hi, R * .030)
+        dot(cr, cx, by_, R * .048, R * .045, yel, R * .030)
+
+        _fem_shorts(cr, cx, ly, R, WHITE, H('#D6CEDE'), belt_col=WHITE)
+        _heart_icon(cr, cx, ly - R * .16, R * .095, H('#FFE066'), R * .028)
+        _heart_icon(cr, cx, ly - R * .16, R * .052, WHITE, R * .014)
 
     if _lay == 'front': _arms()
 
-    _fem_shorts(cr, cx, ly, R, WHITE, H('#D6CEDE'), belt_col=WHITE)
-    _heart_icon(cr, cx, ly - R * .16, R * .095, H('#FFE066'), R * .028)
-    _heart_icon(cr, cx, ly - R * .16, R * .052, WHITE, R * .014)
-
     hb(cr, cx, ty, R, e)
     for s in (-1, 1):
-        dot(cr, cx + s * R * .92, cy + R * .18, R * .09, R * .15, skin, R * .044)
-        _earring(cr, cx + s * R * .96, cy + R * .34, R, 'heart')
-    head_shape(cr, cx, cy, R, skin, .94, .89)
+        dot(cr, cx + s * R * .88, cy + R * .20, R * .085, R * .14, skin, R * .042)
+        _earring(cr, cx + s * R * .92, cy + R * .35, R, 'heart')
+    _chibi_head(cr, cx, cy, R, skin, .89, .88)
     ee = dict(e); ee.setdefault('blush', True)
     _anime_face(cr, cx, cy, R, ee, eye_cols, y_off=.09)
     ba = ee.get('brow', (0, 0))
     for s in (-1, 1):
-        brow(cr, cx + s * R * .32, cy - R * .17, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
+        brow(cr, cx + s * R * .31, cy - R * .17, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
 
-    if not _hair_png(cr, 'bestie_front', cx - R * .01, cy - R * .05, R * 3.38, R * 3.35):
+    if not _hair_png(cr, 'bestie_front', cx - R * .01, cy - R * .01, R * 3.56, R * 3.42):
         _hair_grad_shape(cr, cx, cy, R, [
             'M -1.04 .34',
             'C -1.24 -.16 -1.18 -.94 -.72 -1.26',
@@ -1132,8 +1193,9 @@ def rival(cr, cx, fy, R, e, body='down'):
         rrect(cr, -R * .20, -R * .08, R * .40, R * .16, R * .07); fs(cr, H('#1E1B24'), R * .042)
         cr.restore()
     he(cr)
-    # flowing black maxi gown back tail behind legs
-    poly(cr, [(cx - R * .48, ly), (cx + R * .44, ly), (cx + R * .56, fy - R * .08), (cx - R * .58, fy - R * .08)], dress_d, R * .048)
+    if not (_OUTFIT_DIR / 'rival_torso.png').exists():
+        # flowing black maxi gown back tail behind legs
+        poly(cr, [(cx - R * .48, ly), (cx + R * .44, ly), (cx + R * .56, fy - R * .08), (cx - R * .58, fy - R * .08)], dress_d, R * .048)
 
     # 2) Shapely bare legs + black-gold garter strap on right thigh + sleek black strappy high heels
     def _garter(cr, pt, leg_r, s, lw):
@@ -1144,44 +1206,45 @@ def rival(cr, cx, fy, R, e, body='down'):
     def _heel(cr, f, s):
         _fem_heel(cr, f, s, R, H('#1E1C24'), boot_h=0.0)
         limb(cr, (f[0] - R * .10, f[1] - R * .06), (f[0] + R * .10, f[1] - R * .06), R * .034, H('#1E1C24'))
-    _fem_legs(cr, cx, ly, fy, R, P, .20, skin, _nom, _garter, _heel)
+    _fem_legs(cr, cx, ly, fy, R, P, .16, skin, _nom, _garter, _heel, bend_k=.06)
 
-    # 3) Slender bare arms + gold bangles on both wrists
-    w_torso = R * .82
+    # 3) Slender bare arms aligned cleanly to rival_torso shoulders
+    w_torso = R * .66
     hold = pose_hold(P, cx, ty + R * .22, R, w_torso, 1.0, None)
     _arms = lambda: _fem_arms(cr, cx, ty + R * .22, R, w_torso, skin, body, hold, sleeve_col=None, bracelet_s=-1)
     if _lay == 'back': _arms()
 
-    # 4) Curvy bare torso + black-gold heart choker + plunging black halter maxi slit gown
-    _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=False, cleav_y=.24)
-    _fem_choker(cr, cx, ty, R, pendant='heart', col='#1E1C22', charm_col='#F2CA52')
-    top_y = ty + R * .22
-    for s in (-1, 1):
-        limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .052, INK)
-    def gown_path():
-        cr.new_path()
-        # plunging halter keyhole V-neck
-        cr.move_to(cx - R * .36, top_y)
-        cr.curve_to(cx - R * .20, top_y + R * .04, cx - R * .08, top_y + R * .24, cx, top_y + R * .40)
-        cr.curve_to(cx + R * .08, top_y + R * .24, cx + R * .20, top_y + R * .04, cx + R * .36, top_y)
-        cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .46, top_y + R * .44, cx + R * .32, top_y + R * .58)
-        # dramatic high slit exposing right hip & bare right leg!
-        cr.curve_to(cx + R * .46, ly - R * .12, cx + R * .48, ly + R * .02, cx + R * .40, ly + R * .08)
-        cr.curve_to(cx + R * .22, ly + R * .06, cx + R * .04, ly + R * .44, cx - R * .08, fy - R * .08)
-        cr.line_to(cx - R * .54, fy - R * .08)
-        cr.curve_to(cx - R * .52, ly + R * .34, cx - R * .54, ly - R * .06, cx - R * .34, top_y + R * .58)
-        cr.curve_to(cx - R * .46, top_y + R * .44, cx - R * .52, top_y + R * .20, cx - R * .36, top_y)
-        cr.close_path()
-    gown_path()
-    g_dr = cairo.LinearGradient(cx - R * .52, top_y, cx + R * .48, fy)
-    g_dr.add_color_stop_rgb(0, *dress_hi); g_dr.add_color_stop_rgb(.42, *dress); g_dr.add_color_stop_rgb(1, *dress_d)
-    cr.set_source(g_dr); cr.fill_preserve()
-    cr.save(); cr.clip()
-    _bust_shading(cr, cx, top_y, R, H('#100E14'), (1, 1, 1), .24, cup_y=.38, depth=.12)
-    # glossy silk drape fold highlight
-    stroke_curve(cr, [(cx - R * .24, ly), (cx - R * .30, ly + R * .36), (cx - R * .36, ly + R * .70), (cx - R * .40, fy - R * .14)], R * .04, H('#3A3644'))
-    cr.restore()
-    gown_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .048); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+    if not _outfit_png(cr, 'rival_torso', cx + R * .02, ty + R * 1.04, R * 1.12, R * 2.38):
+        # 4) Curvy bare torso + black-gold heart choker + plunging black halter maxi slit gown
+        _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=False, cleav_y=.24)
+        _fem_choker(cr, cx, ty, R, pendant='heart', col='#1E1C22', charm_col='#F2CA52')
+        top_y = ty + R * .22
+        for s in (-1, 1):
+            limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .052, INK)
+        def gown_path():
+            cr.new_path()
+            # plunging halter keyhole V-neck
+            cr.move_to(cx - R * .36, top_y)
+            cr.curve_to(cx - R * .20, top_y + R * .04, cx - R * .08, top_y + R * .24, cx, top_y + R * .40)
+            cr.curve_to(cx + R * .08, top_y + R * .24, cx + R * .20, top_y + R * .04, cx + R * .36, top_y)
+            cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .46, top_y + R * .44, cx + R * .32, top_y + R * .58)
+            # dramatic high slit exposing right hip & bare right leg!
+            cr.curve_to(cx + R * .46, ly - R * .12, cx + R * .48, ly + R * .02, cx + R * .40, ly + R * .08)
+            cr.curve_to(cx + R * .22, ly + R * .06, cx + R * .04, ly + R * .44, cx - R * .08, fy - R * .08)
+            cr.line_to(cx - R * .54, fy - R * .08)
+            cr.curve_to(cx - R * .52, ly + R * .34, cx - R * .54, ly - R * .06, cx - R * .34, top_y + R * .58)
+            cr.curve_to(cx - R * .46, top_y + R * .44, cx - R * .52, top_y + R * .20, cx - R * .36, top_y)
+            cr.close_path()
+        gown_path()
+        g_dr = cairo.LinearGradient(cx - R * .52, top_y, cx + R * .48, fy)
+        g_dr.add_color_stop_rgb(0, *dress_hi); g_dr.add_color_stop_rgb(.42, *dress); g_dr.add_color_stop_rgb(1, *dress_d)
+        cr.set_source(g_dr); cr.fill_preserve()
+        cr.save(); cr.clip()
+        _bust_shading(cr, cx, top_y, R, H('#100E14'), (1, 1, 1), .24, cup_y=.38, depth=.12)
+        # glossy silk drape fold highlight
+        stroke_curve(cr, [(cx - R * .24, ly), (cx - R * .30, ly + R * .36), (cx - R * .36, ly + R * .70), (cx - R * .40, fy - R * .14)], R * .04, H('#3A3644'))
+        cr.restore()
+        gown_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .048); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
 
     if _lay == 'front': _arms()
 
@@ -1190,7 +1253,7 @@ def rival(cr, cx, fy, R, e, body='down'):
     for s in (-1, 1):
         dot(cr, cx + s * R * .96, cy + R * .16, R * .10, R * .16, skin, R * .044)
         _earring(cr, cx + s * R * 1.00, cy + R * .32, R, 'diamond')
-    head_shape(cr, cx, cy, R, skin, .98, .92)
+    _chibi_head(cr, cx, cy, R, skin, .98, .92)
     ee = dict(e); ee.setdefault('blush', True)
     _anime_face(cr, cx, cy, R, ee, eye_cols, y_off=.09)
     ba = ee.get('brow', (0, 0))
@@ -1237,33 +1300,35 @@ def gamer(cr, cx, fy, R, e, body='down'):
     P = pose_of(e); _lay = (P or {}).get('layer', 'back'); _nom = (fy - R * .11) - ly; _dr = (P or {}).get('drop', 0) * R
     ly += _dr; ty += _dr; cy += _dr
 
-    # 1) Long, flowing, voluminous pastel lavender-silver waves cascading past hips!
     hb(cr, cx, ty, R, e)
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -.58 -1.12',
-        'C -1.30 -.86 -1.42 -.12 -1.36 .54',
-        'C -1.68 .98 -1.68 1.48 -1.34 1.82',
-        'C -1.16 2.00 -.88 1.96 -.72 1.72',
-        'L .72 1.72',
-        'C .88 1.96 1.16 2.00 1.34 1.82',
-        'C 1.68 1.48 1.68 .98 1.36 .54',
-        'C 1.42 -.12 1.30 -.86 .58 -1.12'
-    ], hair, hair_d, -1.1, 2.0, lw=.052)
-    for s in (-1, 1):
+    if not _hair_png(cr, 'gamer_back', cx, cy + R * .50, R * 3.55, R * 3.75):
+        # 1) Long, flowing, voluminous pastel lavender-silver waves cascading past hips!
         _hair_grad_shape(cr, cx, cy, R, [
-            f'M {s*1.32} 1.48', f'C {s*1.58} 1.62 {s*1.64} 1.84 {s*1.44} 1.98',
-            f'C {s*1.36} 1.84 {s*1.28} 1.70 {s*1.20} 1.60'
-        ], hair, hair_tip, 1.4, 2.0, lw=.032)
-        _hair_strands(cr, cx, cy, R, [
-            [(s*1.04, .22), (s*1.30, .78), (s*1.10, 1.32), (s*1.22, 1.78)],
-            [(s*1.20, .38), (s*1.46, .92), (s*1.30, 1.44), (s*1.34, 1.82)],
-            [(s*.92, .76), (s*1.12, 1.24), (s*.96, 1.62), (s*1.04, 1.88)],
-        ], hair_d, .018)
-        line(cr, cx, cy, R, [(s*1.24, .56), (s*1.48, 1.04), (s*1.32, 1.46), (s*1.22, 1.76)], hair_hi, .030)
+            'M -.58 -1.12',
+            'C -1.30 -.86 -1.42 -.12 -1.36 .54',
+            'C -1.68 .98 -1.68 1.48 -1.34 1.82',
+            'C -1.16 2.00 -.88 1.96 -.72 1.72',
+            'L .72 1.72',
+            'C .88 1.96 1.16 2.00 1.34 1.82',
+            'C 1.68 1.48 1.68 .98 1.36 .54',
+            'C 1.42 -.12 1.30 -.86 .58 -1.12'
+        ], hair, hair_d, -1.1, 2.0, lw=.052)
+        for s in (-1, 1):
+            _hair_grad_shape(cr, cx, cy, R, [
+                f'M {s*1.32} 1.48', f'C {s*1.58} 1.62 {s*1.64} 1.84 {s*1.44} 1.98',
+                f'C {s*1.36} 1.84 {s*1.28} 1.70 {s*1.20} 1.60'
+            ], hair, hair_tip, 1.4, 2.0, lw=.032)
+            _hair_strands(cr, cx, cy, R, [
+                [(s*1.04, .22), (s*1.30, .78), (s*1.10, 1.32), (s*1.22, 1.78)],
+                [(s*1.20, .38), (s*1.46, .92), (s*1.30, 1.44), (s*1.34, 1.82)],
+                [(s*.92, .76), (s*1.12, 1.24), (s*.96, 1.62), (s*1.04, 1.88)],
+            ], hair_d, .018)
+            line(cr, cx, cy, R, [(s*1.24, .56), (s*1.48, 1.04), (s*1.32, 1.46), (s*1.22, 1.76)], hair_hi, .030)
     he(cr)
-    # off-shoulder black hoodie back w/ purple hood & lining
-    poly(cr, [(cx - R * .66, ty + R * .26), (cx + R * .66, ty + R * .26),
-              (cx + R * .58, ty + R * .92), (cx - R * .58, ty + R * .92)], pur, R * .048)
+    if not (_OUTFIT_DIR / 'gamer_torso.png').exists():
+        # off-shoulder black hoodie back w/ purple hood & lining
+        poly(cr, [(cx - R * .66, ty + R * .26), (cx + R * .66, ty + R * .26),
+                  (cx + R * .58, ty + R * .92), (cx - R * .58, ty + R * .92)], pur, R * .048)
 
     # 2) Shapely legs: MISMATCHED stockings (solid black sheer L, purple-black horizontal stripes R) + lace-up black-purple boots
     def _stockings(cr, pt, leg_r, s, lw):
@@ -1299,90 +1364,92 @@ def gamer(cr, cx, fy, R, e, body='down'):
                               sleeve_col=pur, sleeve_range=(.22, .86), sleeve_w_k=.88, cuff_col=black)
     if _lay == 'back': _arms()
 
-    # 4) Curvy bare torso + black heart choker + deep plunging black halter crop top w/ purple cat-paw print
-    _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
-    _fem_choker(cr, cx, ty, R, pendant='heart', col='#1E1C22', charm_col='#DCE0E8')
-    top_y = ty + R * .22; hem_y = ty + R * .76
-    for s in (-1, 1):
-        limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .052, INK)
-    def cami_path():
-        cr.new_path()
-        cr.move_to(cx - R * .34, top_y)
-        cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .38)
-        cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
-        cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .48, cx + R * .28, hem_y)
-        cr.curve_to(cx + R * .10, hem_y + R * .02, cx - R * .10, hem_y + R * .02, cx - R * .28, hem_y)
-        cr.curve_to(cx - R * .48, top_y + R * .48, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
-        cr.close_path()
-    cami_path(); fs(cr, black, R * .046, keep=True)
-    cr.save(); cr.clip()
-    _bust_shading(cr, cx, top_y, R, H('#100E14'), (1, 1, 1), .20, cup_y=.38, depth=.12)
-    # cute purple/white cat-paw icon on right cup (viewer's right)!
-    px, py = cx + R * .22, top_y + R * .32
-    dot(cr, px, py, R * .056, R * .044, H('#CFA8FF'))
-    for dx_, dy_ in ((-.06, -.055), (-.02, -.08), (.02, -.08), (.06, -.055)):
-        dot(cr, px + dx_ * R, py + dy_ * R, R * .022, R * .026, H('#CFA8FF'))
-    cr.restore()
-    cami_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .046); cr.stroke()
+    if not _outfit_png(cr, 'gamer_torso', cx, ty + R * .69, None, R * 1.72):
+        # 4) Curvy bare torso + black heart choker + deep plunging black halter crop top w/ purple cat-paw print
+        _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
+        _fem_choker(cr, cx, ty, R, pendant='heart', col='#1E1C22', charm_col='#DCE0E8')
+        top_y = ty + R * .22; hem_y = ty + R * .76
+        for s in (-1, 1):
+            limb(cr, (cx + s * R * .16, ty + R * .08), (cx + s * R * .28, top_y + R * .08), R * .052, INK)
+        def cami_path():
+            cr.new_path()
+            cr.move_to(cx - R * .34, top_y)
+            cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .38)
+            cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
+            cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .48, cx + R * .28, hem_y)
+            cr.curve_to(cx + R * .10, hem_y + R * .02, cx - R * .10, hem_y + R * .02, cx - R * .28, hem_y)
+            cr.curve_to(cx - R * .48, top_y + R * .48, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
+            cr.close_path()
+        cami_path(); fs(cr, black, R * .046, keep=True)
+        cr.save(); cr.clip()
+        _bust_shading(cr, cx, top_y, R, H('#100E14'), (1, 1, 1), .20, cup_y=.38, depth=.12)
+        # cute purple/white cat-paw icon on right cup (viewer's right)!
+        px, py = cx + R * .22, top_y + R * .32
+        dot(cr, px, py, R * .056, R * .044, H('#CFA8FF'))
+        for dx_, dy_ in ((-.06, -.055), (-.02, -.08), (.02, -.08), (.06, -.055)):
+            dot(cr, px + dx_ * R, py + dy_ * R, R * .022, R * .026, H('#CFA8FF'))
+        cr.restore()
+        cami_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .046); cr.stroke()
+
+        # 5) Black pleated belted mini skirt with silver buckle, hip chain & purple hem trim!
+        sk_top = ly - R * .18; sk_bot = ly + R * .22; hem_w = R * .66
+        poly(cr, [(cx - R * .36, sk_top), (cx + R * .36, sk_top), (cx + hem_w, sk_bot), (cx - hem_w, sk_bot)], black, R * .050)
+        limb(cr, (cx - hem_w * .94, sk_bot - R * .03), (cx + hem_w * .94, sk_bot - R * .03), R * .032, pur)
+        for k in (-.56, -.18, .18, .56):
+            limb(cr, (cx + k * R * .32, sk_top + R * .08), (cx + k * hem_w * .90, sk_bot - R * .04), R * .024, H('#141218'))
+        rrect(cr, cx - R * .38, sk_top - R * .02, R * .76, R * .09, R * .025); fs(cr, H('#18161E'), R * .040)
+        rrect(cr, cx - R * .075, sk_top - R * .03, R * .15, R * .11, R * .025); fs(cr, H('#DCE0E8'), R * .028)
+        stroke_curve(cr, [(cx + R * .14, sk_top + R * .07), (cx + R * .28, sk_top + R * .22),
+                          (cx + R * .40, sk_top + R * .24), (cx + R * .46, sk_top + R * .14)], R * .024, H('#DCE0E8'))
 
     if _lay == 'front': _arms()
 
-    # 5) Black pleated belted mini skirt with silver buckle, hip chain & purple hem trim!
-    sk_top = ly - R * .18; sk_bot = ly + R * .22; hem_w = R * .66
-    poly(cr, [(cx - R * .36, sk_top), (cx + R * .36, sk_top), (cx + hem_w, sk_bot), (cx - hem_w, sk_bot)], black, R * .050)
-    limb(cr, (cx - hem_w * .94, sk_bot - R * .03), (cx + hem_w * .94, sk_bot - R * .03), R * .032, pur)
-    for k in (-.56, -.18, .18, .56):
-        limb(cr, (cx + k * R * .32, sk_top + R * .08), (cx + k * hem_w * .90, sk_bot - R * .04), R * .024, H('#141218'))
-    rrect(cr, cx - R * .38, sk_top - R * .02, R * .76, R * .09, R * .025); fs(cr, H('#18161E'), R * .040)
-    rrect(cr, cx - R * .075, sk_top - R * .03, R * .15, R * .11, R * .025); fs(cr, H('#DCE0E8'), R * .028)
-    stroke_curve(cr, [(cx + R * .14, sk_top + R * .07), (cx + R * .28, sk_top + R * .22),
-                      (cx + R * .40, sk_top + R * .24), (cx + R * .46, sk_top + R * .14)], R * .024, H('#DCE0E8'))
-
     # 6) Head, magenta eyes, playful smile, airy bangs, black X pin (R), glowing purple LED cat-ear headphones
     hb(cr, cx, ty, R, e)
-    head_shape(cr, cx, cy, R, skin, .98, .92)
+    _chibi_head(cr, cx, cy, R, skin, .95, .90)
     ee = dict(e); ee.setdefault('blush', True)
-    _anime_face(cr, cx, cy, R, ee, eye_cols, smile_kind='open')
+    _anime_face(cr, cx, cy, R, ee, eye_cols, smile_kind='open', y_off=.07)
     ba = ee.get('brow', (0, 0))
     for s in (-1, 1):
-        brow(cr, cx + s * R * .32, cy - R * .27, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
+        brow(cr, cx + s * R * .32, cy - R * .20, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
 
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -1.04 .44',
-        'C -1.20 -.06 -1.16 -.82 -.80 -1.14',
-        'C -.52 -1.32 -.18 -1.32 .00 -1.22',
-        'C .18 -1.32 .52 -1.32 .80 -1.14',
-        'C 1.16 -.82 1.20 -.06 1.04 .44',
-        'C .94 .66 .80 .82 .70 .86',
-        'C .78 .56 .88 .22 .88 -.10',
-        'C .88 -.30 .76 -.42 .56 -.44',
-        'C .38 -.42 .22 -.46 .12 -.58',
-        'C .06 -.38 .00 -.28 -.04 -.24',
-        'C -.08 -.38 -.14 -.50 -.24 -.58',
-        'C -.36 -.44 -.50 -.42 -.66 -.44',
-        'C -.80 -.40 -.88 -.26 -.88 -.10',
-        'C -.88 .22 -.78 .56 -.70 .86',
-        'C -.80 .82 -.94 .66 -1.04 .44'
-    ], hair, hair_tip, -1.3, .9, lw=.050)
-    _hair_gloss(cr, cx, cy, R, WHITE, y_off=-.76)
-    px, py = cx + R * .60, cy - R * .62
-    for a in (-1, 1):
-        limb(cr, (px - R * .085, py - a * R * .085), (px + R * .085, py + a * R * .085), R * .058, INK)
-    # glowing purple LED cat-ear gaming headphones!
-    stroke_curve(cr, [(cx - R * 1.06, cy - R * .08), (cx - R * 1.08, cy - R * 1.62),
-                      (cx + R * 1.08, cy - R * 1.62), (cx + R * 1.06, cy - R * .08)], R * .20, INK)
-    stroke_curve(cr, [(cx - R * 1.06, cy - R * .08), (cx - R * 1.08, cy - R * 1.62),
-                      (cx + R * 1.08, cy - R * 1.62), (cx + R * 1.06, cy - R * .08)], R * .10, black)
-    for s in (-1, 1):
-        poly(cr, [(cx + s * R * .34, cy - R * 1.24), (cx + s * R * .84, cy - R * 1.76),
-                  (cx + s * R * .92, cy - R * 1.02)], black, R * .052)
-        poly(cr, [(cx + s * R * .48, cy - R * 1.26), (cx + s * R * .76, cy - R * 1.56),
-                  (cx + s * R * .82, cy - R * 1.14)], H('#C868FF'), R * .026)
-        poly(cr, [(cx + s * R * .56, cy - R * 1.28), (cx + s * R * .72, cy - R * 1.46),
-                  (cx + s * R * .76, cy - R * 1.22)], WHITE, R * .010)
-        rrect(cr, cx + s * R * 1.06 - R * .17, cy - R * .30, R * .34, R * .62, R * .15); fs(cr, black, R * .052)
-        dot(cr, cx + s * R * 1.08, cy + R * .01, R * .095, R * .21, H('#C868FF'), R * .030)
-        dot(cr, cx + s * R * 1.08, cy + R * .01, R * .045, R * .12, WHITE)
+    if not _hair_png(cr, 'gamer_front', cx, cy - R * .06, R * 3.22, R * 3.20):
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M -1.04 .44',
+            'C -1.20 -.06 -1.16 -.82 -.80 -1.14',
+            'C -.52 -1.32 -.18 -1.32 .00 -1.22',
+            'C .18 -1.32 .52 -1.32 .80 -1.14',
+            'C 1.16 -.82 1.20 -.06 1.04 .44',
+            'C .94 .66 .80 .82 .70 .86',
+            'C .78 .56 .88 .22 .88 -.10',
+            'C .88 -.30 .76 -.42 .56 -.44',
+            'C .38 -.42 .22 -.46 .12 -.58',
+            'C .06 -.38 .00 -.28 -.04 -.24',
+            'C -.08 -.38 -.14 -.50 -.24 -.58',
+            'C -.36 -.44 -.50 -.42 -.66 -.44',
+            'C -.80 -.40 -.88 -.26 -.88 -.10',
+            'C -.88 .22 -.78 .56 -.70 .86',
+            'C -.80 .82 -.94 .66 -1.04 .44'
+        ], hair, hair_tip, -1.3, .9, lw=.050)
+        _hair_gloss(cr, cx, cy, R, WHITE, y_off=-.76)
+        px, py = cx + R * .60, cy - R * .62
+        for a in (-1, 1):
+            limb(cr, (px - R * .085, py - a * R * .085), (px + R * .085, py + a * R * .085), R * .058, INK)
+        # glowing purple LED cat-ear gaming headphones!
+        stroke_curve(cr, [(cx - R * 1.06, cy - R * .08), (cx - R * 1.08, cy - R * 1.62),
+                          (cx + R * 1.08, cy - R * 1.62), (cx + R * 1.06, cy - R * .08)], R * .20, INK)
+        stroke_curve(cr, [(cx - R * 1.06, cy - R * .08), (cx - R * 1.08, cy - R * 1.62),
+                          (cx + R * 1.08, cy - R * 1.62), (cx + R * 1.06, cy - R * .08)], R * .10, black)
+        for s in (-1, 1):
+            poly(cr, [(cx + s * R * .34, cy - R * 1.24), (cx + s * R * .84, cy - R * 1.76),
+                      (cx + s * R * .92, cy - R * 1.02)], black, R * .052)
+            poly(cr, [(cx + s * R * .48, cy - R * 1.26), (cx + s * R * .76, cy - R * 1.56),
+                      (cx + s * R * .82, cy - R * 1.14)], H('#C868FF'), R * .026)
+            poly(cr, [(cx + s * R * .56, cy - R * 1.28), (cx + s * R * .72, cy - R * 1.46),
+                      (cx + s * R * .76, cy - R * 1.22)], WHITE, R * .010)
+            rrect(cr, cx + s * R * 1.06 - R * .17, cy - R * .30, R * .34, R * .62, R * .15); fs(cr, black, R * .052)
+            dot(cr, cx + s * R * 1.08, cy + R * .01, R * .095, R * .21, H('#C868FF'), R * .030)
+            dot(cr, cx + s * R * 1.08, cy + R * .01, R * .045, R * .12, WHITE)
 
     he(cr)
     if _lay == 'late': _arms()
@@ -1402,62 +1469,58 @@ def side(cr, cx, fy, R, e, body='down'):
     P = pose_of(e); _lay = (P or {}).get('layer', 'back'); _nom = (fy - R * .11) - ly; _dr = (P or {}).get('drop', 0) * R
     ly += _dr; ty += _dr; cy += _dr
 
-    # 1) High voluminous honey-ginger top bun + long flowing waves cascading past waist!
     hb(cr, cx, ty, R, e)
-    # lush high twisted top bun perched proudly above crown (-1.38*R)
-    dot(cr, cx, cy - R * 1.32, R * .54, R * .38, hair, R * .052)
-    line(cr, cx, cy - R * 1.32, R, [(-.34, .02), (-.12, -.16), (.16, -.16), (.34, .04)], hair_d, .022)
-    line(cr, cx, cy - R * 1.32, R, [(-.26, -.12), (-.08, -.24), (.14, -.24), (.28, -.10)], hair_hi, .036)
-    # long flowing wavy back hair cascading down both sides past waist
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -.54 -1.10',
-        'C -1.28 -.84 -1.36 -.12 -1.28 .52',
-        'C -1.58 .96 -1.56 1.52 -1.26 1.92',
-        'C -1.42 2.16 -1.20 2.34 -.88 2.26',
-        'C -.70 2.18 -.60 1.92 -.52 1.58',
-        'L .52 1.58',
-        'C .60 1.92 .70 2.18 .88 2.26',
-        'C 1.20 2.34 1.42 2.16 1.26 1.92',
-        'C 1.56 1.52 1.58 .96 1.28 .52',
-        'C 1.36 -.12 1.28 -.84 .54 -1.10'
-    ], hair, hair_d, -1.1, 2.3, lw=.052)
-    for s in (-1, 1):
+    if not _hair_png(cr, 'side_back', cx, cy + R * .50, R * 3.55, R * 3.80):
+        # 1) High voluminous honey-ginger top bun + long flowing waves cascading past waist!
+        # lush high twisted top bun perched proudly above crown (-1.38*R)
+        dot(cr, cx, cy - R * 1.32, R * .54, R * .38, hair, R * .052)
+        line(cr, cx, cy - R * 1.32, R, [(-.34, .02), (-.12, -.16), (.16, -.16), (.34, .04)], hair_d, .022)
+        line(cr, cx, cy - R * 1.32, R, [(-.26, -.12), (-.08, -.24), (.14, -.24), (.28, -.10)], hair_hi, .036)
+        # long flowing wavy back hair cascading down both sides past waist
         _hair_grad_shape(cr, cx, cy, R, [
-            f'M {s*1.28} 1.68', f'C {s*1.52} 1.84 {s*1.58} 2.08 {s*1.38} 2.22',
-            f'C {s*1.30} 2.04 {s*1.24} 1.90 {s*1.16} 1.78'
-        ], hair, hair_tip, 1.6, 2.3, lw=.034)
-        _hair_strands(cr, cx, cy, R, [
-            [(s*1.00, .16), (s*1.26, .74), (s*1.00, 1.32), (s*1.18, 1.90)],
-            [(s*1.16, .34), (s*1.42, .90), (s*1.18, 1.48), (s*1.30, 2.02)],
-            [(s*.86, .84), (s*1.06, 1.34), (s*.86, 1.78), (s*.98, 2.16)],
-        ], hair_d, .019)
-        line(cr, cx, cy, R, [(s*1.20, .54), (s*1.42, 1.02), (s*1.20, 1.52), (s*1.28, 1.96)], hair_hi, .026)
+            'M -.54 -1.10',
+            'C -1.28 -.84 -1.36 -.12 -1.28 .52',
+            'C -1.58 .96 -1.56 1.52 -1.26 1.92',
+            'C -1.42 2.16 -1.20 2.34 -.88 2.26',
+            'C -.70 2.18 -.60 1.92 -.52 1.58',
+            'L .52 1.58',
+            'C .60 1.92 .70 2.18 .88 2.26',
+            'C 1.20 2.34 1.42 2.16 1.26 1.92',
+            'C 1.56 1.52 1.58 .96 1.28 .52',
+            'C 1.36 -.12 1.28 -.84 .54 -1.10'
+        ], hair, hair_d, -1.1, 2.3, lw=.052)
+        for s in (-1, 1):
+            _hair_grad_shape(cr, cx, cy, R, [
+                f'M {s*1.28} 1.68', f'C {s*1.52} 1.84 {s*1.58} 2.08 {s*1.38} 2.22',
+                f'C {s*1.30} 2.04 {s*1.24} 1.90 {s*1.16} 1.78'
+            ], hair, hair_tip, 1.6, 2.3, lw=.034)
+            _hair_strands(cr, cx, cy, R, [
+                [(s*1.00, .16), (s*1.26, .74), (s*1.00, 1.32), (s*1.18, 1.90)],
+                [(s*1.16, .34), (s*1.42, .90), (s*1.18, 1.48), (s*1.30, 2.02)],
+                [(s*.86, .84), (s*1.06, 1.34), (s*.86, 1.78), (s*.98, 2.16)],
+            ], hair_d, .019)
+            line(cr, cx, cy, R, [(s*1.20, .54), (s*1.42, 1.02), (s*1.20, 1.52), (s*1.28, 1.96)], hair_hi, .026)
     he(cr)
-    # off-shoulder crisp white oversized shirt back
-    poly(cr, [(cx - R * .68, ty + R * .26), (cx + R * .68, ty + R * .26),
-              (cx + R * .62, ty + R * 1.08), (cx - R * .62, ty + R * 1.08)], shirt_s, R * .048)
+    if not (_OUTFIT_DIR / 'side_torso.png').exists():
+        # off-shoulder crisp white oversized shirt back
+        poly(cr, [(cx - R * .68, ty + R * .26), (cx + R * .68, ty + R * .26),
+                  (cx + R * .62, ty + R * 1.08), (cx - R * .62, ty + R * 1.08)], shirt_s, R * .048)
 
-    # 2) Shapely legs: fair thighs w/ white garter straps -> sheer white lace-top thigh-high stockings -> white pointed heels
+    # 2) Shapely legs: fair upper thighs -> sheer dark charcoal thigh-high stockings -> sleek black heels (matches navy plaid skirt!)
     def _stockings(cr, pt, leg_r, s, lw):
         t0 = 0.44
         ts = [t0 + (1.0 - t0) * i / 12 for i in range(13)]
         pts = [pt(t) for t in ts]
         lp = [(px - ny * leg_r(t), py + nx * leg_r(t)) for (px, py, nx, ny), t in zip(pts, ts)]
         rp = [(px + ny * leg_r(t), py - nx * leg_r(t)) for (px, py, nx, ny), t in zip(pts, ts)]
-        poly(cr, lp + rp[::-1], H('#FCF9FE'), lw * .85)
-        # subtle sheer lavender-peach shading
-        cr.new_path(); cr.move_to(pts[1][0] + s * R * .04, pts[1][1])
-        for px, py, *_ in pts[2:-1]: cr.line_to(px + s * R * .04, py)
-        cr.set_source_rgba(.88, .82, .90, .48); cr.set_line_width(R * .06); cr.stroke()
-        # scalloped white lace cuff at top of stocking + delicate garter strap connecting up
-        lx, ly_, nx, ny = pt(t0); tx, ty_ = -ny, nx; rr = leg_r(t0) * 1.03
-        limb(cr, (lx - tx * rr, ly_ - ty_ * rr), (lx + tx * rr, ly_ + ty_ * rr), R * .052, WHITE)
-        for k in (-0.65, -0.22, 0.22, 0.65):
-            dot(cr, lx + tx * rr * k - nx * R * .028, ly_ + ty_ * rr * k - ny * R * .028, R * .026, R * .024, WHITE, R * .018)
-        p_up = pt(.16)
-        limb(cr, (p_up[0] + s * R * .02, p_up[1]), (lx + s * R * .02, ly_), R * .022, H('#C8BECF'))
+        poly(cr, lp + rp[::-1], H('#2B262C'), lw * .85)
+        cr.new_path(); cr.move_to(pts[1][0], pts[1][1])
+        for px, py, *_ in pts[2:-1]: cr.line_to(px, py)
+        cr.set_source_rgba(*H('#6E5C62'), .56); cr.set_line_width(R * .09); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+        lx, ly_, nx, ny = pt(t0); tx, ty_ = -ny, nx; rr = leg_r(t0) * 1.02
+        limb(cr, (lx - tx * rr, ly_ - ty_ * rr), (lx + tx * rr, ly_ + ty_ * rr), R * .054, H('#1C191F'))
     _fem_legs(cr, cx, ly, fy, R, P, .20, skin, _nom, _stockings,
-              lambda cr, f, s: _fem_heel(cr, f, s, R, WHITE, boot_h=0.0))
+              lambda cr, f, s: _fem_heel(cr, f, s, R, H('#1E1C23'), boot_h=0.0))
 
     # 3) Slender arms with oversized crisp white off-shoulder shirt sleeves
     w_torso = R * .82
@@ -1466,98 +1529,100 @@ def side(cr, cx, fy, R, e, body='down'):
                               sleeve_col=WHITE, sleeve_range=(.20, .86), sleeve_w_k=.88, cuff_col=shirt_s)
     if _lay == 'back': _arms()
 
-    # 4) Curvy bare torso + white lace bow-front halter bustier/crop top + off-shoulder white shirt front drapes
-    _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
-    top_y = ty + R * .22; hem_y = ty + R * .74
-    for s in (-1, 1):
-        limb(cr, (cx + s * R * .26, ty + R * .10), (cx + s * R * .28, top_y + R * .08), R * .036, INK)
-    def top_path():
+    if not _outfit_png(cr, 'side_torso', cx, ty + R * .70, None, R * 1.72):
+        # 4) Curvy bare torso + white lace bow-front halter bustier/crop top + off-shoulder white shirt front drapes
+        _fem_skin_torso(cr, cx, ty, R, skin, cleavage=True, navel=True, cleav_y=.24)
+        top_y = ty + R * .22; hem_y = ty + R * .74
+        for s in (-1, 1):
+            limb(cr, (cx + s * R * .26, ty + R * .10), (cx + s * R * .28, top_y + R * .08), R * .036, INK)
+        def top_path():
+            cr.new_path()
+            cr.move_to(cx - R * .34, top_y)
+            cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .36)
+            cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
+            cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .46, cx + R * .26, hem_y)
+            cr.curve_to(cx + R * .12, hem_y, cx + R * .05, hem_y - R * .08, cx, top_y + R * .40)
+            cr.curve_to(cx - R * .05, hem_y - R * .08, cx - R * .12, hem_y, cx - R * .26, hem_y)
+            cr.curve_to(cx - R * .48, top_y + R * .46, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
+            cr.close_path()
+        top_path()
+        g_w = cairo.LinearGradient(cx - R * .46, top_y, cx + R * .46, hem_y)
+        g_w.add_color_stop_rgb(0, 1, 1, 1); g_w.add_color_stop_rgb(.65, *H('#FAF7FC')); g_w.add_color_stop_rgb(1, *H('#E4DCEB'))
+        cr.set_source(g_w); cr.fill_preserve()
+        cr.save(); cr.clip()
+        _bust_shading(cr, cx, top_y, R, H('#CFC5DC'), (1, 1, 1), .50, cup_y=.38, depth=.13)
+        cr.restore()
+        top_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .044); cr.stroke()
+        # delicate white bow at center bust
+        by_ = top_y + R * .40
+        for s in (-1, 1):
+            poly(cr, [(cx, by_), (cx + s * R * .14, by_ + R * .14), (cx + s * R * .05, by_ + R * .18)], lace_c, R * .028)
+            poly(cr, [(cx, by_), (cx + s * R * .15, by_ - R * .04), (cx + s * R * .13, by_ + R * .07)], WHITE, R * .028)
+        dot(cr, cx, by_, R * .044, R * .042, WHITE, R * .028)
+        # draped off-shoulder oversized white shirt lapels
+        for s in (-1, 1):
+            poly(cr, [(cx + s * R * .42, ty + R * .26), (cx + s * R * .58, ty + R * .34),
+                      (cx + s * R * .54, ty + R * 1.08), (cx + s * R * .40, ty + R * 1.00)], WHITE, R * .044)
+
+        # 5) High-waisted white lace-trim mini skirt / lace-tie shorts with cute side ribbon bows!
+        sk_top = ly - R * .16; sk_bot = ly + R * .20
         cr.new_path()
-        cr.move_to(cx - R * .34, top_y)
-        cr.curve_to(cx - R * .20, top_y + R * .06, cx - R * .09, top_y + R * .24, cx, top_y + R * .36)
-        cr.curve_to(cx + R * .09, top_y + R * .24, cx + R * .20, top_y + R * .06, cx + R * .34, top_y)
-        cr.curve_to(cx + R * .52, top_y + R * .20, cx + R * .48, top_y + R * .46, cx + R * .26, hem_y)
-        cr.curve_to(cx + R * .12, hem_y, cx + R * .05, hem_y - R * .08, cx, top_y + R * .40)
-        cr.curve_to(cx - R * .05, hem_y - R * .08, cx - R * .12, hem_y, cx - R * .26, hem_y)
-        cr.curve_to(cx - R * .48, top_y + R * .46, cx - R * .52, top_y + R * .20, cx - R * .34, top_y)
+        cr.move_to(cx - R * .36, sk_top); cr.line_to(cx + R * .36, sk_top)
+        cr.curve_to(cx + R * .52, ly - R * .02, cx + R * .52, ly + R * .10, cx + R * .44, sk_bot)
+        cr.curve_to(cx + R * .20, sk_bot + R * .05, cx - R * .20, sk_bot + R * .05, cx - R * .44, sk_bot)
+        cr.curve_to(cx - R * .52, ly + R * .10, cx - R * .52, ly - R * .02, cx - R * .36, sk_top)
         cr.close_path()
-    top_path()
-    g_w = cairo.LinearGradient(cx - R * .46, top_y, cx + R * .46, hem_y)
-    g_w.add_color_stop_rgb(0, 1, 1, 1); g_w.add_color_stop_rgb(.65, *H('#FAF7FC')); g_w.add_color_stop_rgb(1, *H('#E4DCEB'))
-    cr.set_source(g_w); cr.fill_preserve()
-    cr.save(); cr.clip()
-    _bust_shading(cr, cx, top_y, R, H('#CFC5DC'), (1, 1, 1), .50, cup_y=.38, depth=.13)
-    cr.restore()
-    top_path(); cr.set_source_rgb(*INK); cr.set_line_width(R * .044); cr.stroke()
-    # delicate white bow at center bust
-    by_ = top_y + R * .40
-    for s in (-1, 1):
-        poly(cr, [(cx, by_), (cx + s * R * .14, by_ + R * .14), (cx + s * R * .05, by_ + R * .18)], lace_c, R * .028)
-        poly(cr, [(cx, by_), (cx + s * R * .15, by_ - R * .04), (cx + s * R * .13, by_ + R * .07)], WHITE, R * .028)
-    dot(cr, cx, by_, R * .044, R * .042, WHITE, R * .028)
-    # draped off-shoulder oversized white shirt lapels
-    for s in (-1, 1):
-        poly(cr, [(cx + s * R * .42, ty + R * .26), (cx + s * R * .58, ty + R * .34),
-                  (cx + s * R * .54, ty + R * 1.08), (cx + s * R * .40, ty + R * 1.00)], WHITE, R * .044)
+        fs(cr, WHITE, R * .046, keep=True)
+        # delicate lace hem scallop & cute side ribbon bows at both hips
+        for s in (-1, 1):
+            bx_, by_ = cx + s * R * .40, sk_top + R * .04
+            for bs in (-1, 1):
+                dot(cr, bx_ + bs * R * .06, by_, R * .055, R * .038, WHITE, R * .024, bs * .2)
+            dot(cr, bx_, by_, R * .032, R * .032, lace_c, R * .020)
 
     if _lay == 'front': _arms()
-
-    # 5) High-waisted white lace-trim mini skirt / lace-tie shorts with cute side ribbon bows!
-    sk_top = ly - R * .16; sk_bot = ly + R * .20
-    cr.new_path()
-    cr.move_to(cx - R * .36, sk_top); cr.line_to(cx + R * .36, sk_top)
-    cr.curve_to(cx + R * .52, ly - R * .02, cx + R * .52, ly + R * .10, cx + R * .44, sk_bot)
-    cr.curve_to(cx + R * .20, sk_bot + R * .05, cx - R * .20, sk_bot + R * .05, cx - R * .44, sk_bot)
-    cr.curve_to(cx - R * .52, ly + R * .10, cx - R * .52, ly - R * .02, cx - R * .36, sk_top)
-    cr.close_path()
-    fs(cr, WHITE, R * .046, keep=True)
-    # delicate lace hem scallop & cute side ribbon bows at both hips
-    for s in (-1, 1):
-        bx_, by_ = cx + s * R * .40, sk_top + R * .04
-        for bs in (-1, 1):
-            dot(cr, bx_ + bs * R * .06, by_, R * .055, R * .038, WHITE, R * .024, bs * .2)
-        dot(cr, bx_, by_, R * .032, R * .032, lace_c, R * .020)
 
     # 6) Head, cute ears w/ pearl earrings, warm amber eyes, round dark glasses, voluminous honey-ginger mai bay!
     hb(cr, cx, ty, R, e)
     for s in (-1, 1):
-        dot(cr, cx + s * R * .96, cy + R * .16, R * .10, R * .16, skin, R * .044)
-        _earring(cr, cx + s * R * 1.00, cy + R * .32, R, 'pearl')
-    head_shape(cr, cx, cy, R, skin, .98, .92)
+        dot(cr, cx + s * R * .90, cy + R * .18, R * .09, R * .15, skin, R * .044)
+        _earring(cr, cx + s * R * .94, cy + R * .34, R, 'pearl')
+    _chibi_head(cr, cx, cy, R, skin, .92, .89)
     ee = dict(e); ee.setdefault('blush', True)
-    _anime_face(cr, cx, cy, R, ee, eye_cols)
+    _anime_face(cr, cx, cy, R, ee, eye_cols, y_off=.07)
     ba = ee.get('brow', (0, 0))
     for s in (-1, 1):
-        brow(cr, cx + s * R * .32, cy - R * .27, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
+        brow(cr, cx + s * R * .32, cy - R * .20, R, ba[0] * .8, ba[1], s, .65, hair_d, .15)
 
-    _hair_grad_shape(cr, cx, cy, R, [
-        'M -1.04 .36',
-        'C -1.24 -.14 -1.18 -.90 -.72 -1.22',
-        'C -.40 -1.36 -.10 -1.26 .00 -1.12',
-        'C .10 -1.26 .40 -1.36 .72 -1.22',
-        'C 1.18 -.90 1.24 -.14 1.04 .36',
-        'C .94 .16 .94 -.10 .86 -.30',
-        'C .72 -.48 .46 -.54 .22 -.62',
-        'C .10 -.68 .04 -.80 .00 -.92',
-        'C -.04 -.80 -.10 -.68 -.22 -.62',
-        'C -.46 -.54 -.72 -.48 -.86 -.30',
-        'C -.94 -.10 -.94 .16 -1.04 .36'
-    ], hair, hair_tip, -1.36, .4, lw=.052)
-    for s in (-1, 1):
-        _hair_strands(cr, cx, cy, R, [
-            [(s*.04, -.94), (s*.34, -1.08), (s*.72, -.86), (s*.92, -.32)],
-            [(s*.06, -.88), (s*.36, -.92), (s*.68, -.70), (s*.88, -.14)],
-            [(s*.12, -.80), (s*.40, -.74), (s*.68, -.56), (s*.84, -.02)],
-        ], hair_d, .018)
-    _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.80)
-    # round thin dark glasses
+    if not _hair_png(cr, 'side_front', cx, cy - R * .12, R * 3.42, R * 3.35):
+        _hair_grad_shape(cr, cx, cy, R, [
+            'M -1.04 .36',
+            'C -1.24 -.14 -1.18 -.90 -.72 -1.22',
+            'C -.40 -1.36 -.10 -1.26 .00 -1.12',
+            'C .10 -1.26 .40 -1.36 .72 -1.22',
+            'C 1.18 -.90 1.24 -.14 1.04 .36',
+            'C .94 .16 .94 -.10 .86 -.30',
+            'C .72 -.48 .46 -.54 .22 -.62',
+            'C .10 -.68 .04 -.80 .00 -.92',
+            'C -.04 -.80 -.10 -.68 -.22 -.62',
+            'C -.46 -.54 -.72 -.48 -.86 -.30',
+            'C -.94 -.10 -.94 .16 -1.04 .36'
+        ], hair, hair_tip, -1.36, .4, lw=.052)
+        for s in (-1, 1):
+            _hair_strands(cr, cx, cy, R, [
+                [(s*.04, -.94), (s*.34, -1.08), (s*.72, -.86), (s*.92, -.32)],
+                [(s*.06, -.88), (s*.36, -.92), (s*.68, -.70), (s*.88, -.14)],
+                [(s*.12, -.80), (s*.40, -.74), (s*.68, -.56), (s*.84, -.02)],
+            ], hair_d, .018)
+        _hair_gloss(cr, cx, cy, R, hair_hi, y_off=-.80)
+    # round thin dark glasses aligned to lowered eyes
     gcol = H('#2A2022')
     for s in (-1, 1):
-        ell(cr, cx + s * R * .32, cy + R * .04, R * .27, R * .26)
+        ell(cr, cx + s * R * .32, cy + R * .11, R * .27, R * .26)
         cr.set_source_rgba(.88, .96, 1, .12); cr.fill_preserve()
         cr.set_source_rgb(*gcol); cr.set_line_width(R * .034); cr.stroke()
-        limb(cr, (cx + s * R * .59, cy + R * .02), (cx + s * R * .82, cy + R * .04), R * .032, gcol)
-    limb(cr, (cx - R * .05, cy + R * .01), (cx + R * .05, cy + R * .01), R * .032, gcol)
+        limb(cr, (cx + s * R * .59, cy + R * .09), (cx + s * R * .82, cy + R * .11), R * .032, gcol)
+    limb(cr, (cx - R * .05, cy + R * .08), (cx + R * .05, cy + R * .08), R * .032, gcol)
 
     he(cr)
     if _lay == 'late': _arms()

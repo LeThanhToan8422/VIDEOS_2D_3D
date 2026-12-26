@@ -8,6 +8,10 @@ Hài 2D chibi, ngang 1920x1080, 24fps, thoại tiếng Việt (VieNeu-TTS). Ep01
 - Claude đóng 2 vai: người thiết kế + người review KHÓ TÍNH, OCD. **Mọi hạng mục phải >= 9/10 mới được dùng/báo đạt; dưới 9 là KHÔNG ĐẠT.** Nhìn ảnh thật ở 3 mức (toàn khung, crop 100%, ghép nhân vật vào cảnh) trước khi chấm, ghi vào REVIEW_LOG.md, báo điểm thật cho người dùng. Điểm của người dùng là quyết định cuối.
 - Không tự ý đổi thiết kế nhân vật đã duyệt. Giọng đã chọn: Lê Minh/Đường Tăng = "Adam bựa", tiểu hòa thượng = "Xuân Vĩnh", System = "Minh Đức", Ngộ Không = "Quang Sơn" (người dùng chưa xác nhận giọng).
 
+## Series: "What If" (`series/what_if/`)
+- **Đọc trước khi làm:** `series/what_if/docs/DESIGN_RULES.md` (quy tắc **Hybrid PNG + Rig Pycairo – Cách 1** bắt buộc cho mọi nhân vật chính & phụ) và `series/what_if/docs/REVIEW_LOG.md`.
+- **Quy tắc nhân vật bắt buộc (người dùng duyệt, 2026-12-26):** Mọi nhân vật (chính và phụ) dùng kiến trúc **Hybrid PNG Sprite (`series/what_if/assets/hair/*.png`, nạp qua `_hair_png()`) + Rig Pycairo sống** (mắt/mày/miệng/5 viseme/tay/chân animate 24fps). Tuyệt đối **không để tóc che mắt**, tóc mai phải ôm gọn má, mỗi nhân vật 1 silhouette tóc riêng biệt.
+
 ## Quy ước kỹ thuật
 - Script vào qua `engine/paths.py` (bootstrap 6 dòng đầu mỗi file). Không hardcode `build/`; dùng `paths.WORK`, `paths.BG_DIR`.
 - Khung render tạm ở `C:\Users\as\tdk_work\` (ổ D còn ít chỗ). Xóa khung sau khi ghép xong mp4.
