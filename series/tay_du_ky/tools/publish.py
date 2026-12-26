@@ -145,6 +145,40 @@ def yt_check(tok):
     print('Kênh YouTube:', name)
 
 
+PL_FULL = 'Tây Du Ký: Đường Tăng 4.0 – Full tập'
+PL_SHORTS = 'Tây Du Ký: Đường Tăng 4.0 – Shorts'
+
+
+def yt_sync_playlists(tok, st):
+    """Tạo (nếu chưa có) 2 danh sách phát và thêm mọi video đã đăng chưa có trong danh sách (full / Shorts). Chạy lại nhiều lần vẫn an toàn."""
+    H = {'Authorization': 'Bearer ' + tok}; API = 'https://www.googleapis.com/youtube/v3/'
+    mine = {}; pt = ''
+    while True:
+        r = requests.get(API + 'playlists?part=snippet&mine=true&maxResults=50' + pt, headers=H, timeout=60).json()
+        for x in r.get('items', []): mine[x['snippet']['title']] = x['id']
+        if not r.get('nextPageToken'): break
+        pt = '&pageToken=' + r['nextPageToken']
+    for title, want_short in ((PL_FULL, False), (PL_SHORTS, True)):
+        pl = mine.get(title)
+        if not pl:
+            r = requests.post(API + 'playlists?part=snippet,status', headers=H, timeout=60, json={'snippet': {'title': title, 'defaultLanguage': 'vi',
+                              'description': 'Series hài 2D: Tây Du Ký phiên bản Đường Tăng 4.0.'}, 'status': {'privacyStatus': 'public'}})
+            r.raise_for_status(); pl = r.json()['id']; print('Tạo danh sách:', pl)
+        have = set(); pt = ''
+        while True:
+            r = requests.get(API + f'playlistItems?part=snippet&maxResults=50&playlistId={pl}' + pt, headers=H, timeout=60).json()
+            have |= {x['snippet']['resourceId']['videoId'] for x in r.get('items', [])}
+            if not r.get('nextPageToken'): break
+            pt = '&pageToken=' + r['nextPageToken']
+        def key(k):
+            m = re.match(r'ep(\d+)-(full|s(\d+))', k); return (int(m.group(1)), int(m.group(3) or 0)) if m else (999, 0)
+        for k in sorted((k for k in st if re.match(r'ep\d+-(full|s\d+)$', k)), key=key):
+            vid = st[k].get('youtube', {}).get('id')
+            if not vid or st[k]['youtube'].get('state') != 'uploaded' or k.endswith('-full') == want_short or vid in have: continue
+            r = requests.post(API + 'playlistItems?part=snippet', headers=H, timeout=60, json={'snippet': {'playlistId': pl, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}})
+            print('  +', k, 'vào', title[-10:], r.status_code); have.add(vid)
+
+
 def yt_find(tok, title):
     H = {'Authorization': 'Bearer ' + tok}
     up = requests.get('https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true', headers=H, timeout=60).json()['items'][0]['contentDetails']['relatedPlaylists']['uploads']
@@ -266,7 +300,10 @@ def cmd_plan(a):
 
 def cmd_run(a):
     plats = a.platforms; st = jload(STATE, {}); todo = pending(st, plats)
-    if not todo: print('Không còn gì để đăng (chưa có tập mới render xong / đã đăng hết).'); return
+    if not todo:
+        print('Không còn gì để đăng (chưa có tập mới render xong / đã đăng hết).')
+        if a.go and 'youtube' in plats: yt_sync_playlists(yt_token(), st)
+        return
     eps = sorted({it['ep'] for it in todo}, key=lambda e: int(e[2:]))
     if a.one_ep: todo = [it for it in todo if it['ep'] == eps[0]]
     tok = None
@@ -285,6 +322,7 @@ def cmd_run(a):
             except Exception as e:  # noqa
                 s[p] = {'state': 'error', 'error': str(e)[:300]}; print('   LỖI:', e)
             jsave(STATE, st)
+    if a.go and tok: yt_sync_playlists(tok, st)
     if not a.go: print('\n(chạy thử, chưa gửi gì; thêm --go để gửi thật)')
 
 
