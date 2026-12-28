@@ -11,7 +11,7 @@ import numpy as np, cv2, cairo
 from PIL import Image
 import paths
 from stage import *
-import acting, action, director
+import acting, action, director, envfx
 from dialogue import Timeline, lerp, ease, clampf, walk
 FPS = 24
 
@@ -22,7 +22,7 @@ def run(cfg):
     DUR = json.load(open(AUD+'/dur.json'))
     TL = Timeline(LINES, DUR, AUD, beats_after=cfg.get('beats_after'), head=cfg.get('head', [('open', 1.2)]), tail=cfg.get('tail', [('end', 1.4)]), prefix=cfg.get('prefix', ''))
     S_ = TL.SCHED; END_T = TL.END_T
-    TL.KIND = KIND   # director.py doc loai cam xuc tung cau
+    TL.KIND = KIND; TL.CAST = cast   # director.py doc loai cam xuc tung cau va be ngang nhan vat
 
     def default_state(t):
         lid = TL.cur_line(t)
@@ -39,6 +39,7 @@ def run(cfg):
 
     def frame(t):
         S = default_state(t); cfg['stage'](S, t, TL, lambda k: TL.u_of(k, t)) if cfg.get('stage') else None
+        if cfg.get('env', True): envfx.apply(S, t, S.get('bg', cfg['bg']))
         lid = S['lid']; speaker = TL.LINFO[lid][0] if lid else None; speaking = TL.talking(lid, t) if lid else False
         env = TL.env_at(t, lid); widx = TL.word_idx(t, lid); ks, kl = KIND[lid] if lid else (None, None)
         shake = S['shake']; punch = 1.0; fxs = {}
@@ -64,15 +65,16 @@ def run(cfg):
             if c.get('orb'):
                 if S['orb'] > .02:
                     eo = dict(mouth='talk', mop=.3+.4*env) if (speaker == 'sys' and speaking) else dict(mouth='flat')
-                    chars.insert(0, (c['fn'], c['x'], 85*S['orb'], eo, dict(_dy=-330+math.sin(t*3)*14, _ns=True)))
+                    chars.insert(0, (c['fn'], c['x'], 85*S['orb'], eo, dict(_dy=-330+math.sin(t*3)*14, _ns=True), -5))
                 continue
             if who not in S['show']: continue
             kw = dict(c.get('kw', {})); kw.update(S.get('ckw', {}).get(who, {}))
             if S['dy'].get(who) or c.get('dy'): kw['_dy'] = S['dy'].get(who, 0)+c.get('dy', 0)
             _e = act(who); _x = S.get('x', {}).get(who, c['x'])
-            for g_ in S.get('ghosts', {}).get(who, []): chars.append((c['fn'], _x+g_[0], c['R'], dict(_e), dict(kw, _alpha=g_[1], _dy=kw.get('_dy', 0)+(g_[2] if len(g_) > 2 else 0))))   # bong mo khi lao nhanh
-            chars.append((c['fn'], _x, c['R'], _e, kw))
-        z = S['zoom']*punch; sky = S.get('sky'); fc = S['focus'] if sky else clampf(z, S['focus'])
+            for g_ in S.get('ghosts', {}).get(who, []): chars.append((c['fn'], _x+g_[0], c['R']*S.get('rs', {}).get(who, 1.0), dict(_e), dict(kw, _alpha=g_[1], _dy=kw.get('_dy', 0)+(g_[2] if len(g_) > 2 else 0)), S.get('depth', {}).get(who, 0)-.01))   # bong mo khi lao nhanh
+            chars.append((c['fn'], _x, c['R']*S.get('rs', {}).get(who, 1.0), _e, kw, S.get('depth', {}).get(who, 0)))
+        chars = [(c[0], c[1], c[2], c[3], c[4]) for c in sorted(chars, key=lambda c: (c[5] if len(c) > 5 else 0))]   # ve tu xa den gan theo S['depth'] (sort on dinh)
+        z = S['zoom']*punch; sky = S.get('sky'); fc = (min(max(S['focus'][0], W/2/z), W-W/2/z) if z >= 1 else min(max(S['focus'][0], 0), 1920), S['focus'][1]) if sky else clampf(z, S['focus'])   # tren troi: chi khoa truc x (y tu do)
         bgimg = None
         if sky:    # the gioi mo rong len troi: nen goc truot xuong, troi + may cuon theo do cao (action.sky_world)
             bgn = S.get('bg', cfg['bg'])
@@ -88,7 +90,15 @@ def run(cfg):
             if not fx or who not in S['show']: continue
             if not ((speaker == who) or (kl and kl not in ('neutral', 'sys'))): continue
             c = cast[who]; hy = cfg['feet']-2.5*c['R']+S['dy'].get(who, 0); sc = c['R']/125
-            for k in fx: items.append((lambda cr, x, y, s, k=k: acting.fx_draw(cr, k, x, y, s, t), S.get('x', {}).get(who, c['x']), hy, sc))
+            tl_ = (t-S_[lid][0]) if lid else 9.0
+            for k in fx:
+                win = TRANSIENT.get(k)
+                if win is not None:
+                    if tl_ > win: continue
+                    ks_ = min(1.0, tl_/.14, (win-tl_)/.22)
+                    if ks_ <= .02: continue
+                else: ks_ = 1.0
+                items.append((lambda cr, x, y, s, k=k: acting.fx_draw(cr, k, x, y, s, t), S.get('x', {}).get(who, c['x']), hy, sc*ks_))
         if items: acc = acting.blend(acc, acting.overlay_world(items, z, fc))
         for fn in S['screen']: acc = acting.blend(acc, acting.screen_layer(fn))
         if S['flash']: acc = acc*(1-S['flash'])+S['flash']
@@ -103,11 +113,16 @@ def run(cfg):
 
     global _FRAME, _FR
     _FRAME = frame; _FR = FR
-    ns = dict(TL=TL, S_=S_, END_T=END_T, frame=frame, render=render)
+    def bg_at(t):
+        S = default_state(t)
+        if cfg.get('stage'): cfg['stage'](S, t, TL, lambda k: TL.u_of(k, t))
+        return S.get('bg', cfg['bg'])
+    ns = dict(TL=TL, S_=S_, END_T=END_T, frame=frame, render=render, bg_at=bg_at, KIND=KIND)
     return ns
 
 
 _FRAME = None; _FR = None; _SKYG = {}
+TRANSIENT = dict(question=1.5, exclaim=1.3, burst=1.0, sparkle=2.2, gloom=2.4)   # bieu tuong cam xuc chi hien dau cau (khong dinh tren dau suot canh)
 
 
 def render(i):
@@ -128,6 +143,8 @@ def main(ns):
         class _M(ctypes.Structure): _fields_ = [('l', ctypes.c_ulong), ('load', ctypes.c_ulong), ('tp', ctypes.c_ulonglong), ('ap', ctypes.c_ulonglong), ('tpf', ctypes.c_ulonglong), ('apf', ctypes.c_ulonglong), ('tv', ctypes.c_ulonglong), ('av', ctypes.c_ulonglong), ('x', ctypes.c_ulonglong)]
         m = _M(); m.l = ctypes.sizeof(m); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
         nproc = int(os.environ.get('TDK_POOL', max(3, min(10, int(m.ap/2**30/0.45)))))  # ~0.45 GB/tien trinh: tranh het RAM khi may dang ban
+        try: nproc = max(2, min(nproc, int((paths.WORK.parent/'pool.txt').read_text())))   # guard.py giam khi render lam can RAM
+        except (OSError, ValueError): pass
         print('pool', nproc, 'free GB', round(m.ap/2**30, 1), flush=True)
         with Pool(nproc) as p:
             for k in p.imap_unordered(render, range(a, min(b, N)), chunksize=4): pass

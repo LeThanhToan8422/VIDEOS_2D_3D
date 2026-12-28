@@ -9,22 +9,29 @@ SUBCOL = {'trankha': (170, 225, 190), 'nhilang': (150, 190, 255), 'haotk': (200,
 def lerp(a, b, u): return a+(b-a)*max(0, min(1, u))
 def ease(u): u = max(0, min(1, u)); return u*u*(3-2*u)
 def clampf(z, f):
-    if z < 1: return f     # lui xa (zoom<1): cho phep nhin vuot mep nen (nen duoc keo dan/lap vien)
+    if z < .96: return f   # lui xa that su (zoom<.96): cho phep nhin vuot mep nen (nen duoc keo dan/lap vien)
+    z = max(z, 1.0)         # zoom 0.96-1.0 (rung nhe/hoi tho) van khoa trong khung nen
     return (min(max(f[0], W/2/z), W-W/2/z), min(max(f[1], HH/2/z), HH-HH/2/z))
 def walk(t, rate=5): return 'walk_a' if int(t*rate) % 2 == 0 else 'walk_b'
 def readwav(p):
     w = wave.open(p); n = w.getnframes(); sr = w.getframerate(); d = np.frombuffer(w.readframes(n), np.int16).astype(np.float32)/32768; return d, sr
 
+def schedule(lines, dur, beats_after=None, head=(), tail=()):
+    """(SCHED {id: (t0, t1, 'line'|'beat')}, do dai canh) - khong can file wav"""
+    seq = [('beat', n, d) for n, d in head]
+    for lid, who, sub, say, p in lines:
+        pe = min(p, .12) if p < .5 else min(p*.6, .45)   # tight comic timing: short pauses, intentional beats kept
+        seq.append(('line', lid, dur[lid]+pe))
+        for n, d in (beats_after or {}).get(lid, []): seq.append(('beat', n, d))
+    seq += [('beat', n, d) for n, d in tail]
+    out = {}; t = 0.0
+    for k, i, d in seq: out[i] = (t, t+d, k); t += d
+    return out, t
+
+
 class Timeline:
     def __init__(self, lines, dur, aud, beats_after=None, head=(), tail=(), fps=24, blink_seed=7, prefix=''):
-        self.fps = fps; seq = [('beat', n, d) for n, d in head]
-        for lid, who, sub, say, p in lines:
-            pe = min(p, .12) if p < .5 else min(p*.6, .45)   # tight comic timing: short pauses, intentional beats kept
-            seq.append(('line', lid, dur[lid]+pe))
-            for n, d in (beats_after or {}).get(lid, []): seq.append(('beat', n, d))
-        seq += [('beat', n, d) for n, d in tail]
-        self.SCHED = {}; t = 0.0
-        for k, i, d in seq: self.SCHED[i] = (t, t+d, k); t += d
+        self.fps = fps; self.SCHED, t = schedule(lines, dur, beats_after, head, tail)
         self.END_T = t; self.LINFO = {l[0]: (l[1], l[2], l[3]) for l in lines}; self.SPAN = {}; self.WORDS = {}; self.TRACK = {}
         for lid in self.LINFO:
             d, sr = readwav(f'{aud}/{prefix}{lid}.wav'); nz = np.where(np.abs(d) > .02)[0]; a, b = nz[0]/sr, nz[-1]/sr; t0 = self.SCHED[lid][0]

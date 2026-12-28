@@ -57,6 +57,8 @@ def light_char(rgb, al, R, cfg, meta_kw, cx, cy):
     rgb = rgb*(k_/np.maximum(m, 1e-4))
     return np.clip(rgb, 0, 1)
 
+RIM = dict(ngu_hanh_son=((1.0, .62, .26), 1, .55), mountain_road=((1.0, .95, .72), -1, .4), foothill=((1.0, .95, .72), -1, .4), forest=((.85, 1.0, .6), -1, .35), forest_deep=((.8, 1.0, .6), -1, .3),
+           village=((1.0, .92, .7), -1, .4), riverbank=((1.0, .95, .75), -1, .4), lake=((1.0, .95, .75), -1, .4), cave=((.45, .72, 1.0), 1, .35), ancient_cave=((.45, .72, 1.0), 1, .35), bone_cave=((.5, .8, .9), 1, .3))
 def shot(scene, chars, zoom=1.0, focus=None, pan=0.0, out=None, feet=None, post_fx=True, occlude=(), mirror=None, bgimg=None):
     """chars: list of (fn, world_x, R, expr_dict, kwargs). zoom>1 = camera pushes in. Returns float RGB."""
     L, meta = load(scene); cfg = LIGHT[scene]; kw = meta['kw']
@@ -67,7 +69,9 @@ def shot(scene, chars, zoom=1.0, focus=None, pan=0.0, out=None, feet=None, post_
     for n in (ORDER if bgimg is None else ()):
         if n not in L: continue
         d = DEPTH[n]; zl = 1+(zoom-1)*d
-        pm = warp(L[n], zl, (fx+pan*d, fy), c, opaque=(n == 'far'))
+        lx = 960*(1-1/max(zl, 1.0001)); ly = 540*(1-1/max(zl, 1.0001))          # tang nen xa zoom it hon -> han che tam nhin de khong lo mep (het vet keo dan o mep)
+        fxl = 960+max(-lx, min(lx, fx-960)); fyl = 540+max(-ly, min(ly, fy-540)) if zoom >= 1 else fy
+        pm = warp(L[n], zl, (fxl+pan*d, fyl), c, opaque=(n == 'far'))
         if n in ('ground', 'props'): pm = warp(L[n], zoom, (fx+pan, fy), c, opaque=(n == 'ground' and zoom < 1))
         acc = over(acc, pm) if n != 'far' else pm[..., :3]
     # characters (back-to-front by x order given)
@@ -89,6 +93,10 @@ def shot(scene, chars, zoom=1.0, focus=None, pan=0.0, out=None, feet=None, post_
             h = np.clip(h*1.4, 0, 1)
             acc = acc*(1-strength*h[..., None])
         lit = light_char(rgb, al, Rz, cfg, kw, sx, sy-Rz*2.2)*cfg.get('cap', 1.0)
+        rm = RIM.get(scene)
+        if rm and not _ns:    # rim-light: vien sang mau nguon sang o phia ngoai nguoi, dinh nhan vat vao nen
+            col, dx_, st_ = rm; kk = max(2, int(Rz*.03)); band = np.clip(al*(1-np.roll(al, -kk*dx_, axis=1)), 0, 1); band = cv2.GaussianBlur(band, (0, 0), max(1.0, kk*.7))
+            lit = np.clip(lit+band[..., None]*np.array(col, np.float32)*st_*(.55+.45*al[..., None]*0+.0), 0, 1)
         al = al*_a; acc = lit*al[..., None]+acc*(1-al[..., None])
     if mirror:   # reflection inside a round mirror: (wx, wy, r, fn, e, kw)
         mwx, mwy, mr, mfn, me, mkw = mirror

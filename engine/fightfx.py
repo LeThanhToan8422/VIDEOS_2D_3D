@@ -108,9 +108,9 @@ def fx_strike(cr, sx, sy, s, a, top=-1700, col=(.85, .7, 1.0), w=1.0):
     for k in range(3):
         x, y = sx+rnd.uniform(-20, 20)*s, top*s+sy; cr.move_to(x, y); n = 9
         for i in range(n):
-            f = (i+1)/n; x = sx+rnd.uniform(-70, 70)*s*(1-f); y = (top*(1-f))*s+sy; cr.line_to(x, y)
+            f = (i+1)/n; x = sx+rnd.uniform(-160, 160)*s*(1-f); y = (top*(1-f))*s+sy; cr.line_to(x, y)
         cr.line_to(sx, sy)
-        for ww, aa in ((22*w, .3), (9*w, .7), (3.5*w, 1.0)): cr.set_source_rgba(*col, aa*al); cr.set_line_width(ww*s); cr.stroke_preserve()
+        for ww, aa in ((34*w, .25), (14*w, .6), (5.5*w, 1.0)): cr.set_source_rgba(*col, aa*al); cr.set_line_width(ww*s); cr.stroke_preserve()
         cr.new_path()
     ell(cr, sx, sy, 90*s*al, 90*s*al); cr.set_source_rgba(1, 1, 1, .6*al); cr.fill()
 
@@ -159,6 +159,8 @@ class Fight(Action):
     def quiet(self, t0, t1): self.quiet_w.append((t0, t1))
     def attach(self, who, t0, dur, fn, dx=0.0, dy=-170.0, size=1.0, **kw): self.attach_.append((who, t0, dur, fn, dx, dy, size, kw))
     def mount(self, who, t0, t1): self.mounts.append((who, t0, t1))
+    ARENA = (480, 1440)      # vung camera theo kip duoc (nen 1920px, zoom~1.05 -> tam nhin 490..1430)
+    def _cl(self, x): return min(max(x, self.ARENA[0]), self.ARENA[1])
     def _bys(self, up): return self.by if up < 260 else ()
     def _d(self, a, b): return 1 if self.pos[b][0] >= self.pos[a][0] else -1
     def _name(self, t, text, col=(1, .86, .12), dur=1.05, bars=True):
@@ -167,6 +169,10 @@ class Fight(Action):
     def _go(self, who, t, keys, **kw):
         keys = [(t, *self.pos[who])]+[k for k in keys if k[0] > t]
         self.path(who, keys, **kw); self.pos[who] = [keys[-1][1], keys[-1][2]]; self.maxup = max(self.maxup, max(k[2] for k in keys))
+    def _range(self, who, foe, t, dist=560, dur=.4):
+        """chieu danh xa: lui ra xa muc tieu 'dist' px truoc khi tung chieu (tranh dinh chum vao nhau)"""
+        ax, au = self.pos[who]; fx_ = self.pos[foe][0]; d = self._d(who, foe); nx = self._cl(fx_-d*dist)
+        if abs(nx-ax) > 60: self._go(who, t, [(t+dur, nx, au)], lean=.3); self.pose(who, t, t+dur, 'dash_'+('l' if nx < ax else 'r'))
     def stand(self, who, t, dur=.2, pose='guard'): self.pose(who, t, t+dur, pose)
 
     # ------------------------------------------------------------ don co ban
@@ -181,14 +187,14 @@ class Fight(Action):
         hy = 730-vu-120
         self.hit(ht, (tx+vx)/2+d*40, hy, text=text, kind='slash' if (slash or kind == 'swing') else 'star', dirn=d, shake=22 if heavy else 14, flash=.38 if heavy else .26,
                  freeze=.09 if heavy else .05, size=1.35 if heavy else 1.1, victim=vic, react=self._bys(vu), dust=vu < 100, aberr=9 if heavy else 5, slash_ang=-.5+.4*d)
-        nx = min(max(vx+d*push, 170), 1760)
+        nx = self._cl(vx+d*push)
         self.pose(vic, ht, ht+.42, 'knocked')
         self._go(vic, ht, [(ht+.2, (vx+nx)/2, vu+arc), (ht+.45, nx, max(0, vu-60) if vu < 200 else vu)], lean=.8)
         self.pose(vic, ht+.45, ht+.7, 'guard')
         return ht+.55
 
     def dodge(self, who, foe, t, dur=.4, dist=240, h=150):
-        x, u = self.pos[who]; d = -self._d(who, foe); nx = min(max(x+d*dist, 170), 1760)
+        x, u = self.pos[who]; d = -self._d(who, foe); nx = self._cl(x+d*dist)
         self._go(who, t, [(t+dur*.5, (x+nx)/2, u+h), (t+dur, nx, u)], lean=.5); self.pose(who, t, t+dur, 'flip'); return t+dur+.05
 
     def trade(self, a, b, t, n=4, gap=230, step=.17):
@@ -251,7 +257,7 @@ class Fight(Action):
         self.pose(who, t+.7, t+1.1, 'punch_'+sd); self.swing(who, t+.72, .32, -.1, 2.1, 3.4, 1.0)
         ht = t+1.02
         self.hit(ht, fx_-d*40, 650-fu, text='RẦM!!', kind='slash', dirn=d, shake=36, flash=.6, freeze=.15, size=2.0, dust=fu < 100, crack=fu < 100, debris=18 if fu < 100 else 0, wall=False, victim=foe, react=self._bys(fu), aberr=13, rblur=.07, slash_ang=-1.3)
-        nx = min(max(fx_+d*420, 170), 1760); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+200), (ht+.7, nx, 0 if fu < 300 else fu)], lean=.9)
+        nx = self._cl(fx_+d*420); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+200), (ht+.7, nx, 0 if fu < 300 else fu)], lean=.9)
         self.pose(who, ht+.45, ht+.9, 'guard'); return ht+.8
 
     def skill_clones(self, who, foe, t, n=5, name='PHÂN THÂN BẢY MƯƠI HAI BIẾN!'):
@@ -265,13 +271,14 @@ class Fight(Action):
             ang = -.9+i*.5; self.pose(who, tt+i*.09-.03, tt+i*.09+.12, ('kick_' if i % 2 else 'punch_')+('r' if i % 2 == 0 else 'l'))
             self.swing(who, tt+i*.09-.04, .14, -1.0, 2.0)
             self.hit(tt+i*.09, fx_+(i-3)*22, 650-fu-40+(i%3)*30, text=None if i < 5 else 'CHÁT!', kind='slash', dirn=1 if i % 2 else -1, shake=9+i*2, flash=.18, freeze=0, size=.85+.12*i, aberr=3, slash_ang=ang, victim=foe if i == 5 else None)
-        self.pose(foe, tt+.5, tt+1.0, 'knocked'); nx = min(max(fx_+d*380, 170), 1760); self._go(foe, tt+.5, [(tt+.75, (fx_+nx)/2, fu+140), (tt+1.15, nx, 0 if fu < 300 else fu)], lean=.8)
+        self.pose(foe, tt+.5, tt+1.0, 'knocked'); nx = self._cl(fx_+d*380); self._go(foe, tt+.5, [(tt+.75, (fx_+nx)/2, fu+140), (tt+1.15, nx, 0 if fu < 300 else fu)], lean=.8)
         self.pose(who, tt+.6, tt+1.0, 'guard'); self._go(who, tt+.5, [(tt+.8, fx_-d*200, fu)], lean=.3)
         return tt+1.2
 
     def skill_beam(self, who, foe, t, name='THIÊN CƯƠNG CHƯỞNG!', col=(.4, .8, 1.0), charge=.8, dur_beam=.6):
         """tu khi -> phong tia nang luong lon (~1.6s)"""
         self._name(t, name, col=col)
+        self._range(who, foe, t, 650)
         ax, au = self.pos[who]; fx_, fu = self.pos[foe]; d = self._d(who, foe); sd = 'r' if d > 0 else 'l'
         R = self.R.get(who, 125)
         self.pose(who, t, t+charge, 'windup_'+sd); self.pose(who, t+charge, t+charge+dur_beam+.2, 'punch_'+sd)
@@ -280,7 +287,7 @@ class Fight(Action):
         self.fx(t, charge, ax, 880-au, fx_aura, 1.0, col=col, height=420, w=130)
         ht = t+charge+.12
         self.hit(ht, fx_, 650-fu, text='ẦM!!', kind='star', dirn=d, shake=34, flash=.7, freeze=.13, size=2.1, victim=foe, react=self._bys(fu), dust=fu < 100, crack=fu < 100, debris=14 if fu < 100 else 0, aberr=14, rblur=.08)
-        nx = min(max(fx_+d*520, 170), 1760); self.pose(foe, ht, ht+.7, 'knocked'); self._go(foe, ht, [(ht+.35, (fx_+nx)/2, fu+160), (ht+.85, nx, 0 if fu < 300 else fu)], lean=.9)
+        nx = self._cl(fx_+d*520); self.pose(foe, ht, ht+.7, 'knocked'); self._go(foe, ht, [(ht+.35, (fx_+nx)/2, fu+160), (ht+.85, nx, 0 if fu < 300 else fu)], lean=.9)
         self.tint(t, t+tot+.3, col, .22)
         return ht+.8
 
@@ -293,7 +300,7 @@ class Fight(Action):
         self.attach(who, t+.4, .8, fx_tornado, dx=0, dy=60, size=1.0, h=360, col=col)
         self.pose(who, t+.4, t+1.2, 'flip')
         for i in range(4): self.hit(t+.62+i*.13, fx_-d*30+i*d*5, 650-fu-30+(i%2)*40, text='CHÁT!' if i == 3 else None, kind='slash', dirn=d, shake=10+i*3, flash=.2, freeze=.02, size=1.0+.12*i, aberr=4, slash_ang=-1.2+i*.7, victim=foe if i == 3 else None)
-        ht = t+1.15; nx = min(max(fx_+d*430, 170), 1760); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+220), (ht+.75, nx, 0 if fu < 300 else fu)], lean=1.0, spin=-5)
+        ht = t+1.15; nx = self._cl(fx_+d*430); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+220), (ht+.75, nx, 0 if fu < 300 else fu)], lean=1.0, spin=-5)
         self.pose(who, ht+.1, ht+.6, 'guard'); return ht+.75
 
     def skill_quake(self, who, foe, t, name='ĐỊA LIỆT TRẢM!'):
@@ -312,6 +319,7 @@ class Fight(Action):
     def skill_fire(self, who, foe, t, name='TAM MUỘI CHÂN HỎA!', n=3):
         """loat cau lua bay toi dich + lua boc quanh nguoi (~1.4s)"""
         self._name(t, name, col=(1, .5, .15))
+        self._range(who, foe, t, 600)
         ax, au = self.pos[who]; fx_, fu = self.pos[foe]; d = self._d(who, foe); sd = 'r' if d > 0 else 'l'; R = self.R.get(who, 125)
         self.fx(t, .6, ax, 880-au, fx_aura, 1.0, col=(1, .45, .1), height=460, w=140)
         self.pose(who, t, t+.5, 'windup_'+sd)
@@ -320,25 +328,27 @@ class Fight(Action):
             sy = 730-au-R*.7+(i-1)*50; ty = 650-fu+(i-1)*30
             self.bolt(ts, .38, (ax+d*R*1.1, sy), (fx_, ty), size=1.25, col=(1, .5+.1*i, .15))
             self.hit(ts+.38, fx_-d*30, ty, text='BÙNG!' if i == n-1 else None, kind='star', dirn=d, shake=14+i*5, flash=.3, freeze=.04, size=1.1+.2*i, victim=foe if i == n-1 else None, react=self._bys(fu), aberr=6)
-        ht = t+.5+n*.2+.38; nx = min(max(fx_+d*340, 170), 1760); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+140), (ht+.7, nx, 0 if fu < 300 else fu)], lean=.8)
+        ht = t+.5+n*.2+.38; nx = self._cl(fx_+d*340); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+140), (ht+.7, nx, 0 if fu < 300 else fu)], lean=.8)
         self.pose(who, ht, ht+.5, 'guard'); self.tint(t, ht+.3, (1, .4, .1), .2)
         return ht+.7
 
     def skill_water(self, who, foe, t, name='THỦY LONG ĐẢ!'):
         """rong nuoc xoan lao toi dich (~1.2s)"""
         self._name(t, name, col=(.45, .8, 1))
+        self._range(who, foe, t, 600)
         ax, au = self.pos[who]; fx_, fu = self.pos[foe]; d = self._d(who, foe); sd = 'r' if d > 0 else 'l'; R = self.R.get(who, 125)
         self.pose(who, t, t+.4, 'windup_'+sd); self.pose(who, t+.4, t+.9, 'punch_'+sd)
         sx0 = ax+d*R*1.1; sy0 = 730-au-R*.6; ex, ey = fx_-sx0, 650-fu-sy0
         self.fx(t+.35, .7, sx0, sy0, fx_dragon, 1.0, dx=ex, dy=ey, r=42)
         ht = t+.35+.7*.92
         self.hit(ht, fx_, 650-fu, text='ÀO!!', kind='star', dirn=d, shake=26, flash=.5, freeze=.1, size=1.8, victim=foe, react=self._bys(fu), dust=False, aberr=10, rblur=.06)
-        nx = min(max(fx_+d*400, 170), 1760); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+170), (ht+.75, nx, 0 if fu < 300 else fu)], lean=.9)
+        nx = self._cl(fx_+d*400); self.pose(foe, ht, ht+.6, 'knocked'); self._go(foe, ht, [(ht+.3, (fx_+nx)/2, fu+170), (ht+.75, nx, 0 if fu < 300 else fu)], lean=.9)
         self.pose(who, ht, ht+.5, 'guard'); self.tint(t+.3, ht+.3, (.3, .6, 1), .2); return ht+.8
 
     def skill_lightning(self, who, foe, t, name='LÔI ĐÌNH TRẢM!'):
         """trieu set tu troi danh xuong dich (~1.3s)"""
         self._name(t, name, col=(.85, .7, 1))
+        self._range(who, foe, t, 560)
         ax, au = self.pos[who]; fx_, fu = self.pos[foe]; d = self._d(who, foe); sd = 'r' if d > 0 else 'l'
         self.pose(who, t, t+.6, 'cheer'); self.fx(t, .6, ax, 880-au, fx_aura, 1.0, col=(.7, .3, 1), height=480, w=150)
         self.tint(t+.3, t+1.2, (.3, .15, .6), .35)
@@ -358,6 +368,12 @@ class Fight(Action):
         foes = list(foes) if isinstance(foes, (list, tuple)) else [foes]
         for w in [a]+foes:
             if w not in self.pos: raise KeyError(w+' chua F.start()')
+        for w in foes[:3]:       # moi dich buoc vao san dau truoc khi danh (de camera theo kip, khong danh sat mep man hinh)
+            wx, wu = self.pos[w]
+            if wx != self._cl(wx):
+                self._go(w, max(0.0, t0-.5), [(t0, self._cl(wx), wu)], lean=.2); self.pose(w, max(0.0, t0-.5), t0, 'dash_'+('l' if wx > 960 else 'r'))
+        ax0, au0 = self.pos[a]
+        if ax0 != self._cl(ax0): self._go(a, max(0.0, t0-.5), [(t0, self._cl(ax0), au0)], lean=.2)
         t = t0; k = 0; fi = 0; sk = list(skills); si = 0; did_sky = False
         plan = ['rush', 'rush', 'counter', 'skill', 'trade', 'rush', 'counter', 'skill', 'rush', 'trade']
         self.quiet(t0, t1)
@@ -413,6 +429,10 @@ class Fight(Action):
         super().apply(S, t, default_x)
         tc = self.tc(t); X = S.setdefault('x', {}); D = S['dy']
         if any(a-.3 <= tc <= b+.3 for a, b in self.quiet_w): S['no_fx'] = set(S.get('no_fx', set())) | set(self.tracked)   # khong hien dau '?' trong luc danh
+        if any(a-.3 <= tc <= b+.3 for a, b in self.quiet_w):      # dang danh: bo bo cuc dong nguoi cho cac vo si (ti le/hang/do cao)
+            for w in self.tracked:
+                S.setdefault('rs', {})[w] = 1.0; S.setdefault('depth', {})[w] = 1
+                if w in S.get('crowd_dy', {}): D[w] = D.get(w, 0)-S['crowd_dy'][w]
         # phan than (ghosts)
         for who, t0, t1, n, foe in self.clones_:
             if t0 <= tc <= t1:
