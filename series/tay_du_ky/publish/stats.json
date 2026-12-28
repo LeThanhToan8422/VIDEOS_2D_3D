@@ -1,0 +1,183 @@
+{
+ "2026-12-28": {
+  "videos": {
+   "ep01-full": {
+    "video": "WkTWNyLs9xs",
+    "public": true,
+    "length": 496,
+    "views": 8,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep01-s1": {
+    "video": "BUUtUWMKbKA",
+    "public": true,
+    "length": 97,
+    "views": 248,
+    "likes": 4,
+    "comments": 0
+   },
+   "ep01-s2": {
+    "video": "VCFILcrBs7Q",
+    "public": true,
+    "length": 130,
+    "views": 110,
+    "likes": 4,
+    "comments": 0
+   },
+   "ep01-s3": {
+    "video": "zR495T7_4t4",
+    "public": true,
+    "length": 170,
+    "views": 333,
+    "likes": 5,
+    "comments": 0
+   },
+   "ep01-s4": {
+    "video": "s5HoSPMmiY4",
+    "public": true,
+    "length": 100,
+    "views": 121,
+    "likes": 2,
+    "comments": 0
+   },
+   "ep02-full": {
+    "video": "Db7SjndRUmY",
+    "public": true,
+    "length": 423,
+    "views": 18,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep02-s1": {
+    "video": "tF4DYK3x4CM",
+    "public": true,
+    "length": 171,
+    "views": 70,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep02-s2": {
+    "video": "XFcAqeIaFB0",
+    "public": true,
+    "length": 138,
+    "views": 1689,
+    "likes": 6,
+    "comments": 0
+   },
+   "ep02-s3": {
+    "video": "emGJwF2npj4",
+    "public": true,
+    "length": 115,
+    "views": 224,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep03-full": {
+    "video": "UFYIJYKJQfQ",
+    "public": true,
+    "length": 421,
+    "views": 27,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep03-s1": {
+    "video": "LWvbONGHu9Y",
+    "public": true,
+    "length": 80,
+    "views": 940,
+    "likes": 5,
+    "comments": 0
+   },
+   "ep03-s2": {
+    "video": "hBHaqkBT8Us",
+    "public": true,
+    "length": 109,
+    "views": 929,
+    "likes": 9,
+    "comments": 0
+   },
+   "ep03-s3": {
+    "video": "IosrYlP79rQ",
+    "public": true,
+    "length": 107,
+    "views": 1121,
+    "likes": 7,
+    "comments": 0
+   },
+   "ep03-s4": {
+    "video": "o6s1RXlmZ9k",
+    "public": true,
+    "length": 128,
+    "views": 232,
+    "likes": 2,
+    "comments": 0
+   },
+   "ep04-full": {
+    "video": "VuLrDKrxf8g",
+    "public": true,
+    "length": 371,
+    "views": 4,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep04-s1": {
+    "video": "GtCqcgbd8wg",
+    "public": true,
+    "length": 109,
+    "views": 65,
+    "likes": 1,
+    "comments": 0
+   },
+   "ep04-s2": {
+    "video": "RJg59JL9Zzg",
+    "public": true,
+    "length": 135,
+    "views": 158,
+    "likes": 1,
+    "comments": 0
+   },
+   "ep04-s3": {
+    "video": "bwpZ51xlVZk",
+    "public": true,
+    "length": 130,
+    "views": 274,
+    "likes": 1,
+    "comments": 0
+   },
+   "ep05-full": {
+    "video": "tVQQSge-PSg",
+    "public": false,
+    "length": 396,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep05-s1": {
+    "video": "FjnHZxUbheQ",
+    "public": false,
+    "length": 168,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep05-s2": {
+    "video": "MjJLVE7J8XA",
+    "public": false,
+    "length": 101,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep05-s3": {
+    "video": "0s0lhiCGXdM",
+    "public": false,
+    "length": 130,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   }
+  },
+  "analytics_error": "403 YouTube Analytics API has not been used in project 208075068380 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=208075068380 then retry. If you enabled th"
+ }
+}

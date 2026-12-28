@@ -139,6 +139,7 @@ def yt_token():
 
 
 def yt_check(tok):
+    """dung neu token khong tro toi kenh mong doi"""
     r = requests.get('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', headers={'Authorization': 'Bearer ' + tok}, timeout=60).json()
     name = r['items'][0]['snippet']['title']
     if EXPECT_CHANNEL.lower() not in name.lower(): sys.exit(f'SAI KÊNH: token trỏ tới "{name}", cần "{EXPECT_CHANNEL}". Dừng.')
@@ -238,13 +239,14 @@ def cmd_auth(a):
         def log_message(self, *x): pass
     srv = http.server.HTTPServer(('127.0.0.1', 8765), H)
     url = 'https://accounts.google.com/o/oauth2/v2/auth?' + urllib.parse.urlencode({'client_id': s['client_id'], 'redirect_uri': 'http://127.0.0.1:8765', 'response_type': 'code',
-          'access_type': 'offline', 'prompt': 'consent', 'scope': 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload'})
+          'access_type': 'offline', 'prompt': 'consent', 'scope': 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/yt-analytics.readonly'})
     print(f'Mở trình duyệt; CHỌN ĐÚNG KÊNH "{EXPECT_CHANNEL}".'); webbrowser.open(url)
     while 'code' not in got and 'error' not in got: srv.handle_request()
     if 'error' in got: raise SystemExit('Google trả lỗi: ' + got['error'])
     r = requests.post('https://oauth2.googleapis.com/token', data={'code': got['code'], 'client_id': s['client_id'], 'client_secret': s['client_secret'],
                       'redirect_uri': 'http://127.0.0.1:8765', 'grant_type': 'authorization_code'}, timeout=60); r.raise_for_status()
-    s['refresh_token'] = r.json()['refresh_token']; jsave(SEC/'youtube.json', s); yt_check(yt_token()); print('Đã lưu refresh_token.')
+    j = r.json(); yt_check(j['access_token'])   # sai kenh thi dung TRUOC khi ghi de token dang dung
+    s['refresh_token'] = j['refresh_token']; jsave(SEC/'youtube.json', s); print('Đã lưu refresh_token.')
 
 
 # ---------------------------------------------------------------- Buffer

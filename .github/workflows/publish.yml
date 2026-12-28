@@ -35,6 +35,13 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.go }}" = "true" ]; then GO=--go; else GO=; fi
           python series/tay_du_ky/tools/publish.py run --one-ep $GO
+      - name: Lấy số liệu YouTube và viết báo cáo
+        if: always()
+        continue-on-error: true
+        env: { PYTHONUTF8: '1' }
+        run: |
+          python series/tay_du_ky/tools/analytics.py collect
+          python series/tay_du_ky/tools/analytics.py report
       - name: Lưu trạng thái
         run: |
           rm -rf secrets

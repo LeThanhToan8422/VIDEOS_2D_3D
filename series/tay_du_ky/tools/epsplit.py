@@ -1,0 +1,16 @@
+"""Cách ghép tập, dùng chung cho finalize_ep.py (ghép video) và analytics.py (đổi giây -> cảnh)."""
+import itertools
+
+XD = 0.5          # thoi luong chuyen canh (giay)
+MAXS = 175.0      # moi Short toi da (gioi han YouTube 180 s)
+
+
+def group_shorts(D):
+    """chia cac canh thanh it Short nhat (<=MAXS), do dai deu nhat. D: do dai tung canh -> (k, moc cat)"""
+    n = len(D); best = None
+    for k in range(1, n+1):
+        for cuts in itertools.combinations(range(1, n), k-1):
+            b = (0,)+cuts+(n,); L = [sum(D[b[i]:b[i+1]]) for i in range(k)]
+            if max(L) <= MAXS and (best is None or (k, max(L)-min(L)) < (best[0], best[1])): best = (k, max(L)-min(L), b)
+        if best: break
+    return best[0], best[2]
