@@ -2,7 +2,7 @@
 
   python -X utf8 series/tay_du_ky/tools/dashboard.py [--open] [--offline]
 """
-import sys, pathlib, json, html, argparse, subprocess, datetime as dt, webbrowser, time
+import sys, pathlib, re, json, html, argparse, subprocess, datetime as dt, webbrowser, time
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
 import paths
@@ -34,9 +34,36 @@ def tail(f):
     except OSError: return []
 
 
-def build(offline=False):
+CSS = """
+:root{--bg:#f4f5f7;--card:#fff;--line:#e4e6eb;--text:#1b1f27;--mute:#6b7280;--accent:#4f46e5;--ok:#15803d;--okbg:#dcfce7;--warn:#a16207;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--chip:#eef0f4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--text:#e8eaf0;--mute:#9aa3b2;--accent:#818cf8;--ok:#4ade80;--okbg:#14351f;--warn:#fbbf24;--warnbg:#3a2d0b;--bad:#f87171;--badbg:#3b1717;--chip:#242936}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 20px 48px} header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+h1{font-size:24px;margin:0} h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:30px 0 10px} a{color:var(--accent);text-decoration:none} .mute{color:var(--mute);font-size:13px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:28px;line-height:1.2;margin:4px 0} .kpi.bad{border-color:var(--bad)} .kpi.bad b{color:var(--bad)}
+.alert{border-radius:12px;padding:10px 14px;margin-top:8px;background:var(--warnbg);color:var(--warn)} .alert.bad{background:var(--badbg);color:var(--bad)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between} form{display:inline;margin:0}
+button{font:inherit;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer} button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+pre{background:#11141a;color:#d6dae3;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:13px}
+.bar{height:8px;background:var(--chip);border-radius:9px;overflow:hidden;margin-top:8px} .bar i{display:block;height:100%;background:var(--accent)}
+.tablebox{overflow-x:auto;padding:0} table{width:100%;border-collapse:collapse} th,td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap} th{font-size:12px;color:var(--mute);text-transform:uppercase} tr:last-child td{border:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--chip);color:var(--mute)} .pill.ok{background:var(--okbg);color:var(--ok)} .pill.warn{background:var(--warnbg);color:var(--warn)} .pill.run{background:var(--accent);color:#fff}
+.go{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600}
+"""
+
+STATE = {}   # so lieu lan build gan nhat, dung cho van phong 3D
+
+
+def build(offline=False, panel=None, live=None):
+    """panel(rows_local_only) -> HTML điều khiển chèn lên đầu trang (control.py)"""
     fetched = not offline and subprocess.run(['git', '-C', str(ROOT), 'fetch', '-q'], capture_output=True, timeout=60).returncode == 0
-    st = remote('state.json', fetched); hist = remote('stats.json', fetched); man = jread(PUB/'manifest.json', {})
+    st = remote('state.json', fetched); hist = remote('stats.json', fetched); man = jread(PUB/'manifest.json', {}); local_man = man
+    if fetched:    # GitHub Actions chi dang nhung gi co trong manifest TREN GITHUB
+        r = subprocess.run(['git', '-C', str(ROOT), 'show', f'origin/master:series/{paths.SERIES}/publish/manifest.json'], capture_output=True, text=True, encoding='utf-8')
+        if not r.returncode: man = json.loads(r.stdout)
+    waiting = []
     today = dt.date.today(); days = st.get('days', {}); e = html.escape
     day = sorted(hist)[-1] if hist else None; vids = hist[day]['videos'] if day else {}
     rows = []; errors = []; todo = []; unsched = 0; rendering = []
@@ -44,8 +71,10 @@ def build(offline=False):
         ep = f'ep{n:02d}'
         script = any((SD/'TAY_DU_KY_MUA_1').glob(f'TAP_{n:02d}_*.md'))
         scenes = len(list((paths.EPISODES/ep).glob('scene*/build.py')))
-        status = tail(WORK/f'run_{ep}.status.txt'); pushed = f'output/{ep}_FULL.mp4' in man; video = pushed or (SD/'output'/f'{ep}_FULL.mp4').exists()
-        if status and not video and 'KET THUC' not in status[-1]: rendering.append((ep, status[-1]))
+        status = tail(WORK/f'run_{ep}.status.txt'); pushed = f'output/{ep}_FULL.mp4' in man; video = pushed or f'output/{ep}_FULL.mp4' in local_man or (SD/'output'/f'{ep}_FULL.mp4').exists()
+        busy = bool(status) and 'KET THUC' not in status[-1]   # FULL co truoc Shorts: chua KET THUC thi chua cho duyet
+        if video and not busy and not pushed and ep not in days: waiting.append(ep)
+        if busy and not pushed: rendering.append((ep, status[-1], time.time()-(WORK/f'run_{ep}.status.txt').stat().st_mtime > 7200))
         if status and not video and 'LOI:' in status[-1]: errors.append(f'{ep}: render lỗi – {status[-1]}')
         posts = {k: v for k, v in st.items() if k.startswith(ep+'-')}
         for k, v in posts.items():
@@ -61,34 +90,47 @@ def build(offline=False):
     if left <= 5: todo.append(f'Video đã đẩy lên chỉ đủ đăng đến {stock:%d/%m} (còn {left} ngày). Cần render và đẩy thêm.')
     if not day: todo.append('Chưa có số liệu YouTube: chạy analytics.py collect.')
     elif hist[day]['analytics_error']: todo.append('Chưa lấy được tỉ lệ giữ chân: chạy publish.py auth và bật YouTube Analytics API.')
+    if waiting: todo.append(f'Chờ bạn duyệt để đăng: {", ".join(waiting)}.')
     if errors: todo.append(f'Có {len(errors)} lỗi, xem mục Lỗi.')
 
-    pub = [v for v in vids.values() if v['public']]
+    pub = [v for v in vids.values() if v['public']]; views_all = sum(v['views'] for v in pub)
     queued = sum(1 for k, v in st.items() if k != 'days' for p in PLATS if v.get(p, {}).get('state') in ('uploaded', 'queued'))
-    link = lambda rel: f'<a href="../{rel}">{pathlib.Path(rel).name}</a>'
-    depts = [
-        ('Biên kịch', f'{sum(r[1] for r in rows)}/20 tập có kịch bản', 'Viết tay. Chưa tự động.', 'TAY_DU_KY_MUA_1'),
-        ('Sản xuất', (f'Đang làm {rendering[-1][0]}: {rendering[-1][1]}' if rendering else 'Không có tập đang dở'), f'{sum(r[3] for r in rows)} tập đã ra video.', 'docs/DESIGN_RULES.md'),
-        ('Kiểm duyệt', 'Làm thủ công', 'Mọi hạng mục từ 9/10 mới đạt.', 'docs/REVIEW_LOG.md'),
-        ('Đăng bài', f'{queued} bài đã gửi lên nền tảng', f'Đủ video đến {stock:%d/%m}. Chưa kiểm tra bài có lên thật.', 'publish/state.json'),
-        ('Phân tích', (f'{sum(v["views"] for v in pub)} view / {len(pub)} video công khai' if day else 'Chưa có số liệu'), f'Số liệu ngày {day}.' if day else '', 'publish/reports/latest.md'),
-    ]
-    cards = ''.join(f'<div class="card"><h3>{e(a)}</h3><p class="big">{e(b)}</p><p>{e(c)}</p>' + (link(r) if (SD/r).exists() else '') + '</div>' for a, b, c, r in depts)
-    mark = lambda ok: '<span class="ok">✔</span>' if ok else '–'
-    table = ''.join(f'<tr><td>{a}</td><td>{mark(b)}</td><td>{c}</td><td>{mark(d)}</td><td>{mark(x)}</td><td>{f}</td><td>{g}</td></tr>' for a, b, c, d, x, f, g in rows)
-    ul = lambda items, none: '<ul>' + ''.join(f'<li>{e(i)}</li>' for i in items) + '</ul>' if items else f'<p>{none}</p>'
-    note = '' if fetched else ' Không kết nối được GitHub, đang hiện dữ liệu trên máy.'
+    link = lambda rel, label: f'<a href="../{rel}">{label}</a>' if (SD/rel).exists() else ''
+    kpi = lambda title, big, small, bad=False: f'<div class="card kpi{" bad" if bad else ""}"><span class="mute">{title}</span><b>{big}</b><span class="mute">{small}</span></div>'
+    kpis = (kpi('Đủ video để đăng', f'{max(left, 0)} ngày', f'đến hết {stock:%d/%m}', left <= 3)
+            + kpi('Tập đã ra video', f'{sum(r[3] for r in rows)}/20', f'{sum(r[4] for r in rows)} tập đã lên GitHub')
+            + kpi('View YouTube', f'{views_all:,}'.replace(',', '.') if day else '–', f'{len(pub)} video công khai · số liệu {day[8:]}/{day[5:7]}' if day else 'chưa có số liệu')
+            + kpi('Bài đã xếp lịch', queued, 'YouTube, Facebook, TikTok'))
+    alerts = ''.join(f'<div class="alert{" bad" if errors and "lỗi" in t else ""}">{e(t)}</div>' for t in todo if not t.startswith('Chờ bạn duyệt'))
+    pill = lambda cls, text: f'<span class="pill {cls}">{text}</span>'
+    def state(ep, video, pushed, when):
+        if when and when <= today.isoformat(): return pill('ok', 'Đã đăng')
+        if when: return pill('ok', 'Đã lên lịch')
+        if pushed: return pill('ok', 'Chờ tới lượt')
+        if ep in waiting: return pill('warn', 'Chờ bạn duyệt')
+        if rendering and rendering[-1][0] == ep: return pill('warn', 'Dở dang') if rendering[-1][2] else pill('run', 'Đang render')
+        return pill('', 'Chưa render')
+    def line(r):
+        ep, script, scenes, video, pushed, when, views = r; d = days.get(ep) if when != '–' else None
+        return f'<tr><td><b>Tập {int(ep[2:])}</b></td><td>{state(ep, video, pushed, d)}</td><td>{f"{d[8:]}/{d[5:7]}" if d else "–"}</td><td>{views}</td></tr>'
+    head = '<tr><th>Tập</th><th>Trạng thái</th><th>Ngày đăng</th><th>View</th></tr>'
+    active = [r for r in rows if r[3]] + [r for r in rows if not r[3]][:2]; rest = [r for r in rows if r not in active]
+    box = lambda rs: f'<div class="card tablebox"><table>{head}{"".join(map(line, rs))}</table></div>'
+    board = box(active) + (f'<details><summary class="mute">Xem {len(rest)} tập còn lại</summary>{box(rest)}</details>' if rest else '')
+    live = live or {}
+    at = ''
+    if rendering:
+        m = re.search(r'scene(\d+)', rendering[-1][1]); at = f'tập {int(rendering[-1][0][2:])}' + (f', cảnh {int(m.group(1))}/8' if m else '')
+    STATE.update(at=at, waiting=list(waiting), views=views_all, days=max(left, 0))
+    office = '<a class="go" href="/office3d">🏢 Mở văn phòng 3D</a>'
+    note = '' if fetched else ' · Không kết nối được GitHub, đang hiện dữ liệu trên máy'
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(f'''<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta http-equiv="refresh" content="60"><title>Bảng điều khiển</title><style>
-body{{font:15px system-ui,sans-serif;margin:24px auto;max-width:1000px;padding:0 16px;background:#f6f5f2;color:#222}}
-.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}}
-.card{{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px}} h3{{margin:0 0 6px}} .big{{font-weight:600}}
-.todo{{background:#fff4d6;border:1px solid #e8c766;border-radius:10px;padding:4px 16px}}
-table{{width:100%;border-collapse:collapse;background:#fff}} td,th{{border:1px solid #ddd;padding:5px 8px;text-align:center}} .ok{{color:#178a3a}}
-</style></head><body><h1>Đường Tăng 4.0</h1><p>Cập nhật {dt.datetime.now():%H:%M %d/%m/%Y}.{note}</p>
-<div class="todo"><h3>Cần bạn làm</h3>{ul(todo, "Không có gì.")}</div><h2>Phòng ban</h2><div class="cards">{cards}</div>
-<h2>Bảng việc</h2><table><tr><th>Tập</th><th>Kịch bản</th><th>Dựng</th><th>Video</th><th>Đã đẩy</th><th>Ngày đăng</th><th>View YouTube</th></tr>{table}</table>
-<h2>Lỗi</h2>{ul(errors, "Không có lỗi.")}</body></html>''', encoding='utf-8')
+    OUT.write_text(f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>Đường Tăng 4.0</title><style>{CSS}</style></head><body><main>'
+                   f'<header><h1>Đường Tăng 4.0 · Trung tâm sản xuất</h1><span class="mute">Cập nhật {dt.datetime.now():%H:%M %d/%m}{note}</span></header>'
+                   f'{alerts}{office}<h2>Tổng quan</h2><div class="grid">{kpis}</div>{panel(waiting) if panel else ""}'
+                   f'<h2 id="cactap">Các tập</h2>{board}'
+                   + (f'<h2>Lỗi</h2>' + ''.join(f'<div class="alert bad">{e(x)}</div>' for x in errors) if errors else '')
+                   + '</main></body></html>', encoding='utf-8')
     return OUT
 
 

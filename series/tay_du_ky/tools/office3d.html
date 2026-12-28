@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Văn phòng 3D · Đường Tăng 4.0</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#dfe5ec;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:#1b1f27}
+  canvas{display:block;cursor:grab}
+  .tag,.bubble{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;will-change:transform}
+  .tag{background:rgba(23,26,34,.85);color:#fff;border-radius:99px;padding:2px 12px;font-size:12px}
+  .bubble{background:#fff;border-radius:12px;padding:6px 12px;box-shadow:0 3px 14px rgba(0,0,0,.35);max-width:240px;white-space:normal;width:max-content;z-index:2}
+  .box{position:fixed;background:rgba(255,255,255,.94);border-radius:14px;padding:12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.3);z-index:3}
+  #hud{left:16px;top:16px;min-width:230px} #log{left:16px;bottom:16px;width:340px;max-height:170px;overflow:hidden;font-size:13px}
+  #hud b{font-size:16px} a{color:#4f46e5;font-weight:600;text-decoration:none}
+  .warn{color:#b91c1c;font-weight:600} .mute{color:#6b7280;font-size:12px}
+</style>
+</head>
+<body>
+<div class="box" id="hud"><b>Văn phòng Đường Tăng 4.0</b><div id="stat">Đang tải…</div><p style="margin:8px 0 0"><a href="/">← Bảng điều khiển / duyệt video</a></p><div class="mute">Kéo để xoay · lăn để phóng to · chuột phải để di chuyển</div></div>
+<div class="box" id="log"><b>Chuyện trong công ty</b><div id="lines"></div></div>
+<script src="/file/publish/office/three.min.js"></script>
+<script>
+'use strict';
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdfe5ec);
+const camera = new THREE.PerspectiveCamera(36, innerWidth/innerHeight, .1, 300);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, .9));
+const sun = new THREE.DirectionalLight(0xfff0d8, .75); sun.position.set(-14, 26, 12); sun.castShadow = true;
+Object.assign(sun.shadow.camera, {left:-32, right:32, top:30, bottom:-30}); sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; scene.add(sun);
+
+const mats = {};
+const mat = (c, o) => o ? new THREE.MeshLambertMaterial(Object.assign({color:c}, o)) : (mats[c] || (mats[c] = new THREE.MeshLambertMaterial({color:c})));
+function mesh(geo, m, parent, x, y, z){ const o = new THREE.Mesh(geo, m); o.position.set(x||0, y||0, z||0); o.castShadow = o.receiveShadow = true; (parent||scene).add(o); return o; }
+const box = (w, h, d, c, x, y, z, parent) => mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'object' ? c : mat(c), parent, x, y, z);
+const cyl = (r1, r2, h, c, x, y, z, parent) => mesh(new THREE.CylinderGeometry(r1, r2, h, 18), mat(c), parent, x, y, z);
+const ball = (r, c, x, y, z, parent) => mesh(new THREE.SphereGeometry(r, 20, 14), mat(c), parent, x, y, z);
+const group = (x, z, ry, parent) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; (parent||scene).add(g); return g; };
+
+const tags = [], bubbles = [];
+function label(text, pos){ const el = document.createElement('div'); el.className = 'tag'; el.textContent = text; document.body.appendChild(el); const t = {el, pos}; tags.push(t); return t; }
+
+// ---------------------------------------------------------------- do dac
+const K = 1.62;                                             // ti le nguoi + do dac
+function chair(x, z, ry){
+  const g = group(x, z, ry); g.scale.setScalar(K);
+  cyl(.3, .3, .04, 0x2a2d33, 0, .04, 0, g); cyl(.05, .05, .42, 0x8d929b, 0, .26, 0, g);
+  box(.52, .09, .5, 0x343a46, 0, .48, 0, g); box(.5, .62, .09, 0x343a46, 0, .88, -.26, g);
+}
+function desk(x, z){
+  const g = group(x, z); g.scale.setScalar(K);
+  box(1.8, .06, .85, 0xd9b98c, 0, .76, 0, g);
+  for (const a of [-.82, .82]) for (const b of [-.36, .36]) box(.06, .74, .06, 0x6f747d, a, .37, b, g);
+  const scr = new THREE.MeshLambertMaterial({color:0x222833});
+  box(.62, .4, .04, scr, .52, 1.08, .1, g).rotation.y = -.5; box(.05, .14, .05, 0x555a63, .52, .84, .1, g); box(.22, .02, .16, 0x555a63, .52, .8, .1, g);
+  box(.55, .025, .2, 0x2d313a, -.05, .8, -.24, g); box(.09, .03, .13, 0x2d313a, .38, .8, -.24, g);
+  cyl(.06, .05, .12, 0xffffff, -.66, .85, -.1, g); box(.3, .02, .4, 0xf7f7f2, -.62, .8, .2, g);
+  return scr;
+}
+function plant(x, z){
+  cyl(.42, .3, .7, 0xb7794f, x, .35, z);
+  for (const [a, b, c, r] of [[0,1.15,0,.5],[.3,.9,.2,.34],[-.28,.95,-.15,.36],[0,1.55,.05,.3]]) ball(r, 0x3f8f57, x+a, b, z+c);
+}
+function shelf(x, z){
+  box(2.4, 1.8, .45, 0x8a6a4a, x, .9, z);
+  const cs = [0xc0504d, 0x4f81bd, 0x9bbb59, 0x8064a2, 0xf2a541];
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) box(.17, .38 + (i*7 + row)%3*.04, .2, cs[(i + row*2)%5], x - .96 + i*.24, .4 + row*.55, z + .18);
+}
+function board(x, z){ box(3, 1.7, .08, 0xffffff, x, 1.7, z); box(3.15, .08, .14, 0x9aa0a8, x, .82, z); for (let i = 0; i < 4; i++) box(1.6 - i*.25, .05, .02, [0x4f81bd,0xc0504d,0x3f8f57,0x555555][i], x - .4, 2.25 - i*.28, z + .06); }
+
+const glass = new THREE.MeshLambertMaterial({color:0xaed4ea, transparent:true, opacity:.28, depthWrite:false});
+function partition(x, z, w, d, h){ box(w, h, d, glass, x, h/2, z).castShadow = false; box(w + .02, .07, d + .02, 0x7b848f, x, h + .03, z); box(w + .02, .1, d + .02, 0x7b848f, x, .05, z); }
+
+const WOOD = [0xc9a57a, 0xc29d72, 0xcfae84];
+box(46, .4, 28, 0xb9bec6, 3, -.45, 0);
+for (let i = 0; i < 46; i++) box(.98, .06, 28, WOOD[(i*5)%3], -19.5 + i, -.23, 0).castShadow = false;      // san go
+box(46, 3.4, .4, 0xf1ede4, 3, 1.5, -13.6);
+for (let x = -16; x <= 22; x += 7.6){ box(3.6, 1.8, .1, 0xbfe3ff, x, 2, -13.36); box(.1, 1.8, .14, 0xffffff, x, 2, -13.34); box(3.8, .1, .3, 0xffffff, x, 1.05, -13.3); }
+
+const ROOMS = {
+  bienkich:{name:'Biên kịch',  who:'An',   x:-11, z:-7, carpet:0xd8c7ad, shirt:0x3e6fb0, pants:0x2f3440, hair:0x241a14, style:'short', skin:0xf0c29b},
+  sanxuat: {name:'Sản xuất',   who:'Khôi', x:0,   z:-7, carpet:0xb9c3d6, shirt:0x33363d, pants:0x4a5568, hair:0x14110f, style:'spiky', skin:0xd9a577},
+  duyet:   {name:'Kiểm duyệt', who:'Thảo', x:11,  z:-7, carpet:0xdcc4cc, shirt:0xb5485d, pants:0x2b2b33, hair:0x2a1b12, style:'long',  skin:0xf4cdac},
+  dangbai: {name:'Đăng bài',   who:'Long', x:-11, z:7,  carpet:0xbcd6d0, shirt:0x2e8b74, pants:0x37383f, hair:0x1b1410, style:'short', skin:0xe6b58d},
+  phantich:{name:'Phân tích',  who:'Linh', x:0,   z:7,  carpet:0xc3bfdc, shirt:0x6d5bae, pants:0x2f3440, hair:0x3a2416, style:'bun',   skin:0xf2c6a2},
+  kho:     {name:'Kho video',  who:'Phúc', x:11,  z:7,  carpet:0xd9cbb5, shirt:0xd98236, pants:0x3d4250, hair:0x17120e, style:'short', skin:0xcf9a6c},
+};
+const screens = {}, crates = [];
+for (const [key, r] of Object.entries(ROOMS)){
+  const c = r.z < 0 ? 1 : -1;                                 // c: huong ra hanh lang
+  box(9.8, .04, 8.8, r.carpet, r.x, -.17, r.z).castShadow = false;
+  partition(r.x - 5, r.z, .12, 9, 1.5);                        if (key === 'duyet' || key === 'kho') partition(r.x + 5, r.z, .12, 9, 1.5);
+  partition(r.x - 2.65, r.z + c*4.5, 4.7, .12, 1.1); partition(r.x + 3.85, r.z + c*4.5, 2.3, .12, 1.1);
+  chair(r.x - 1.6, r.z - 1.15, 0); screens[key] = desk(r.x - 1.6, r.z + .1);
+  if (r.z < 0){ key === 'sanxuat' ? board(r.x - 1.2, r.z - 4.35) : shelf(r.x - 2.4, r.z - 4.2); plant(r.x + 4, r.z - 3.4); }
+  else { plant(r.x - 4, r.z + 3.4); if (key !== 'kho') shelf(r.x + 2.6, r.z + 4); }
+  label(r.name, r.z < 0 ? new THREE.Vector3(r.x, 3.6, r.z - 4.5) : new THREE.Vector3(r.x, 0, r.z + 6));
+}
+for (let i = 0; i < 9; i++){ const g = group(12.4 + (i%3)*1.05, 10); box(.95, .8, .9, 0xc99a5b, 0, .4 + Math.floor(i/3)*.82, 0, g); box(.2, .82, .92, 0xe8d3a8, 0, .4 + Math.floor(i/3)*.82, 0, g); crates.push(g); }
+// phong hop + pantry
+box(8.4, .04, 8.6, 0x8d96a8, 20.6, -.16, 0).castShadow = false;
+box(4.6, .12, 2.3, 0x7d5a3c, 20.6, 1.18, 0); cyl(.35, .5, 1, 0x4a3628, 19.2, .5, 0); cyl(.35, .5, 1, 0x4a3628, 22, .5, 0);
+for (const x of [19.4, 21.9]) box(.6, .04, .4, 0x2d313a, x, 1.26, 0);
+const SEATS = {bienkich:[18.9,-1.85,0], sanxuat:[20.6,-1.85,0], duyet:[22.3,-1.85,0], dangbai:[18.9,1.85,Math.PI], phantich:[20.6,1.85,Math.PI], kho:[22.3,1.85,Math.PI]};
+Object.values(SEATS).forEach(([x, z, ry]) => chair(x, z, ry));
+board(20.6, -4.6); label('Phòng họp', new THREE.Vector3(20.6, 3.4, -4.6));
+box(.8, 1.1, .7, 0xf4f4f4, -18.4, .55, 0); cyl(.3, .3, .7, 0x8fc7f4, -18.4, 1.5, 0); box(1, .5, 3.4, 0x5d6b82, -18.6, .45, 3.4); box(.35, .9, 3.4, 0x55627a, -19, .9, 3.4); plant(-18.6, -3.2);
+label('Góc nghỉ', new THREE.Vector3(-18.4, 2.8, 0));
+
+// ---------------------------------------------------------------- nguoi
+function limb(parent, x, y, len, r, color){        // khop xoay tai goc, doan chi thong xuong
+  const j = new THREE.Group(); j.position.set(x, y, 0); parent.add(j);
+  mesh(new THREE.CapsuleGeometry(r, len - r, 4, 10), mat(color), j, 0, -len/2, 0); return j;
+}
+function person(o){
+  const root = group(0, 0), body = new THREE.Group(); root.add(body); root.scale.setScalar(K);
+  const hips = new THREE.Group(); hips.position.y = .93; body.add(hips);
+  box(.34, .18, .22, o.pants, 0, 0, 0, hips);
+  const spine = new THREE.Group(); hips.add(spine);
+  const torso = mesh(new THREE.CapsuleGeometry(.2, .32, 6, 14), mat(o.shirt), spine, 0, .34, 0); torso.scale.set(1.05, 1, .7);
+  cyl(.06, .07, .1, o.skin, 0, .68, 0, spine);
+  const head = new THREE.Group(); head.position.y = .86; spine.add(head);
+  ball(.17, o.skin, 0, 0, 0, head).scale.set(.94, 1.06, .96);
+  for (const x of [-.06, .06]) ball(.018, 0x1b1b1f, x, .01, .158, head);
+  const mouth = box(.06, .012, .01, 0x8c4a3f, 0, -.075, .155, head);
+  const cap = mesh(new THREE.SphereGeometry(.18, 20, 12, 0, Math.PI*2, 0, Math.PI*.5), mat(o.hair), head, 0, .025, -.008); cap.rotation.x = -.28;
+  if (o.style === 'long'){ box(.32, .34, .09, o.hair, 0, -.1, -.13, head); for (const x of [-.16, .16]) box(.05, .25, .14, o.hair, x, -.06, -.03, head); }
+  if (o.style === 'bun') ball(.085, o.hair, 0, .14, -.14, head);
+  if (o.style === 'spiky') for (let i = -2; i <= 2; i++) mesh(new THREE.ConeGeometry(.045, .1, 8), mat(o.hair), head, i*.055, .19 - Math.abs(i)*.012, .02);
+  const arm = [], fore = [], leg = [], shin = [];
+  for (const s of [-1, 1]){
+    const a = limb(spine, s*.27, .56, .3, .065, o.shirt); const f = limb(a, 0, -.3, .28, .05, o.skin); ball(.055, o.skin, 0, -.31, 0, f);
+    const l = limb(hips, s*.11, -.04, .44, .085, o.pants); const k = limb(l, 0, -.44, .42, .07, o.pants); box(.13, .08, .26, 0x2a2a2e, 0, -.45, .06, k);
+    arm.push(a); fore.push(f); leg.push(l); shin.push(k);
+  }
+  const cup = cyl(.05, .04, .1, 0xffffff, 0, -.33, .06, fore[1]); cup.visible = false;
+  return {root, body, hips, spine, head, mouth, arm, fore, leg, shin, cup};
+}
+
+// goc khop dich cho tung tu the: [hong y, lung, dau x, dau y, vaiT x, vaiP x, khuyuT, khuyuP, dui T, dui P, goi T, goi P, vai z]
+function pose(a, t){
+  const s = Math.sin, m = a.mode;
+  if (m === 'walk'){ const p = a.t*7.5*1.0; return [.93 + Math.abs(s(p))*.03, .06, 0, 0, s(p)*.55, -s(p)*.55, -.25, -.25, -s(p)*.6, s(p)*.6, Math.max(0, s(p + 1.6))*1.1, Math.max(0, -s(p + 1.6))*1.1, .06]; }
+  const sit = [.64, 0, 0, 0, -.55, -.55, -1.05, -1.05, -1.52, -1.52, 1.5, 1.5, .08];
+  if (m === 'stand' || m === 'standtalk' || m === 'drink'){
+    const v = [.93, 0, 0, 0, 0, 0, -.1, -.1, 0, 0, 0, 0, .08];
+    if (m === 'standtalk'){ v[5] = -.5 + s(t*3.1)*.25; v[7] = -1.2 + s(t*4.3)*.35; v[2] = s(t*5)*.06; v[3] = s(t*1.3)*.15; }
+    if (m === 'drink'){ const up = Math.max(0, s(t*1.6)); v[5] = -.3 - up*.55; v[7] = -1.3 - up*1.0; v[2] = -up*.2; }
+    return v;
+  }
+  const v = sit.slice(), k = t + a.seed;
+  if (m === 'type'){ v[1] = .12; v[2] = .14; v[3] = s(k*.6)*.22; v[6] = -1.05 + s(k*13)*.09; v[7] = -1.05 + s(k*13 + 2.2)*.09; }
+  if (m === 'read'){ v[1] = .2; v[2] = .1 + s(k*.8)*.04; v[3] = -.35 + s(k*.35)*.1; v[5] = -.75; v[7] = -.9 + s(k*2.4)*.05; v[4] = -.2; v[6] = -1.3; }
+  if (m === 'stretch'){ v[1] = -.22; v[2] = -.25; v[4] = v[5] = -2.9 + s(k*2)*.08; v[6] = v[7] = -.25; v[12] = .35; }
+  if (m === 'phone'){ v[1] = -.05; v[3] = .25 + s(k*.9)*.12; v[5] = -.55; v[7] = -2.35; v[4] = -.5; }
+  if (m === 'sittalk'){ v[1] = .05; v[3] = s(k*1.4)*.3; v[2] = s(k*5)*.05; v[5] = -.8 + s(k*3)*.25; v[7] = -1.25 + s(k*4.2)*.3; }
+  if (m === 'listen'){ v[3] = s(k*.5)*.3; v[2] = .03 + Math.max(0, s(k*2.2))*.07; }
+  return v;
+}
+
+const staff = {};
+let S = null, clock = 0, chatAt = 14, meetAt = 25, pending = null;
+function say(a, text, secs){
+  if (!a.bubble){ a.bubble = document.createElement('div'); a.bubble.className = 'bubble'; document.body.appendChild(a.bubble); bubbles.push(a); }
+  a.bubble.textContent = text; a.bubble.style.display = ''; a.until = clock + (secs || 4);
+}
+function log(text){
+  const d = document.createElement('div'); d.textContent = new Date().toLocaleTimeString('vi', {hour:'2-digit', minute:'2-digit'}) + ' · ' + text;
+  const l = document.getElementById('lines'); l.prepend(d); while (l.children.length > 6) l.lastChild.remove();
+}
+Object.entries(ROOMS).forEach(([key, r], i) => {
+  const a = staff[key] = Object.assign(person(r), {key, name:r.who, room:r, tasks:[], step:null, t:0, until:0, seed:i*2.7, mode:'type', act:'type', actAt:3 + i*1.7, seated:true, face:0, up:null,
+    home:new THREE.Vector3(r.x - 1.6, 0, r.z - 1.15)});
+  a.root.position.copy(a.home);
+  a.tag = label(`${r.who} · ${r.name}`, new THREE.Vector3());
+});
+
+// duong di: roi ghe sang loi di ben canh ban -> cua -> hanh lang -> cua phong kia
+const aisle = r => r.x + 1.2;
+function roomOf(p){ return p.x < 16.4 && p.x > -16.4 && Math.abs(p.z) > 2.4 ? Object.values(ROOMS).find(r => Math.abs(p.x - r.x) <= 5.5 && Math.sign(p.z) === Math.sign(r.z)) : null; }
+function path(from, to){
+  const A = roomOf(from), B = roomOf(to), pts = [], v = (x, z) => new THREE.Vector3(x, 0, z);
+  if (A && A === B) return [v(aisle(A), from.z), v(aisle(A), to.z), to.clone()];
+  if (A) pts.push(v(aisle(A), from.z), v(aisle(A), 0));
+  if (B) pts.push(v(aisle(B), 0), v(aisle(B), to.z));
+  else if (to.x > 16) pts.push(v(16.6, 0), v(16.9, to.z > 0 ? 3 : -3), v(to.x, to.z > 0 ? 3 : -3));
+  if (!A && from.x > 16) pts.unshift(v(from.x, from.z > 0 ? 3 : -3), v(16.9, from.z > 0 ? 3 : -3), v(16.6, 0));
+  pts.push(to.clone()); return pts;
+}
+const go = (a, to, opt) => a.tasks.push(Object.assign({walk:to}, opt));
+const talk = (a, text, secs) => a.tasks.push({say:text, secs:secs || 3.5});
+const wait = (a, secs) => a.tasks.push({wait:secs});
+const home = a => go(a, a.home, {sit:true, face:0});
+const free = a => !a.step && !a.tasks.length;
+function visit(aKey, bKey, text, reply){
+  const a = staff[aKey], b = staff[bKey];
+  go(a, new THREE.Vector3(aisle(b.room), 0, b.home.z), {face:-Math.PI/2});
+  a.tasks.push({call:() => { say(a, text, 3.5); log(`${a.name} → ${b.name}: ${text}`); }}); wait(a, 3.6);
+  if (reply) a.tasks.push({call:() => { say(b, reply, 3); log(`${b.name}: ${reply}`); }}), wait(a, 3);
+  home(a);
+}
+function meeting(topic, lines){
+  if (!Object.values(staff).every(free)) return false;
+  log('Họp: ' + topic);
+  Object.values(staff).forEach(a => { const [x, z, ry] = SEATS[a.key]; go(a, new THREE.Vector3(x, 0, z), {sit:true, face:ry}); });
+  pending = {script:lines.map(([k, t]) => () => { say(staff[k], t, 3.6); log(`${staff[k].name}: ${t}`); }), at:0, next:0};
+  return true;
+}
+function runMeeting(){
+  if (!pending || !Object.values(staff).every(free) || clock < pending.next) return;
+  if (pending.at < pending.script.length){ pending.script[pending.at++](); pending.next = clock + 3.8; }
+  else { Object.values(staff).forEach(home); pending = null; }
+}
+
+// ---------------------------------------------------------------- viec that
+const ep = n => 'tập ' + parseInt(n.slice(2), 10);
+function react(prev, s){
+  if (!prev){
+    if (s.render) talk(staff.sanxuat, `Em đang render ${s.at || 'video'}.`, 6);
+    if (s.waiting.length) visit('duyet', 'sanxuat', `${s.waiting.map(ep).join(', ')} đang chờ sếp duyệt nhé.`, 'Ok, em biết rồi.');
+    if (s.upload) talk(staff.dangbai, `Đang tải ${ep(s.upload)} lên.`, 6);
+    return;
+  }
+  for (const w of s.waiting) if (!prev.waiting.includes(w)) visit('sanxuat', 'duyet', `Chị ơi, ${ep(w)} render xong rồi.`, 'Ok, để chị trình sếp duyệt.');
+  if (s.upload && s.upload !== prev.upload) visit('duyet', 'dangbai', `Sếp duyệt ${ep(s.upload)} rồi, em đăng nhé.`, 'Vâng, em tải lên ngay.');
+  if (prev.upload && !s.upload){
+    if (s.waiting.includes(prev.upload)) visit('dangbai', 'duyet', `Tải ${ep(prev.upload)} bị lỗi, chị xem nhật ký giúp em.`, 'Để chị báo sếp.');
+    else visit('dangbai', 'kho', `${ep(prev.upload)} lên kho rồi nhé.`, 'Ngon, thêm một ngày dự trữ.');
+  }
+  if (s.views !== prev.views) visit('phantich', 'bienkich', `Số liệu mới: ${s.views.toLocaleString('vi')} view.`, 'Để anh ghi lại.');
+  if (prev.render && !s.render) visit('sanxuat', 'kho', 'Render dừng rồi anh.', 'Vậy lấy gì mà đăng?');
+}
+const busy = a => S && ((a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload));
+function idle(){
+  if (clock > meetAt && S.days <= 3){
+    const ok = meeting('kho video sắp hết', [['kho', `Báo cáo: kho chỉ còn ${S.days} ngày.`], ['bienkich', 'Kịch bản thì còn đủ.'],
+      ['sanxuat', S.render ? `Em đang render ${S.at}.` : 'Máy render đang dừng ạ.'], ['duyet', S.waiting.length ? `Còn ${S.waiting.length} tập chờ sếp duyệt.` : 'Không còn tập nào chờ duyệt.'],
+      ['dangbai', 'Duyệt xong là em đăng ngay.'], ['phantich', 'Đừng để tới phút cuối nhé.']]);
+    if (ok) meetAt = clock + 240;
+    return;   // chua du nguoi: ngung tan gau, doi ca nhom ranh
+  }
+  if (clock < chatAt || pending) return;
+  chatAt = clock + 14 + Math.random()*12;
+  const who = Object.values(staff).filter(a => free(a) && !busy(a));
+  if (!who.length) return;
+  const a = who[Math.floor(Math.random()*who.length)];
+  if (Math.random() < .5){
+    const others = Object.keys(staff).filter(k => k !== a.key);
+    const chats = [['Trưa nay ăn gì đây?', 'Cơm tấm đi.'], ['Mai họp mấy giờ nhỉ?', 'Xong việc rồi họp.'], ['Máy em hơi chậm.', 'Thử khởi động lại xem.'], ['Cà phê không?', 'Đợi xíu, đi liền.']];
+    const c = chats[Math.floor(Math.random()*chats.length)];
+    visit(a.key, others[Math.floor(Math.random()*others.length)], c[0], c[1]);
+  } else { go(a, new THREE.Vector3(-17.2, 0, (Math.random() - .5)*1.6), {face:-Math.PI/2}); a.tasks.push({wait:6, mode:'drink'}); home(a); }
+}
+
+const HOLD = {type:[6,14], read:[4,9], stretch:[2.2,3.2], phone:[4,7]};
+function update(dt){
+  clock += dt;
+  for (const a of Object.values(staff)){
+    if (!a.step && a.tasks.length){ a.step = a.tasks.shift(); a.t = 0;
+      if (a.step.walk){ a.step.pts = path(a.root.position, a.step.walk); a.seated = false; }
+      if (a.step.say){ say(a, a.step.say, a.step.secs); log(`${a.name}: ${a.step.say}`); }
+      if (a.step.call) a.step.call(); }
+    const st = a.step, p = a.root.position, talking = a.until > clock; a.t += dt;
+    let walking = false, faceTo = a.face;
+    if (st && st.walk){
+      walking = true; let move = 3.6*dt;
+      while (move > 0 && st.pts.length){
+        const d = st.pts[0].clone().sub(p), len = d.length();
+        if (len <= move){ p.copy(st.pts.shift()); move -= len; }
+        else { d.normalize(); p.addScaledVector(d, move); faceTo = Math.atan2(d.x, d.z); move = 0; }
+      }
+      if (!st.pts.length){ a.face = st.face === undefined ? a.face : st.face; a.seated = !!st.sit; a.step = null; }
+    } else if (st && a.t > (st.wait || st.secs || 0)) a.step = null;
+    // viec dang lam
+    if (clock > a.actAt){ const r = Math.random(); a.act = r < .55 ? 'type' : r < .78 ? 'read' : r < .88 ? 'phone' : 'stretch'; a.actAt = clock + HOLD[a.act][0] + Math.random()*(HOLD[a.act][1] - HOLD[a.act][0]); }
+    a.mode = walking ? 'walk' : !a.seated ? (a.step && a.step.mode || (talking ? 'standtalk' : 'stand'))
+           : talking ? 'sittalk' : pending && p.x > 16 ? 'listen' : busy(a) ? 'type' : a.act;
+    let diff = ((faceTo - a.root.rotation.y + Math.PI*3) % (Math.PI*2)) - Math.PI; a.root.rotation.y += diff*Math.min(1, dt*9);
+    const goal = pose(a, clock), k = a.up ? Math.min(1, dt*(walking ? 18 : 9)) : 1;
+    a.up = a.up ? a.up.map((v, i) => v + (goal[i] - v)*k) : goal;
+    const q = a.up;
+    a.hips.position.y = q[0]; a.spine.rotation.x = q[1]; a.head.rotation.set(q[2], q[3], 0);
+    for (let i = 0; i < 2; i++){ const side = i ? 1 : -1; a.arm[i].rotation.set(q[4+i], 0, side*q[12]); a.fore[i].rotation.x = q[6+i]; a.leg[i].rotation.x = q[8+i]; a.shin[i].rotation.x = q[10+i]; }
+    a.spine.scale.y = 1 + Math.sin(clock*1.8 + a.seed)*.008;
+    a.mouth.scale.y = talking ? 1 + Math.abs(Math.sin(clock*11))*3 : 1;
+    a.cup.visible = a.mode === 'drink';
+    screens[a.key].emissive.setHex(a.seated && p.distanceTo(a.home) < .1 ? (busy(a) ? (Math.sin(clock*9) > 0 ? 0x35c8f0 : 0x1f7f9c) : 0x2a3f5f) : 0);
+    a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
+    a.tag.el.textContent = `${busy(a) ? '🔵 ' : ''}${a.name} · ${a.room.name}`;
+  }
+  if (S){ runMeeting(); idle(); }
+}
+async function poll(){
+  try{
+    const s = await (await fetch('/api/state', {cache:'no-store'})).json();
+    const prev = S; S = s; react(prev, s);
+    document.getElementById('stat').innerHTML = `Render: <b>${s.render ? s.at || 'đang chạy' : 'đã dừng'}</b><br>Chờ duyệt: ${s.waiting.length ? s.waiting.map(ep).join(', ') : 'không có'}`
+      + (s.upload ? `<br>Đang tải lên: ${ep(s.upload)}` : '') + `<br><span class="${s.days <= 3 ? 'warn' : ''}">Kho video còn ${s.days} ngày</span><br>${s.views.toLocaleString('vi')} view`;
+    crates.forEach((c, i) => c.visible = i < s.days);
+    const warp = +new URLSearchParams(location.search).get('warp');      // ?warp=20: tua truoc 20 giay (de kiem tra)
+    if (!prev) for (let i = 0; i < warp*20; i++) update(.05);
+  }catch(e){ document.getElementById('stat').textContent = 'Mất kết nối với trung tâm. Mở lại start.bat.'; console.error(e); }
+}
+
+// ---------------------------------------------------------------- camera
+let yaw = 0, pitch = .8, dist = 45, drag = null;
+const target = new THREE.Vector3(1.5, 0, .5);
+renderer.domElement.addEventListener('pointerdown', e => drag = [e.clientX, e.clientY, e.button]);
+addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('pointerup', () => drag = null);
+addEventListener('pointermove', e => {
+  if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+  if (drag[2] === 2 || e.shiftKey){ const k = dist*.0016; target.x -= (dx*Math.cos(yaw) + dy*Math.sin(yaw))*k; target.z -= (dy*Math.cos(yaw) - dx*Math.sin(yaw))*k; }
+  else { yaw -= dx*.005; pitch = Math.min(1.45, Math.max(.3, pitch + dy*.004)); }
+  drag = [e.clientX, e.clientY, drag[2]];
+});
+addEventListener('wheel', e => dist = Math.min(80, Math.max(8, dist*(1 + Math.sign(e.deltaY)*.09))), {passive:true});
+addEventListener('resize', () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+const view = new URLSearchParams(location.search);
+if (view.get('dist')) dist = +view.get('dist');
+if (view.get('x')) target.x = +view.get('x'), target.z = +view.get('z') || 0;
+
+function place(el, pos, up){
+  const v = pos.clone(); v.y += up || 0; v.project(camera);
+  el.style.transform = `translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-100%)`;
+}
+let last = performance.now();
+function frame(now){
+  update(Math.min(.05, Math.max(0, (now - last)/1000))); last = now;
+  camera.position.set(target.x + dist*Math.cos(pitch)*Math.sin(yaw), dist*Math.sin(pitch), target.z + dist*Math.cos(pitch)*Math.cos(yaw));
+  camera.lookAt(target); camera.updateMatrixWorld();
+  renderer.render(scene, camera);
+  for (const t of tags) place(t.el, t.pos);
+  for (const a of bubbles){ if (clock > a.until) a.bubble.style.display = 'none'; else place(a.bubble, a.tag.pos, .75); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+poll(); setInterval(poll, 5000);
+</script>
+</body>
+</html>
