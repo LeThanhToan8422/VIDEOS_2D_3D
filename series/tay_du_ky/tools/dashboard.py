@@ -121,7 +121,11 @@ def build(offline=False, panel=None, live=None):
     at = ''
     if rendering:
         m = re.search(r'scene(\d+)', rendering[-1][1]); at = f'tập {int(rendering[-1][0][2:])}' + (f', cảnh {int(m.group(1))}/8' if m else '')
-    STATE.update(at=at, waiting=list(waiting), views=views_all, days=max(left, 0))
+    # bai da toi ngay dang TRUOC ngay chup so lieu ma van chua cong khai = khong len
+    late = sorted(k for k, v in vids.items() if not v['public'] and days.get(k[:4]) and days[k[:4]] < day)
+    top = sorted(((v['views'], k, v['video']) for k, v in vids.items() if v['public']), reverse=True)[:5]
+    STATE.update(at=at, waiting=list(waiting), views=views_all, days=max(left, 0), errors=errors, late=late, top=top,
+                 schedule=sorted([ep, d] for ep, d in days.items() if d >= today.isoformat()), scripts=sum(r[1] for r in rows), rendered=sum(r[3] for r in rows))
     office = '<a class="go" href="/office3d">🏢 Mở văn phòng 3D</a>'
     note = '' if fetched else ' · Không kết nối được GitHub, đang hiện dữ liệu trên máy'
     OUT.parent.mkdir(exist_ok=True)

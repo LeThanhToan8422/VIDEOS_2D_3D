@@ -3,11 +3,11 @@
   python -X utf8 series/tay_du_ky/tools/control.py [--no-render] [--no-browser]
 Không gọi AI. Chỉ đăng khi bạn bấm "Duyệt & đăng". Hàng chờ render chạy ở cửa sổ riêng nên đóng trung tâm không làm hỏng render.
 """
-import sys, pathlib, os, json, html, re, time, argparse, subprocess, threading, secrets, tempfile, webbrowser, collections, urllib.parse
+import sys, pathlib, os, json, html, re, time, shutil, argparse, subprocess, threading, secrets, tempfile, webbrowser, collections, urllib.parse
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard
+import paths, dashboard, weekly
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; TOOLS = SD/'tools'; PUB = SD/'publish'; WORK = paths.WORK.parent
 PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); JOB = {'name': None}; LOCK = threading.Lock()
@@ -30,6 +30,62 @@ def render_start():
 
 def render_stop():
     (WORK/'queue.stop').write_text('stop'); return 'Sẽ dừng sau khi render xong tập đang làm.'
+
+
+NOAUTO = WORK/'noauto.flag'; RESTARTS = collections.deque(maxlen=3)
+
+
+def queue_left():
+    def read(n): return (WORK/n).read_text().split() if (WORK/n).exists() else []
+    done = set(read('render_queue.done'))
+    return [e for e in read('render_queue.txt') if e not in done]
+
+
+def watchdog_once():
+    """render tat ngang (con tap trong hang cho, khong ai bam dung) thi mo lai; toi da 3 lan/gio de khong lap vo han"""
+    if NOAUTO.exists() or (WORK/'queue.stop').exists() or not queue_left() or rendering(): return None
+    if len(RESTARTS) == 3 and time.time() - RESTARTS[0] < 3600: return 'Render tắt 3 lần trong 1 giờ, ngừng tự mở lại. Cần xem log.'
+    RESTARTS.append(time.time()); return 'Render tắt ngang, tự mở lại: ' + render_start()
+
+
+def watchdog():
+    last = None
+    while True:
+        time.sleep(120)
+        try: msg = watchdog_once()
+        except Exception as e:  # noqa
+            msg = f'Lỗi bộ tự động: {e}'
+        if msg and msg != last: LOG.append(msg)
+        last = msg
+
+
+ANALYZING = threading.Lock(); TRIED = {'day': None}
+
+
+def analyze():
+    if not ANALYZING.acquire(blocking=False): return
+    try:
+        LOG.append('Phân tích tuần: đang hỏi Claude…'); weekly.run(); LOG.append('Phân tích tuần: xong.')
+    except Exception as e:  # noqa
+        LOG.append(f'Phân tích tuần lỗi: {e}')
+    finally:
+        ANALYZING.release()
+
+
+def analyze_start():
+    threading.Thread(target=analyze, daemon=True).start()
+
+
+def weekly_loop():
+    """qua 7 ngay thi phan tich; loi thi hom sau moi thu lai (khong goi Claude lien tuc)"""
+    while True:
+        time.sleep(90)
+        if TRIED['day'] != time.strftime('%F') and weekly.due(): TRIED['day'] = time.strftime('%F'); analyze()
+        time.sleep(3600)
+
+
+def disks():
+    return {d: round(shutil.disk_usage(d + ':/').free / 1e9, 1) for d in sorted({ROOT.drive[0], WORK.drive[0]})}
 
 
 # ---------------------------------------------------------------- duyet & dang
@@ -130,7 +186,10 @@ def state():
         if time.time()-SNAP['t'] > 20:
             on = rendering(); dashboard.build(panel=panel, live=dict(render=on, upload=JOB['name']))
             SNAP.update(t=time.time(), data=dict(dashboard.STATE, render=on))
-        return dict(SNAP['data'], upload=JOB['name'])
+        d = dict(SNAP['data'], upload=JOB['name'])
+    free = disks()
+    alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', [])
+    return dict(d, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -163,11 +222,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if ep and not (len(ep) == 4 and ep.startswith('ep') and ep[2:].isdigit()): return self.send_error(400)
         if act == 'render-start': LOG.append(render_start())
         elif act == 'render-stop': LOG.append(render_stop())
+        elif act == 'analyze': analyze_start()
+        elif act == 'auto-on': NOAUTO.unlink(missing_ok=True); LOG.append('Đã bật tự mở lại render.')
+        elif act == 'auto-off': NOAUTO.write_text('1'); LOG.append('Đã tắt tự mở lại render.')
         elif act == 'approve' and ep: LOG.append(approve_start(ep))
         elif act in ('view', 'view-shorts') and ep:
             f = SD/'output'/(f'{ep}_FULL.mp4' if act == 'view' else f'shorts/{ep}_short_1.mp4')
             if f.exists(): os.startfile(f if act == 'view' else f.parent)
             else: LOG.append(f'{ep}: không còn file trên máy.')
+        SNAP['t'] = 0
         self.send_response(303); self.send_header('Location', '/'); self.end_headers()
 
 
@@ -178,6 +241,8 @@ if __name__ == '__main__':
     except OSError:
         webbrowser.open(url); sys.exit('Trung tâm đã chạy sẵn.')
     if not a.no_render and not (WORK/'queue.stop').exists(): LOG.append(render_start())
+    threading.Thread(target=watchdog, daemon=True).start()
+    threading.Thread(target=weekly_loop, daemon=True).start()
     print('Trung tâm điều khiển:', url, '- đóng cửa sổ này để tắt.')
     if not a.no_browser: webbrowser.open(url)
     srv.serve_forever()

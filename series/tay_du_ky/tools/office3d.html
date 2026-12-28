@@ -18,11 +18,20 @@
   #who button{font:600 13px "Segoe UI",system-ui;border:0;border-radius:99px;padding:8px 14px;background:rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(30,45,90,.2);cursor:pointer}
   #who button:hover,#who button.on{background:#4f46e5;color:#fff}
   .warn{color:#b91c1c;font-weight:600} .mute{color:#6b7280;font-size:12px}
+  #side{right:16px;top:16px;width:300px;max-height:calc(100% - 100px);overflow:auto;display:none}
+  #side h3{margin:0 0 2px;font-size:17px} #side .row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e5e7eb}
+  #side button,#hud button{font:600 13px "Segoe UI",system-ui;border:1px solid #d5d9e2;border-radius:9px;padding:6px 11px;background:#fff;cursor:pointer;margin:6px 4px 0 0}
+  #side button.primary{background:#4f46e5;border-color:#4f46e5;color:#fff}
+  #alerts{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:3;max-width:44%}
+  #alerts div{background:#fee2e2;color:#991b1b;border-radius:10px;padding:6px 14px;font-weight:600;box-shadow:0 4px 14px rgba(30,45,90,.2)}
 </style>
 </head>
 <body>
-<div class="box" id="hud"><b>Văn phòng Đường Tăng 4.0</b><div id="stat">Đang tải…</div><p style="margin:8px 0 0"><a href="/">← Bảng điều khiển / duyệt video</a></p><div class="mute">Kéo để xoay · lăn để phóng to · bấm vào người để theo dõi</div></div>
+<div class="box" id="hud"><b>Văn phòng Đường Tăng 4.0</b><div id="stat">Đang tải…</div><p style="margin:8px 0 0"><a href="/">← Bảng điều khiển / duyệt video</a></p><button id="notify">🔔 Bật thông báo</button>
+<div class="mute">Kéo để xoay · lăn để phóng to · bấm vào người để theo dõi</div></div>
 <div class="box" id="log"><b>Chuyện trong công ty</b><div id="lines"></div></div>
+<div id="alerts"></div>
+<div class="box" id="side"></div>
 <div id="who"></div>
 <script src="/file/publish/office/three.min.js"></script>
 <script>
@@ -307,7 +316,7 @@ function react(prev, s){
   if (s.views !== prev.views) visit('phantich', 'bienkich', `Số liệu mới: ${s.views.toLocaleString('vi')} view.`, 'Để anh ghi lại.');
   if (prev.render && !s.render) visit('sanxuat', 'kho', 'Render dừng rồi anh.', 'Vậy lấy gì mà đăng?');
 }
-const busy = a => S && ((a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload));
+const busy = a => S && ((a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload) || (a.key === 'phantich' && S.analyzing));
 function idle(){
   if (clock > meetAt && S.days <= 3){
     const ok = meeting('kho video sắp hết', [['kho', `Báo cáo: kho chỉ còn ${S.days} ngày.`], ['bienkich', 'Kịch bản thì còn đủ.'],
@@ -371,7 +380,7 @@ function update(dt){
 async function poll(){
   try{
     const s = await (await fetch('/api/state', {cache:'no-store'})).json();
-    const prev = S; S = s; react(prev, s); tv.redraw(s);
+    const prev = S; S = s; react(prev, s); tv.redraw(s); notify(prev, s); if (!prev && follow) opened = follow.key; drawSide();
     document.getElementById('stat').innerHTML = `Render: <b>${s.render ? s.at || 'đang chạy' : 'đã dừng'}</b><br>Chờ duyệt: ${s.waiting.length ? s.waiting.map(ep).join(', ') : 'không có'}`
       + (s.upload ? `<br>Đang tải lên: ${ep(s.upload)}` : '') + `<br><span class="${s.days <= 3 ? 'warn' : ''}">Kho video còn ${s.days} ngày</span><br>${s.views.toLocaleString('vi')} view`;
     crates.forEach((c, i) => c.visible = i < s.days);
@@ -380,13 +389,61 @@ async function poll(){
   }catch(e){ document.getElementById('stat').textContent = 'Mất kết nối với trung tâm. Mở lại start.bat.'; console.error(e); }
 }
 
+// ---------------------------------------------------------------- bang cong viec cua tung nguoi
+let opened = null;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const btn = (text, act, epn, cls, ask) => `<button class="${cls || ''}" data-act="${act}" data-ep="${epn || ''}" data-ask="${ask || ''}">${text}</button>`;
+const row = (a, b2) => `<div class="row"><span>${a}</span><b>${b2}</b></div>`;
+const doc = (p, text) => `<div class="row"><a href="/file/${p}" target="_blank">${text}</a></div>`;
+const dm = d => d.slice(8) + '/' + d.slice(5, 7);
+const PANEL = {
+  bienkich: s => row('Kịch bản đã viết', `${s.scripts}/20`) + doc('docs/SERIES_BIBLE.md', 'Hồ sơ series') + doc('docs/SCRIPT_RUBRIC.md', 'Tiêu chí chấm kịch bản') + doc('TAY_DU_KY_MUA_1', 'Danh sách kịch bản'),
+  sanxuat: s => row('Trạng thái', s.render ? esc(s.at || 'đang chạy') : 'đã dừng') + row('Đã ra video', `${s.rendered}/20`) + row('Còn trong hàng chờ', s.queue.length ? s.queue.slice(0, 4).map(ep).join(', ') + (s.queue.length > 4 ? '…' : '') : 'hết')
+    + (s.render && !s.stopping ? btn('Dừng sau tập này', 'render-stop') : btn('Chạy render', 'render-start', '', 'primary'))
+    + (s.auto ? btn('Tự mở lại khi tắt ngang: BẬT', 'auto-off') : btn('Tự mở lại khi tắt ngang: TẮT', 'auto-on')),
+  duyet: s => (s.waiting.length ? s.waiting.map(w => `<div class="row"><b>${ep(w)}</b></div>` + btn('Xem full', 'view', w) + btn('Xem Shorts', 'view-shorts', w)
+      + (s.upload === w ? ' <b>Đang tải lên…</b>' : btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} lên YouTube, Facebook, TikTok theo lịch?`))).join('') : '<p>Không có tập nào chờ duyệt.</p>') + doc('docs/REVIEW_LOG.md', 'Nhật ký chấm'),
+  dangbai: s => (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.map(([e, d]) => row(ep(e), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
+    + '<p class="mute">Tập đã duyệt được xếp lịch lúc 08:30, mỗi ngày một tập.</p>' + doc('publish/state.json', 'Sổ trạng thái'),
+  phantich: s => row('Tổng view', s.views.toLocaleString('vi')) + '<p><b>Xem nhiều nhất</b></p>' + s.top.map(([v, k, id]) => row(`<a href="https://youtu.be/${esc(id)}" target="_blank">${esc(k)}</a>`, v.toLocaleString('vi'))).join('') + doc('publish/reports/latest.md', 'Báo cáo số liệu')
+    + '<p><b>Nhận xét hằng tuần (Claude)</b></p>' + (s.analysis ? doc('publish/analysis/latest.md', 'Đọc bản ngày ' + dm(s.analysis.date)) : '<p class="mute">Chưa có bản nào.</p>')
+    + (s.analyzing ? '<b>Đang phân tích…</b>' : btn('Phân tích ngay', 'analyze', '', '', 'Gọi Claude sẽ tốn token trong gói của bạn. Chạy?')),
+  kho: s => row('Đủ đăng', `${s.days} ngày`) + Object.entries(s.disks).map(([k, v]) => row(`Ổ ${k}: còn trống`, v + ' GB')).join(''),
+};
+function drawSide(){
+  const el = document.getElementById('side');
+  if (!opened || !S){ el.style.display = 'none'; return; }
+  const a = staff[opened], html = `<h3>${a.room.icon} ${a.room.name}</h3><div class="mute">Nhân viên: ${a.name}</div>` + PANEL[opened](S)
+    + (S.log.length ? '<p class="mute">' + S.log.slice(-3).map(esc).join('<br>') + '</p>' : '');
+  if (el._h !== html) el.innerHTML = el._h = html;          // khong ve lai khi khong doi, de nut khong bi mat luc dang bam
+  el.style.display = 'block';
+}
+document.getElementById('side').addEventListener('click', async e => {
+  const d = e.target.dataset; if (!d.act || (d.ask && !confirm(d.ask))) return;
+  e.target.disabled = true;
+  await fetch('/' + d.act, {method:'POST', redirect:'manual', body:new URLSearchParams({token:S.token, ep:d.ep})});
+  setTimeout(poll, 800);
+});
+const bell = document.getElementById('notify');
+const bellState = () => bell.style.display = !window.Notification || Notification.permission !== 'default' ? 'none' : '';
+bell.onclick = () => Notification.requestPermission().then(bellState); bellState();
+function notify(prev, s){
+  document.getElementById('alerts').innerHTML = s.alerts.slice(0, 3).map(a => `<div>⚠ ${esc(a)}</div>`).join('');
+  if (!prev || !window.Notification || Notification.permission !== 'granted') return;
+  const send = t => new Notification('Văn phòng Đường Tăng 4.0', {body:t});
+  s.waiting.filter(w => !prev.waiting.includes(w)).forEach(w => send(`${ep(w)} render xong, chờ bạn duyệt.`));
+  s.alerts.filter(a => !prev.alerts.includes(a)).forEach(send);
+  if (prev.render && !s.render) send('Render đã dừng.');
+}
+
 // ---------------------------------------------------------------- camera
 const view = new URLSearchParams(location.search);
 const HOME = {yaw:-.14, pitch:.76, dist:+view.get('dist') || 62, x:+view.get('x') || 2.6, z:+view.get('z') || .9};
 const cam = Object.assign({}, HOME), goal = Object.assign({}, HOME), target = new THREE.Vector3();
 let drag = null, follow = staff[view.get('follow')] || null;
 function focus(key){ follow = staff[key] || null; if (follow) Object.assign(goal, {dist:17, pitch:.5}); else Object.assign(goal, HOME);
-  document.querySelectorAll('#who button').forEach(el => el.classList.toggle('on', el.dataset.k === (key || ''))); }
+  document.querySelectorAll('#who button').forEach(el => el.classList.toggle('on', el.dataset.k === (key || '')));
+  opened = follow ? follow.key : null; drawSide(); }
 for (const [k, text] of [['', 'Toàn cảnh'], ...Object.values(staff).map(a => [a.key, a.name])]){
   const el = document.createElement('button'); el.textContent = text; el.dataset.k = k; el.onclick = () => focus(k); document.getElementById('who').appendChild(el);
 }
