@@ -7,7 +7,7 @@ import sys, pathlib, os, json, html, re, time, shutil, ctypes, argparse, subproc
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard, weekly, autopub, writer, boss
+import paths, dashboard, weekly, autopub, writer, boss, catalog
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; TOOLS = SD/'tools'; PUB = SD/'publish'; WORK = paths.WORK.parent
 PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); JOB = {'name': None}; LOCK = threading.Lock()
@@ -389,7 +389,7 @@ def state():
     free = disks()
     alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', []) + [f'{k} bị giữ lại, không tự đăng: {v}' for k, v in HELD.items() if k in d.get('waiting', [])]
     auto = {ep: auto_text(ep) for ep in d.get('waiting', [])}
-    return dict(d, boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    return dict(d, series=catalog.load(), schedule=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -431,6 +431,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif act == 'auto-off': NOAUTO.write_text('1'); LOG.append('Đã tắt tự mở lại render.')
         elif act == 'boss': LOG.append(boss_start(q.get('reason', '').strip()[:300] or 'Kiểm tra toàn hệ thống giúp tôi'))
         elif act == 'rerender' and ep: LOG.append(rerender(ep))
+        elif act == 'schedule' and q.get('name', '') in '0123456' and q.get('name'): LOG.append(catalog.set_day(int(q['name']), q.get('reason', '')))
         elif act == 'clean': LOG.append(clean_temp())
         elif act == 'publish-now': LOG.append(publish_now())
         elif act in ('hold', 'unhold') and ep: LOG.append(set_hold(ep, act == 'hold'))

@@ -133,11 +133,12 @@
   @media (max-width:1250px){ #who{left:50%} #log{display:none} }
   @media (max-width:760px){ #brand div{display:none} #brand{right:auto;width:64px} #tools{top:18px;right:10px} #hud{top:80px} #who{left:8px;right:8px;transform:none} #who button{min-width:0} #who button em{display:none} .rail{padding:4px} }
   #alerts{max-height:60vh;overflow:auto} #alerts div{background:rgba(255,120,130,.12);color:var(--ink);border:1px solid rgba(255,120,130,.3);box-shadow:none;margin-top:8px} #alerts small{color:#98a6c4;font-weight:500} #alerts button{margin-top:6px;padding:5px 12px;border-radius:9px;cursor:pointer;font:700 12.5px "Segoe UI"}
+  #pick,#body select{font:600 13px "Segoe UI";background:#1d2638;color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:5px 8px} #pick{width:100%;margin-bottom:6px} #sstat .line{font-size:13px}
 </style>
 </head>
 <body>
 <div class="box" id="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM9 17V8h4a3 3 0 010 6H9"/></svg></span><div><small>VĂN PHÒNG</small><b>ĐƯỜNG TĂNG 4.0</b></div></div>
-<div class="box" id="hud"><h1>Bảng điều khiển</h1><div id="stat">Đang tải…</div><div id="world"></div><a class="manage" id="manage">← Duyệt video / Quản lý</a></div>
+<div class="box" id="hud"><h1>Bảng điều khiển</h1><select id="pick" title="Chọn series"><option value="">Tất cả series</option></select><div id="stat">Đang tải…</div><div id="sstat"></div><div id="world"></div><a class="manage" id="manage">← Duyệt video / Quản lý</a></div>
 <div id="top"></div>
 <div id="tools"><button class="round" id="b-bell" title="Cảnh báo"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4"/></svg><span class="badge" id="badge-bell"></span></button>
 <button class="round" id="b-gear" title="Cài đặt"><svg class="i" viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
@@ -145,7 +146,7 @@
 <div class="box pop" id="p-bell"><b>Cảnh báo</b><div id="alerts"></div></div>
 <div class="box pop" id="p-gear"><b>Cài đặt</b><div id="opts"><label>Thời tiết ở <select id="city"></select></label><label>Chất lượng <select id="quality"><option value="auto">Tự động</option><option value="dep">Đẹp</option><option value="nhe">Nhẹ</option></select></label><label><input type="checkbox" id="fake"> Chuyện vặt 🎭</label><br><label>Ánh sáng <select id="skymode"><option value="dusk">Hoàng hôn (như mẫu)</option><option value="real">Theo giờ thật</option></select></label></div><button id="notify">🔔 Bật thông báo máy tính</button><p class="mute"><a href="/dashboard">Mở bảng điều khiển kiểu cũ</a></p></div>
 <div class="box pop" id="p-help"><b>Cách dùng</b><p>Kéo để xoay, lăn để phóng to, giữ Shift và kéo để dời. Bấm vào một người để theo dõi.</p><p>Các nút bên phải mở bảng thao tác. Sự cố nào cần bạn sẽ hiện trong “Nhiệm vụ”.</p></div>
-<nav class="rail"><button data-s="wins" data-i="star">Thành tích</button><button data-s="stats" data-i="bars">Thống kê</button><button data-s="tasks" data-i="list">Nhiệm vụ<span class="badge" id="badge-tasks"></span></button><button data-s="video" data-i="play">Video</button><button data-s="make" data-i="clap">Sản xuất</button><button data-s="boss" data-i="crown">Sếp</button></nav>
+<nav class="rail"><button data-s="series" data-i="grid">Series</button><button data-s="wins" data-i="star">Thành tích</button><button data-s="stats" data-i="bars">Thống kê</button><button data-s="tasks" data-i="list">Nhiệm vụ<span class="badge" id="badge-tasks"></span></button><button data-s="video" data-i="play">Video</button><button data-s="make" data-i="clap">Sản xuất</button><button data-s="boss" data-i="crown">Sếp</button></nav>
 <div class="box" id="log"><b class="head">Hoạt động &amp; Trò chuyện <span>▾</span></b><div id="lines"></div></div>
 <div class="box" id="side"></div>
 <div id="who"></div>
@@ -1048,7 +1049,7 @@ weather(); setInterval(weather, 600000); setInterval(() => { clockTex.redraw(); 
 
 // ================================================================ giao dien kieu game + Sep Claude
 const ICONS = {
-  home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10', user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0', clap:'M4 10h16v10H4zM4 10l2-6 14 3-1 3M9 5l2 5M14 6l2 5', heart:'M12 20S3 14 3 8.500a4.500 4.500 0 019-1 4.500 4.500 0 019 1C21 14 12 20 12 20z',
+  grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10', user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0', clap:'M4 10h16v10H4zM4 10l2-6 14 3-1 3M9 5l2 5M14 6l2 5', heart:'M12 20S3 14 3 8.500a4.500 4.500 0 019-1 4.500 4.500 0 019 1C21 14 12 20 12 20z',
   bars:'M5 21V10M12 21V3M19 21v-7', star:'M12 3l2.700 5.800 6.300.700-4.700 4.300 1.300 6.200L12 16.800 6.400 20l1.300-6.200L3 9.500l6.300-.700z', box:'M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8', crown:'M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z',
   bell:'M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4', gear:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', help:'M9 9a3 3 0 115 2c-1.500 1-2 1.500-2 3M12 18v.500',
   list:'M9 6h11M9 12h11M9 18h11M4 6h.500M4 12h.500M4 18h.500', play:'M7 4l13 8-13 8z', clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z', team:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2 20c1-5 13-5 14 0M17 11a3 3 0 100-6M18 15c2 .500 3.500 2 4 5', warn:'M12 3l10 18H2zM12 10v5M12 18v.500',
@@ -1157,6 +1158,42 @@ const SHEETS = {
         + card('Video hay nhất', best ? `<p><b>${esc(best[1])}</b>: ${num(best[0])} view</p><a href="https://youtu.be/${esc(best[2])}" target="_blank">Mở trên YouTube</a>` : '<p class="mute">Chưa có số liệu.</p>'); }],
   boss:['Phòng Sếp Claude', bossSheet],
 };
+// ---------- nhieu series: ho so, lich dang theo thu, chon series o bang dieu khien
+const WEEK = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'];
+let picked = ''; try { picked = localStorage.getItem('vpSeries') || ''; } catch(e){}
+const STATUS = {tu_dong:['ok','Đang tự đăng'], chua_duyet:['bad','Chưa được duyệt']};
+const vname = id => id ? id.replace(/^ep0?(\d+)-(full|s(\d+))$/, (m, n, k, i) => `tập ${n} · ${k === 'full' ? 'đầy đủ' : 'short ' + i}`) : '';
+function seriesSheet(s){
+  if (!s.series) return card('Chưa có hồ sơ series', '<p>Trung tâm đang chạy bản cũ. Đóng cửa sổ start.bat rồi mở lại (giữ nguyên cửa sổ render).</p>', true);
+  const by = Object.fromEntries(s.series.map(x => [x.id, x])), show = s.series.filter(x => !picked || x.id === picked);
+  const tag = x => x ? `<b style="color:${x.color}">${x.icon} ${esc(x.short)}</b>` : '–';
+  const cards = show.map(x => { const [c, t] = STATUS[x.publish] || ['', x.publish || '']; return card(`${x.icon} ${esc(x.name)}`,
+    `<p><span class="chip ${c}">${t}</span> <span class="chip">kênh ${esc(x.channel || '')}</span></p>`
+    + row('Kịch bản', x.scripts) + row('Tập đã ra video', x.episodes) + row('Video đã xếp lịch', x.posted) + row('Video còn chờ', x.left.length) + `<p class="mute">${esc(x.note || '')}</p>`); }).join('');
+  const week = card('Lịch đăng theo thứ', `<p class="mute">Mỗi ngày một video lúc ${s.schedule.time}. Đây là kế hoạch, <b>chưa áp vào việc đăng thật</b>: Tây Du Ký hiện vẫn đăng mỗi ngày.</p>`
+    + s.schedule.days.map((id, i) => `<div class="row"><span>${WEEK[i]}</span><select data-day="${i}">${s.series.map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${x.icon} ${esc(x.short)}</option>`).join('')}</select></div>`).join(''));
+  const soon = card('14 ngày kế tiếp, sau các bài đã hẹn', '<table>' + s.plan.filter(p => !picked || p[1] === picked || p[2] === picked).map(([d, want, use, id]) => `<tr><td>${dm(d)}</td><td>${tag(by[use])}</td><td>${vname(id) || '<span class="chip bad">hết video</span>'}${use && use !== want ? ` <span class="chip">bù cho ${esc(by[want].short)}</span>` : ''}</td></tr>`).join('') + '</table>');
+  return cards + week + soon;
+}
+SHEETS.series = ['Các series của văn phòng', seriesSheet];
+function seriesHud(){
+  if (!S || !S.series) return;
+  const sel = document.getElementById('pick'), box2 = document.getElementById('sstat');
+  if (sel.options.length === 1){ for (const x of S.series) sel.add(new Option(`${x.icon} ${x.short}`, x.id)); sel.value = S.series.some(x => x.id === picked) ? picked : ''; picked = sel.value; }
+  const one = S.series.find(x => x.id === picked), other = one && one.id !== 'tay_du_ky';        // so lieu chi tiet hien co la cua Tay Du Ky
+  document.getElementById('stat').style.display = other ? 'none' : '';
+  const line = t => `<div class="line"><span>${t}</span></div>`;
+  const html = other ? line(`Tập đã ra video: <b>${one.episodes}</b>`) + line(`Video chờ đăng: ${one.left.length}`) + line((STATUS[one.publish] || ['', ''])[1])
+    : !picked ? S.series.filter(x => x.id !== 'tay_du_ky').map(x => line(`${esc(x.short)}: ${x.left.length} video chờ, ${(STATUS[x.publish] || ['', ''])[1].toLowerCase()}`)).join('') : '';
+  if (box2._h !== html) box2.innerHTML = box2._h = html;
+}
+document.getElementById('pick').onchange = e => { picked = e.target.value; try { localStorage.setItem('vpSeries', picked); } catch(x){} seriesHud(); drawSheet(); };
+document.getElementById('body').addEventListener('change', async e => {
+  if (e.target.dataset.day === undefined) return;
+  await fetch('/schedule', {method:'POST', redirect:'manual', body:new URLSearchParams({token:S.token, name:e.target.dataset.day, reason:e.target.value})});
+  setTimeout(poll, 800);
+});
+
 let sheet = null;
 function drawSheet(){
   const m = document.getElementById('modal');
@@ -1190,7 +1227,7 @@ function chrome(){
     + extra.map(a => `<div>⚠ ${esc(a)}</div>`).join('') || '<p class="mute">Không có cảnh báo.</p>';
   document.getElementById('badge-bell').textContent = issues.length + extra.length || '';
   if (bellBox._h !== html) bellBox.innerHTML = bellBox._h = html;
-  drawSheet();
+  seriesHud(); drawSheet();
 }
 function uiTick(dt){ updateBoss(dt); escalate(); }
 setInterval(chrome, 1000);
