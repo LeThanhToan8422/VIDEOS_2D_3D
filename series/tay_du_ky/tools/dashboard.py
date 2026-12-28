@@ -111,7 +111,8 @@ STATE = {}   # so lieu lan build gan nhat, dung cho van phong 3D
 
 def build(offline=False, panel=None, live=None):
     """panel(rows_local_only) -> HTML điều khiển chèn lên đầu trang (control.py)"""
-    fetched = not offline and subprocess.run(['git', '-C', str(ROOT), 'fetch', '-q'], capture_output=True, timeout=60).returncode == 0
+    t0 = time.time(); fetched = not offline and subprocess.run(['git', '-C', str(ROOT), 'fetch', '-q'], capture_output=True, timeout=60).returncode == 0
+    net = dict(online=bool(fetched), seconds=round(time.time()-t0, 1)) if not offline else None
     st = remote('state.json', fetched); hist = remote('stats.json', fetched); man = jread(PUB/'manifest.json', {}); local_man = man
     if fetched:    # GitHub Actions chi dang nhung gi co trong manifest TREN GITHUB
         r = subprocess.run(['git', '-C', str(ROOT), 'show', f'origin/master:series/{paths.SERIES}/publish/manifest.json'], capture_output=True, text=True, encoding='utf-8')
@@ -191,7 +192,7 @@ def build(offline=False, panel=None, live=None):
     top = sorted(((v['views'], k, v['video']) for k, v in vids.items() if v['public']), reverse=True)[:5]
     STATE.update(at=at, waiting=list(waiting), views=views_all, days=max(left, 0), errors=errors, late=late, top=top,
                  schedule=sorted(([k, d] for k, d in slot.items() if d and d >= today.isoformat()), key=lambda x: (x[1], x[0])), scripts=sum(r[1] for r in rows), rendered=sum(r[3] for r in rows),
-                 publish_queue=sorted({i[:4] for i in loose}),
+                 net=net, publish_queue=sorted({i[:4] for i in loose}),
                  social={p: sum(v.get(p, {}).get('views', 0) for v in soc.values()) for p in ('facebook', 'tiktok')} if soc else None)
     office = '<a class="go" href="/office3d">🏢 Mở văn phòng 3D</a>'
     note = '' if fetched else ' · Không kết nối được GitHub, đang hiện dữ liệu trên máy'

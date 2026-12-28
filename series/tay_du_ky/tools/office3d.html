@@ -30,10 +30,14 @@
     #side{left:8px;right:8px;top:auto;bottom:92px;width:auto;max-height:46%} #alerts{top:auto;bottom:92px;max-width:92%;width:92%}
     #side[style*="block"] ~ #who{z-index:4}
   }
+  .lite .box{backdrop-filter:none;background:rgba(255,255,255,.95)}
+  #world{margin-top:8px;padding-top:8px;border-top:1px solid #d5d9e2;font-size:13px;max-width:300px}
+  #opts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12px;max-width:300px} #opts select{font:12px "Segoe UI";border:1px solid #d5d9e2;border-radius:8px;padding:3px 6px;background:#fff}
+  @media (max-width:760px){ #opts{display:none} }
 </style>
 </head>
 <body>
-<div class="box" id="hud"><b>Văn phòng Đường Tăng 4.0</b><div id="stat">Đang tải…</div><p style="margin:8px 0 0"><a href="/">← Bảng điều khiển / duyệt video</a></p><button id="notify">🔔 Bật thông báo</button>
+<div class="box" id="hud"><b>Văn phòng Đường Tăng 4.0</b><div id="stat">Đang tải…</div><p style="margin:8px 0 0"><a href="/">← Bảng điều khiển / duyệt video</a></p><div id="world"></div><div id="opts"><select id="city" title="Thành phố để lấy thời tiết"></select><select id="quality" title="Chất lượng vẽ"><option value="auto">Tự động</option><option value="dep">Đẹp</option><option value="nhe">Nhẹ</option></select><label><input type="checkbox" id="fake"> Chuyện vặt 🎭</label></div><button id="notify">🔔 Bật thông báo</button>
 <div class="mute">Kéo để xoay · lăn để phóng to · bấm vào người để theo dõi</div></div>
 <div class="box" id="log"><b>Chuyện trong công ty</b><div id="lines"></div></div>
 <div id="alerts"></div>
@@ -47,9 +51,9 @@ const camera = new THREE.PerspectiveCamera(30, innerWidth/innerHeight, .5, 400);
 const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xfffaf0, 0xa8957c, 1.7));
+const hemi = new THREE.HemisphereLight(0xfffaf0, 0xa8957c, 1.7); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffdfae, 2.1); sun.position.set(-18, 30, 16); sun.castShadow = true;
-Object.assign(sun.shadow.camera, {left:-34, right:34, top:32, bottom:-32}); sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 5; sun.shadow.bias = -.0004; scene.add(sun);
+Object.assign(sun.shadow.camera, {left:-34, right:34, top:32, bottom:-32}); sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0004; scene.add(sun);
 const fill = new THREE.DirectionalLight(0xbcd4ff, .6); fill.position.set(20, 14, -6); scene.add(fill);
 
 const mats = {};
@@ -109,7 +113,8 @@ function shelf(x, z){
   for (let row = 0; row < 3; row++){ box(2.3, .06, .3, 0xd3a878, x, .2 + row*.56, z + .32);
     for (let i = 0; i < 10; i++) if ((i + row*3)%7) box(.16, .34 + (i*7 + row)%4*.035, .24, cs[(i + row*2)%6], x - .99 + i*.22, .4 + row*.56 + (i*7 + row)%4*.017, z + .34); }
 }
-function lamp(x, z){ cyl(.3, .34, .06, 0x3b404a, x, .03, z); cyl(.035, .035, 2.3, 0x3b404a, x, 1.18, z); mesh(new THREE.CylinderGeometry(.28, .45, .5, 24, 1, true), mat(0xffe3a3, {emissive:0x8a6a2a, side:THREE.DoubleSide}), null, x, 2.5, z); }
+const shadeMat = new THREE.MeshLambertMaterial({color:0xffe3a3, emissive:0x8a6a2a, side:THREE.DoubleSide});
+function lamp(x, z){ cyl(.3, .34, .06, 0x3b404a, x, .03, z); cyl(.035, .035, 2.3, 0x3b404a, x, 1.18, z); mesh(new THREE.CylinderGeometry(.28, .45, .5, 24, 1, true), shadeMat, null, x, 2.5, z); }
 function sign(text, icon, color, w){
   const t = canvasTex(768, 160, g => { g.fillStyle = color; g.beginPath(); g.roundRect(0, 0, 768, 160, 44); g.fill();
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 74px "Segoe UI"'; g.fillText(`${icon}  ${text}`, 384, 84); }); t.redraw(); return t;
@@ -129,8 +134,20 @@ wood.redraw(); wood.wrapS = wood.wrapT = THREE.RepeatWrapping; wood.repeat.set(6
 rbox(46.6, .7, 28.6, 1.2, 0x8c6f55, 3, -.62, 0);
 const floor = mesh(new THREE.PlaneGeometry(46, 28), new THREE.MeshLambertMaterial({map:wood}), null, 3, -.25, 0); floor.rotation.x = -Math.PI/2; floor.castShadow = false;
 rbox(46, 4.4, .5, .1, 0xf6efe2, 3, 1.95, -13.7); box(46, .3, .6, 0xc9b79c, 3, .15, -13.55);
-const sky = canvasTex(256, 160, g => { const gr = g.createLinearGradient(0, 0, 0, 160); gr.addColorStop(0, '#7fc4ff'); gr.addColorStop(1, '#e8f6ff'); g.fillStyle = gr; g.fillRect(0, 0, 256, 160);
-  g.fillStyle = '#fff'; [[60,48,20],[82,42,26],[104,52,18],[190,70,14],[208,66,19]].forEach(([x,y,r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); g.fillStyle = '#9db7d1'; for (let i = 0; i < 9; i++) g.fillRect(i*30, 118 - (i*37)%34, 22, 60); }); sky.redraw();
+const sky = canvasTex(256, 160, (g, w, h, v) => {
+  v = v || {top:'#7fc4ff', bottom:'#e8f6ff', night:false, kind:'nang'};
+  const gr = g.createLinearGradient(0, 0, 0, 160); gr.addColorStop(0, v.top); gr.addColorStop(1, v.bottom); g.fillStyle = gr; g.fillRect(0, 0, 256, 160);
+  const cloud = (list, color) => { g.fillStyle = color; list.forEach(([x,y,r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); };
+  if (v.night){ g.fillStyle = '#fff'; for (let i = 0; i < 28; i++) g.fillRect((i*89)%256, (i*53)%80, 2, 2); if (v.kind === 'nang' || v.kind === 'lanh' || v.kind === 'nong') cloud([[200,40,17]], '#fff6c9'); }
+  else if (v.kind === 'nang' || v.kind === 'nong') cloud([[206,40,v.kind === 'nong' ? 28 : 18]], '#ffd23f');
+  if (!['nang','nong','lanh'].includes(v.kind)) cloud([[40,40,26],[72,30,32],[108,44,24],[160,36,28],[196,48,30],[232,38,24]], v.kind === 'may' || v.kind === 'suong' ? '#eef2f7' : '#8b93a5');
+  else cloud([[60,48,20],[82,42,26],[104,52,18]], v.night ? '#4a5580' : '#fff');
+  g.fillStyle = v.night ? '#1a2145' : '#9db7d1'; for (let i = 0; i < 9; i++) g.fillRect(i*30, 118 - (i*37)%34, 22, 60);
+  if (v.night){ g.fillStyle = '#ffd98a'; for (let i = 0; i < 26; i++) g.fillRect((i*41)%256, 124 + (i*17)%30, 4, 5); }
+  if (['mua','muato','giong','bao'].includes(v.kind)){ g.strokeStyle = 'rgba(220,235,255,.75)'; g.lineWidth = 2; const tilt = v.kind === 'bao' ? 14 : 3;
+    for (let i = 0; i < (v.kind === 'mua' ? 50 : 100); i++){ const x = (i*71)%256, y = (i*43)%150; g.beginPath(); g.moveTo(x, y); g.lineTo(x - tilt, y + 12); g.stroke(); } }
+  if (v.kind === 'suong'){ g.fillStyle = 'rgba(235,238,242,.65)'; g.fillRect(0, 0, 256, 160); }
+}); sky.redraw();
 for (let x = -16; x <= 22; x += 7.6){ rbox(3.9, 2.2, .12, .05, 0xffffff, x, 2.6, -13.42); panel(sky, 3.6, 1.9, x, 2.6, -13.35); box(.09, 1.9, .06, 0xffffff, x, 2.6, -13.33); }
 
 const ROOMS = {
@@ -186,6 +203,27 @@ rbox(1.2, .5, 3.6, .25, 0x5f86c9, -18.8, .42, 3.5); rbox(.45, 1.05, 3.6, .2, 0x4
 cyl(.6, .6, .07, 0xe8c99a, -17, .6, 3.5); cyl(.07, .07, .6, 0x6b707b, -17, .3, 3.5);
 plant(-18.6, -3.4, 1.35); lamp(-19, 6.4); label('☕ Góc nghỉ', new THREE.Vector3(-18, 3.2, -1));
 
+// gop cac khoi dung yen cung vat lieu thanh mot: tu gan 1.000 lenh ve moi khung con vai chuc
+function merge(parent, deep, skip){
+  parent.updateWorldMatrix(true, true);
+  const inv = parent.matrixWorld.clone().invert(), bins = new Map(), list = [];
+  const visit = o => { for (const c of o.children){ if (skip && skip.includes(c)) continue; if (c.isMesh && !c.userData.keep && c.visible) list.push(c); if (deep) visit(c); } };
+  visit(parent);
+  for (const m of list){ const k = m.material.uuid + m.castShadow + m.receiveShadow; if (!bins.has(k)) bins.set(k, []); bins.get(k).push(m); }
+  for (const group_ of bins.values()){
+    if (group_.length < 2) continue;
+    const parts = group_.map(m => { const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.applyMatrix4(inv.clone().multiply(m.matrixWorld)); return g; });
+    const out = new THREE.BufferGeometry();
+    for (const name of ['position', 'normal', 'uv']){
+      const size = parts[0].attributes[name].itemSize, all = new Float32Array(parts.reduce((n, g) => n + g.attributes[name].array.length, 0));
+      let at = 0; for (const g of parts){ all.set(g.attributes[name].array, at); at += g.attributes[name].array.length; }
+      out.setAttribute(name, new THREE.BufferAttribute(all, size));
+    }
+    const one = new THREE.Mesh(out, group_[0].material); one.castShadow = group_[0].castShadow; one.receiveShadow = group_[0].receiveShadow; parent.add(one);
+    group_.forEach(m => m.parent.remove(m));
+  }
+}
+
 // ---------------------------------------------------------------- nguoi
 function limb(parent, x, y, len, r, color){        // khop xoay tai goc, doan chi thong xuong
   const j = new THREE.Group(); j.position.set(x, y, 0); parent.add(j);
@@ -202,15 +240,15 @@ function person(o){
   cyl(.06, .068, .12, o.skin, 0, .66, 0, spine);
   const head = new THREE.Group(); head.position.y = .9; spine.add(head);
   ball(.215, o.skin, 0, 0, 0, head).scale.set(.97, 1, .95);
-  const eyes = [];
+  const eyes = [], brows = [];
   for (const x of [-.078, .078]){
     const eye = new THREE.Group(); eye.position.set(x, .012, .19); head.add(eye); eyes.push(eye);
     ball(.046, 0xffffff, 0, 0, 0, eye).scale.set(1, 1.15, .45); ball(.027, 0x2a1d18, 0, -.004, .018, eye).scale.z = .5; ball(.008, 0xffffff, .01, .01, .032, eye);
-    box(.08, .016, .02, o.hair, x, .095, .198, head).rotation.z = x > 0 ? -.08 : .08;
+    const brow = box(.08, .016, .02, o.hair, x, .095, .198, head); brow.userData.keep = true; brows.push(brow);
     ball(.033, 0xf29b8e, x*1.6, -.06, .165, head).scale.set(1, .6, .3);
   }
   ball(.022, o.skin, 0, -.035, .208, head);
-  const mouth = ball(.03, 0xa8473f, 0, -.095, .188, head); mouth.scale.set(1.3, .28, .4);
+  const mouth = ball(.03, 0xa8473f, 0, -.095, .188, head); mouth.scale.set(1.3, .28, .4); mouth.userData.keep = true;
   for (const x of [-.207, .207]) ball(.042, o.skin, x, -.005, 0, head).scale.x = .6;
   const cap = mesh(new THREE.SphereGeometry(.232, 28, 18, 0, Math.PI*2, 0, Math.PI*.52), mat(o.hair), head, 0, .018, -.012); cap.rotation.x = -.34;
   ball(.12, o.hair, -.06, .17, .07, head).scale.set(1.35, .55, 1);
@@ -225,13 +263,16 @@ function person(o){
     mesh(new THREE.CapsuleGeometry(.072, .12, 6, 14), mat(0xf4f4f2), k, 0, -.45, .055).rotation.x = Math.PI/2; box(.12, .03, .25, 0x555b66, 0, -.515, .055, k);
     arm.push(a); fore.push(f); leg.push(l); shin.push(k);
   }
-  const cup = cyl(.05, .04, .1, 0xffffff, 0, -.33, .06, fore[1]); cup.visible = false;
-  return {root, body, hips, spine, head, mouth, eyes, arm, fore, leg, shin, cup};
+  const cup = cyl(.05, .04, .1, 0xffffff, 0, -.33, .06, fore[1]); cup.visible = false; cup.userData.keep = true;
+  for (const j of [hips, spine, head, ...eyes, ...arm, ...fore, ...leg, ...shin]) merge(j, false);
+  return {root, body, hips, spine, head, mouth, eyes, brows, arm, fore, leg, shin, cup};
 }
 
 // [0 hong y, 1 lung, 2 dau x, 3 dau y, 4 vaiT, 5 vaiP, 6 khuyuT, 7 khuyuP, 8 duiT, 9 duiP, 10 goiT, 11 goiP, 12 dang tay]
 const S_ = Math.sin;
 const SITTING = {
+  fan:     (v,k) => { v[5] = -1.0; v[7] = -2.1 + S_(k*11)*.22; v[1] = -.14; v[2] = -.12; v[4] = -.2; },
+  shiver:  (v,k) => { v[4] = v[5] = -.75; v[6] = v[7] = -1.75; v[12] = -.16; v[1] = .2 + S_(k*26)*.012; v[2] = .14 + S_(k*29)*.025; },
   coffee:  (v,k) => { const u = Math.max(0, S_(k*1.3)); v[5] = -.45 - u*.5; v[7] = -1.3 - u*1.0; v[2] = -u*.22; v[1] = -.08; },
   think:   (v,k) => { v[5] = -.75; v[7] = -2.35; v[4] = -.5; v[6] = -1.4; v[2] = -.12; v[3] = .3 + S_(k*.5)*.12; v[1] = .05; },
   write:   (v,k) => { v[1] = .28; v[2] = .34; v[5] = -.8; v[7] = -.95 + S_(k*9)*.07; v[3] = S_(k*9)*.03 - .2; v[4] = -.6; },
@@ -246,6 +287,7 @@ const SITTING = {
   clapsit: (v,k) => { v[4] = v[5] = -1.0; v[6] = v[7] = -1.2; v[12] = -.12 - Math.abs(S_(k*11))*.2; },
 };
 const STANDING = {
+  fix:     (v,k) => { v[0] = .86; v[1] = .42; v[2] = .22; v[4] = -1.0 + S_(k*6)*.18; v[5] = -1.15 + S_(k*7.5)*.22; v[6] = -.8; v[7] = -.6 + S_(k*9)*.25; v[10] = v[11] = .18; v[8] = v[9] = -.12; },
   dance:   (v,k) => { v[0] = .9 + Math.abs(S_(k*5))*.07; v[1] = S_(k*5)*.08; v[4] = -1.4 + S_(k*5)*1.1; v[5] = -1.4 - S_(k*5)*1.1; v[6] = v[7] = -1.1; v[8] = S_(k*5)*.22; v[9] = -S_(k*5)*.22; v[10] = v[11] = .2; v[12] = .45; v[3] = S_(k*2.5)*.4; },
   workout: (v,k) => { const u = (1 - Math.cos(k*3))/2; v[0] = .93 - u*.25; v[8] = v[9] = -u*1.0; v[10] = v[11] = u*1.5; v[4] = v[5] = -u*1.6; v[6] = v[7] = -.05; v[1] = u*.25; },
   stretchup:(v,k) => { v[4] = v[5] = -3.0; v[6] = v[7] = -.15; v[1] = S_(k*1.6)*.22; v[12] = .2; v[2] = -.2; },
@@ -372,13 +414,14 @@ const MOODS = {
   buonNgu:{icon:'😴', acts:{fidget:0.5, nap:4, yawn:3, slump:2, coffee:1, type:.5}},
   chan:   {icon:'🥱', acts:{fidget:3, phone:3, lean:2, yawn:1.5, scratch:1, type:1, music:1}},
 };
-const ICON_ACT = {coffee:'☕', nap:'💤', music:'🎵', think:'💭', facepalm:'🤦', cheer:'🎉', cheerup:'🎉', dance:'💃', workout:'💪', water:'🌱', phone:'📱', phonestand:'📱', laugh:'😂', write:'📝'};
+const ICON_ACT = {fan:'🥵', shiver:'🥶', fix:'🔧', coffee:'☕', nap:'💤', music:'🎵', think:'💭', facepalm:'🤦', cheer:'🎉', cheerup:'🎉', dance:'💃', workout:'💪', water:'🌱', phone:'📱', phonestand:'📱', laugh:'😂', write:'📝'};
 function newMood(a){
   const h = new Date().getHours(), w = {vui:2, tapTrung:2, binhThuong:4, met:1, cang:.4, buonNgu:.3, chan:1};
   if (h >= 22 || h < 6){ w.buonNgu += 5; w.met += 2; } else if (h === 13){ w.buonNgu += 2.5; } else if (h >= 17){ w.met += 2; } else if (h < 10){ w.vui += 2; }
   if (S && S.days <= 2 && (a.key === 'kho' || a.key === 'duyet')) w.cang += 5;
   if (S && S.alerts && S.alerts.length) w.cang += 1.5;
   if (busy(a)){ w.tapTrung += 7; w.buonNgu = 0; w.chan = 0; }
+  if (wet()){ w.buonNgu += 1.5; w.chan += 1; } if (WX.kind === 'nong') w.met += 3; if (WX.kind === 'bao' || WX.flood) w.cang += 4;
   a.mood = weighted(w); a.moodAt = clock + 45 + Math.random()*70;
 }
 function setMood(mood, secs, who){ (who || Object.values(staff)).forEach(a => { a.mood = mood; a.moodAt = clock + secs; a.actAt = 0; }); }
@@ -430,10 +473,19 @@ const nudge = (a, b, d) => bonds[bondKey(a, b)] = Math.max(-3, Math.min(5, bond(
 // nhin that: nguoi kia dang lam gi
 const SEEN = {nap:'ngủ gật', yawn:'ngáp', phone:'bấm điện thoại', music:'đeo tai nghe lắc lư', coffee:'uống nước', drink:'đi lấy nước', sofa:'nằm dài ở góc nghỉ', dance:'nhảy', workout:'tập thể dục',
   water:'tưới cây', facepalm:'ôm mặt', scratch:'gãi đầu', slump:'ngồi rũ ra', type:'gõ lia lịa', write:'ghi chép', read:'dí mắt vào màn hình', think:'chống cằm suy tư', walk:'đi loanh quanh'};
-const daytime = () => { const h = new Date().getHours(); return h < 11 ? 'sáng' : h < 14 ? 'trưa' : h < 18 ? 'chiều' : h < 22 ? 'tối' : 'khuya'; };
+const daytime = () => periodNow()[1];
 
 // moi chu de tra ve {turns:[[0 = nguoi mo loi, 1 = nguoi nghe, cau]], after, mood}
 const TOPICS = {
+  troi(a, b){
+    if (!WX.known) return null;
+    const t = WX.temp, open = {nong:['Nóng {t} độ, chảy mỡ luôn {u}.', 'Trời này ra đường là chín.'], lanh:['Lạnh quá, có {t} độ à.', '{U} có áo khoác dư không?'], mua:['Mưa rồi kìa {u}.', 'Lại mưa, tí về sao đây.'],
+      muato:['Mưa xối xả luôn, ngó cửa sổ mà ớn.', 'Đường chắc ngập hết rồi.'], giong:['Sấm to quá, giật cả mình.', 'Rút sạc ra không, sét đánh đó.'], bao:['Gió rít ghê chưa, bão rồi đó.', 'Cửa sổ rung bần bật kìa.'],
+      nang:['Trời ' + daytime() + ' nay đẹp {duoi}.', 'Nắng đẹp mà ngồi trong này uổng ghê.'], may:['Trời âm u dễ buồn ngủ {duoi}.', 'Mây kéo tới, chắc sắp mưa.'], suong:['Sương mù trắng xóa, như trên Thiên Đình.', 'Ngoài kia chẳng thấy gì cả.']}[WX.kind];
+    const reply = {nong:['Bật thêm quạt đi.', 'Làm ly {drink} đá không?'], lanh:['Uống gì nóng cho ấm.', '{I} đang run đây.'], mua:['Đem áo mưa chưa?', 'Mưa này ngủ ngon phải biết.'], muato:['Chắc ở lại công ty luôn quá.', 'Cất đồ gần cửa vô đi.'],
+      giong:['Lưu file liền kẻo cúp điện.', 'Nghe mà thót tim.'], bao:['Nhắn người nhà cẩn thận nha.', 'Kê mấy thùng đồ lên cao đi.'], nang:['Trưa nay đi bộ một vòng.', 'Đẹp thì đẹp, việc vẫn đầy.'], may:['Cà phê cho tỉnh nè.', 'Nhớ mang áo mưa.'], suong:['Chạy xe nhớ mở đèn.', 'Nhìn lãng mạn đấy chứ.']}[WX.kind];
+    return {turns:[[0, ghep(pick(open), a, b, {t})], [1, ghep(pick(reply), b, a)], [0, ghep('{ketThuong}', a, b)]]};
+  },
   an(a, b){
     const food = pick(PERSONA[a.key].food), like = PERSONA[b.key].food.includes(food) || chance(.4 + bond(a, b)*.08);
     const open = ghep(pick(['{hoi}, ' + daytime() + ' nay ăn {food} không?', '{I} đang thèm {food} quá.', 'Đặt chung {food} với {i} không?', 'Quán {food} đầu ngõ mở lại rồi {duoi}.']), a, b, {food});
@@ -493,10 +545,10 @@ const TOPICS = {
       [1, ghep(pick(['{U} nhớ dai {duoi}.', 'Vụ đó {i} quên mất rồi.', 'Để mai tính.', 'Vẫn giữ ý cũ.']), b, a)], [0, ghep('{ketThuong}', a, b)]]};
   },
 };
-const TOPIC_NAME = {an:'ăn uống', kho:'kho video', view:'lượt view', treu:'cà khịa', khen:'khen nhau', than:'than thở', ru:'rủ rê', soi:'buôn chuyện'};
+const TOPIC_NAME = {troi:'thời tiết', an:'ăn uống', kho:'kho video', view:'lượt view', treu:'cà khịa', khen:'khen nhau', than:'than thở', ru:'rủ rê', soi:'buôn chuyện'};
 function topicFor(a, b){
   const gap = S && S.days <= 2;
-  return weighted({an:daytime() === 'trưa' ? 4 : 1.5, soi:2, kho:gap ? 2 : .5, view:1, treu:a.mood === 'vui' ? 3 : 1, khen:a.mood === 'vui' ? 2 : .7,
+  return weighted({troi:wet() || WX.kind === 'nong' || WX.kind === 'lanh' ? 3.5 : 1.2, an:daytime() === 'trưa' ? 4 : 1.5, soi:2, kho:gap ? 2 : .5, view:1, treu:a.mood === 'vui' ? 3 : 1, khen:a.mood === 'vui' ? 2 : .7,
     than:['met','buonNgu','cang','chan'].includes(a.mood) ? 4 : .7, ru:2, nho:a.memory[b.key] ? 1.5 : 0});
 }
 function dialogue(a, b){
@@ -603,16 +655,16 @@ function celebrate(why){
 // gio giac that: chao buoi sang, nghi trua, tan ca
 let lastSlot = '';
 function clockEvents(){
-  const d = new Date(), h = d.getHours(), slot = h === 12 ? 'trua' : h === 18 ? 'chieu' : h >= 7 && h < 9 ? 'sang' : '';
+  const d = new Date(), h = d.getHours(), slot = h === 12 ? 'trua' : h === 18 ? 'chieu' : h >= 7 && h < 9 ? 'sang' : h >= 5 && h < 7 ? 'som' : h >= 22 ? 'khuya' : '';
   if (!slot || slot === lastSlot || pending || !Object.values(staff).every(free)) return;
   lastSlot = slot;
   if (slot === 'trua'){ log('Giờ nghỉ trưa'); Object.values(staff).forEach(a => { if (busy(a)) return; const [x, z, ry] = SEATS[a.key]; go(a, spot(x, z), {face:ry, sit:true}); doing(a, 'coffee', 25); home(a); }); }
   else Object.values(staff).sort(() => Math.random() - .5).slice(0, 3).forEach((a, i) => {          // vai nguoi thoi, cach nhau, khong dong thanh
-    a.tasks.push({wait:i*rand(5, 9)}); talk(a, fresh(() => pick(slot === 'sang' ? ['Chào buổi sáng!', 'Sáng rồi nha mọi người.', 'Cà phê chưa?', 'Hôm nay làm gì trước đây?']
+    a.tasks.push({wait:i*rand(5, 9)}); talk(a, fresh(() => pick(slot === 'som' ? ['Ai tới sớm vậy?', 'Trời còn mờ sương.', 'Chưa tỉnh ngủ nữa.'] : slot === 'khuya' ? ['Khuya rồi, còn làm hả?', 'Mắt mở không lên.', 'Để mai làm nốt đi.'] : slot === 'sang' ? ['Chào buổi sáng!', 'Sáng rồi nha mọi người.', 'Cà phê chưa?', 'Hôm nay làm gì trước đây?']
       : ['Sắp tan ca rồi.', 'Mai làm tiếp nha.', 'Hôm nay ổn đấy.', 'Ai tắt đèn giùm nha.'])), 2.6); });
 }
 
-const HOLD = {fidget:[4,10], type:[5,12], read:[4,8], stretch:[2.2,3.2], phone:[4,7], coffee:[5,8], think:[4,7], write:[5,9], yawn:[2.8,3.5], nap:[8,15], facepalm:[2.5,3.5], scratch:[2.5,4], cheer:[2,3], lean:[5,9], slump:[5,9], music:[6,11], clapsit:[2,3]};
+const HOLD = {fan:[4,7], shiver:[4,7], fidget:[4,10], type:[5,12], read:[4,8], stretch:[2.2,3.2], phone:[4,7], coffee:[5,8], think:[4,7], write:[5,9], yawn:[2.8,3.5], nap:[8,15], facepalm:[2.5,3.5], scratch:[2.5,4], cheer:[2,3], lean:[5,9], slump:[5,9], music:[6,11], clapsit:[2,3]};
 const FORCE = new URLSearchParams(location.search).get('act');   // ?act=dance: ep tu the de kiem tra
 function update(dt){
   clock += dt;
@@ -634,7 +686,7 @@ function update(dt){
     } else if (st && a.t > (st.wait || st.secs || 0)) a.step = null;
     // viec dang lam
     if (clock > a.moodAt) newMood(a);
-    if (clock > a.actAt){ a.act = weighted(MOODS[a.mood].acts); a.actAt = clock + HOLD[a.act][0] + Math.random()*(HOLD[a.act][1] - HOLD[a.act][0]); }
+    if (clock > a.actAt){ a.act = weatherAct() || weighted(MOODS[a.mood].acts); a.actAt = clock + HOLD[a.act][0] + Math.random()*(HOLD[a.act][1] - HOLD[a.act][0]); }
     if (a.step && a.step.face !== undefined && !walking) faceTo = a.face = a.step.face;
     a.mode = walking ? 'walk' : a.step && a.step.mode ? a.step.mode : !a.seated ? (talking ? 'standtalk' : 'stand')
            : talking ? 'sittalk' : pending && p.x > 16 ? 'listen' : busy(a) && !['yawn','coffee','stretch','think','cheer','clapsit'].includes(a.act) ? 'type' : a.act;
@@ -646,25 +698,228 @@ function update(dt){
     a.hips.position.y = q[0]; a.spine.rotation.x = q[1]; a.head.rotation.set(q[2], q[3], 0);
     for (let i = 0; i < 2; i++){ const side = i ? 1 : -1; a.arm[i].rotation.set(q[4+i], 0, side*q[12]); a.fore[i].rotation.x = q[6+i]; a.leg[i].rotation.x = q[8+i]; a.shin[i].rotation.x = q[10+i]; }
     a.spine.scale.y = 1 + Math.sin(clock*1.8 + a.seed)*.008;
+    const face = {vui:[.014, .1, 1.7], cang:[.012, -.34, 1], met:[-.008, -.16, 1], buonNgu:[-.018, 0, .9], chan:[-.006, 0, 1.1], tapTrung:[-.012, .2, 1.1]}[a.mood] || [0, .08, 1.3];
+    a.brows.forEach((b2, i) => { b2.position.y = .095 + face[0]; b2.rotation.z = (i ? -1 : 1)*face[1]; }); a.mouth.scale.x = face[2];
     a.mouth.scale.y = talking || a.mode === 'laugh' ? .3 + Math.abs(Math.sin(clock*11))*.75 : a.mode === 'yawn' ? 1.1 : .28;
     const blink = a.mode === 'nap' || a.mode === 'laugh' || (clock + a.seed) % 3.7 < .12 ? .12 : 1; a.eyes.forEach(e => e.scale.y = blink);
     a.cup.visible = a.mode === 'drink' || a.mode === 'coffee' || a.mode === 'water';
     screens[a.key].emissive.setHex(a.seated && p.distanceTo(a.home) < .1 ? (busy(a) ? (Math.sin(clock*9) > 0 ? 0x35c8f0 : 0x1f7f9c) : 0x31527d) : 0x000000);
     a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
-    a.tag.el.textContent = `${busy(a) ? '🔵 ' : ''}${MOODS[a.mood].icon} ${a.name} · ${a.room.name}${ICON_ACT[a.mode] ? ' ' + ICON_ACT[a.mode] : ''}`;
+    a.tag.el.textContent = `${trouble(a.key) ? trouble(a.key).inc.icon + ' ' : ''}${busy(a) ? '🔵 ' : ''}${MOODS[a.mood].icon} ${a.name} · ${a.room.name}${ICON_ACT[a.mode] ? ' ' + ICON_ACT[a.mode] : ''}`;
   }
+  worldTick(dt);
   if (S){ runMeeting(); clockEvents(); idle(); }
 }
+// ================================================================ the gioi that: chat luong ve, gio trong ngay, thoi tiet, su co
+const QP = new URLSearchParams(location.search);            // ?hour=22&weather=muato&temp=37&fake=1: ep canh de kiem tra
+const prefs = Object.assign({city:'HCM', quality:'auto', fake:true}, (() => { try{ return JSON.parse(localStorage.getItem('vp3d') || '{}'); }catch(e){ return {}; } })());
+const savePrefs = () => { try{ localStorage.setItem('vp3d', JSON.stringify(prefs)); }catch(e){} };
+
+// ---------- chat luong: Dep / Nhe / Tu dong (Nhe khi dang render, chay pin hoac trang bi giat)
+let FPS = 30, lite = null, slowFrames = 0, forcedLite = false;
+function applyQuality(){
+  const want = prefs.quality === 'auto' ? !!(forcedLite || (S && (S.render || (S.machine && !S.machine.plugged)))) : prefs.quality === 'nhe';
+  if (want === lite) return;
+  lite = want; FPS = lite ? 20 : 30;
+  renderer.setPixelRatio(lite ? 1 : Math.min(devicePixelRatio, 1.5)); renderer.setSize(innerWidth, innerHeight);
+  sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048); if (sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map = null; }
+  document.body.classList.toggle('lite', lite);
+}
+
+// ---------- gio trong ngay
+const hourNow = () => QP.has('hour') ? +QP.get('hour') : new Date().getHours() + new Date().getMinutes()/60;
+const PERIODS = [
+  // tu gio, ten, bieu tuong, troi tren, troi duoi, mau nang, do nang, sang chung, den ban
+  [0,  'khuya',     '🌌', '#0b1230', '#26345e', 0x8fa6ff, .35, .75, 2.2],
+  [4,  'sáng sớm',  '🌅', '#5b6fb5', '#ffc9a3', 0xffb98a, 1.2, 1.25, 1.2],
+  [6,  'sáng',      '☀️', '#7fc4ff', '#e8f6ff', 0xffdfae, 2.1, 1.7, .5],
+  [11, 'trưa',      '🔆', '#54aefc', '#f2fbff', 0xffffff, 2.5, 1.85, .4],
+  [13, 'chiều',     '🌤️', '#86b8f0', '#ffe6bd', 0xffc27a, 1.9, 1.55, .6],
+  [18, 'tối',       '🌙', '#1d2a58', '#6b5a8c', 0xa9b8ff, .55, .95, 1.9],
+  [22, 'khuya',     '🌌', '#0b1230', '#26345e', 0x8fa6ff, .35, .75, 2.2],
+];
+const periodNow = () => PERIODS.filter(p => hourNow() >= p[0]).pop();
+
+// ---------- thoi tiet that (Open-Meteo, khong can khoa; chi gui toa do thanh pho ban chon)
+const CITIES = {HCM:['TP.HCM', 10.78, 106.70], HN:['Hà Nội', 21.03, 105.85], DN:['Đà Nẵng', 16.07, 108.22], HUE:['Huế', 16.46, 107.60], CT:['Cần Thơ', 10.04, 105.78], DL:['Đà Lạt', 11.94, 108.44]};
+const KINDS = {nang:['☀️','Nắng'], nong:['🥵','Nắng nóng'], may:['☁️','Nhiều mây'], suong:['🌫️','Sương mù'], mua:['🌧️','Mưa'], muato:['🌧️','Mưa to'], giong:['⛈️','Giông sét'], bao:['🌀','Gió bão'], lanh:['🥶','Trời lạnh']};
+let WX = {kind:'nang', temp:null, flood:false, known:false};
+function classify(c, rainToday){
+  const t = c.temperature_2m, mm = c.precipitation, code = c.weather_code;
+  const kind = c.wind_speed_10m >= 62 || c.wind_gusts_10m >= 89 ? 'bao' : code >= 95 ? 'giong' : mm >= 7.5 || code === 65 || code === 82 ? 'muato' : (code >= 51 && code <= 82) || mm > 0 ? 'mua'
+    : t >= 35 ? 'nong' : t <= 20 ? 'lanh' : code === 45 || code === 48 ? 'suong' : code >= 2 ? 'may' : 'nang';
+  return {kind, temp:Math.round(t), flood:rainToday >= 100, rainToday, known:true};     // lu: doan tu luong mua ca ngay, khong phai canh bao chinh thuc
+}
+async function weather(){
+  if (QP.has('weather')){ const k = QP.get('weather'); WX = {kind:k === 'lu' ? 'muato' : k, temp:+QP.get('temp') || (k === 'nong' ? 37 : k === 'lanh' ? 17 : 29), flood:k === 'lu', known:true}; return paintWorld(); }
+  const [, lat, lon] = CITIES[prefs.city] || CITIES.HCM;
+  try{
+    const j = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m&daily=precipitation_sum&forecast_days=1&timezone=Asia%2FBangkok`)).json();
+    WX = classify(j.current, j.daily.precipitation_sum[0]);
+  }catch(e){ WX.known = false; }
+  paintWorld();
+}
+const wet = () => ['mua','muato','giong','bao'].includes(WX.kind);
+function weatherAct(){ return Math.random() > .3 ? null : WX.kind === 'nong' ? 'fan' : WX.kind === 'lanh' || WX.kind === 'bao' ? 'shiver' : null; }
+
+// ---------- do dac theo nghe + thiet bi phong
+const spinners = [], leds = [];
+function fan(x, z){
+  cyl(.3, .34, .08, 0x4a4f5a, x, .04, z); cyl(.04, .04, 1.5, 0x9aa0ab, x, .8, z);
+  const g = group(x, z, 0); g.position.y = 1.65; const rotor = new THREE.Group(); g.add(rotor);
+  for (let i = 0; i < 3; i++){ const b2 = new THREE.Group(); b2.rotation.z = i*2.094; rotor.add(b2); box(.16, .36, .03, 0x7fb6e8, 0, .2, 0, b2); }
+  ball(.09, 0x3b404a, 0, 0, .03, g); mesh(new THREE.TorusGeometry(.42, .025, 8, 28), mat(0xd5d9df), g, 0, 0, .02); spinners.push(rotor);
+}
+const clockTex = canvasTex(256, 256, g => {
+  const d = new Date(), h = QP.has('hour') ? +QP.get('hour') : d.getHours(), m = d.getMinutes(); g.clearRect(0, 0, 256, 256);
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 122, 0, 7); g.fill(); g.lineWidth = 12; g.strokeStyle = '#2b2f38'; g.stroke();
+  const hand = (a, len, w) => { g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(a)*len, 128 - Math.cos(a)*len); g.stroke(); };
+  for (let i = 0; i < 12; i++){ g.fillStyle = '#2b2f38'; g.beginPath(); g.arc(128 + Math.sin(i*Math.PI/6)*98, 128 - Math.cos(i*Math.PI/6)*98, 6, 0, 7); g.fill(); }
+  hand((h % 12 + m/60)*Math.PI/6, 58, 12); hand(m*Math.PI/30, 86, 8);
+});
+panel(clockTex, 1.3, 1.3, 15.6, 3, -13.36);
+const chartTex = canvasTex(512, 320, (g, w, h, top) => {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#2b2f38'; g.font = '700 34px "Segoe UI"'; g.fillText('View cao nhất', 24, 46);
+  (top || []).slice(0, 5).forEach(([v, k], i) => { const y = 72 + i*48; g.fillStyle = '#7a5cc8'; g.fillRect(150, y, 260*v/top[0][0], 30); g.fillStyle = '#2b2f38'; g.font = '24px "Segoe UI"'; g.fillText(k, 24, y + 24); g.fillText(v, 160 + 260*v/top[0][0], y + 24); });
+}); chartTex.redraw();
+function easel(x, z, ry, tex, w, h){ const g = group(x, z, ry); for (const s of [-w/2 + .1, w/2 - .1]) box(.07, 1.5, .07, 0x6b707b, s, .75, -.06, g); rbox(w + .14, h + .14, .08, .02, 0x3b404a, 0, 1.6, -.04, g); panel(tex, w, h, 0, 1.6, .02, g); return g; }
+const notes = canvasTex(512, 320, g => { g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, 512, 320); g.fillStyle = '#2b2f38'; g.font = '700 34px "Segoe UI"'; g.fillText('Phân cảnh', 24, 46);
+  const c = ['#ffe27a','#ffb3c1','#a8e6a3','#a9d4ff']; for (let i = 0; i < 8; i++){ const x = 24 + (i%4)*122, y = 70 + Math.floor(i/4)*122; g.fillStyle = c[(i*3)%4]; g.fillRect(x, y, 104, 100); g.fillStyle = 'rgba(30,30,30,.4)'; for (let j = 0; j < 3; j++) g.fillRect(x + 12, y + 24 + j*22, 80 - (i + j*5)%30, 6); } }); notes.redraw();
+easel(-7.9, -8.6, -.5, notes, 2.2, 1.4);                                                   // bien kich: bang phan canh
+{ const g = group(3.4, -8.4, -.4); rbox(1.2, 2.3, .9, .05, 0x2b2f38, 0, 1.15, 0, g);        // san xuat: tu may render
+  for (let r = 0; r < 6; r++){ box(1, .26, .02, 0x3d4454, 0, .35 + r*.34, .46, g); for (let i = 0; i < 3; i++){ const l = mesh(new THREE.BoxGeometry(.07, .07, .03), new THREE.MeshBasicMaterial({color:0x335544}), g, .18 + i*.13, .35 + r*.34, .48); l.userData.keep = true; leds.push(l); } } }
+{ const g = group(14.3, -8, -.5); rbox(1.3, .08, .8, .05, 0xe8c99a, 0, .9, 0, g); for (const x of [-.55, .55]) box(.07, .9, .6, 0xf4f4f2, x, .45, 0, g);   // kiem duyet: ban xem thu + bong ngo
+  rbox(.9, .56, .06, .02, 0x23262e, -.1, 1.3, -.1, g); box(.82, .48, .01, 0x6fa8ff, -.1, 1.3, -.06, g); cyl(.13, .09, .26, 0xe4605e, .45, 1.07, .1, g); for (let i = 0; i < 7; i++) ball(.06, 0xfff0b8, .45 + Math.sin(i*2.4)*.07, 1.22 + (i%3)*.03, .1 + Math.cos(i*2.4)*.07, g); }
+{ const g = group(-8.2, 8.2, .6); for (let i = 0; i < 3; i++){ const c = cyl(.025, .025, 1.2, 0x3b404a, Math.sin(i*2.094)*.25, .55, Math.cos(i*2.094)*.25, g); c.rotation.set(-Math.cos(i*2.094)*.22, 0, Math.sin(i*2.094)*.22); }   // dang bai: den vong + dien thoai
+  mesh(new THREE.TorusGeometry(.42, .08, 10, 32), mat(0xfff6dc, {emissive:0xffe9b0, emissiveIntensity:.8}), g, 0, 1.55, 0); rbox(.26, .48, .06, .03, 0x23262e, 0, 1.55, 0, g); }
+easel(3.1, 8.4, Math.PI + .5, chartTex, 2.2, 1.4);                                          // phan tich: bang so
+{ const g = group(15, 6.6, -.5); rbox(1.2, .1, .8, .03, 0x8a93a5, 0, .3, 0, g); box(.06, .9, .7, 0x6b707b, -.56, .75, 0, g); for (const x of [-.45, .45]) for (const z of [-.3, .3]) ball(.1, 0x23262e, x, .12, z, g); rbox(.6, .5, .55, .05, 0xd9a866, .1, .62, 0, g); }   // kho: xe day
+fan(-8.6, -5.2); fan(2.6, -5.4); fan(13.4, -5.2); fan(-8.6, 5); fan(2.6, 5); fan(13.4, 5);
+const router = group(16.9, -13.3, 0); router.position.y = 1.2; rbox(1, .26, .4, .08, 0x2b2f38, 0, 0, 0, router);
+for (const x of [-.36, .36]) cyl(.025, .025, .5, 0x23262e, x, .36, -.1, router);
+const wifiLed = mesh(new THREE.SphereGeometry(.07, 12, 8), new THREE.MeshBasicMaterial({color:0x35e07a}), router, 0, .02, .22); wifiLed.userData.keep = true;
+const acUnit = rbox(2.6, .55, .4, .15, 0xffffff, -19.2, 3.1, -13.3); box(2.2, .06, .05, 0x9fb0c8, -19.2, 2.92, -13.08);
+
+// ---------- mua, ngap, set
+const RAIN = 700, rainGeo = new THREE.BufferGeometry(), drops = new Float32Array(RAIN*6);
+const outside = () => { let x, z; do { x = -34 + Math.random()*74; z = -26 + Math.random()*52; } while (x > -21 && x < 27 && z > -14.6 && z < 14.6); return [x, z]; };   // troi mo, chi mua ngoai nha
+for (let i = 0; i < RAIN; i++){ const [x, z] = outside(), y = Math.random()*18; drops.set([x, y, z, x, y - .9, z], i*6); }
+rainGeo.setAttribute('position', new THREE.BufferAttribute(drops, 3));
+const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({color:0x8fb8ee, transparent:true, opacity:.75})); rain.visible = false; rain.frustumCulled = false; scene.add(rain);
+const water = mesh(new THREE.PlaneGeometry(90, 70), new THREE.MeshLambertMaterial({color:0x8a7a55, transparent:true, opacity:.7}), null, 3, -1.4, 0); water.rotation.x = -Math.PI/2; water.castShadow = false; water.visible = false;
+
+let flashAt = 0, flash = 0, painted = '';
+function paintWorld(){
+  const p = periodNow(), dim = {may:.7, suong:.6, mua:.55, muato:.4, giong:.32, bao:.3}[WX.kind] || 1;
+  const gray = c => new THREE.Color(c).lerp(new THREE.Color('#7d8799'), 1 - dim).getStyle();
+  document.body.style.background = `linear-gradient(${gray(p[3])}, ${gray(p[4])})`;
+  sun.color.set(p[5]); sun.intensity = p[6]*dim; hemi.intensity = p[7]*(.55 + .45*dim);
+  shadeMat.emissiveIntensity = p[8]; sky.redraw({top:gray(p[3]), bottom:gray(p[4]), night:p[1] === 'tối' || p[1] === 'khuya', kind:WX.kind}); clockTex.redraw();
+  rain.visible = wet(); water.visible = WX.flood; painted = p[1] + WX.kind;
+  hud();
+}
+function animateWorld(dt){
+  const fast = WX.kind === 'nong' ? 16 : 0;
+  spinners.forEach((s2, i) => s2.rotation.z += dt*(fast ? fast + i : .0));
+  leds.forEach((l, i) => l.material.color.setHex(S && S.render ? (Math.sin(clock*(3 + i%5) + i*1.7) > .2 ? 0x4dff9a : 0x174d33) : S && S.queue && S.queue.length ? (i%3 ? 0x40202a : 0xff4d5e) : 0x2a3a33));
+  if (rain.visible){
+    const speed = WX.kind === 'mua' ? 11 : 18, slant = WX.kind === 'bao' ? 9 : 1;
+    for (let i = 0; i < (lite ? 250 : WX.kind === 'mua' ? 400 : RAIN); i++){ const o = i*6; let dy = speed*dt, dx = slant*dt;
+      drops[o] += dx; drops[o+3] += dx; drops[o+1] -= dy; drops[o+4] -= dy;
+      if (drops[o+1] < -1){ const [x, z] = outside(), y = 14 + Math.random()*4; drops.set([x, y, z, x - slant*.05, y - .9, z], o); } }
+    rainGeo.setDrawRange(0, (lite ? 250 : WX.kind === 'mua' ? 400 : RAIN)*2); rainGeo.attributes.position.needsUpdate = true;
+  }
+  if (water.visible) water.position.y += (-.45 - water.position.y)*Math.min(1, dt*.15);
+  if ((WX.kind === 'giong' || WX.kind === 'bao') && clock > flashAt){ flash = .18; flashAt = clock + 4 + Math.random()*9; }
+  if (flash > 0){ flash -= dt; hemi.intensity = flash > 0 && flash % .09 > .04 ? 4.5 : periodNow()[7]*.7; }
+}
+
+// ---------- su co: that thi lay tu so lieu may/he thong; chuyen vat danh dau 🎭 la dien cho vui
+const busyCpu = {n:0};
+const INCIDENTS = [
+  {key:'maychu', icon:'📡', who:'dangbai', help:'sanxuat', test:() => offline && 'Mất liên lạc với trung tâm', cry:['Ơ, mất kết nối rồi!', 'Sao em không gọi được máy chủ?'], fix:['Xem cửa sổ start.bat còn mở không nha.', 'Để mình kiểm tra trung tâm.']},
+  {key:'mang', icon:'📶', who:'dangbai', help:'sanxuat', test:() => S.net && (!S.net.online ? 'Mất mạng, không tới được GitHub' : S.net.seconds > 6 && `Mạng yếu (GitHub phản hồi ${S.net.seconds}s)`),
+    cry:['Wifi rớt rồi, đăng không được!', 'Mạng bò như rùa vậy trời.'], fix:['Khởi động lại cục wifi xem.', 'Để mình cắm dây mạng cho chắc.']},
+  {key:'cpu', icon:'🐢', who:'sanxuat', help:'kho', test:() => S.machine && busyCpu.n >= 3 && `Máy đang chạy hết sức (CPU ${S.machine.cpu}%)`,
+    cry:['Máy lag quá, gõ một chữ đợi ba giây.', 'Quạt máy kêu như máy bay luôn.'], fix:['Đang render đó, đừng mở thêm gì nặng.', 'Đóng bớt chương trình đi em.']},
+  {key:'ram', icon:'🧠', who:'phantich', help:'sanxuat', test:() => S.machine && S.machine.ram >= 90 && `Gần đầy bộ nhớ (RAM ${S.machine.ram}%)`, cry:['Mở thêm một tab là đứng hình mất.', 'RAM đầy rồi, ai cứu với.'], fix:['Tắt bớt tab trình duyệt nha.', 'Để mình đóng mấy app thừa.']},
+  {key:'pin', icon:'🔋', who:'sanxuat', help:'kho', test:() => S.machine && !S.machine.plugged && `Máy đang chạy pin${S.machine.battery != null ? ` (${S.machine.battery}%)` : ''}, không dùng là ngủ`,
+    cry:['Ai rút sạc vậy? Máy chạy pin kìa!', 'Pin tụt nhanh quá sếp ơi.'], fix:['Cắm sạc ngay, không là render đứt ngang.', 'Để anh đi lấy cục sạc.']},
+  {key:'o', icon:'💾', who:'kho', help:'sanxuat', test:() => { const d = Object.entries(S.disks || {}).find(([, v]) => v < 8); return d && `Ổ ${d[0]} chỉ còn ${d[1]} GB`; }, cry:['Kho sắp hết chỗ để rồi!', 'Ổ đĩa đỏ lòm rồi kìa.'], fix:['Dọn video đã đăng xong đi anh.', 'Để em xem thư mục tạm.']},
+  {key:'render', icon:'🛑', who:'sanxuat', help:'duyet', test:() => S.render === false && S.queue && S.queue.length && `Render đang dừng, còn ${S.queue.length} tập chờ`, cry:['Render đứng rồi chị ơi!', 'Máy render im re, còn cả đống tập.'], fix:['Bấm “Chạy render” là chạy tiếp.', 'Coi nhật ký xem kẹt ở cảnh nào.']},
+  {key:'loidang', icon:'❌', who:'dangbai', help:'phantich', test:() => S.errors && S.errors.length && `Có ${S.errors.length} bài đăng lỗi`, cry:['Đăng lỗi rồi, em bấm mãi không được.', 'Có bài không lên kênh!'], fix:['Đọc thông báo lỗi trên bảng điều khiển đã.', 'Kiểm tra lại quyền đăng của kênh xem.']},
+  {key:'giulai', icon:'✋', who:'duyet', help:'bienkich', test:() => S.held && (S.waiting || []).some(w => S.held[w]) && 'Có tập không qua kiểm tra máy', cry:['Tập này máy chê, chị không cho qua.', 'Video có vấn đề, cần người xem lại.'], fix:['Mở video ra xem đúng đoạn máy báo.', 'Để anh coi lại cảnh đó.']},
+  {key:'bao', icon:'🌊', who:'kho', help:'dangbai', test:() => WX.flood ? 'Mưa rất lớn, coi chừng ngập' : WX.kind === 'bao' && 'Gió bão ngoài trời', cry:['Nước dâng kìa, kê thùng video lên!', 'Gió to quá, đóng cửa sổ lại đi.'], fix:['Em phụ kê đồ lên cao.', 'Rút bớt phích cắm cho an toàn.']},
+];
+const FAKE = [['🖨️','Máy in kẹt giấy','Máy in nuốt giấy rồi!','Kéo nhẹ thôi, rách bây giờ.'], ['🖱️','Chuột hết pin','Chuột không nhúc nhích nữa.','Đây, pin dự phòng.'], ['☕','Đổ cà phê lên bàn','Chết rồi, đổ cà phê!','Khăn đây, cứu bàn phím trước.'],
+  ['🪑','Ghế bị tụt','Ghế tự nhiên tụt xuống!','Cần gạt lỏng rồi, để mình chỉnh.'], ['🔑','Quên mật khẩu','Mật khẩu gì quên mất tiêu.','Bấm “quên mật khẩu” đi, đừng đoán nữa.'], ['❄️','Máy lạnh nhỏ nước','Máy lạnh nhỏ nước xuống đầu em.','Kê tạm cái xô, mai gọi thợ.']];
+const active = {}; let offline = false, checkAt = 6, fakeAt = 60 + Math.random()*120, fakeInc = null;
+function assist(inc){
+  const a = staff[inc.who], h = staff[inc.help];
+  if (pending || !free(a) || !free(h) || !a.seated) return false;
+  const cry = fresh(() => pick(inc.cry)), fix = fresh(() => pick(inc.fix));
+  talk(a, cry, 3);
+  wait(h, 2.5); go(h, spot(aisle(a.room), a.home.z), {face:-Math.PI/2});
+  talk(h, `${inc.icon} ${fix}`, 3.2); doing(h, 'fix', 6); home(h);
+  a.helpUntil = clock + 14;
+  return true;
+}
+function incidents(){
+  if (clock < checkAt || !S) return; checkAt = clock + 2;
+  busyCpu.n = S.machine && S.machine.cpu >= 92 ? busyCpu.n + 1 : 0;
+  if (prefs.fake && !fakeInc && (clock > fakeAt || QP.has('fake'))){
+    const [icon, label, cry, fix] = pick(FAKE), who = pick(Object.keys(staff)), help = pick(Object.keys(staff).filter(k => k !== who));
+    fakeInc = {key:'vui', icon:'🎭' + icon, who, help, label, cry:[cry], fix:[fix], until:clock + 45, test:() => clock < fakeInc.until && label};
+  }
+  for (const inc of INCIDENTS.concat(fakeInc ? [fakeInc] : [])){
+    const msg = inc.test(), cur = active[inc.key];
+    if (msg){
+      if (!cur){ active[inc.key] = {inc, msg, next:clock}; log(`${inc.icon} ${msg}`); }
+      const c = active[inc.key]; c.msg = msg;
+      if (clock >= c.next && assist(c.inc)) c.next = clock + 150;
+    } else if (cur){
+      delete active[inc.key]; const a = staff[cur.inc.who]; a.act = 'cheer'; a.actAt = clock + 3; talk(a, fresh(() => pick(['Ổn rồi, cảm ơn nha!', 'Xong, chạy lại được rồi.', 'Phù, qua rồi.'])), 3);
+      if (cur.inc.key === 'vui'){ fakeInc = null; fakeAt = clock + 150 + Math.random()*200; }
+    }
+  }
+  wifiLed.material.color.setHex(active.maychu || (S.net && !S.net.online) ? 0xff3b4e : active.mang ? 0xffc233 : 0x35e07a);
+  hud();
+}
+const trouble = key => Object.values(active).find(c => c.inc.who === key);
+
+// ---------- bang nho tren goc trai
+function hud(){
+  const el = document.getElementById('world'), p = periodNow(), [icon, name] = KINDS[WX.kind] || KINDS.nang;
+  const list = Object.values(active).slice(0, 4).map(c => `<div class="${c.inc.key === 'vui' ? 'mute' : 'warn'}">${c.inc.icon} ${esc(c.msg)}</div>`).join('');
+  const html = `${p[2]} ${p[1][0].toUpperCase() + p[1].slice(1)} · ${WX.known ? `${icon} ${name} ${WX.temp}°C (${CITIES[prefs.city][0]})${WX.flood ? ' · nguy cơ ngập' : ''}` : 'chưa lấy được thời tiết'}${list}`;
+  if (el._h !== html) el.innerHTML = el._h = html;
+}
+{
+  const city = document.getElementById('city'), q = document.getElementById('quality'), fk = document.getElementById('fake');
+  city.innerHTML = Object.entries(CITIES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+  city.value = prefs.city; q.value = prefs.quality; fk.checked = prefs.fake;
+  city.onchange = () => { prefs.city = city.value; savePrefs(); WX.known = false; weather(); };
+  q.onchange = () => { prefs.quality = q.value; savePrefs(); forcedLite = false; applyQuality(); paintWorld(); };
+  fk.onchange = () => { prefs.fake = fk.checked; savePrefs(); if (!fk.checked && fakeInc){ delete active.vui; fakeInc = null; } };
+}
+function worldTick(dt){
+  applyQuality(); animateWorld(dt); incidents();
+  if (painted !== periodNow()[1] + WX.kind) paintWorld();
+}
+weather(); setInterval(weather, 600000); setInterval(() => { clockTex.redraw(); chartTex.redraw(S && S.top); }, 30000);
+
+merge(scene, true, [...crates, ...spinners, water, ...Object.values(staff).map(a => a.root)]);
+
 async function poll(){
   try{
     const s = await (await fetch('/api/state', {cache:'no-store'})).json();
-    const prev = S; S = s; react(prev, s); tv.redraw(s); notify(prev, s); if (!prev && follow) opened = follow.key; drawSide();
+    offline = false; const prev = S; S = s; chartTex.redraw(s.top); react(prev, s); tv.redraw(s); notify(prev, s); if (!prev && follow) opened = follow.key; drawSide();
     document.getElementById('stat').innerHTML = `Render: <b>${s.render ? s.at || 'đang chạy' : 'đã dừng'}</b><br>Chờ duyệt: ${s.waiting.length ? s.waiting.map(ep).join(', ') : 'không có'}`
       + (s.upload ? `<br>Đang tải lên: ${ep(s.upload)}` : '') + `<br><span class="${s.days <= 3 ? 'warn' : ''}">Kho video còn ${s.days} ngày</span><br>${s.views.toLocaleString('vi')} view`;
     crates.forEach((c, i) => c.visible = i < s.days);
     const warp = +new URLSearchParams(location.search).get('warp');      // ?warp=20: tua truoc 20 giay (de kiem tra)
     if (!prev) for (let i = 0; i < warp*20; i++) update(.05);
-  }catch(e){ document.getElementById('stat').textContent = 'Mất kết nối với trung tâm. Mở lại start.bat.'; console.error(e); }
+  }catch(e){ offline = true; document.getElementById('stat').textContent = 'Mất kết nối với trung tâm. Mở lại start.bat.'; console.error(e); }
 }
 
 // ---------------------------------------------------------------- bang cong viec cua tung nguoi
@@ -770,7 +1025,9 @@ function place(el, pos, up){
 }
 let last = performance.now();
 function frame(now){
-  const dt = Math.min(.05, Math.max(0, (now - last)/1000)); update(dt); last = now;
+  if (now - last < 1000/FPS - 3){ requestAnimationFrame(frame); return; }
+  const dt = Math.min(.1, Math.max(0, (now - last)/1000)); update(dt); last = now;
+  if (prefs.quality === 'auto' && !forcedLite){ slowFrames = dt > .075 ? slowFrames + 1 : Math.max(0, slowFrames - 1); if (slowFrames > 60) forcedLite = true; }
   if (follow){ goal.x = follow.root.position.x; goal.z = follow.root.position.z; }
   for (const k in cam) cam[k] += (goal[k] - cam[k])*(cam.ready ? Math.min(1, dt*5) : 1);
   cam.ready = 1; target.set(cam.x, follow ? 1.4 : 0, cam.z);

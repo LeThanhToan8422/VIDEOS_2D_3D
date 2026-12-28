@@ -3,7 +3,7 @@
   python -X utf8 series/tay_du_ky/tools/control.py [--no-render] [--no-browser]
 Không gọi AI. Chỉ đăng khi bạn bấm "Duyệt & đăng". Hàng chờ render chạy ở cửa sổ riêng nên đóng trung tâm không làm hỏng render.
 """
-import sys, pathlib, os, json, html, re, time, shutil, argparse, subprocess, threading, secrets, tempfile, webbrowser, collections, urllib.parse
+import sys, pathlib, os, json, html, re, time, shutil, ctypes, argparse, subprocess, threading, secrets, tempfile, webbrowser, collections, urllib.parse
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
@@ -123,6 +123,32 @@ def writer_loop():
 
 def disks():
     return {d: round(shutil.disk_usage(d + ':/').free / 1e9, 1) for d in sorted({ROOT.drive[0], WORK.drive[0]})}
+
+
+# ---------------------------------------------------------------- tinh trang may (that), de van phong phan ung
+class _Mem(ctypes.Structure):
+    _fields_ = [('size', ctypes.c_ulong), ('load', ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in ('tp', 'ap', 'tf', 'af', 'tv', 'av', 'ae')]
+
+
+class _Power(ctypes.Structure):
+    _fields_ = [('ac', ctypes.c_byte), ('flag', ctypes.c_byte), ('percent', ctypes.c_byte), ('r', ctypes.c_byte), ('life', ctypes.c_ulong), ('full', ctypes.c_ulong)]
+
+
+CPU_LAST = [0, 0]
+
+
+def machine():
+    """CPU/RAM/pin qua Windows API (khong mo tien trinh phu). Khong doc duoc thi tra ve None."""
+    try:
+        k = ctypes.windll.kernel32; idle, kern, user = (ctypes.c_ulonglong() for _ in range(3))
+        k.GetSystemTimes(ctypes.byref(idle), ctypes.byref(kern), ctypes.byref(user))
+        total, di = kern.value + user.value, idle.value; dt_, didle = total - CPU_LAST[0], di - CPU_LAST[1]
+        cpu = round(100*(1 - didle/dt_)) if CPU_LAST[0] and dt_ > 0 else None; CPU_LAST[:] = [total, di]
+        m = _Mem(size=ctypes.sizeof(_Mem)); k.GlobalMemoryStatusEx(ctypes.byref(m))
+        p = _Power(); k.GetSystemPowerStatus(ctypes.byref(p))
+        return dict(cpu=cpu, ram=m.load, plugged=p.ac == 1, battery=p.percent if 0 <= p.percent <= 100 else None)
+    except Exception:  # noqa
+        return None
 
 
 # ---------------------------------------------------------------- duyet & dang
@@ -281,7 +307,7 @@ def state():
     free = disks()
     alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', []) + [f'{k} bị giữ lại, không tự đăng: {v}' for k, v in HELD.items() if k in d.get('waiting', [])]
     auto = {ep: auto_text(ep) for ep in d.get('waiting', [])}
-    return dict(d, hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    return dict(d, machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
