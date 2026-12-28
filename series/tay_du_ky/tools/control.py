@@ -7,7 +7,7 @@ import sys, pathlib, os, json, html, re, time, shutil, argparse, subprocess, thr
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard, weekly
+import paths, dashboard, weekly, autopub, writer
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; TOOLS = SD/'tools'; PUB = SD/'publish'; WORK = paths.WORK.parent
 PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); JOB = {'name': None}; LOCK = threading.Lock()
@@ -81,6 +81,43 @@ def weekly_loop():
     while True:
         time.sleep(90)
         if TRIED['day'] != time.strftime('%F') and weekly.due(): TRIED['day'] = time.strftime('%F'); analyze()
+        time.sleep(3600)
+
+
+AUTOPUB = WORK/'autopublish.flag'; HELD = {}; WRITING = threading.Lock(); WTRIED = {'day': None}
+
+
+def autopublish_once():
+    """bat tu dang: tap nho nhat dang cho duyet ma qua kiem tra may thi duyet luon; tap loi giu lai cho nguoi xem"""
+    if not AUTOPUB.exists() or JOB['name']: return
+    for ep in state()['waiting']:
+        if ep in HELD: continue
+        bad = autopub.problems(ep)
+        if bad: HELD[ep] = '; '.join(bad)[:200]; LOG.append(f'{ep}: KHÔNG tự đăng – {HELD[ep]}'); continue
+        LOG.append(f'{ep}: qua kiểm tra máy, tự đăng.'); approve_start(ep); return
+
+
+def autopublish_loop():
+    while True:
+        time.sleep(180)
+        try: autopublish_once()
+        except Exception as e:  # noqa
+            LOG.append(f'Tự đăng lỗi: {e}')
+
+
+def write_script():
+    if not WRITING.acquire(blocking=False): return
+    try: writer.run(LOG.append)
+    except Exception as e:  # noqa
+        LOG.append(f'Viết kịch bản lỗi: {e}')
+    finally:
+        WRITING.release()
+
+
+def writer_loop():
+    while True:
+        time.sleep(300)
+        if WTRIED['day'] != time.strftime('%F') and writer.due(): WTRIED['day'] = time.strftime('%F'); write_script()
         time.sleep(3600)
 
 
@@ -188,8 +225,8 @@ def state():
             SNAP.update(t=time.time(), data=dict(dashboard.STATE, render=on))
         d = dict(SNAP['data'], upload=JOB['name'])
     free = disks()
-    alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', [])
-    return dict(d, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', []) + [f'{k} bị giữ lại, không tự đăng: {v}' for k, v in HELD.items() if k in d.get('waiting', [])]
+    return dict(d, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -223,6 +260,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if act == 'render-start': LOG.append(render_start())
         elif act == 'render-stop': LOG.append(render_stop())
         elif act == 'analyze': analyze_start()
+        elif act == 'write': threading.Thread(target=write_script, daemon=True).start()
+        elif act in ('script-ok', 'script-no') and re.fullmatch(r'TAP_\d\d_nhap', q.get('name', '')): LOG.append(writer.decide(q['name'], act == 'script-ok', q.get('reason', '').strip()[:300]))
+        elif act == 'autopub-on': AUTOPUB.write_text('1'); HELD.clear(); LOG.append('Đã BẬT tự đăng.')
+        elif act == 'autopub-off': AUTOPUB.unlink(missing_ok=True); LOG.append('Đã TẮT tự đăng.')
         elif act == 'auto-on': NOAUTO.unlink(missing_ok=True); LOG.append('Đã bật tự mở lại render.')
         elif act == 'auto-off': NOAUTO.write_text('1'); LOG.append('Đã tắt tự mở lại render.')
         elif act == 'approve' and ep: LOG.append(approve_start(ep))
@@ -243,6 +284,8 @@ if __name__ == '__main__':
     if not a.no_render and not (WORK/'queue.stop').exists(): LOG.append(render_start())
     threading.Thread(target=watchdog, daemon=True).start()
     threading.Thread(target=weekly_loop, daemon=True).start()
+    threading.Thread(target=autopublish_loop, daemon=True).start()
+    threading.Thread(target=writer_loop, daemon=True).start()
     print('Trung tâm điều khiển:', url, '- đóng cửa sổ này để tắt.')
     if not a.no_browser: webbrowser.open(url)
     srv.serve_forever()

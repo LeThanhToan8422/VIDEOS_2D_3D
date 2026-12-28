@@ -316,7 +316,7 @@ function react(prev, s){
   if (s.views !== prev.views) visit('phantich', 'bienkich', `Số liệu mới: ${s.views.toLocaleString('vi')} view.`, 'Để anh ghi lại.');
   if (prev.render && !s.render) visit('sanxuat', 'kho', 'Render dừng rồi anh.', 'Vậy lấy gì mà đăng?');
 }
-const busy = a => S && ((a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload) || (a.key === 'phantich' && S.analyzing));
+const busy = a => S && ((a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload) || (a.key === 'phantich' && S.analyzing) || (a.key === 'bienkich' && S.writing));
 function idle(){
   if (clock > meetAt && S.days <= 3){
     const ok = meeting('kho video sắp hết', [['kho', `Báo cáo: kho chỉ còn ${S.days} ngày.`], ['bienkich', 'Kịch bản thì còn đủ.'],
@@ -397,11 +397,15 @@ const row = (a, b2) => `<div class="row"><span>${a}</span><b>${b2}</b></div>`;
 const doc = (p, text) => `<div class="row"><a href="/file/${p}" target="_blank">${text}</a></div>`;
 const dm = d => d.slice(8) + '/' + d.slice(5, 7);
 const PANEL = {
-  bienkich: s => row('Kịch bản đã viết', `${s.scripts}/20`) + doc('docs/SERIES_BIBLE.md', 'Hồ sơ series') + doc('docs/SCRIPT_RUBRIC.md', 'Tiêu chí chấm kịch bản') + doc('TAY_DU_KY_MUA_1', 'Danh sách kịch bản'),
+  bienkich: s => s.drafts.map(d => `<p><b>${esc(d.title)}</b><br><span class="${d.ok ? '' : 'warn'}">${d.ok ? 'Biên tập chấm: đạt' : `Biên tập chấm: chưa đạt (thấp nhất ${d.low}, ${d.gate} lỗi loại)`}</span></p>`
+      + doc(`publish/drafts/${d.name}.md`, 'Đọc kịch bản') + doc(`publish/drafts/${d.name}.json`, 'Xem góp ý')
+      + `<button class="primary" data-act="script-ok" data-name="${d.name}" data-ask="Duyệt kịch bản này?">Duyệt</button><button data-act="script-no" data-name="${d.name}" data-why="1">Bỏ, ghi lý do</button>`).join('')
+    + (s.writing ? '<p><b>Đang viết…</b></p>' : s.drafts.length ? '' : btn('Viết tập mới ngay', 'write', '', '', 'Gọi Claude viết và chấm sẽ tốn khá nhiều token. Chạy?')) + row('Kịch bản đã viết', `${s.scripts}/20`) + doc('docs/SERIES_BIBLE.md', 'Hồ sơ series') + doc('docs/SCRIPT_RUBRIC.md', 'Tiêu chí chấm kịch bản') + doc('TAY_DU_KY_MUA_1', 'Danh sách kịch bản'),
   sanxuat: s => row('Trạng thái', s.render ? esc(s.at || 'đang chạy') : 'đã dừng') + row('Đã ra video', `${s.rendered}/20`) + row('Còn trong hàng chờ', s.queue.length ? s.queue.slice(0, 4).map(ep).join(', ') + (s.queue.length > 4 ? '…' : '') : 'hết')
     + (s.render && !s.stopping ? btn('Dừng sau tập này', 'render-stop') : btn('Chạy render', 'render-start', '', 'primary'))
     + (s.auto ? btn('Tự mở lại khi tắt ngang: BẬT', 'auto-off') : btn('Tự mở lại khi tắt ngang: TẮT', 'auto-on')),
-  duyet: s => (s.waiting.length ? s.waiting.map(w => `<div class="row"><b>${ep(w)}</b></div>` + btn('Xem full', 'view', w) + btn('Xem Shorts', 'view-shorts', w)
+  duyet: s => '<p>' + (s.autopub ? '<span class="warn">Tự đăng đang BẬT</span>' : 'Tự đăng đang tắt') + '</p>'
+    + (s.autopub ? btn('Tắt tự đăng', 'autopub-off') : btn('Bật tự đăng', 'autopub-on', '', '', 'Video qua kiểm tra máy sẽ lên kênh công khai mà bạn chưa xem. Bật?')) + (s.waiting.length ? s.waiting.map(w => `<div class="row"><b>${ep(w)}</b></div>` + btn('Xem full', 'view', w) + btn('Xem Shorts', 'view-shorts', w)
       + (s.upload === w ? ' <b>Đang tải lên…</b>' : btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} lên YouTube, Facebook, TikTok theo lịch?`))).join('') : '<p>Không có tập nào chờ duyệt.</p>') + doc('docs/REVIEW_LOG.md', 'Nhật ký chấm'),
   dangbai: s => (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.map(([e, d]) => row(ep(e), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
     + '<p class="mute">Tập đã duyệt được xếp lịch lúc 08:30, mỗi ngày một tập.</p>' + doc('publish/state.json', 'Sổ trạng thái'),
@@ -420,8 +424,9 @@ function drawSide(){
 }
 document.getElementById('side').addEventListener('click', async e => {
   const d = e.target.dataset; if (!d.act || (d.ask && !confirm(d.ask))) return;
+  const reason = d.why ? prompt('Vì sao bỏ? (lần sau Biên kịch sẽ tránh)') : ''; if (reason === null) return;
   e.target.disabled = true;
-  await fetch('/' + d.act, {method:'POST', redirect:'manual', body:new URLSearchParams({token:S.token, ep:d.ep})});
+  await fetch('/' + d.act, {method:'POST', redirect:'manual', body:new URLSearchParams({token:S.token, ep:d.ep || '', name:d.name || '', reason})});
   setTimeout(poll, 800);
 });
 const bell = document.getElementById('notify');
