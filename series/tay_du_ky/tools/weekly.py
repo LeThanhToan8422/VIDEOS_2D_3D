@@ -6,7 +6,7 @@ control.py tự gọi khi bản gần nhất đã quá 7 ngày.
 import sys, pathlib, json, shutil, subprocess, tempfile, datetime as dt
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard
+import paths, dashboard, rules
 
 PUB = paths.SERIES_DIR/'publish'; OUT = PUB/'analysis'; MODEL = 'sonnet'
 
@@ -44,6 +44,8 @@ DỮ LIỆU:
 
 NHẬN XÉT TUẦN TRƯỚC:
 {before or '(chưa có)'}
+
+{rules.prompt('phantich')}
 """
 
 

@@ -7,7 +7,7 @@ import sys, pathlib, os, json, html, re, time, shutil, ctypes, argparse, subproc
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard, weekly, autopub, writer, boss, catalog
+import paths, dashboard, weekly, autopub, writer, boss, catalog, renderq, rules
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; TOOLS = SD/'tools'; PUB = SD/'publish'; WORK = paths.WORK.parent
 PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); JOB = {'name': None}; LOCK = threading.Lock()
@@ -16,15 +16,14 @@ PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); 
 # ---------------------------------------------------------------- render
 def rendering():
     r = subprocess.run(['powershell', '-NoProfile', '-Command', "@(Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | "
-                        "Where-Object {$_.CommandLine -match 'render_queue\\.py|run_ep\\.py'}).Count"], capture_output=True, text=True)
+                        "Where-Object {$_.CommandLine -match 'render_queue\\.py|run_ep\\.py|queue_all\\.py'}).Count"], capture_output=True, text=True)
     return r.stdout.strip() not in ('', '0')
 
 
 def render_start():
     (WORK/'queue.stop').unlink(missing_ok=True)
     if rendering(): return 'Render đang chạy sẵn, không mở thêm.'
-    if not (WORK/'render_queue.py').exists(): return f'Không thấy {WORK/"render_queue.py"}.'
-    subprocess.Popen([sys.executable, str(WORK/'render_queue.py')], cwd=str(WORK), creationflags=subprocess.CREATE_NEW_CONSOLE)
+    subprocess.Popen([sys.executable, '-X', 'utf8', str(TOOLS/'render_queue.py')], cwd=str(ROOT), creationflags=subprocess.CREATE_NEW_CONSOLE)
     return 'Đã mở hàng chờ render (cửa sổ riêng).'
 
 
@@ -36,14 +35,41 @@ NOAUTO = WORK/'noauto.flag'; RESTARTS = collections.deque(maxlen=3)
 
 
 def queue_left():
-    def read(n): return (WORK/n).read_text().split() if (WORK/n).exists() else []
-    done = set(read('render_queue.done'))
-    return [e for e in read('render_queue.txt') if e not in done]
+    """tap Tay Du Ky con cho render (cac phan dang bai/bang dieu khien chi quan tam series nay)"""
+    return renderq.pending(renderq.TDK)
+
+
+def old_runner():
+    r = subprocess.run(['powershell', '-NoProfile', '-Command', "@(Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | "
+                        "Where-Object {$_.CommandLine -match 'tdk_work.{1,2}render_queue\\.py'}).Count"], capture_output=True, text=True)
+    return r.stdout.strip() not in ('', '0')
+
+
+def job_name(e):
+    sid, ep = renderq.split(e); short = catalog.jread(catalog.ALL/sid/'series.json', {}).get('short', sid)
+    return f'{short}, tập {int(ep[2:])}'
+
+
+def jobs():
+    now = renderq.current(); bad = renderq.failed()
+    return [dict(e=e, name=job_name(e), now=e == now) for e in renderq.pending()] + [dict(e=e, name=job_name(e), bad=True) for e in bad]
+
+
+def job(e, what):
+    """them / dua len dau / bo mot tap trong hang doi chung"""
+    if what == 'remove':
+        if e == renderq.current() and rendering(): return f'{job_name(e)} đang render, không bỏ giữa chừng được.'
+        if e not in renderq.pending() + renderq.failed(): return 'Tập này không còn trong hàng đợi.'
+        renderq.remove(e); return f'Đã bỏ {job_name(e)} khỏi hàng đợi.'
+    if e not in renderq.pending() + renderq.failed() + [r['e'] for r in catalog.renderable()]: return 'Tập này chưa render được (thiếu kịch bản hoặc giọng đọc).'
+    if renderq.split(e)[0] != renderq.TDK and old_runner(): return 'Cửa sổ render bản cũ đang mở: đợi nó xong tập hiện tại, đóng lại rồi thêm.'
+    renderq.add(e, top=what == 'top')
+    return f'Đã {"đưa " + job_name(e) + " lên đầu hàng đợi" if what == "top" else "thêm " + job_name(e) + " vào hàng đợi"}. ' + (render_start() if what == 'add' else '')
 
 
 def watchdog_once():
     """render tat ngang (con tap trong hang cho, khong ai bam dung) thi mo lai; toi da 3 lan/gio de khong lap vo han"""
-    if NOAUTO.exists() or (WORK/'queue.stop').exists() or not queue_left() or rendering(): return None
+    if NOAUTO.exists() or (WORK/'queue.stop').exists() or not renderq.pending() or rendering(): return None
     if len(RESTARTS) == 3 and time.time() - RESTARTS[0] < 3600: return 'Render tắt 3 lần trong 1 giờ, ngừng tự mở lại. Cần xem log.'
     RESTARTS.append(time.time()); return 'Render tắt ngang, tự mở lại: ' + render_start()
 
@@ -89,19 +115,14 @@ AUTOPUB = WORK/'autopublish.flag'; HELD = {}; WRITING = threading.Lock(); WTRIED
 
 RERENDER = {}                      # ep -> luc yeu cau: chua render xong lai thi chua tu dang
 def failed_eps():
-    """tap da bi hang doi bo (hong nhieu lan) ma van chua co video"""
-    def read(n): return set((WORK/n).read_text().split()) if (WORK/n).exists() else set()
-    return sorted(e for e in read('render_queue.failed') & read('render_queue.done') if not (SD/'output'/f'{e}_FULL.mp4').exists())
+    """tap Tay Du Ky da bi hang doi bo (hong nhieu lan) ma van chua co video"""
+    return renderq.failed(renderq.TDK)
 
 
 def rerender(ep):
     """xep tap vao lai hang doi; video cu giu nguyen cho toi khi ban moi ghi de"""
     if ep in queue_left(): return f'{ep} đã nằm trong hàng chờ render.'
-    for n in ('render_queue.done', 'render_queue.failed'):
-        f = WORK/n
-        if f.exists(): f.write_text(''.join(x + '\n' for x in f.read_text().split() if x != ep))
-    f = WORK/'render_queue.txt'; have = f.read_text().split() if f.exists() else []
-    if ep not in have: f.write_text(''.join(x + '\n' for x in have + [ep]))
+    renderq.add(ep)
     RERENDER[ep] = time.time(); HELD.pop(ep, None)
     return f'{ep}: đã xếp vào hàng chờ render lại. ' + render_start()
 
@@ -173,7 +194,7 @@ def autopublish_once():
             continue                      # dang truoc khong theo thu tu se nhay coc truyen
         bad = autopub.problems(ep)
         if bad: HELD[ep] = '; '.join(bad)[:200]; LOG.append(f'{ep}: KHÔNG tự đăng – {HELD[ep]}'); continue
-        LOG.append(f'{ep}: qua kiểm tra máy, tự đăng.'); approve_start(ep); return
+        LOG.append(f'{ep}: qua kiểm tra máy, tự đăng.'); approve_start(ep, checked=True); return
 
 
 def autopublish_loop():
@@ -314,12 +335,27 @@ def auto_text(ep):
     t = auto_at(ep); return 'ngay trong vài phút tới' if t <= time.time() else 'sau ' + time.strftime('%H:%M %d/%m', time.localtime(t))
 
 
-def approve_start(ep):
+WARNED = {}                        # ep -> luc kiem tra may bao loi; bam duyet lan nua trong 10 phut = van dang
+
+
+def approve_checked(ep):
+    """noi quy Kiem duyet: bam duyet tay cung phai qua kiem tra may"""
+    LOG.append(f'{ep}: Kiểm duyệt đang kiểm tra video…')
+    try: bad = autopub.problems(ep)
+    except Exception as e:  # noqa
+        bad = [f'không kiểm tra được: {e}']
+    if not bad: return approve(ep)
+    WARNED[ep] = time.time(); HELD[ep] = '; '.join(bad)[:200]; JOB['name'] = None
+    LOG.append(f'{ep}: CHƯA đăng – {HELD[ep]}. Vẫn muốn đăng thì bấm duyệt lần nữa trong 10 phút.')
+
+
+def approve_start(ep, checked=False):
     if ep in held(): return f'{ep} đang được giữ lại, bỏ giữ trước đã.'
     with LOCK:
         if JOB['name']: return f'Đang đăng {JOB["name"]}, đợi xong đã.'
         JOB['name'] = ep
-    threading.Thread(target=approve, args=(ep,), daemon=True).start()
+    checked = checked or time.time() - WARNED.get(ep, 0) < 600
+    threading.Thread(target=approve if checked else approve_checked, args=(ep,), daemon=True).start()
     return f'Bắt đầu đưa {ep} lên.'
 
 
@@ -389,7 +425,11 @@ def state():
     free = disks()
     alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', []) + [f'{k} bị giữ lại, không tự đăng: {v}' for k, v in HELD.items() if k in d.get('waiting', [])]
     auto = {ep: auto_text(ep) for ep in d.get('waiting', [])}
-    return dict(d, series=catalog.load(), schedule=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    now = renderq.current()
+    if d.get('render') and now and renderq.split(now)[0] != renderq.TDK: d['at'] = job_name(now)
+    out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), schedule=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    out['rules'] = rules.board(out)
+    return out
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -432,6 +472,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif act == 'boss': LOG.append(boss_start(q.get('reason', '').strip()[:300] or 'Kiểm tra toàn hệ thống giúp tôi'))
         elif act == 'rerender' and ep: LOG.append(rerender(ep))
         elif act == 'schedule' and q.get('name', '') in '0123456' and q.get('name'): LOG.append(catalog.set_day(int(q['name']), q.get('reason', '')))
+        elif act == 'job' and re.fullmatch(r'([a-z0-9_]+:)?ep\d\d', q.get('name', '')) and q.get('reason') in ('add', 'top', 'remove'): LOG.append(job(q['name'], q['reason']))
         elif act == 'clean': LOG.append(clean_temp())
         elif act == 'publish-now': LOG.append(publish_now())
         elif act in ('hold', 'unhold') and ep: LOG.append(set_hold(ep, act == 'hold'))

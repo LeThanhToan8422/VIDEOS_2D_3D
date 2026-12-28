@@ -134,6 +134,7 @@
   @media (max-width:760px){ #brand div{display:none} #brand{right:auto;width:64px} #tools{top:18px;right:10px} #hud{top:80px} #who{left:8px;right:8px;transform:none} #who button{min-width:0} #who button em{display:none} .rail{padding:4px} }
   #alerts{max-height:60vh;overflow:auto} #alerts div{background:rgba(255,120,130,.12);color:var(--ink);border:1px solid rgba(255,120,130,.3);box-shadow:none;margin-top:8px} #alerts small{color:#98a6c4;font-weight:500} #alerts button{margin-top:6px;padding:5px 12px;border-radius:9px;cursor:pointer;font:700 12.5px "Segoe UI"}
   #pick,#body select{font:600 13px "Segoe UI";background:#1d2638;color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:5px 8px} #pick{width:100%;margin-bottom:6px} #sstat .line{font-size:13px}
+  .rules{margin-top:10px;border-top:1px solid var(--edge);padding-top:8px} .rule{display:flex;gap:7px;margin-top:6px;font-size:12.5px;align-items:flex-start} .rule small{display:block;color:#98a6c4} #side{overflow:auto}
 </style>
 </head>
 <body>
@@ -1173,7 +1174,12 @@ function seriesSheet(s){
   const week = card('Lịch đăng theo thứ', `<p class="mute">Mỗi ngày một video lúc ${s.schedule.time}. Đây là kế hoạch, <b>chưa áp vào việc đăng thật</b>: Tây Du Ký hiện vẫn đăng mỗi ngày.</p>`
     + s.schedule.days.map((id, i) => `<div class="row"><span>${WEEK[i]}</span><select data-day="${i}">${s.series.map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${x.icon} ${esc(x.short)}</option>`).join('')}</select></div>`).join(''));
   const soon = card('14 ngày kế tiếp, sau các bài đã hẹn', '<table>' + s.plan.filter(p => !picked || p[1] === picked || p[2] === picked).map(([d, want, use, id]) => `<tr><td>${dm(d)}</td><td>${tag(by[use])}</td><td>${vname(id) || '<span class="chip bad">hết video</span>'}${use && use !== want ? ` <span class="chip">bù cho ${esc(by[want].short)}</span>` : ''}</td></tr>`).join('') + '</table>');
-  return cards + week + soon;
+  const jb = (e, what, text, ask) => `<button data-act="job" data-name="${e}" data-reason="${what}" data-ask="${ask || ''}">${text}</button>`;
+  const inQueue = new Set((s.jobs || []).map(j => j.e)), more = (s.renderable || []).filter(r => !inQueue.has(r.e));
+  const queueCard = !s.jobs ? '' : card('Hàng đợi render (chung mọi series)', '<p class="mute">Máy render lần lượt từng tập, từ trên xuống.</p>'
+    + (s.jobs.length ? s.jobs.map((j, i) => `<div class="row"><span>${j.bad ? '🧨' : j.now && s.render ? '🎬' : i + 1 + '.'} ${esc(j.name)}${j.bad ? ' <span class="chip bad">hỏng 3 lần</span>' : j.now && s.render ? ' <span class="chip ok">đang render</span>' : ''}</span><span>${j.bad ? jb(j.e, 'add', 'Thử lại') : i && !j.now ? jb(j.e, 'top', 'Lên đầu') : ''}${j.now && s.render ? '' : jb(j.e, 'remove', 'Bỏ', `Bỏ ${esc(j.name)} khỏi hàng đợi?`)}</span></div>`).join('') : '<p>Hàng đợi đang trống.</p>'), true);
+  const addCard = more.length ? card('Thêm vào hàng đợi', '<p class="mute">Chỉ hiện các tập đã có đủ kịch bản và giọng đọc.</p>' + more.map(r => `<div class="row"><span>${esc(r.name)}${r.done ? ' <span class="chip">đã có video</span>' : ''}</span><span>${jb(r.e, 'add', r.done ? 'Render lại' : 'Thêm', `${r.done ? 'Render lại' : 'Render'} ${esc(r.name)}? Sẽ chiếm máy nhiều giờ.`)}</span></div>`).join('')) : '';
+  return cards + week + soon + queueCard + addCard;
 }
 SHEETS.series = ['Các series của văn phòng', seriesSheet];
 function seriesHud(){
@@ -1194,6 +1200,15 @@ document.getElementById('body').addEventListener('change', async e => {
   setTimeout(poll, 800);
 });
 
+// ---------- noi quy tung vai
+const HOW = {chan:'máy chặn', kiem:'máy kiểm', dan:'dặn Claude', nguoi:'người xem'};
+const ROLE = {boss:'sep'};
+function rulesHtml(key){
+  const list = S && S.rules && S.rules[ROLE[key] || key]; if (!list) return '';
+  const bad = list.filter(r => r.ok === false).length;
+  return `<div class="rules"><b>Nội quy ${bad ? `<span class="chip bad">${bad} điều chưa đạt</span>` : '<span class="chip ok">đang ổn</span>'}</b>` + list.map(r =>
+    `<div class="rule">${r.ok === false ? '❌' : r.ok ? '✅' : '▫️'} <span>${esc(r.text)} <span class="chip">${HOW[r.how] || ''}</span>${r.detail ? `<small>${esc(r.detail)}</small>` : ''}</span></div>`).join('') + '</div>';
+}
 let sheet = null;
 function drawSheet(){
   const m = document.getElementById('modal');
@@ -1416,10 +1431,10 @@ function drawSide(){
   const el = document.getElementById('side');
   if (!opened || !S){ el.style.display = 'none'; return; }
   if (opened === 'boss'){
-    const r = S.boss && S.boss.report, h = `<h3>👑 Sếp Claude</h3><div class="mute">Chỉ vào cuộc khi bạn nhờ, lúc đó mới tốn token.</div><p><b>Việc đang làm:</b> ${S.boss && S.boss.busy ? 'đang đọc log, tìm nguyên nhân' : 'trực phòng Sếp'}</p>${r ? `<p>${esc(r.chan_doan)}</p>` : ''}<button class="primary" data-open="boss">Mở phòng Sếp</button>`;
+    const r = S.boss && S.boss.report, h = `<h3>👑 Sếp Claude</h3><div class="mute">Chỉ vào cuộc khi bạn nhờ, lúc đó mới tốn token.</div><p><b>Việc đang làm:</b> ${S.boss && S.boss.busy ? 'đang đọc log, tìm nguyên nhân' : 'trực phòng Sếp'}</p>${r ? `<p>${esc(r.chan_doan)}</p>` : ''}<button class="primary" data-open="boss">Mở phòng Sếp</button>` + rulesHtml('boss');
     if (el._h !== h) el.innerHTML = el._h = h; el.style.display = 'block'; return;
   }
-  const a = staff[opened], html = `<h3>${a.room.icon} ${a.room.name}</h3><div class="mute">Nhân viên: ${a.name} ${MOODS[a.mood].icon}</div><p><b>Việc đang làm:</b> ${esc(NOW[opened](S))}</p>` + PANEL[opened](S)
+  const a = staff[opened], html = `<h3>${a.room.icon} ${a.room.name}</h3><div class="mute">Nhân viên: ${a.name} ${MOODS[a.mood].icon}</div><p><b>Việc đang làm:</b> ${esc(NOW[opened](S))}</p>` + PANEL[opened](S) + rulesHtml(opened)
     + (S.log.length ? '<p class="mute">' + S.log.slice(-3).map(esc).join('<br>') + '</p>' : '');
   if (el._h !== html) el.innerHTML = el._h = html;          // khong ve lai khi khong doi, de nut khong bi mat luc dang bam
   el.style.display = 'block';

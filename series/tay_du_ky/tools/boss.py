@@ -4,7 +4,7 @@ Sếp đọc trạng thái + đuôi nhật ký đã che khóa, chẩn đoán, đ
 import sys, pathlib, json, re, subprocess, tempfile, time, datetime as dt
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, weekly
+import paths, weekly, rules
 
 WORK = paths.WORK.parent; REPORT = WORK/'boss_report.json'; MAX_PER_DAY = 5
 ACTIONS = {'render-start': 'Chạy render', 'render-stop': 'Dừng render sau tập này', 'rerender': 'Render lại', 'clean': 'Dọn khung tạm',
@@ -64,6 +64,7 @@ Trả về DUY NHẤT một JSON tiếng Việt:
  "hanh_dong": [{{"ma": "một trong {', '.join(ACTIONS)}", "ep": "epNN nếu cần", "ly_do": "ngắn"}}],
  "viec_cho_ban": ["việc người dùng phải tự làm, nếu có (kể cả sửa mã)"]}}
 Chỉ đề xuất hành động thật sự giải quyết vấn đề; không có thì để mảng rỗng.
+{rules.prompt('sep')}
 
 DỮ LIỆU:
 {context(state)}

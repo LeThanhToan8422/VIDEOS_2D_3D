@@ -5,5 +5,6 @@
   "color": "#f2a33c",
   "channel": "chung",
   "publish": "tu_dong",
+  "render": "tools/run_ep.py",
   "note": "Render trên máy, đăng tự động."
 }

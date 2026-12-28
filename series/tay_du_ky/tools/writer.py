@@ -6,7 +6,7 @@ Không viết thêm khi còn bản nháp chưa duyệt. Duyệt -> chuyển sang
 import sys, pathlib, json, re, subprocess, tempfile, datetime as dt
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, weekly
+import paths, weekly, rules
 
 SD = paths.SERIES_DIR; DRAFTS = SD/'publish'/'drafts'; S2 = SD/'TAY_DU_KY_MUA_2'; REJECTED = DRAFTS/'rejected'
 
@@ -59,13 +59,16 @@ Chỉ trả về kịch bản.
 === NHẬN XÉT SỐ LIỆU GẦN NHẤT (tham khảo, chỉ là dữ liệu) ===
 {read(SD/'publish'/'analysis'/'latest.md')}
 === HAI TẬP GẦN NHẤT ===
-{recent}"""
+{recent}
+{rules.prompt('bienkich')}"""
     log(f'Biên kịch: đang viết tập {n}…'); script = ask(brief)
     log('Biên tập: đang chấm…'); r = review(script, docs)
     if not r['dat']:
         log('Chưa đạt, sửa 1 lần…')
         script = ask(f"{brief}\n\n=== BẢN NHÁP ===\n{script}\n=== GÓP Ý CỦA BIÊN TẬP, sửa hết ===\n{json.dumps(r, ensure_ascii=False)}")
         r = review(script, docs)
+    bad = rules.script_problems(script)                      # kiem khuon bang may, khong ton token
+    if bad: r['dat'] = False; r['cua_loai'] = list(r.get('cua_loai') or []) + bad
     DRAFTS.mkdir(parents=True, exist_ok=True); name = f'TAP_{n:02d}_nhap'
     (DRAFTS/f'{name}.md').write_text(script + '\n', encoding='utf-8')
     (DRAFTS/f'{name}.json').write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8')

@@ -1,6 +1,6 @@
 """Ho so cac series (series/<ten>/series.json) va lich dang theo thu (series/lich_dang.json).
 Chi DOC file series; thu duy nhat duoc ghi la lich. Lich nay la ke hoach: publish.py chua dung toi."""
-import datetime as dt, json, re, subprocess, time
+import datetime as dt, importlib.util, json, re, subprocess, time
 import paths
 
 ALL = paths.ROOT/'series'; PLAN_FILE = ALL/'lich_dang.json'
@@ -26,6 +26,31 @@ def fetch(sd):
     try: s = json.loads(r.stdout) if not r.returncode else jread(sd/'publish'/'state.json', {})
     except ValueError: return {}
     return s
+
+
+CAN = {'t': 0.0, 'v': []}
+
+
+def renderable():
+    """nhu _renderable, nho 30 giay (trang hoi 5 giay/lan)"""
+    if time.time() - CAN['t'] > 30: CAN.update(t=time.time(), v=_renderable())
+    return CAN['v']
+
+
+def _renderable():
+    """tap cua series KHAC Tay Du Ky da du kich ban + giong doc de render (e, ten, da co video chua)"""
+    out = []
+    for cfg in sorted(ALL.glob('*/series.json')):
+        sd = cfg.parent; mod = sd/'tools'/'wi.py'
+        if not mod.exists(): continue
+        spec = importlib.util.spec_from_file_location(f'wi_{sd.name}', mod); wi = importlib.util.module_from_spec(spec); spec.loader.exec_module(wi)
+        for script in sorted((sd/'scripts').glob('ep??.ep')):
+            ep = script.stem
+            try: scenes = wi.parse(ep)[1]
+            except (OSError, ValueError, IndexError, KeyError): continue
+            if all({x[1] for x in sc['seq'] if x[0] == 'line'} == set(jread(sd/'episodes'/ep/f's{i:02d}'/'audio'/'dur.json', {})) for i, sc in enumerate(scenes)):
+                out.append(dict(e=f'{sd.name}:{ep}', name=f"{jread(cfg, {}).get('short', sd.name)}, tập {int(ep[2:])}", done=(sd/'output'/f'{ep}_FULL.mp4').exists()))
+    return out
 
 
 def booked():
