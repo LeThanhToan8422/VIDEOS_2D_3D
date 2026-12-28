@@ -1,5 +1,5 @@
 name: publish-tdk
-# Mỗi ngày đăng 1 tập (full + shorts) lên YouTube / Facebook / TikTok.
+# Mỗi ngày đăng đúng 1 video (full, rồi từng short) lên YouTube / Facebook / TikTok.
 # Video nằm ở GitHub Release 'tdk-media' (chạy `publish.py push` ở máy local sau khi render).
 on:
   schedule:
@@ -30,7 +30,7 @@ jobs:
           printf '%s' "$YOUTUBE_JSON" > secrets/youtube.json
           printf '%s' "$BUFFER_JSON" > secrets/buffer.json
           python -c "import json,os;json.dump({'token':os.environ['GH_TOKEN']},open('secrets/github.json','w'))"
-      - name: Đăng tập kế tiếp
+      - name: Đăng video kế tiếp
         env: { PYTHONUTF8: '1' }
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.go }}" = "true" ]; then GO=--go; else GO=; fi

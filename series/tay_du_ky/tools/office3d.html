@@ -223,6 +223,36 @@ function person(o){
   return {root, body, hips, spine, head, mouth, eyes, arm, fore, leg, shin, cup};
 }
 
+// [0 hong y, 1 lung, 2 dau x, 3 dau y, 4 vaiT, 5 vaiP, 6 khuyuT, 7 khuyuP, 8 duiT, 9 duiP, 10 goiT, 11 goiP, 12 dang tay]
+const S_ = Math.sin;
+const SITTING = {
+  coffee:  (v,k) => { const u = Math.max(0, S_(k*1.3)); v[5] = -.45 - u*.5; v[7] = -1.3 - u*1.0; v[2] = -u*.22; v[1] = -.08; },
+  think:   (v,k) => { v[5] = -.75; v[7] = -2.35; v[4] = -.5; v[6] = -1.4; v[2] = -.12; v[3] = .3 + S_(k*.5)*.12; v[1] = .05; },
+  write:   (v,k) => { v[1] = .28; v[2] = .34; v[5] = -.8; v[7] = -.95 + S_(k*9)*.07; v[3] = S_(k*9)*.03 - .2; v[4] = -.6; },
+  yawn:    (v,k) => { const u = Math.max(0, S_(k*1.1)); v[1] = -.14*u; v[2] = -.4*u; v[5] = -.6 - u*.5; v[7] = -1.6 - u*.7; v[4] = -.5 - u*2.0; v[6] = -.6; v[12] = .08 + u*.45; },
+  nap:     (v,k) => { v[1] = .7 + S_(k*1.1)*.03; v[2] = .45; v[3] = .5; v[4] = v[5] = -1.35; v[6] = v[7] = -1.2; },
+  facepalm:(v,k) => { v[1] = .2; v[2] = .32 + S_(k*2)*.05; v[5] = -1.1; v[7] = -2.3; v[3] = S_(k*4)*.12; },
+  scratch: (v,k) => { v[5] = -2.5; v[7] = -1.7 + S_(k*14)*.18; v[2] = .1; v[3] = -.2; v[12] = .3; },
+  cheer:   (v,k) => { v[4] = v[5] = -2.8; v[6] = v[7] = -.3 + S_(k*9)*.3; v[2] = -.25; v[12] = .3 + S_(k*9)*.12; v[1] = -.05; },
+  lean:    (v,k) => { v[1] = -.3; v[2] = .05; v[4] = v[5] = -2.4; v[6] = v[7] = -2.4; v[12] = .5; v[3] = S_(k*.4)*.3; },
+  slump:   (v,k) => { v[1] = .42; v[2] = .28; v[4] = v[5] = -.25; v[6] = v[7] = -.5; v[3] = S_(k*.3)*.15; },
+  music:   (v,k) => { v[1] = .08; v[2] = .1 + Math.abs(S_(k*5))*.14; v[3] = S_(k*2.5)*.25; v[6] = -1.05 + S_(k*10)*.1; v[7] = -1.05 + S_(k*10 + 3)*.1; },
+  clapsit: (v,k) => { v[4] = v[5] = -1.0; v[6] = v[7] = -1.2; v[12] = -.12 - Math.abs(S_(k*11))*.2; },
+};
+const STANDING = {
+  dance:   (v,k) => { v[0] = .9 + Math.abs(S_(k*5))*.07; v[1] = S_(k*5)*.08; v[4] = -1.4 + S_(k*5)*1.1; v[5] = -1.4 - S_(k*5)*1.1; v[6] = v[7] = -1.1; v[8] = S_(k*5)*.22; v[9] = -S_(k*5)*.22; v[10] = v[11] = .2; v[12] = .45; v[3] = S_(k*2.5)*.4; },
+  workout: (v,k) => { const u = (1 - Math.cos(k*3))/2; v[0] = .93 - u*.25; v[8] = v[9] = -u*1.0; v[10] = v[11] = u*1.5; v[4] = v[5] = -u*1.6; v[6] = v[7] = -.05; v[1] = u*.25; },
+  stretchup:(v,k) => { v[4] = v[5] = -3.0; v[6] = v[7] = -.15; v[1] = S_(k*1.6)*.22; v[12] = .2; v[2] = -.2; },
+  cheerup: (v,k) => { v[0] = .93 + Math.abs(S_(k*7))*.14; v[4] = v[5] = -2.85; v[6] = v[7] = -.25 + S_(k*14)*.2; v[12] = .35; v[2] = -.2; },
+  clap:    (v,k) => { v[4] = v[5] = -1.1; v[6] = v[7] = -1.1; v[12] = -.14 - Math.abs(S_(k*11))*.22; },
+  wave:    (v,k) => { v[5] = -2.7; v[7] = -.5 + S_(k*9)*.55; v[12] = .3; },
+  shrug:   (v,k) => { v[4] = v[5] = -.5; v[6] = v[7] = -1.5; v[12] = .45 + Math.max(0, S_(k*2))*.15; v[3] = S_(k*1.5)*.2; },
+  laugh:   (v,k) => { v[1] = -.15 + Math.abs(S_(k*9))*.12; v[2] = -.22 + S_(k*9)*.08; v[4] = v[5] = -.4; v[6] = v[7] = -1.3; },
+  water:   (v,k) => { v[1] = .3; v[2] = .3; v[5] = -.95; v[7] = -.4 + S_(k*2)*.12; v[0] = .9; },
+  ponder:  (v,k) => { v[5] = -.6; v[7] = -2.3; v[4] = -.45; v[6] = -1.5; v[2] = .12; v[3] = S_(k*.7)*.35; },
+  phonestand:(v,k) => { v[5] = -.55; v[7] = -2.35; v[3] = S_(k*.8)*.3; v[2] = S_(k*4)*.04; v[4] = -.3 + S_(k*2)*.2; v[6] = -.9; },
+};
+
 // goc khop dich cho tung tu the: [hong y, lung, dau x, dau y, vaiT x, vaiP x, khuyuT, khuyuP, dui T, dui P, goi T, goi P, vai z]
 function pose(a, t){
   const s = Math.sin, m = a.mode;
@@ -234,7 +264,10 @@ function pose(a, t){
     if (m === 'drink'){ const up = Math.max(0, s(t*1.6)); v[5] = -.3 - up*.55; v[7] = -1.3 - up*1.0; v[2] = -up*.2; }
     return v;
   }
+  if (m in STANDING){ const v = [.93, 0, 0, 0, 0, 0, -.1, -.1, 0, 0, 0, 0, .08], k = t + a.seed; STANDING[m](v, k); return v; }
+  if (m === 'sofa') return [.47, -.18, 0, s((t + a.seed)*.8)*.5, -.35, -.35, -.9, -.9 - Math.max(0, s((t + a.seed)*1.4))*.6, -1.5, -1.45, 1.45, 1.4, .12];
   const v = sit.slice(), k = t + a.seed;
+  if (m in SITTING){ SITTING[m](v, k); return v; }
   if (m === 'type'){ v[1] = .12; v[2] = .14; v[3] = s(k*.6)*.22; v[6] = -1.05 + s(k*13)*.09; v[7] = -1.05 + s(k*13 + 2.2)*.09; }
   if (m === 'read'){ v[1] = .2; v[2] = .1 + s(k*.8)*.04; v[3] = -.35 + s(k*.35)*.1; v[5] = -.75; v[7] = -.9 + s(k*2.4)*.05; v[4] = -.2; v[6] = -1.3; }
   if (m === 'stretch'){ v[1] = -.22; v[2] = -.25; v[4] = v[5] = -2.9 + s(k*2)*.08; v[6] = v[7] = -.25; v[12] = .35; }
@@ -255,7 +288,7 @@ function log(text){
   const l = document.getElementById('lines'); l.prepend(d); while (l.children.length > 6) l.lastChild.remove();
 }
 Object.entries(ROOMS).forEach(([key, r], i) => {
-  const a = staff[key] = Object.assign(person(r), {key, name:r.who, room:r, tasks:[], step:null, t:0, until:0, seed:i*2.7, mode:'type', act:'type', actAt:3 + i*1.7, seated:true, face:0, up:null,
+  const a = staff[key] = Object.assign(person(r), {key, name:r.who, room:r, memory:{}, mood:'binhThuong', moodAt:8 + i*4, tasks:[], step:null, t:0, until:0, seed:i*2.7, mode:'type', act:'type', actAt:3 + i*1.7, seated:true, face:0, up:null,
     home:new THREE.Vector3(r.x - 1.6, 0, r.z - 1.15)});
   a.root.position.copy(a.home);
   a.tag = label(`${r.who} · ${r.name}`, new THREE.Vector3());
@@ -307,6 +340,9 @@ function react(prev, s){
     if (s.upload) talk(staff.dangbai, `Đang tải ${ep(s.upload)} lên.`, 6);
     return;
   }
+  if (prev.upload && !s.upload && !s.waiting.includes(prev.upload)) celebrate(`${ep(prev.upload)} đã lên kho, cả nhóm ăn mừng!`);
+  if (s.views - prev.views >= 500) celebrate(`Thêm ${(s.views - prev.views).toLocaleString('vi')} view!`);
+  if (s.alerts && prev.alerts && s.alerts.length > prev.alerts.length) setMood('cang', 90);
   for (const w of s.waiting) if (!prev.waiting.includes(w)) visit('sanxuat', 'duyet', `Chị ơi, ${ep(w)} render xong rồi.`, 'Ok, để chị trình sếp duyệt.');
   if (s.upload && s.upload !== prev.upload) visit('duyet', 'dangbai', `Sếp duyệt ${ep(s.upload)} rồi, em đăng nhé.`, 'Vâng, em tải lên ngay.');
   if (prev.upload && !s.upload){
@@ -317,28 +353,259 @@ function react(prev, s){
   if (prev.render && !s.render) visit('sanxuat', 'kho', 'Render dừng rồi anh.', 'Vậy lấy gì mà đăng?');
 }
 const busy = a => S && ((a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload) || (a.key === 'phantich' && S.analyzing) || (a.key === 'bienkich' && S.writing));
+const rnd = n => Math.floor(Math.random()*n), pick = l => l[rnd(l.length)];
+function weighted(table){ let t = 0; for (const k in table) t += table[k]; let r = Math.random()*t; for (const k in table) if ((r -= table[k]) <= 0) return k; return Object.keys(table)[0]; }
+
+// tam trang -> bieu tuong, va ti le chon viec khi ngoi ban
+const MOODS = {
+  vui:    {icon:'😄', acts:{fidget:4, type:4, music:3, coffee:1, lean:1, phone:1, cheer:.5, read:1}},
+  tapTrung:{icon:'🔥', acts:{fidget:1, type:7, write:2, read:2, think:1, coffee:.6}},
+  binhThuong:{icon:'🙂', acts:{fidget:3, type:4, read:2, write:1, phone:1, coffee:1, think:1, stretch:.7, scratch:.4}},
+  met:    {icon:'😮‍💨', acts:{fidget:2, slump:3, yawn:2.5, coffee:2.5, type:1.5, stretch:1.5, lean:1}},
+  cang:   {icon:'😰', acts:{fidget:3, type:3, scratch:2.5, facepalm:2, think:2, slump:1, read:1}},
+  buonNgu:{icon:'😴', acts:{fidget:0.5, nap:4, yawn:3, slump:2, coffee:1, type:.5}},
+  chan:   {icon:'🥱', acts:{fidget:3, phone:3, lean:2, yawn:1.5, scratch:1, type:1, music:1}},
+};
+const ICON_ACT = {coffee:'☕', nap:'💤', music:'🎵', think:'💭', facepalm:'🤦', cheer:'🎉', cheerup:'🎉', dance:'💃', workout:'💪', water:'🌱', phone:'📱', phonestand:'📱', laugh:'😂', write:'📝'};
+function newMood(a){
+  const h = new Date().getHours(), w = {vui:2, tapTrung:2, binhThuong:4, met:1, cang:.4, buonNgu:.3, chan:1};
+  if (h >= 22 || h < 6){ w.buonNgu += 5; w.met += 2; } else if (h === 13){ w.buonNgu += 2.5; } else if (h >= 17){ w.met += 2; } else if (h < 10){ w.vui += 2; }
+  if (S && S.days <= 2 && (a.key === 'kho' || a.key === 'duyet')) w.cang += 5;
+  if (S && S.alerts && S.alerts.length) w.cang += 1.5;
+  if (busy(a)){ w.tapTrung += 7; w.buonNgu = 0; w.chan = 0; }
+  a.mood = weighted(w); a.moodAt = clock + 45 + Math.random()*70;
+}
+function setMood(mood, secs, who){ (who || Object.values(staff)).forEach(a => { a.mood = mood; a.moodAt = clock + secs; a.actAt = 0; }); }
+
+// ---------------------------------------------------------------- bo nao khong ton token: cau, cu chi va viec lam deu duoc GHEP luc chay
+const PERSONA = {
+  bienkich:{rank:3, title:'anh', food:['bún bò','phở gà','bánh mì chảo'], drink:'trà đá', hobby:['đọc truyện','xem phim cũ','nghĩ tình tiết']},
+  sanxuat: {rank:1, title:'em',  food:['cơm tấm','mì cay','gà rán'], drink:'nước tăng lực', hobby:['chơi game','độ máy tính','ngủ nướng']},
+  duyet:   {rank:3, title:'chị', food:['gỏi cuốn','bún đậu','salad'], drink:'trà đào', hobby:['trồng cây','dọn nhà','xem review']},
+  dangbai: {rank:1, title:'em',  food:['bánh tráng trộn','xôi mặn','hủ tiếu'], drink:'trà sữa', hobby:['lướt mạng','đá bóng','săn sale']},
+  phantich:{rank:2, title:'chị', food:['cơm gà','bánh cuốn','mì Quảng'], drink:'cà phê đen', hobby:['giải đố','làm bảng tính','chạy bộ']},
+  kho:     {rank:2, title:'anh', food:['cơm sườn','lẩu','bò kho'], drink:'cà phê sữa', hobby:['câu cá','sửa đồ','nấu ăn']},
+};
+const chance = p => Math.random() < p, cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const WORDS = {
+  hoi:['Này','Ê','Ơi','Nè','À mà','Hỏi nhỏ cái này','Đang rảnh không','Alo'],
+  duoi:['nhỉ','ha','ta','á','đó','luôn','thiệt'],
+  dongY:['Ok','Duyệt','Chốt','Được đó','Đi liền','Hợp lý','Nghe được','Ừ thì đi'],
+  tuChoi:['Thôi','Để sau đi','Đang dở tay','Không nổi đâu','Lát nữa nhé','Xin kiếu'],
+  ngac:['Thật á?','Gì cơ?','Ủa, sao biết?','Đùa hoài.','Ghê vậy.','Nghe lạ à.'],
+  khen:['mát tay','đỉnh','chăm','lanh','có tâm','tỉnh táo bất thường'],
+  treu:['ngủ còn nhiều hơn làm','gõ phím to nhất công ty','uống nước nhiều hơn viết chữ','hứa mai làm từ hôm qua','đi vệ sinh canh đúng giờ họp'],
+  ketVui:['Haha, chịu luôn.','Nói chuyện với {u} vui ghê.','Thôi làm tiếp, không lại cười nữa.','Nhớ đó nha.'],
+  ketMet:['Thôi, {i} gục tiếp đây.','Để {i} tỉnh cái đã.','Ừ… gì cũng được.'],
+  ketCang:['Thôi tập trung đi, gấp rồi.','Mong là ổn.','{I} đi kiểm tra lại đã.'],
+  ketThuong:['Ừ, làm tiếp nha.','Ok, có gì gọi {i}.','Để {i} tính.','Vậy nha.','Chuyện đó tính sau.'],
+};
+// xung ho theo vai ve cua hai nguoi
+function pron(a, b){
+  const x = PERSONA[a.key], y = PERSONA[b.key];
+  if (x.rank > y.rank) return {i:x.title, u:'em'};
+  if (x.rank < y.rank) return {i:'em', u:y.title};
+  return chance(.5) ? {i:'mình', u:'bạn'} : {i:'tui', u:b.name};
+}
+function ghep(text, a, b, extra){
+  const p = b ? pron(a, b) : {i:PERSONA[a.key].title, u:'bạn'};
+  const v = Object.assign({i:p.i, u:p.u, I:cap(p.i), U:cap(p.u), b:b ? b.name : '', food:pick(PERSONA[a.key].food), drink:PERSONA[a.key].drink, hobby:pick(PERSONA[a.key].hobby)}, extra);
+  const expand = t => t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : WORDS[k] ? expand(pick(WORDS[k])) : m);   // chi viet hoa dau cau
+  return cap(expand(text));
+}
+const said = [];                                             // tranh lap lai cau vua noi
+function fresh(make){
+  let t; for (let n = 0; n < 8; n++){ t = make(); if (!said.includes(t)) break; }
+  said.push(t); if (said.length > 60) said.shift(); return t;
+}
+const bonds = {}, bondKey = (a, b) => [a.key, b.key].sort().join('+');
+const bond = (a, b) => bonds[bondKey(a, b)] || 0;
+const nudge = (a, b, d) => bonds[bondKey(a, b)] = Math.max(-3, Math.min(5, bond(a, b) + d));
+// nhin that: nguoi kia dang lam gi
+const SEEN = {nap:'ngủ gật', yawn:'ngáp', phone:'bấm điện thoại', music:'đeo tai nghe lắc lư', coffee:'uống nước', drink:'đi lấy nước', sofa:'nằm dài ở góc nghỉ', dance:'nhảy', workout:'tập thể dục',
+  water:'tưới cây', facepalm:'ôm mặt', scratch:'gãi đầu', slump:'ngồi rũ ra', type:'gõ lia lịa', write:'ghi chép', read:'dí mắt vào màn hình', think:'chống cằm suy tư', walk:'đi loanh quanh'};
+const daytime = () => { const h = new Date().getHours(); return h < 11 ? 'sáng' : h < 14 ? 'trưa' : h < 18 ? 'chiều' : h < 22 ? 'tối' : 'khuya'; };
+
+// moi chu de tra ve {turns:[[0 = nguoi mo loi, 1 = nguoi nghe, cau]], after, mood}
+const TOPICS = {
+  an(a, b){
+    const food = pick(PERSONA[a.key].food), like = PERSONA[b.key].food.includes(food) || chance(.4 + bond(a, b)*.08);
+    const open = ghep(pick(['{hoi}, ' + daytime() + ' nay ăn {food} không?', '{I} đang thèm {food} quá.', 'Đặt chung {food} với {i} không?', 'Quán {food} đầu ngõ mở lại rồi {duoi}.']), a, b, {food});
+    const other = pick(PERSONA[b.key].food);
+    return like ? {turns:[[0, open], [1, ghep(pick(['{dongY}, {i} một phần.', '{dongY}! Lấy phần nhiều nha.', 'Được, nhưng {u} trả nha.', 'Ok, kèm ly {drink} luôn.']), b, a)], [0, ghep(pick(['Nhất trí, {i} đặt liền.', 'Trả thì trả, lần sau tới lượt {u}.', 'Chốt đơn!']), a, b)]], mood:'vui', bond:1}
+                : {turns:[[0, open], [1, ghep(pick(['{tuChoi}, {i} thích {food} hơn.', 'Lại {f} hả, ngán rồi.', '{I} đang để dành tiền mua đồ {hobby}.']), b, a, {food:other, f:food})], [0, ghep(pick(['Khó chiều {duoi}.', 'Vậy {i} ăn một mình.', 'Thôi được, ăn {food} theo {u}.']), a, b, {food:other})]], bond:0};
+  },
+  soi(a, b){                                                   // buon chuyen ve viec nguoi thu ba dang lam that
+    const others = Object.values(staff).filter(c => c !== a && c !== b && SEEN[c.mode]);
+    if (!others.length) return null;
+    const c = pick(others), doing_ = SEEN[c.mode];
+    return {turns:[[0, ghep(pick(['{hoi}, nhìn {c} kìa, đang {v}.', '{c} lại {v} rồi đó.', '{U} thấy {c} {v} không?']), a, b, {c:c.name, v:doing_})],
+      [1, ghep(pick(['Kệ người ta, {u} cũng hay vậy.', '{ngac}', 'Thấy rồi, {i} chụp lại làm kỷ niệm.', 'Chắc do ' + daytime() + ' nay mệt.', 'Lát {i} nhắc nhẹ.']), b, a)],
+      [0, ghep(pick(['Đừng nói {i} mách nha.', 'Hài {duoi}.', 'Ừ, coi như chưa thấy.']), a, b)]]};
+  },
+  kho(a, b){
+    if (!S) return null; const d = S.days, gap = d <= 2;
+    return {turns:[[0, ghep(pick(gap ? ['{hoi}, kho còn có {d} ngày video thôi.', 'Còn {d} ngày là hết bài đăng đó {u}.', '{I} mới đếm lại, dự trữ còn {d} ngày.'] : ['Kho đang dư {d} ngày, thở được rồi.', 'Còn đủ bài cho {d} ngày {duoi}.']), a, b, {d})],
+      [1, ghep(pick(gap ? [S.render ? 'Máy đang render, ráng chờ.' : 'Máy render đang nghỉ, phải bật lại thôi.', S.waiting.length ? 'Có ' + S.waiting.length + ' tập chờ duyệt, đẩy lên là đỡ.' : 'Chưa có tập nào chờ duyệt, căng đó.', 'Nghe mà toát mồ hôi.'] : ['Ngon, {i} đi {hobby} được chưa?', 'Hiếm khi thấy {u} yên tâm.', 'Đừng chủ quan {duoi}.']), b, a)],
+      [0, ghep(gap ? '{ketCang}' : '{ketThuong}', a, b)]], mood:gap ? 'cang' : 'vui'};
+  },
+  view(a, b){
+    if (!S || !S.views) return null; const v = S.views.toLocaleString('vi');
+    return {turns:[[0, ghep(pick(['Kênh được {v} view rồi {u}.', '{hoi}, tổng view đang là {v}.', '{I} vừa ngó số, {v} view.']), a, b, {v})],
+      [1, ghep(pick(['Đà này sớm có nút bạc… trong mơ.', 'Tập nào kéo nhiều nhất vậy?', 'Short hay video dài gánh?', '{ngac} {I} tưởng ít hơn.', 'Ráng thêm, {u} khao {drink} nha.']), b, a)],
+      [0, ghep(pick(['Để {i} coi kỹ bảng rồi nói.', 'Đoạn đầu phải hút hơn nữa.', 'Cứ đăng đều là lên.', '{ketThuong}']), a, b)]]};
+  },
+  treu(a, b){
+    const hurt = bond(a, b) < 1 && chance(.45);
+    return {turns:[[0, ghep(pick(['Nghe đồn {u} {treu}.', '{U} đúng là người {treu}.', 'Công ty mình có một người {treu}, đoán xem ai.']), a, b)],
+      [1, ghep(pick(hurt ? ['Nói ai đó?', 'Vui quá ha.', '{I} nhớ mặt {u} rồi.'] : ['Bị lộ rồi.', 'Ít ra không {treu}.', 'Ghen tị thì nói.']), b, a)],
+      [0, ghep(pick(hurt ? ['Đùa thôi mà.', 'Thôi {i} xin lỗi, mời {u} {drink}.'] : ['{ketVui}', 'Cãi giỏi {duoi}.']), a, b)]], mood:hurt ? 'chan' : 'vui', bond:hurt ? -1 : 1};
+  },
+  khen(a, b){
+    return {turns:[[0, ghep(pick(['Dạo này {u} {khen} ghê.', 'Hôm qua {u} xử vụ đó {khen} thật.', '{I} công nhận {u} {khen}.']), a, b)],
+      [1, ghep(pick(['{U} cần gì thì nói thẳng.', 'Ngại quá, {i} mời {drink}.', '{ngac}', 'Cảm ơn, {i} ghi âm lại rồi.']), b, a)],
+      [0, ghep(pick(['Không nhờ gì hết, khen thiệt.', 'Ờ thì… có chút việc nhờ.', '{ketVui}']), a, b)]], mood:'vui', bond:1};
+  },
+  than(a, b){
+    const body = chance(.5), what = pick(body ? ['cái lưng','đôi mắt','cái cổ','cái bụng','cái đầu'] : ['con chuột','cái ghế','mạng công ty','cái máy','bàn phím']);
+    const how = pick(body ? ['mỏi rã rời','đang biểu tình','hơi kỳ kỳ','nặng như đeo đá','đình công rồi'] : ['đang giở chứng','chậm như rùa','không chịu nghe lời','đang làm phản','kêu lạch cạch hoài']);
+    return {turns:[[0, ghep(pick(['{I} nói thiệt, {w} {h}.', 'Trời ơi, {w} {h}.', '{hoi}, {w} {h} rồi.']), a, b, {w:what, h:how})],
+      [1, ghep(pick(['Đứng dậy vận động chút đi.', '{U} thử tắt đi bật lại chưa?', 'Của {i} còn tệ hơn.', 'Tội {duoi}.', 'Tại {u} tối qua mải {hobby} chứ gì.']), b, a, {hobby:pick(PERSONA[a.key].hobby)})],
+      [0, ghep(pick(['Sao biết hay vậy?', 'Để {i} thử.', '{ketMet}', '{ketThuong}']), a, b)]]};
+  },
+  ru(a, b){                                                    // ru di lam chung: dong y thi ca hai di that
+    const plan = pick([['coffee','đi lấy {drink}'], ['sofa','ra sofa ngồi tám'], ['dance','nhảy một bài cho tỉnh'], ['workout','tập vài động tác'], ['stroll','đi dạo một vòng']]);
+    const yes = chance(.55 + bond(a, b)*.1 + (b.mood === 'vui' ? .15 : b.mood === 'tapTrung' ? -.35 : 0));
+    const job = ghep(plan[1], a, b);
+    return {turns:[[0, ghep(pick(['{hoi}, {j} không?', '{U} ơi, {j} với {i}.', 'Ngồi hoài tê chân, {j} đi {u}.']), a, b, {j:job.charAt(0).toLowerCase() + job.slice(1)})],
+      [1, ghep(yes ? pick(['{dongY}!', '{dongY}, chờ {i} lưu cái đã.', 'Đúng lúc {i} đang cần.']) : pick(['{tuChoi}, {u} đi đi.', '{tuChoi}.', '{I} mà đứng dậy là hết muốn ngồi lại.']), b, a)],
+      [0, ghep(yes ? 'Lẹ lên nào.' : pick(['Chán {u} ghê.', 'Vậy {i} đi một mình.']), a, b)]], after:yes ? plan[0] : null, bond:yes ? 1 : 0};
+  },
+  nho(a, b){                                                   // nhac lai chuyen cu giua hai nguoi
+    const m = a.memory[b.key]; if (!m) return null;
+    return {turns:[[0, ghep(pick(['Hồi nãy vụ {m}, {u} nghĩ lại chưa?', '{I} vẫn đang nghĩ vụ {m}.', 'Còn vụ {m} thì sao {duoi}?']), a, b, {m})],
+      [1, ghep(pick(['{U} nhớ dai {duoi}.', 'Vụ đó {i} quên mất rồi.', 'Để mai tính.', 'Vẫn giữ ý cũ.']), b, a)], [0, ghep('{ketThuong}', a, b)]]};
+  },
+};
+const TOPIC_NAME = {an:'ăn uống', kho:'kho video', view:'lượt view', treu:'cà khịa', khen:'khen nhau', than:'than thở', ru:'rủ rê', soi:'buôn chuyện'};
+function topicFor(a, b){
+  const gap = S && S.days <= 2;
+  return weighted({an:daytime() === 'trưa' ? 4 : 1.5, soi:2, kho:gap ? 2 : .5, view:1, treu:a.mood === 'vui' ? 3 : 1, khen:a.mood === 'vui' ? 2 : .7,
+    than:['met','buonNgu','cang','chan'].includes(a.mood) ? 4 : .7, ru:2, nho:a.memory[b.key] ? 1.5 : 0});
+}
+function dialogue(a, b){
+  for (let n = 0; n < 6; n++){
+    const name = topicFor(a, b), d = TOPICS[name](a, b);
+    if (!d || said.includes(d.turns[0][1])) continue;
+    said.push(d.turns[0][1]); if (said.length > 60) said.shift();
+    if (name !== 'nho') a.memory[b.key] = b.memory[a.key] = TOPIC_NAME[name];
+    return d;
+  }
+  return null;
+}
+function monologue(a){
+  const by = {vui:['{I} thấy hôm nay làm gì cũng {x}.','Tự nhiên muốn {hobby} ghê.','Lát thưởng cho mình ly {drink}.'], met:['Mắt {i} sắp {x}.','Phải có {drink} mới sống nổi.','Còn bao lâu nữa mới tới ' + (daytime() === 'sáng' ? 'trưa' : 'giờ về') + ' ta?'],
+    cang:['Bình tĩnh, {i} làm được.','Việc này xong tới việc kia, {x}.','Ủa {i} lưu file chưa nhỉ?'], buonNgu:['Chợp mắt {x} thôi…','Cái gối ở nhà đang gọi {i}.','Zzz… {food}…'],
+    chan:['Hay là đi {hobby}?','Đồng hồ hôm nay {x} thật.','Ai rủ {i} làm gì đi.'], tapTrung:['Đoạn này {x} rồi.','Đừng ai gọi {i} nha.','Thêm chút nữa là xong.'], binhThuong:['Để {i} coi lại cái này.','Tối nay ăn {food} vậy.','Làm xong rồi {hobby}.']};
+  const x = {vui:['trơn tru','ngon lành','ra hết'], met:['díp lại','đình công','mờ đi'], cang:['dí tới tấp','không kịp thở','rối như tơ'], buonNgu:['năm phút','một xíu','đúng ba giây'], chan:['bò chậm','đứng im','lười chạy'], tapTrung:['vào guồng','hay đây','sáng ra'], binhThuong:['','','']};
+  return fresh(() => ghep(pick(by[a.mood] || by.binhThuong), a, null, {x:pick(x[a.mood] || x.binhThuong)}));
+}
+// cu chi ghep ngau nhien: moi lan mot to hop tay, dau, lung khac nhau
+const ENERGY = {vui:1.35, tapTrung:.8, binhThuong:1, met:.5, cang:1.2, buonNgu:.35, chan:.6};
+const rand = (lo, hi) => lo + Math.random()*(hi - lo);
+const ARM = [null, [-.6,-1.3,.25,.35], [-1.0,-1.7,.2,.3], [-1.3,-.5,.3,.25], [-2.3,-1.0,.25,.6], [-.5,-2.2,.08,.12], [-.2,-.4,.1,.1], [-1.1,-1.2,.45,.15], [-.8,-2.3,.1,.2], [-2.7,-.4,.15,.5]];   // vai, khuyu, bien do vai, bien do khuyu
+function gesture(a){
+  const e = ENERGY[a.mood] || 1, one = () => { const f = pick(ARM); return f && {s:f[0] + rand(-.15,.15), f:f[1] + rand(-.2,.2), as:f[2]*e, af:f[3]*e, w:rand(1.5, 7)*e, ph:rand(0, 6)}; };
+  const right = one(), left = chance(.3) && right ? Object.assign({}, right) : chance(.55) ? one() : null;
+  return {right, left, hx:rand(-.15,.18), hy:rand(-.45,.45), hw:rand(.6, 3)*e, nod:rand(0,.12)*e, lean:rand(-.14,.16), sway:rand(0,.07)*e, spread:rand(.06,.3)};
+}
+function flavor(a, v){
+  const k = clock + a.seed;
+  if (['sittalk','standtalk','listen','fidget','stand'].includes(a.mode)){
+    if (!a.g || clock > a.gAt){ a.g = gesture(a); a.gAt = clock + rand(1.6, 4)/(ENERGY[a.mood] || 1); }
+    const g = a.g, listening = a.mode === 'listen';
+    for (const [arm, i] of [[g.left, 4], [g.right, 5]]) if (arm && !listening){
+      v[i] = Math.max(-2.9, Math.min(.2, arm.s + Math.sin(k*arm.w + arm.ph)*arm.as)); v[i+2] = Math.max(-2.4, Math.min(0, arm.f + Math.sin(k*arm.w*1.3 + arm.ph)*arm.af)); }
+    v[2] = g.hx + Math.sin(k*g.hw*2)*g.nod; v[3] = g.hy + Math.sin(k*g.hw)*.12; v[1] = g.lean + Math.sin(k*g.hw*.7)*g.sway; v[12] = g.spread;
+  }
+  if (a.mood === 'met' || a.mood === 'buonNgu'){ v[1] += .09; v[2] += .08; } else if (a.mood === 'vui'){ v[1] -= .05; v[2] -= .05; }
+  return v;
+}
+
+const spot = (x, z) => new THREE.Vector3(x, 0, z);
+const doing = (a, mode, secs, face) => a.tasks.push({wait:secs, mode, face});
+const sayTask = (a, b2, text) => a.tasks.push({call:() => { say(b2, text, 2.8); log(`${b2.name}: ${text}`); }});
+// noi chuyen: nguoi a sang cho b, doi qua lai tung cau; ket qua cau chuyen doi tam trang, quan he va viec lam tiep theo
+function converse(a, b2, d){
+  const who = [a, b2];
+  b2.tasks.push({wait:4 + d.turns.length*3});   // nguoi nghe ngoi lai den het chuyen
+  go(a, spot(aisle(b2.room), b2.home.z), {face:-Math.PI/2});
+  d.turns.forEach(([w, t]) => { sayTask(a, who[w], t); doing(a, w ? 'listen' : 'standtalk', 1.8 + t.length*.035); });
+  a.tasks.push({call:() => {
+    if (d.bond) nudge(a, b2, d.bond);
+    if (d.mood) who.forEach(x => { if (!busy(x)){ x.mood = d.mood; x.moodAt = clock + rand(30, 70); } });
+    else if (chance(.3) && !busy(b2)) b2.mood = a.mood;                   // tam trang lay sang nhau
+    if (d.after) who.forEach((x, i) => { if (x === b2) b2.tasks.length = 0; outing(x, d.after, i); home(x); });
+    else home(a);
+  }});
+}
+function outing(a, kind, slot){           // di lam mot viec o dau do (slot: de hai nguoi khong dung chong len nhau)
+  const r = a.room, corner = r.z < 0 ? spot(r.x + 3.1, r.z - 2.3) : spot(r.x - 3.1, r.z + 2.3), face = r.z < 0 ? 2.4 : -.9, off = slot === undefined ? Math.random()*3 - 1.5 : slot*1.6 - .8;
+  if (kind === 'coffee'){ go(a, spot(-17.2, off), {face:-Math.PI/2}); doing(a, 'drink', rand(4, 8)); }
+  else if (kind === 'sofa'){ go(a, spot(-18.55, slot === undefined ? pick([2.3, 3.5, 4.7]) : 2.5 + slot*1.3), {face:Math.PI/2}); doing(a, 'sofa', rand(8, 15)); }
+  else if (kind === 'water'){ go(a, corner, {face}); doing(a, 'water', rand(4, 6)); }
+  else if (kind === 'stroll'){ go(a, spot(rand(-8, 12) + off, .8)); doing(a, pick(['ponder','fidget','phonestand','stretchup']), rand(2, 5)); go(a, spot(rand(-10, 10) + off, -.8)); doing(a, pick(['ponder','fidget','wave']), rand(2, 4)); }
+  else if (slot !== undefined){ go(a, spot(rand(-.2, .2) + off*1.2, .4), {face:slot ? -Math.PI/2 : Math.PI/2}); doing(a, kind, rand(5, 8)); }
+  else { go(a, spot(aisle(r), a.home.z), {face:0}); doing(a, kind, rand(4, 8)); }
+}
+function errand(a){           // chuoi 1-3 viec ngau nhien theo tam trang, khong theo trinh tu co dinh
+  const steps = weighted({1:6, 2:3, 3:1});
+  for (let n = 0; n < steps; n++) outing(a, weighted({coffee:a.mood === 'met' || a.mood === 'buonNgu' ? 5 : 2, sofa:a.mood === 'chan' || a.mood === 'met' ? 3 : 1, water:1, dance:a.mood === 'vui' ? 3 : .2,
+    workout:a.mood === 'met' ? 2 : .5, stroll:a.mood === 'cang' ? 3 : 1, stretchup:1, phonestand:1, fidget:1}));
+  home(a);
+}
+const say_ = list => fresh(() => pick(list));
 function idle(){
   if (clock > meetAt && S.days <= 3){
-    const ok = meeting('kho video sắp hết', [['kho', `Báo cáo: kho chỉ còn ${S.days} ngày.`], ['bienkich', 'Kịch bản thì còn đủ.'],
-      ['sanxuat', S.render ? `Em đang render ${S.at}.` : 'Máy render đang dừng ạ.'], ['duyet', S.waiting.length ? `Còn ${S.waiting.length} tập chờ sếp duyệt.` : 'Không còn tập nào chờ duyệt.'],
-      ['dangbai', 'Duyệt xong là em đăng ngay.'], ['phantich', 'Đừng để tới phút cuối nhé.']]);
+    const ok = meeting('kho video sắp hết', [
+      ['kho', say_([`Báo cáo: kho chỉ còn ${S.days} ngày.`, `Anh đếm rồi, còn đúng ${S.days} ngày video.`, `Họp gấp nha, dự trữ còn ${S.days} ngày.`])],
+      ['bienkich', say_(['Kịch bản thì còn đủ.', 'Phần truyện anh lo được.', 'Đừng hối, anh đang gọt thoại.'])],
+      ['sanxuat', S.render ? say_([`Em đang render ${S.at}.`, `Máy đang chạy ${S.at} ạ.`]) : say_(['Máy render đang dừng ạ.', 'Em chưa bật render lại.'])],
+      ['duyet', S.waiting.length ? say_([`Còn ${S.waiting.length} tập chờ sếp duyệt.`, `Chị đang giữ ${S.waiting.length} tập chưa duyệt.`]) : say_(['Không còn tập nào chờ duyệt.', 'Bàn chị sạch trơn rồi.'])],
+      ['dangbai', say_(['Duyệt xong là em đăng ngay.', 'Lịch đăng em canh rồi.', 'Có hàng là em đẩy liền.'])],
+      ['phantich', say_(['Đừng để tới phút cuối nhé.', `Đang được ${(S.views || 0).toLocaleString('vi')} view, đừng để đứt bài.`, 'Đứt lịch là view tụt đó.'])]]);
     if (ok) meetAt = clock + 240;
     return;   // chua du nguoi: ngung tan gau, doi ca nhom ranh
   }
   if (clock < chatAt || pending) return;
-  chatAt = clock + 14 + Math.random()*12;
-  const who = Object.values(staff).filter(a => free(a) && !busy(a));
-  if (!who.length) return;
-  const a = who[Math.floor(Math.random()*who.length)];
-  if (Math.random() < .5){
-    const others = Object.keys(staff).filter(k => k !== a.key);
-    const chats = [['Trưa nay ăn gì đây?', 'Cơm tấm đi.'], ['Mai họp mấy giờ nhỉ?', 'Xong việc rồi họp.'], ['Máy em hơi chậm.', 'Thử khởi động lại xem.'], ['Cà phê không?', 'Đợi xíu, đi liền.']];
-    const c = chats[Math.floor(Math.random()*chats.length)];
-    visit(a.key, others[Math.floor(Math.random()*others.length)], c[0], c[1]);
-  } else { go(a, new THREE.Vector3(-17.2, 0, (Math.random() - .5)*1.6), {face:-Math.PI/2}); a.tasks.push({wait:6, mode:'drink'}); home(a); }
+  chatAt = clock + rand(3, 9);
+  const free_ = Object.values(staff).filter(a => free(a) && a.seated && !busy(a));
+  if (!free_.length) return;
+  const a = pick(free_), r = Math.random();
+  if (r < .45){
+    const others = Object.values(staff).filter(x => x !== a && free(x) && x.seated);
+    if (!others.length) return;
+    const b2 = weighted(Object.fromEntries(others.map(x => [x.key, 4 + bond(a, x)]))), d = dialogue(a, staff[b2]);   // than hon thi hay nói chuyện hơn
+    if (d) converse(a, staff[b2], d);
+  } else if (r < .8) errand(a);
+  else talk(a, monologue(a), 3);
+}
+function celebrate(why){
+  log(why); setMood('vui', 60);
+  Object.values(staff).filter(a => free(a) && a.seated).forEach((a, i) => { a.act = i % 2 ? 'cheer' : 'clapsit'; a.actAt = clock + 4; });
+}
+// gio giac that: chao buoi sang, nghi trua, tan ca
+let lastSlot = '';
+function clockEvents(){
+  const d = new Date(), h = d.getHours(), slot = h === 12 ? 'trua' : h === 18 ? 'chieu' : h >= 7 && h < 9 ? 'sang' : '';
+  if (!slot || slot === lastSlot || pending || !Object.values(staff).every(free)) return;
+  lastSlot = slot;
+  if (slot === 'trua'){ log('Giờ nghỉ trưa'); Object.values(staff).forEach(a => { if (busy(a)) return; const [x, z, ry] = SEATS[a.key]; go(a, spot(x, z), {face:ry, sit:true}); doing(a, 'coffee', 25); home(a); }); }
+  else Object.values(staff).forEach((a, i) => { a.tasks.push({wait:i*.8}); talk(a, slot === 'sang' ? pick(['Chào buổi sáng!', 'Sáng rồi nha mọi người.', 'Cà phê chưa?']) : pick(['Sắp tan ca rồi.', 'Mai làm tiếp nha.', 'Hôm nay ổn đấy.']), 2.6); });
 }
 
-const HOLD = {type:[6,14], read:[4,9], stretch:[2.2,3.2], phone:[4,7]};
+const HOLD = {fidget:[4,10], type:[5,12], read:[4,8], stretch:[2.2,3.2], phone:[4,7], coffee:[5,8], think:[4,7], write:[5,9], yawn:[2.8,3.5], nap:[8,15], facepalm:[2.5,3.5], scratch:[2.5,4], cheer:[2,3], lean:[5,9], slump:[5,9], music:[6,11], clapsit:[2,3]};
+const FORCE = new URLSearchParams(location.search).get('act');   // ?act=dance: ep tu the de kiem tra
 function update(dt){
   clock += dt;
   for (const a of Object.values(staff)){
@@ -358,24 +625,27 @@ function update(dt){
       if (!st.pts.length){ a.face = st.face === undefined ? a.face : st.face; a.seated = !!st.sit; a.step = null; }
     } else if (st && a.t > (st.wait || st.secs || 0)) a.step = null;
     // viec dang lam
-    if (clock > a.actAt){ const r = Math.random(); a.act = r < .55 ? 'type' : r < .78 ? 'read' : r < .88 ? 'phone' : 'stretch'; a.actAt = clock + HOLD[a.act][0] + Math.random()*(HOLD[a.act][1] - HOLD[a.act][0]); }
-    a.mode = walking ? 'walk' : !a.seated ? (a.step && a.step.mode || (talking ? 'standtalk' : 'stand'))
-           : talking ? 'sittalk' : pending && p.x > 16 ? 'listen' : busy(a) ? 'type' : a.act;
+    if (clock > a.moodAt) newMood(a);
+    if (clock > a.actAt){ a.act = weighted(MOODS[a.mood].acts); a.actAt = clock + HOLD[a.act][0] + Math.random()*(HOLD[a.act][1] - HOLD[a.act][0]); }
+    if (a.step && a.step.face !== undefined && !walking) faceTo = a.face = a.step.face;
+    a.mode = walking ? 'walk' : a.step && a.step.mode ? a.step.mode : !a.seated ? (talking ? 'standtalk' : 'stand')
+           : talking ? 'sittalk' : pending && p.x > 16 ? 'listen' : busy(a) && !['yawn','coffee','stretch','think','cheer','clapsit'].includes(a.act) ? 'type' : a.act;
+    if (FORCE && !walking) a.mode = FORCE;
     let diff = ((faceTo - a.root.rotation.y + Math.PI*3) % (Math.PI*2)) - Math.PI; a.root.rotation.y += diff*Math.min(1, dt*9);
-    const goal = pose(a, clock), k = a.up ? Math.min(1, dt*(walking ? 18 : 9)) : 1;
+    const goal = flavor(a, pose(a, clock)), k = a.up ? Math.min(1, dt*(walking ? 18 : 9)) : 1;
     a.up = a.up ? a.up.map((v, i) => v + (goal[i] - v)*k) : goal;
     const q = a.up;
     a.hips.position.y = q[0]; a.spine.rotation.x = q[1]; a.head.rotation.set(q[2], q[3], 0);
     for (let i = 0; i < 2; i++){ const side = i ? 1 : -1; a.arm[i].rotation.set(q[4+i], 0, side*q[12]); a.fore[i].rotation.x = q[6+i]; a.leg[i].rotation.x = q[8+i]; a.shin[i].rotation.x = q[10+i]; }
     a.spine.scale.y = 1 + Math.sin(clock*1.8 + a.seed)*.008;
-    a.mouth.scale.y = talking ? .3 + Math.abs(Math.sin(clock*11))*.75 : .28;
-    const blink = (clock + a.seed) % 3.7 < .12 ? .12 : 1; a.eyes.forEach(e => e.scale.y = blink);
-    a.cup.visible = a.mode === 'drink';
+    a.mouth.scale.y = talking || a.mode === 'laugh' ? .3 + Math.abs(Math.sin(clock*11))*.75 : a.mode === 'yawn' ? 1.1 : .28;
+    const blink = a.mode === 'nap' || a.mode === 'laugh' || (clock + a.seed) % 3.7 < .12 ? .12 : 1; a.eyes.forEach(e => e.scale.y = blink);
+    a.cup.visible = a.mode === 'drink' || a.mode === 'coffee' || a.mode === 'water';
     screens[a.key].emissive.setHex(a.seated && p.distanceTo(a.home) < .1 ? (busy(a) ? (Math.sin(clock*9) > 0 ? 0x35c8f0 : 0x1f7f9c) : 0x31527d) : 0x000000);
     a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
-    a.tag.el.textContent = `${busy(a) ? '🔵 ' : ''}${a.name} · ${a.room.name}`;
+    a.tag.el.textContent = `${busy(a) ? '🔵 ' : ''}${MOODS[a.mood].icon} ${a.name} · ${a.room.name}${ICON_ACT[a.mode] ? ' ' + ICON_ACT[a.mode] : ''}`;
   }
-  if (S){ runMeeting(); idle(); }
+  if (S){ runMeeting(); clockEvents(); idle(); }
 }
 async function poll(){
   try{
@@ -407,7 +677,7 @@ const PANEL = {
   duyet: s => '<p>' + (s.autopub ? '<span class="warn">Tự đăng đang BẬT</span>' : 'Tự đăng đang tắt') + '</p>'
     + (s.autopub ? btn('Tắt tự đăng', 'autopub-off') : btn('Bật tự đăng', 'autopub-on', '', '', 'Video qua kiểm tra máy sẽ lên kênh công khai mà bạn chưa xem. Bật?')) + (s.waiting.length ? s.waiting.map(w => `<div class="row"><b>${ep(w)}</b></div>` + btn('Xem full', 'view', w) + btn('Xem Shorts', 'view-shorts', w)
       + (s.upload === w ? ' <b>Đang tải lên…</b>' : btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} lên YouTube, Facebook, TikTok theo lịch?`))).join('') : '<p>Không có tập nào chờ duyệt.</p>') + doc('docs/REVIEW_LOG.md', 'Nhật ký chấm'),
-  dangbai: s => (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.map(([e, d]) => row(ep(e), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
+  dangbai: s => (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.slice(0, 12).map(([e, d]) => row(ep(e) + (e.includes('-s') ? ' · short ' + e.split('-s')[1] : e.includes('-') ? ' · đầy đủ' : ''), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
     + '<p class="mute">Tập đã duyệt được xếp lịch lúc 08:30, mỗi ngày một tập.</p>' + doc('publish/state.json', 'Sổ trạng thái'),
   phantich: s => row('Tổng view', s.views.toLocaleString('vi')) + '<p><b>Xem nhiều nhất</b></p>' + s.top.map(([v, k, id]) => row(`<a href="https://youtu.be/${esc(id)}" target="_blank">${esc(k)}</a>`, v.toLocaleString('vi'))).join('') + doc('publish/reports/latest.md', 'Báo cáo số liệu')
     + '<p><b>Nhận xét hằng tuần (Claude)</b></p>' + (s.analysis ? doc('publish/analysis/latest.md', 'Đọc bản ngày ' + dm(s.analysis.date)) : '<p class="mute">Chưa có bản nào.</p>')

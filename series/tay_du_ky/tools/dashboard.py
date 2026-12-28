@@ -66,7 +66,7 @@ def build(offline=False, panel=None, live=None):
     waiting = []
     today = dt.date.today(); days = st.get('days', {}); e = html.escape
     day = sorted(hist)[-1] if hist else None; vids = hist[day]['videos'] if day else {}
-    rows = []; errors = []; todo = []; unsched = 0; rendering = []
+    rows = []; errors = []; todo = []; rendering = []
     for n in range(1, 21):
         ep = f'ep{n:02d}'
         script = any((SD/'TAY_DU_KY_MUA_1').glob(f'TAP_{n:02d}_*.md'))
@@ -79,13 +79,16 @@ def build(offline=False, panel=None, live=None):
         posts = {k: v for k, v in st.items() if k.startswith(ep+'-')}
         for k, v in posts.items():
             errors += [f'{k} / {p}: {s.get("error", "")[:120]}' for p, s in v.items() if s.get('state') == 'error']
-        if pushed and ep not in days: unsched += 1
         views = sum(v['views'] for k, v in vids.items() if k.startswith(ep+'-'))
         when = days.get(ep)
         rows.append((ep, script, f'{scenes} cảnh' if scenes else '–', video, pushed,
                      (f'{when[8:]}/{when[5:7]}' + (' (đã tới ngày)' if when <= today.isoformat() else '')) if when and posts else '–',
                      str(views) if any(k.startswith(ep+'-') for k in vids) else '–'))
-    last = max([dt.date.fromisoformat(d) for d in days.values()] or [today]); stock = max(last, today) + dt.timedelta(days=unsched)
+    # moi ngay 1 video: lich tinh theo tung bai, kho = ngay cuoi da hen + so video da day len ma chua hen
+    slot = {k: v.get('day') or days.get(k[:4]) for k, v in st.items() if k != 'days'}
+    ids = [re.sub(r'output/(?:shorts/)?(ep\d+)_(?:(FULL)|short_(\d+))\.mp4', lambda m: f'{m[1]}-full' if m[2] else f'{m[1]}-s{m[3]}', f) for f in man]
+    unsched = sum(1 for i in ids if not any(st.get(i, {}).get(p, {}).get('state') in ('uploaded', 'queued') for p in PLATS))
+    last = max([dt.date.fromisoformat(d) for d in list(days.values()) + [d for d in slot.values() if d]] or [today]); stock = max(last, today) + dt.timedelta(days=unsched)
     left = (stock-today).days
     if left <= 5: todo.append(f'Video đã đẩy lên chỉ đủ đăng đến {stock:%d/%m} (còn {left} ngày). Cần render và đẩy thêm.')
     if not day: todo.append('Chưa có số liệu YouTube: chạy analytics.py collect.')
@@ -122,10 +125,10 @@ def build(offline=False, panel=None, live=None):
     if rendering:
         m = re.search(r'scene(\d+)', rendering[-1][1]); at = f'tập {int(rendering[-1][0][2:])}' + (f', cảnh {int(m.group(1))}/8' if m else '')
     # bai da toi ngay dang TRUOC ngay chup so lieu ma van chua cong khai = khong len
-    late = sorted(k for k, v in vids.items() if not v['public'] and days.get(k[:4]) and days[k[:4]] < day)
+    late = sorted(k for k, v in vids.items() if not v['public'] and slot.get(k) and slot[k] < day)
     top = sorted(((v['views'], k, v['video']) for k, v in vids.items() if v['public']), reverse=True)[:5]
     STATE.update(at=at, waiting=list(waiting), views=views_all, days=max(left, 0), errors=errors, late=late, top=top,
-                 schedule=sorted([ep, d] for ep, d in days.items() if d >= today.isoformat()), scripts=sum(r[1] for r in rows), rendered=sum(r[3] for r in rows))
+                 schedule=sorted(([k, d] for k, d in slot.items() if d and d >= today.isoformat()), key=lambda x: (x[1], x[0])), scripts=sum(r[1] for r in rows), rendered=sum(r[3] for r in rows))
     office = '<a class="go" href="/office3d">🏢 Mở văn phòng 3D</a>'
     note = '' if fetched else ' · Không kết nối được GitHub, đang hiện dữ liệu trên máy'
     OUT.parent.mkdir(exist_ok=True)

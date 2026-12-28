@@ -1,4 +1,4 @@
-"""Đăng "Tây Du Ký: Đường Tăng 4.0" lên YouTube + Facebook + TikTok (kênh "Chuyện Tôi Kể"). Mỗi ngày 1 tập: video đầy đủ + các Shorts.
+"""Đăng "Tây Du Ký: Đường Tăng 4.0" lên YouTube + Facebook + TikTok (kênh "Chuyện Tôi Kể"). Mỗi ngày đúng 1 video: bản đầy đủ rồi lần lượt từng Short.
 
 Luồng: máy bạn `push` (video -> GitHub Release tag tdk-media, ghi publish/manifest.json) -> GitHub Actions chạy `run --one-ep --go` mỗi ngày:
   YouTube : upload resumable, private + publishAt (hẹn giờ công khai)
@@ -279,13 +279,29 @@ def up_buffer(it, plat, due):
 
 
 # ---------------------------------------------------------------- điều phối
-def ep_day(st, ep):
-    days = st.setdefault('days', {})
-    if ep not in days:
-        floor = (dt.datetime.now(VN) + dt.timedelta(hours=1)).date()   # không hẹn vào quá khứ
-        last = max([dt.date.fromisoformat(d) for d in days.values()] or [None], key=lambda d: d or dt.date.min)
-        days[ep] = (max(START_DAY, floor) if last is None else max(last + dt.timedelta(days=1), floor)).isoformat()
-    return dt.date.fromisoformat(days[ep])
+# Mỗi ngày đúng 1 video: bản đầy đủ, rồi các ngày sau mỗi ngày 1 Short, hết tập mới sang tập kế.
+# Ngày của từng bài ghi ở st[id]['day']; st['days'][ep] = ngày đầu tiên của tập (ep01-07 cũ: cả tập chung một ngày).
+AHEAD = 2                                    # chỉ hẹn trước tối đa chừng này ngày (Buffer giới hạn số bài hẹn sẵn)
+
+
+def last_day(st):
+    ds = list(st.get('days', {}).values()) + [v['day'] for k, v in st.items() if k != 'days' and v.get('day')]
+    return dt.date.fromisoformat(max(ds)) if ds else None
+
+
+def first_free(it):
+    """ngày sớm nhất còn kịp hẹn giờ cho bài này (không hẹn vào quá khứ)"""
+    soon = dt.datetime.now(VN) + dt.timedelta(hours=1); d = max(START_DAY, soon.date())
+    return d if when(it, d) >= soon else d + dt.timedelta(days=1)
+
+
+def item_day(st, it):
+    """ngày dành cho bài: bài đã có ngày (đang đăng lại vì lỗi) giữ ngày cũ nếu còn kịp; bài mới lấy ngày trống kế tiếp"""
+    s = st.get(it['id'], {}); floor = first_free(it)
+    old = s.get('day') or (st.get('days', {}).get(it['ep']) if s else None)
+    if old: return max(dt.date.fromisoformat(old), floor), False
+    last = last_day(st)
+    return (max(last + dt.timedelta(days=1), floor) if last else floor), True
 
 
 def pending(st, plats):
@@ -306,12 +322,14 @@ def cmd_run(a):
         print('Không còn gì để đăng (chưa có tập mới render xong / đã đăng hết).')
         if a.go and 'youtube' in plats: yt_sync_playlists(yt_token(), st)
         return
-    eps = sorted({it['ep'] for it in todo}, key=lambda e: int(e[2:]))
-    if a.one_ep: todo = [it for it in todo if it['ep'] == eps[0]]
     tok = None
     if a.go and 'youtube' in plats: tok = yt_token(); yt_check(tok)
     for it in sorted(todo, key=lambda i: (i['n'], i['kind'] != 'long', i.get('k', 0))):
-        day = ep_day(st, it['ep']); due = dt.datetime.fromisoformat(a.at).replace(tzinfo=VN) if a.at else when(it, day); s = st.setdefault(it['id'], {})
+        day, new = item_day(st, it)
+        if a.one_ep and new and day > dt.datetime.now(VN).date() + dt.timedelta(days=AHEAD): continue   # đủ lịch rồi, để lượt sau
+        due = dt.datetime.fromisoformat(a.at).replace(tzinfo=VN) if a.at else when(it, day)
+        s = st.setdefault(it['id'], {}); s['day'] = day.isoformat()
+        st.setdefault('days', {}).setdefault(it['ep'], day.isoformat())
         for p in plats:
             if s.get(p, {}).get('state') in ('uploaded', 'queued'): continue
             print(f"{'GỬI' if a.go else 'CHẠY THỬ'} {it['id']:9} -> {p:8} hẹn {due.isoformat(timespec='minutes')}  {it['title'][:50]}")
