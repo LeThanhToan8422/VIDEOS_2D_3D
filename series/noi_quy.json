@@ -1,42 +1,136 @@
 {
- "bienkich": [
-  {"how": "kiem", "check": "kich_ban", "text": "Kịch bản có số tập, dòng THỂ LOẠI và ít nhất 8 cảnh."},
-  {"how": "dan", "text": "Nối tiếp đúng tập trước; không đổi tính cách, giọng và quan hệ nhân vật đã có."},
-  {"how": "dan", "text": "Mỗi cảnh phải có hành động nhìn thấy được, không để nhân vật đứng đối thoại suốt."},
-  {"how": "dan", "text": "Câu thoại ngắn, đọc thành tiếng nghe tự nhiên; không lặp lại miếng hài của hai tập gần nhất."},
-  {"how": "nguoi", "text": "Kịch bản chỉ được dùng sau khi bạn duyệt."}
- ],
- "sanxuat": [
-  {"how": "chan", "check": "dia_render", "text": "Còn dưới 5 GB trống thì chờ, không render."},
-  {"how": "chan", "text": "Mỗi lúc chỉ render một tập, của series nào cũng vậy."},
-  {"how": "chan", "text": "Hỏng 3 lần thì ngừng thử và báo, không lặp mãi."},
-  {"how": "kiem", "check": "render_loi", "text": "Không để tập hỏng nằm lại mà không ai xử lý."}
- ],
- "duyet": [
-  {"how": "chan", "check": "video_loi", "text": "Video phải qua kiểm tra máy (đủ file, đúng độ dài, có tiếng, không đen hay đứng hình) trước khi đăng. Bạn bấm duyệt lần hai thì vẫn đăng."},
-  {"how": "chan", "text": "Khi tự đăng thì đúng thứ tự tập, không nhảy cóc."},
-  {"how": "nguoi", "text": "Máy chỉ bắt lỗi kỹ thuật. Hình, diễn xuất và hài phải đạt 9/10 do người xem chấm."}
- ],
- "dangbai": [
-  {"how": "chan", "text": "Mỗi ngày đúng một video lúc 12:00."},
-  {"how": "chan", "text": "Series chưa được duyệt thì không xếp vào lịch."},
-  {"how": "chan", "text": "Tập bị giữ lại thì không đăng."},
-  {"how": "kiem", "check": "bai_loi", "text": "Không có bài đăng lỗi hoặc tới ngày mà chưa công khai."}
- ],
- "phantich": [
-  {"how": "kiem", "check": "phan_tich_moi", "text": "Bản phân tích không cũ quá 8 ngày."},
-  {"how": "dan", "text": "Không bịa số; ít view thì không kết luận; nói rõ đâu là giả thuyết."},
-  {"how": "dan", "text": "Mỗi tuần đề xuất đúng một thử nghiệm và cách đo."}
- ],
- "kho": [
-  {"how": "kiem", "check": "dia_kho", "text": "Ổ đĩa còn ít nhất 8 GB trống."},
-  {"how": "chan", "text": "Chỉ dọn khung hình tạm của tập đã có video; không xoá video hay kịch bản."},
-  {"how": "kiem", "check": "du_video", "text": "Kho luôn đủ đăng ít nhất 5 ngày tới."}
- ],
- "sep": [
-  {"how": "chan", "text": "Chỉ gọi Claude khi bạn bấm, tối đa 5 lần mỗi ngày."},
-  {"how": "chan", "text": "Chỉ đề xuất việc nằm trong danh sách cho phép; bạn bấm mới làm."},
-  {"how": "chan", "text": "Che khoá và mật khẩu trước khi gửi nhật ký."},
-  {"how": "dan", "text": "Không đủ bằng chứng thì nói rõ, không đoán bừa."}
- ]
+  "bienkich": [
+    {
+      "how": "kiem",
+      "check": "kich_ban",
+      "text": "Kịch bản đúng 8 cảnh, 130-190 lượt thoại, lượt thoại ngắn, có số tập và THỂ LOẠI."
+    },
+    {
+      "how": "kiem",
+      "text": "Ba người chấm riêng (logic, hài và nhân vật, khán giả) đều cho mọi mục từ 9 mới là ĐẠT; chi tiết ở docs/SCRIPT_RUBRIC.md."
+    },
+    {
+      "how": "dan",
+      "text": "Nối tiếp đúng tập trước; không đổi tính cách, giọng và quan hệ nhân vật đã có."
+    },
+    {
+      "how": "dan",
+      "text": "Mỗi cảnh phải có hành động nhìn thấy được, không để nhân vật đứng đối thoại suốt."
+    },
+    {
+      "how": "dan",
+      "text": "Câu thoại ngắn, đọc thành tiếng nghe tự nhiên; không lặp lại miếng hài của hai tập gần nhất."
+    },
+    {
+      "how": "nguoi",
+      "text": "Kịch bản chỉ được dùng sau khi bạn duyệt."
+    }
+  ],
+  "sanxuat": [
+    {
+      "how": "chan",
+      "check": "dia_render",
+      "text": "Còn dưới 5 GB trống thì chờ, không render."
+    },
+    {
+      "how": "chan",
+      "text": "Mỗi lúc chỉ render một tập, của series nào cũng vậy."
+    },
+    {
+      "how": "chan",
+      "text": "Hỏng 3 lần thì ngừng thử và báo, không lặp mãi."
+    },
+    {
+      "how": "kiem",
+      "check": "render_loi",
+      "text": "Không để tập hỏng nằm lại mà không ai xử lý."
+    }
+  ],
+  "duyet": [
+    {
+      "how": "kiem",
+      "text": "Máy đo đạt rồi Claude xem khung hình bản đầy đủ và các Short; dưới 9 hoặc có lỗi nặng thì không tự đăng."
+    },
+    {
+      "how": "chan",
+      "check": "video_loi",
+      "text": "Video phải qua kiểm tra máy (đủ file, đúng độ dài, có tiếng, không đen hay đứng hình) trước khi đăng. Bạn bấm duyệt lần hai thì vẫn đăng."
+    },
+    {
+      "how": "chan",
+      "text": "Khi tự đăng thì đúng thứ tự tập, không nhảy cóc."
+    },
+    {
+      "how": "nguoi",
+      "text": "Máy chỉ bắt lỗi kỹ thuật. Hình, diễn xuất và hài phải đạt 9/10 do người xem chấm."
+    }
+  ],
+  "dangbai": [
+    {
+      "how": "chan",
+      "text": "Mỗi ngày đúng một video lúc 12:00."
+    },
+    {
+      "how": "chan",
+      "text": "Series chưa được duyệt thì không xếp vào lịch."
+    },
+    {
+      "how": "chan",
+      "text": "Tập bị giữ lại thì không đăng."
+    },
+    {
+      "how": "kiem",
+      "check": "bai_loi",
+      "text": "Không có bài đăng lỗi hoặc tới ngày mà chưa công khai."
+    }
+  ],
+  "phantich": [
+    {
+      "how": "kiem",
+      "check": "phan_tich_moi",
+      "text": "Bản phân tích không cũ quá 8 ngày."
+    },
+    {
+      "how": "dan",
+      "text": "Không bịa số; ít view thì không kết luận; nói rõ đâu là giả thuyết."
+    },
+    {
+      "how": "dan",
+      "text": "Mỗi tuần đề xuất đúng một thử nghiệm và cách đo."
+    }
+  ],
+  "kho": [
+    {
+      "how": "kiem",
+      "check": "dia_kho",
+      "text": "Ổ đĩa còn ít nhất 8 GB trống."
+    },
+    {
+      "how": "chan",
+      "text": "Chỉ dọn khung hình tạm của tập đã có video; không xoá video hay kịch bản."
+    },
+    {
+      "how": "kiem",
+      "check": "du_video",
+      "text": "Kho luôn đủ đăng ít nhất 5 ngày tới."
+    }
+  ],
+  "sep": [
+    {
+      "how": "chan",
+      "text": "Chỉ gọi Claude khi bạn bấm, tối đa 5 lần mỗi ngày."
+    },
+    {
+      "how": "chan",
+      "text": "Chỉ đề xuất việc nằm trong danh sách cho phép; bạn bấm mới làm."
+    },
+    {
+      "how": "chan",
+      "text": "Che khoá và mật khẩu trước khi gửi nhật ký."
+    },
+    {
+      "how": "dan",
+      "text": "Không đủ bằng chứng thì nói rõ, không đoán bừa."
+    }
+  ]
 }

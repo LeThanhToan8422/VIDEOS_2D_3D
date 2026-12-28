@@ -438,6 +438,8 @@ def state():
     auto = {ep: auto_text(ep) for ep in d.get('waiting', [])}
     now = renderq.current()
     if d.get('render') and now and renderq.split(now)[0] != renderq.TDK: d['at'] = job_name(now)
+    may = dashboard.jread(WORK/'may.json', {})
+    if may.get('state') == 'nhuong' and may.get('external') and time.time() - may.get('time', 0) < 120: alerts.insert(0, may.get('why', ''))
     out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), week=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
     out['rules'] = rules.board(out)
     return out
@@ -503,6 +505,7 @@ if __name__ == '__main__':
     try: srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), Handler)
     except OSError:
         webbrowser.open(url); sys.exit('Trung tâm đã chạy sẵn.')
+    import guard; guard.low_priority()       # moi viec cua van phong (quet video, render) deu nhuong may
     if not a.no_render and not (WORK/'queue.stop').exists(): LOG.append(render_start())
     threading.Thread(target=watchdog, daemon=True).start()
     threading.Thread(target=keeper, daemon=True).start()

@@ -2,7 +2,7 @@
 Lenh render cua tung series khai trong series/<ten>/series.json ("render"). Dung: tao file queue.stop."""
 import json, os, pathlib, shutil, subprocess, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]/'engine'))
-import paths, renderq, rules
+import paths, renderq, rules, guard
 
 W = renderq.W
 
@@ -43,10 +43,11 @@ def run(e):
 
 
 def main():
+    g = guard.start()                       # ưu tiên thấp + nhường máy khi bạn dùng việc khác
     while not (W/'queue.stop').exists():
         todo = renderq.pending()
         if todo and not room(): print(time.strftime('%H:%M:%S'), 'o dia sap day, cho', flush=True)
-        elif todo and not busy():
+        elif todo and g.state == guard.CHAY and not busy():
             print(time.strftime('%H:%M:%S'), 'render', todo[0], flush=True)
             print(time.strftime('%H:%M:%S'), 'xong' if run(todo[0]) else 'LOI', todo[0], flush=True)
         time.sleep(60)

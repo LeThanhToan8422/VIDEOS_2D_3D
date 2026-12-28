@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Văn phòng 3D · Đường Tăng 4.0</title>
+<title>MIN CHILL · Văn phòng 3D</title>
 <style>
   html,body{margin:0;height:100%;overflow:hidden;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:#1b1f27}
   body{background:radial-gradient(120% 100% at 50% 0%,#dff0ff 0%,#b9d2ee 55%,#97b2d6 100%)}
@@ -138,7 +138,7 @@
 </style>
 </head>
 <body>
-<div class="box" id="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM9 17V8h4a3 3 0 010 6H9"/></svg></span><div><small>VĂN PHÒNG</small><b>ĐƯỜNG TĂNG 4.0</b></div></div>
+<div class="box" id="brand"><span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM9 17V8h4a3 3 0 010 6H9"/></svg></span><div><small>VĂN PHÒNG</small><b>MIN CHILL</b></div></div>
 <div class="box" id="hud"><h1>Bảng điều khiển</h1><select id="pick" title="Chọn series"><option value="">Tất cả series</option></select><div id="stat">Đang tải…</div><div id="sstat"></div><div id="world"></div><a class="manage" id="manage">← Duyệt video / Quản lý</a></div>
 <div id="top"></div>
 <div id="tools"><button class="round" id="b-bell" title="Cảnh báo"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4"/></svg><span class="badge" id="badge-bell"></span></button>
@@ -1452,7 +1452,7 @@ const bellState = () => bell.style.display = !window.Notification || Notificatio
 bell.onclick = () => Notification.requestPermission().then(bellState); bellState();
 function notify(prev, s){
   if (!prev || !window.Notification || Notification.permission !== 'granted') return;
-  const send = t => new Notification('Văn phòng Đường Tăng 4.0', {body:t});
+  const send = t => new Notification('MIN CHILL', {body:t});
   s.waiting.filter(w => !prev.waiting.includes(w)).forEach(w => send(`${ep(w)} render xong, chờ bạn duyệt.`));
   s.alerts.filter(a => !prev.alerts.includes(a)).forEach(send);
   if (prev.render && !s.render) send('Render đã dừng.');

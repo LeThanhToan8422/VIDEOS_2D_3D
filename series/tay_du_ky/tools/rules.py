@@ -18,12 +18,28 @@ def prompt(role):
     return 'NỘI QUY BẮT BUỘC:\n' + '\n'.join(lines) if lines else ''
 
 
+def turns(text):
+    """[(người nói, lời)]: tên viết HOA một dòng có dấu hai chấm, lời ở các dòng dưới"""
+    out = []; cur = None
+    for line in text.splitlines():
+        s = line.replace('*', '').strip(); name = re.sub(r'\s*\[[^\]]*\]', '', s)
+        if name.endswith(':') and 2 < len(name) <= 40 and name == name.upper() and any(c.isalpha() for c in name) and not name.startswith(('#', '[', 'THỂ', 'BỐI', 'THỜI', 'NHÂN')):
+            cur = [name[:-1], []]; out.append(cur)
+        elif not s or s.startswith(('#', '---', 'CẢNH')): cur = None
+        elif cur and not s.startswith('['): cur[1].append(s)
+    return [(who, ' '.join(said)) for who, said in out if said]
+
+
 def script_problems(text):
     bad = []
     if not re.search(r'TẬP\s+\d+', text[:400], re.I): bad.append('thiếu số tập ở đầu')
     if 'THỂ LOẠI' not in text.upper(): bad.append('thiếu dòng THỂ LOẠI')
     n = len(set(re.findall(r'^[#*\s]*CẢNH\s+(\d+)', text, re.M | re.I)))
-    if n < 8: bad.append(f'chỉ có {n} cảnh')
+    if n != 8: bad.append(f'{n} cảnh, cần đúng 8')
+    said = turns(text)
+    if not 130 <= len(said) <= 190: bad.append(f'{len(said)} lượt thoại, cần 130-190')
+    long = [f'{who}: {words[:40]}…' for who, words in said if len(words.split()) > 25]
+    if len(long) > 3: bad.append(f'{len(long)} lượt dài quá 25 từ, vd {long[0]}')
     return bad
 
 
