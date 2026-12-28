@@ -910,7 +910,7 @@ easel(-7.9, -8.6, -.5, notes, 2.2, 1.4);                                        
   mesh(new THREE.TorusGeometry(.42, .08, 10, 32), mat(0xfff6dc, {emissive:0xffe9b0, emissiveIntensity:.8}), g, 0, 1.55, 0); rbox(.26, .48, .06, .03, 0x23262e, 0, 1.55, 0, g); }
 easel(3.1, 8.4, Math.PI + .5, chartTex, 2.2, 1.4);                                          // phan tich: bang so
 { const g = group(15, 6.6, -.5); rbox(1.2, .1, .8, .03, 0x8a93a5, 0, .3, 0, g); box(.06, .9, .7, 0x6b707b, -.56, .75, 0, g); for (const x of [-.45, .45]) for (const z of [-.3, .3]) ball(.1, 0x23262e, x, .12, z, g); rbox(.6, .5, .55, .05, 0xd9a866, .1, .62, 0, g); }   // kho: xe day
-fan(-8.6, -5.2); fan(2.6, -5.4); fan(13.4, -5.2); fan(-8.6, 5); fan(2.6, 5); fan(13.4, 5);
+for (const z of [-3.2, 3.3]) for (const x of [-6.6, 4.4, 15.4]) fan(x, z);
 const router = group(17.3, -4.6, 0); router.position.y = 3; rbox(1, .26, .4, .08, 0x2b2f38, 0, 0, 0, router);
 for (const x of [-.36, .36]) cyl(.025, .025, .5, 0x23262e, x, .36, -.1, router);
 const wifiLed = mesh(new THREE.SphereGeometry(.07, 12, 8), new THREE.MeshBasicMaterial({color:0x35e07a}), router, 0, .02, .22); wifiLed.userData.keep = true;
@@ -1226,7 +1226,7 @@ const glows = {};
 function glow(x, z, w, d, color, op){ const k = color + ':' + (op || .3);
   const m = glows[k] || (glows[k] = new THREE.MeshBasicMaterial({map:glowTex, color, transparent:true, opacity:op || .3, blending:THREE.AdditiveBlending, depthWrite:false}));
   const p = mesh(new THREE.PlaneGeometry(w, d), m, null, x, -.14, z); p.rotation.x = -Math.PI/2; p.castShadow = p.receiveShadow = false; return p; }
-const neon = (w, h, d, c, x, y, z) => { const m = mesh(new THREE.BoxGeometry(w, h, d), lit(c), null, x, y, z); m.castShadow = m.receiveShadow = false; return m; };
+const neon = (w, h, d, c, x, y, z, parent) => { const m = mesh(new THREE.BoxGeometry(w, h, d), lit(c), parent, x, y, z); m.castShadow = m.receiveShadow = false; return m; };
 function screen(w, h, x, y, z, draw){ const t = canvasTex(512, Math.round(512*h/w), draw); t.redraw(); rbox(w + .14, h + .14, .08, .03, 0x0d111b, x, y, z - .05); panel(t, w, h, x, y, z + .001).castShadow = false; return t; }
 const dark = (g, w, h, title, color) => { g.fillStyle = '#0c1426'; g.fillRect(0, 0, w, h); g.fillStyle = color; g.font = '700 34px "Segoe UI"'; g.textAlign = 'left'; g.fillText(title, 22, 46); };
 const RM = ROOMS;
@@ -1257,6 +1257,68 @@ glow(20.6, -2.6, 9, 6, 0x39c0ff, .2); glow(-18, -9, 5, 7, 0xd97757, .3); glow(-1
 // goc nghi: tuong "Chill" + ban tra
 rbox(4.2, 2.3, .25, .06, 0x2c3140, -18, .9, -4.9); neon(4.2, .07, .3, 0xff6bd5, -18, 2.09, -4.9);
 panel((() => { const t = canvasTex(512, 192, g => { g.clearRect(0, 0, 512, 192); g.font = 'italic 700 132px "Segoe Script","Segoe UI"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff4fd0'; g.shadowBlur = 30; g.fillStyle = '#ffd9f4'; g.fillText('Chill', 256, 98); g.fillText('Chill', 256, 98); }); t.redraw(); return t; })(), 3, 1.12, -18, 1.25, -4.76);
+
+// ---------------------------------------------------------------- noi that rieng tung phong
+const art = {};                                             // moi hinh mot vat lieu dung chung -> gop duoc thanh it lenh ve
+function picture(name, draw, w, h){ const t = canvasTex(w || 256, h || 160, draw); t.redraw(); art[name] = new THREE.MeshBasicMaterial({map:t}); }
+const back = (g, c) => { g.fillStyle = c || '#1b3a72'; g.fillRect(0, 0, g.canvas.width, g.canvas.height); };
+const bars = (g, x, y, list, colors, bw) => list.forEach((v, i) => { g.fillStyle = colors[i % colors.length]; g.fillRect(x + i*(bw + 4), y - v, bw, v); });
+picture('timeline', g => { back(g); g.fillStyle = '#3563b8'; g.fillRect(8, 8, 150, 84); g.fillStyle = '#39c0ff'; g.beginPath(); g.moveTo(68, 32); g.lineTo(102, 50); g.lineTo(68, 68); g.fill();
+  for (let r = 0; r < 3; r++) for (let x = 8, i = r; x < 244; i++){ const w = 18 + (i*37)%40; g.fillStyle = ['#4d86ff','#22c39a','#f2b53c','#b07cff'][(i + r)%4]; g.fillRect(x, 102 + r*18, Math.min(w, 248 - x), 13); x += w + 3; }
+  for (let i = 0; i < 9; i++){ g.fillStyle = '#31456f'; g.fillRect(168, 10 + i*9, 30 + (i*29)%50, 5); } });
+picture('code', g => { back(g, '#152a52'); for (let i = 0; i < 14; i++){ g.fillStyle = ['#7dd3fc','#86efac','#c4b5fd','#94a3b8'][i%4]; g.fillRect(10 + (i%3)*14, 10 + i*10.5, 40 + (i*53)%160, 5); } });
+picture('doc', g => { back(g, '#f4f1e8'); g.fillStyle = '#2b2f38'; g.fillRect(20, 14, 130, 10); for (let i = 0; i < 12; i++) g.fillRect(20, 36 + i*10, (i%4 === 3 ? 100 : 200) + (i*17)%16, 4); g.fillStyle = '#e4605e'; g.fillRect(20, 76, 120, 3); });
+picture('chart', g => { back(g); g.strokeStyle = '#233458'; for (let y = 30; y < 150; y += 28){ g.beginPath(); g.moveTo(10, y); g.lineTo(246, y); g.stroke(); } bars(g, 16, 146, [40,62,50,84,70,110,96,128], ['#7a5cc8','#b07cff'], 24);
+  g.strokeStyle = '#4ce88a'; g.lineWidth = 4; g.beginPath(); [[20,110],[55,92],[90,98],[125,66],[160,74],[195,40],[240,26]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); });
+picture('donut', g => { back(g); g.lineWidth = 24; let a = -1.57; [[.45,'#4d86ff'],[.3,'#b07cff'],[.15,'#4ce88a'],[.1,'#f2b53c']].forEach(([v, c]) => { g.strokeStyle = c; g.beginPath(); g.arc(80, 80, 50, a, a + v*6.283 - .05); g.stroke(); a += v*6.283; });
+  for (let i = 0; i < 4; i++){ g.fillStyle = ['#4d86ff','#b07cff','#4ce88a','#f2b53c'][i]; g.fillRect(156, 36 + i*26, 12, 12); g.fillStyle = '#9fb0d0'; g.fillRect(176, 39 + i*26, 62 - i*11, 6); } });
+picture('thumbs', g => { back(g); for (let i = 0; i < 6; i++){ const x = 10 + (i%3)*80, y = 14 + Math.floor(i/3)*72; const gr = g.createLinearGradient(x, y, x + 72, y + 56); gr.addColorStop(0, ['#3b2a6e','#14406b','#5a2350'][i%3]); gr.addColorStop(1, ['#c4486a','#2aa7b8','#f08a5d'][i%3]); g.fillStyle = gr; g.fillRect(x, y, 72, 56); g.fillStyle = i === 4 ? '#f2b53c' : '#4ce88a'; g.beginPath(); g.arc(x + 62, y + 46, 7, 0, 7); g.fill(); } });
+picture('wave', g => { back(g); for (let i = 0; i < 60; i++){ const v = 8 + Math.abs(Math.sin(i*1.7)*Math.cos(i*.31))*60; g.fillStyle = i < 34 ? '#e0577a' : '#5a4a7a'; g.fillRect(8 + i*4, 80 - v, 2.5, v*2); } });
+picture('files', g => { back(g); g.fillStyle = '#ffb45c'; g.fillRect(12, 10, 90, 8); for (let i = 0; i < 6; i++){ g.fillStyle = '#e0a04c'; g.fillRect(14, 34 + i*20, 16, 12); g.fillStyle = '#9fb0d0'; g.fillRect(40, 38 + i*20, 80 + (i*41)%90, 5); g.fillStyle = '#4ce88a'; g.fillRect(226, 37 + i*20, 14, 7); } });
+
+const plane = (name, w, h, x, y, z, parent) => { const m = mesh(new THREE.PlaneGeometry(w, h), art[name], parent, x, y, z); m.castShadow = m.receiveShadow = false; return m; };
+function monitor(g, name, x, y, z, ry, w, h){ const m = group(x, z, ry, g); m.position.y = y; box(w + .08, h + .08, .06, 0x10141f, 0, 0, -.04, m); plane(name, w, h, 0, 0, .004, m); cyl(.03, .03, .2, 0x3b4152, 0, -h/2 - .08, -.06, m); rbox(.34, .03, .22, .05, 0x3b4152, 0, -h/2 - .17, -.04, m); }
+function console_(x, z, ry, accent, names){                  // ban phu hai man hinh, quay mat ve may anh
+  const g = group(x, z, ry); rbox(2.1, .08, .8, .06, 0x2b3142, 0, 1.0, 0, g); for (const s of [-.95, .95]) box(.07, .98, .66, 0x1b202d, s, .5, 0, g);
+  neon(2.1, .035, .03, accent, 0, .96, .41, g);
+  names.forEach((n, i) => monitor(g, n, -.52 + i*1.04, 1.62, -.14, i ? -.2 : .2, .98, .64));
+  rbox(.62, .035, .22, .03, 0xcfd6e6, -.1, 1.06, .2, g); rbox(.1, .04, .14, .04, 0xcfd6e6, .38, 1.06, .2, g); cyl(.07, .06, .15, accent, .82, 1.11, .16, g);
+}
+function sidewall(x, z, depth, h, accent){ box(.16, h, depth, 0x343a49, x, h/2, z); neon(.2, .07, depth, accent, x, h + .02, z); }
+function deskLamp(x, z, color){ cyl(.14, .16, .04, 0x20242f, x, 1.31, z); cyl(.018, .018, .46, 0x8a93a8, x, 1.54, z); const c = mesh(new THREE.ConeGeometry(.17, .18, 16, 1, true), shadeMat, null, x, 1.8, z); c.castShadow = false; glow(x, z, 2, 2, color, .22); }
+function books(x, y, z){ [0xe4605e, 0x4f8fd6, 0x8fc25a].forEach((c, i) => box(.36 - i*.03, .07, .27, c, x, y + i*.072, z).rotation.y = i*.18 - .1); }
+function speaker(x, y, z, accent){ rbox(.42, .8, .26, .05, 0x141823, x, y, z); for (const [dy, r] of [[.19, .09], [-.13, .15]]){ cyl(r, r, .03, 0x3b4152, x, y + dy, z + .14).rotation.x = Math.PI/2; mesh(new THREE.TorusGeometry(r, .012, 6, 20), lit(accent), null, x, y + dy, z + .16).castShadow = false; } }
+function reel(x, y, z, r){ mesh(new THREE.TorusGeometry(r, r*.16, 8, 24), mat(0xaab3c4), null, x, y, z); cyl(r*.25, r*.25, .08, 0x3b4152, x, y, z).rotation.x = Math.PI/2; for (let i = 0; i < 3; i++) box(r*1.8, r*.1, .03, 0x8a93a8, x, y, z).rotation.z = i*1.047; }
+function storage(x, z, ry){                                 // gia o cung + hop phim
+  const g = group(x, z, ry); for (const s of [-.82, .82]) box(.09, 2.4, .6, 0x1b202d, s, 1.2, 0, g);
+  for (let r = 0; r < 4; r++){ box(1.64, .05, .6, 0x596078, 0, .2 + r*.62, 0, g); for (let i = 0; i < 6; i++){ const c = [0x2c3446, 0x3a4560, 0xc9731f][(i + r*2)%3 === 2 ? 2 : (i + r)%2]; box(.2, .4 + (i*7 + r)%3*.05, .46, c, -.62 + i*.25, .44 + r*.62, 0, g); box(.04, .04, .02, lit((i + r)%4 ? 0x4dff9a : 0xffb45c), -.62 + i*.25, .34 + r*.62, .24, g); } }
+}
+
+const R = ROOMS, acc = r => parseInt(r.color.slice(1), 16), wallZ = r => r.z - 4.55;
+// tuong hong: chia phong ro nhu trong anh mau
+for (const r of Object.values(R)) if (r.z < 0) sidewall(r.x - 5, r.z - 2.9, 3.4, 3.4, acc(r)); else sidewall(r.x - 5, r.z - 3.1, 2.8, 1.7, acc(r));
+// den ban + sach tren ban chinh
+for (const r of Object.values(R)){ deskLamp(r.x - 2.75, r.z + .45, acc(r)); books(r.x - 2.5, 1.33, r.z - .25); }
+
+{ const r = R.bienkich, z = wallZ(r);                       // bien kich: tuong phac thao, ban viet
+  for (let i = 0; i < 12; i++){ const x = r.x - 2.7 + (i%6)*.72, y = 2.42 - Math.floor(i/6)*.52; box(.56, .42, .02, [0xfbfbf8,0xffe27a,0xa9d4ff,0xffb3c1][(i*5)%4], x, y, z + .02).rotation.z = ((i*7)%5 - 2)*.025; for (let j = 0; j < 3; j++) box(.36 - (i + j)%3*.07, .022, .01, 0x4a4f5a, x - .02, y + .09 - j*.09, z + .04); ball(.028, 0xe4605e, x, y + .18, z + .05); }
+  console_(r.x - 3.9, r.z - .1, .55, acc(r), ['doc', 'doc']); console_(r.x + 3.5, r.z + 1.3, -.3, acc(r), ['doc', 'code']); books(r.x + 4.1, 1.08, r.z + 1.1); }
+{ const r = R.sanxuat;                                      // san xuat: dan man hinh dung phim
+  console_(r.x - 3.9, r.z - .1, .55, 0x39c0ff, ['timeline', 'code']); console_(r.x + 3.5, r.z + 1.3, -.3, 0x39c0ff, ['timeline', 'wave']);
+  neon(9.4, .05, .05, 0x39c0ff, r.x, .12, wallZ(r) + .05); neon(.05, 3.2, .05, 0x39c0ff, r.x - 3.4, 1.75, wallZ(r) + .02); neon(.05, 3.2, .05, 0x39c0ff, r.x + 1.45, 1.75, wallZ(r) + .02); }
+{ const r = R.duyet, z = wallZ(r);                          // kiem duyet: tuong man hinh + loa
+  for (const [i, n] of [['0', 'thumbs'], ['1', 'timeline']]) monitor(null, n, r.x + 2.05 + (+i)*1.3, 1.95, z + .04, 0, 1.15, .74);
+  speaker(r.x - 4.55, 1.5, z + .16, 0xff6b9a); speaker(r.x + 4.55, 1.5, z + .16, 0xff6b9a);
+  console_(r.x - 3.9, r.z - .1, .55, 0xff6b9a, ['thumbs', 'wave']); neon(9.4, .05, .05, 0xc06bff, r.x, .12, z + .05); }
+{ const r = R.dangbai, z = r.z - 4.34;                      // dang bai: the mang xa hoi noi tren tuong + ban duyet lich
+  [['#1877f2','f'],['#111111','♪'],['#ff0033','▶'],['#e1306c','◎'],['#1da1f2','✈'],['#25d366','✓']].forEach(([c, t], i) => { const tex = canvasTex(128, 128, g => { g.clearRect(0, 0, 128, 128); g.fillStyle = c; g.beginPath(); g.roundRect(4, 4, 120, 120, 30); g.fill(); g.fillStyle = '#fff'; g.font = '800 72px "Segoe UI"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 68); }); tex.redraw();
+    const x = r.x - 4.7 + i*.86, y = 2.5 + (i%2)*.28; panel(tex, .56, .56, x, y, z).castShadow = false; glow(x, z + .5, .9, .9, parseInt(c.slice(1), 16), .25); });
+  console_(r.x - 3.9, r.z - .2, .55, acc(r), ['thumbs', 'files']); console_(r.x + 3.6, r.z - 1.2, -.3, acc(r), ['chart', 'thumbs']); }
+{ const r = R.phantich;                                     // phan tich: bang so lieu
+  console_(r.x - 3.9, r.z - .2, .55, 0xb07cff, ['donut', 'chart']); console_(r.x + 3.6, r.z - 1.2, -.3, 0xb07cff, ['chart', 'donut']); }
+{ const r = R.kho;                                          // kho: gia luu tru + cuon phim
+  storage(r.x - 3.9, r.z - .3, .5); storage(r.x + 3.5, r.z - 1.5, -.25); console_(r.x + 3.7, r.z + .9, -.45, 0xffb45c, ['files', 'thumbs']);
+  reel(r.x - 4.1, 2.8, r.z - .4, .32); reel(r.x + 3.4, 2.75, r.z - 1.5, .28); }
 
 merge(scene, true, [boss.root, ...crates, ...spinners, water, ...Object.values(staff).map(a => a.root)]);
 
