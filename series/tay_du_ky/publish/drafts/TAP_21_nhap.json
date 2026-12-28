@@ -1,0 +1,30 @@
+{
+ "cua_loai": [],
+ "diem": {
+  "Mở đầu": 9.5,
+  "Hài": 8.5,
+  "Nhân vật": 8.5,
+  "Cốt truyện": 7,
+  "Nhịp": 9,
+  "Hình ảnh": 9,
+  "Mới": 9,
+  "Cắt Shorts": 8,
+  "Kết": 9
+ },
+ "can_sua": [
+  "[Cốt truyện, cảnh 7] Lỗ hổng lớn nhất: Hắc Phong đánh theo tiếng, vậy mà cả đội họp kế, biểu quyết và giải thích thành tiếng nhưng hắn không đánh. Cho Sa Tăng dựng cát quây kín để chặn âm, hoặc cho cả đội ra hiệu, viết bằng cây bút bấm vừa tìm lại (Đường Tăng viết kế lên tay, Ngộ Không cố nhịn cười không ra tiếng).",
+  "[Cốt truyện, cảnh 5 và 7] Hắc Phong đã giật được lõi mà không có lý do gì ở lại. Thêm một cái cớ nhìn thấy được, ví dụ tường cát của Sa Tăng bịt cửa miếu, hoặc hắn còn phải diệt người làm chứng.",
+  "[Cốt truyện, cảnh 2 sang 3] Trần Kha khoác túi đi, rồi cảnh 3 vẫn ở bãi trại mà không có gì nối. Thêm một hành động cuối cảnh 2 giữ anh lại (ví dụ Ngộ Không móc gậy vào quai túi), hoặc mở cảnh 3 bằng cảnh anh đang ngồi canh giờ.",
+  "[Cốt truyện, cảnh 1 và 6] Cây bút của Trần Kha bị ngậm xỉa răng ba ngày ngay trong trại mà anh không nhận ra. Cho bút bọc kín nhựa và cát thành một cục que đen, đến khi Sa Tăng gõ mới lộ nút bấm. Nêu rõ điều này bằng hình ở cảnh 1.",
+  "[Cốt truyện, cảnh 2 và 4] Ngộ Không thấy gió đen rình Trần Kha mà bỏ qua chỉ vì tưởng là gió của Bát Giới, khó tin với tính cảnh giác và bảo vệ người nhà. Cho một lý do hợp tính cách hơn, ví dụ Ngộ Không đuổi theo nhưng tự ái vì để mất dấu nên không kể.",
+  "[Cốt truyện, cảnh 6] Câu 'Ân nhân thật mới biết trong này viết gì' không khớp logic, vì ân nhân thật lại không nhớ. Đổi thành 'Trong này viết: một cây bút bấm.' rồi để Đường Tăng nối với câu 'để viết' của Sa Tăng.",
+  "[Hài, cảnh 6] 'Trang một. Ngươi không hỏi.' tối nghĩa, hụt cú chốt đúng lúc cao trào. Đổi thành câu cụt rõ ý, ví dụ: 'Ngươi hỏi mọi người. Trừ ta.'",
+  "[Hài, cảnh 2] Đoạn 'Con heo đang ngủ / gió của ta không có màu / có mùi' là hài xì hơi, không đến từ tính cách và chen vào lúc đang cần thông tin. Thay bằng cú cà khịa từ tính tự ái của Ngộ Không hoặc tính mê tiền của Bát Giới.",
+  "[Nhân vật, cảnh 3 và 6] Bát Giới không lần nào gọi 'sư phụ' hay xưng 'con', trong khi hồ sơ lấy đó làm cách nói chính, có trượt sang 'ta'. Thêm một hai câu 'sư phụ – con' (ví dụ 'Sư phụ, con đang xỉa dở!'), vẫn giữ kiểu trượt xưng hô để không tự chốt mục CHỜ DUYỆT 2.",
+  "[Nhân vật, cảnh 3] Bạch Long Mã chỉ có một lượt ra điều kiện, và điều kiện 'không chở ai, không đứng chỗ bụi' không dẫn tới đâu. Cho điều kiện đó trả lại thành một cú cười ở cảnh 7 hoặc 8, khi Bạch Long Mã phải đứng giữa bụi cát.",
+  "[Nhân vật, cảnh 8] 'Cả đội cùng lùi một bước' khiến Ngộ Không và Sa Tăng trông như né đồng đội. Chỉ cho Bát Giới và một, hai người nhát hoặc chảnh lùi, còn Sa Tăng đứng yên tại chỗ.",
+  "[Cắt Shorts, cảnh 6–7 và 7–8] 'Nhớ viên sỏi không?' dựa vào cảnh 4, người xem Shorts không hiểu. Cho một viên đá rơi ngay đầu cảnh 7 và Hắc Phong chém theo tiếng, rồi Đường Tăng nói: 'Hắn đánh theo tiếng.'",
+  "[Kiểm tra canon, cảnh 1] Hồ sơ không nhắc 'khối CORE REGULATOR' hay luật 'mất khối đó thì WESTWARD tắt'. Cần xác nhận đã có trong T1–20. Nếu là mới, nói rõ nó là gì bằng một câu và ghi vào hồ sơ để không thành luật bị bỏ quên."
+ ],
+ "dat": false
+}

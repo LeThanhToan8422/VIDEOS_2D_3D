@@ -1,0 +1,438 @@
+TITLE NẾU BẠN TÀNG HÌNH VÀ CHỈ HIỆN RA KHI CRUSH NHỚ ĐẾN?
+
+@ Móc câu | cafe | mia=1180 peter=620
+!hide peter
+M neutral: Trà đào ít đá của cậu nè. Tớ gọi rồi.
+M sad: Cậu trễ hai tiếng rồi đó.
+P panic: Tớ ngồi đây từ nãy!
+M confused: Ai nói đó?
+P plead: Tớ! Ngay đối diện! Cái ghế đang nói!
+M shock: Ghế quán này biết nói từ bao giờ?
+P sad: Cậu nhìn kỹ đi. Không, cậu nghĩ kỹ đi.
+M neutral: Nghĩ gì?
+P plead: Nghĩ tới tớ.
+!beat 1.4
+M scheme: Cái đó thì dễ.
+!flash
+!show peter
+M joy: Ơ. Cậu kìa.
+P shock: Dễ? Cậu vừa nói là dễ?
+M panic: Tớ nói gì đâu!
+!title
+N neutral: Mình chỉ hiện ra khi có ai đó đang nghĩ đến mình.
+N sad: Và suốt hai mươi năm, mình cứ tưởng chẳng có mấy ai.
+
+@ Đêm trước ngày biến mất | classroom | peter=900 mia=1420
+!card HÔM QUA
+!sepia on
+!hide mia
+T neutral: Mời em Peter lên trình bày. Đề tài: Sự tự tin.
+P smug: Thưa thầy, tự tin là chìa khóa của thành công.
+P neutral: Em xin mở đầu bằng một câu danh ngôn.
+!beat 1.2
+P confused: Câu danh ngôn đó... em để ở nhà.
+X joy: Ha ha ha!
+P panic: Vậy em xin chiếu slide.
+T deadpan: Slide của em là ảnh một con mèo đang ngủ.
+P shock: Ơ, nhầm tệp!
+!sfx boing
+!item sach book 940 940 1.0
+P panic: Em cúi xuống nhặt giấy ạ.
+!pose peter fall 2.2
+!sfx thud
+!shake
+X joy: Ha ha ha ha!
+P dizzy: Em ổn. Cái bục thì không.
+!show mia
+M neutral: Cậu ấy chuẩn bị cả tuần đó, mọi người đừng cười.
+P sad: Đừng bênh tớ. Bênh càng quê.
+P sad: Ước gì mình biến mất luôn cho rồi.
+!flash
+!sfx chime
+!sepia off
+N neutral: Lần đầu tiên trong đời, điều ước của mình được duyệt ngay.
+
+@ Buổi sáng trong suốt | dorm | peter=760 bella=1180
+!hide peter
+B neutral: Peter! Trả tớ cái sạc!
+P neutral: Đây này.
+B shock: Á! Cái sạc đang bay!
+P confused: Bay gì. Tớ đang cầm.
+B panic: Ma! Ma mượn sạc trả sạc! Ma có đạo đức!
+P panic: Bella, tớ đây! Peter đây!
+B confused: Peter nào?
+P shock: Cậu quên tớ luôn hả?
+B neutral: Không. Peter nợ tớ bữa bún bò đó hả?
+!flash
+!show peter
+B joy: Ơ kìa! Mọc ra từ đâu vậy?
+P joy: Cậu thấy tớ rồi!
+B smug: Thấy. Vì tớ đang nghĩ tới bún bò.
+!beat 1.0
+!hide peter
+B confused: Ủa, mà chiều nay ăn gì nhỉ. Cơm gà?
+P sad: Bella. Tớ lại biến mất rồi đúng không?
+B shock: Đúng! Cậu vừa tắt như cái bóng đèn!
+P neutral: Cậu nghĩ về bún bò đi.
+!flash
+!show peter
+B scheme: Ra vậy. Cậu chỉ hiện khi có người nhớ tới.
+P confused: Nghe buồn ghê.
+B neutral: Buồn gì. Tiện. Đòi nợ xong là cậu khỏi phải ngại.
+P plead: Cậu nghĩ về tớ hoài được không?
+B deadpan: Được. Mỗi phút một tô bún.
+
+@ Chẩn đoán | infirmary | peter=620 sophie=1100
+S neutral: Triệu chứng?
+P sad: Em tàng hình.
+!hide peter
+S confused: Em đâu rồi?
+P neutral: Em vẫn ngồi đây. Chị đang nghĩ tới cái gì?
+S neutral: Trưa nay ăn gì.
+P deadpan: Đấy.
+!flash
+!show peter
+S joy: Hiện lại rồi. Thú vị.
+S scheme: Chị từng nghe về ca này. Người ta ước biến mất đúng lúc có người đang rất lo cho mình.
+P confused: Thì sao ạ?
+S neutral: Thì điều ước bị kẹt. Nó đợi xem có ai cần em thật không.
+P shock: Lỡ không ai cần thì sao?
+S neutral: Thì mỗi lúc em mờ lâu hơn.
+!beat 1.6
+P sad: Lâu nhất là bao lâu?
+S sad: Sau ba ngày mà không tự đứng được, chị không biết.
+P panic: Chị làm bác sĩ mà không biết?
+S deadpan: Chị là sinh viên năm cuối trực y tế. Lương chị là phiếu gửi xe.
+S scheme: Lời khuyên miễn phí nè. Đừng rình nghe người ta nói gì về em.
+P confused: Tại sao?
+S neutral: Vì lúc người ta nhớ em là lúc em hiện ra. Nghe trộm không được đâu.
+S smug: Chỉ có em bị bắt quả tang thôi.
+
+@ Chiến dịch được nhớ | yard | peter=760 yuki=1180
+!card KẾ HOẠCH 1: GÂY ẤN TƯỢNG
+Y deadpan: Muốn người ta nhớ thì phải làm gì đó khó quên.
+P confused: Ví dụ?
+Y scheme: Đội vương miện đi giữa sân trường.
+!wear peter crown
+P panic: Người ta nhớ tớ là thằng điên thì sao?
+Y neutral: Nhớ là được. Luật đâu yêu cầu nhớ kiểu gì.
+P smug: Chào toàn thể thần dân!
+X confused: Cái vương miện đang tự đi kìa.
+P shock: Họ chỉ thấy cái vương miện?
+Y deadpan: Họ nghĩ về vương miện. Không nghĩ về cái đầu bên dưới.
+!hide peter
+P sad: Tớ chỉ còn là cái giá đỡ.
+!wear peter -
+Y neutral: Kế hoạch hai. Nợ tiền cả trường.
+P panic: Không!
+Y smug: Người cho vay không bao giờ quên.
+P deadpan: Tớ muốn hiện ra, không muốn ra tòa.
+Y neutral: Vậy cậu nghĩ xem, ai nhớ tới cậu mà không cần lý do?
+!beat 1.8
+P sad: Mẹ tớ.
+E neutral: Alô, con ăn cơm chưa đó?
+!flash
+!show peter
+P joy: Mẹ! Mẹ vừa cứu con!
+E confused: Cứu gì? Mẹ hỏi ăn cơm chưa.
+P joy: Chưa ạ. Con yêu mẹ.
+E scheme: Con làm vỡ cái gì rồi đúng không?
+
+@ Vivian nhớ dai | hallway | peter=760 vivian=1200
+!hide peter
+P neutral: May quá, không ai thấy. Đi ngang lẹ.
+!flash
+!show peter
+V neutral: Đứng lại.
+P shock: Sao tớ hiện ra?
+V smug: Vì tôi đang nghĩ tới cậu.
+P confused: Cậu? Nghĩ tới tớ?
+V rage: Cái bục cậu đạp sập hôm qua là đồ án của tôi.
+P panic: Tớ tưởng là bục của trường!
+V deadpan: Đồ án thiết kế bục.
+!throw lid 1200 640 780 640 0.4
+!sfx thud
+!shake
+P dizzy: Đau. Nhưng mà vui.
+V confused: Vui cái gì?
+P joy: Cậu nhớ tớ. Lâu không?
+V rage: Tới khi cậu đền.
+P joy: Vậy tớ không đền!
+V shock: Đồ điên.
+N neutral: Phải công nhận, được ai đó ghét cũng là một dạng tồn tại.
+
+@ Tiết học kỳ lạ | classroom | peter=760 mia=1180
+!card GIẢNG ĐƯỜNG
+!hide peter
+N sad: Mình vào lớp, ngồi cạnh Mia. Tưởng sẽ vô hình cả buổi.
+!flash
+!show peter
+M neutral: Cậu đi trễ.
+P confused: Cậu thấy tớ?
+M confused: Sao không thấy. Cậu to đùng.
+N neutral: Được. Trùng hợp thôi.
+T neutral: Các em mở trang bốn mươi.
+M neutral: Cho tớ coi chung sách.
+P neutral: Cậu có sách mà.
+M scheme: Sách tớ... không có trang bốn mươi.
+!beat 1.4
+N neutral: Năm phút trôi qua. Mình vẫn rõ nét.
+N neutral: Mười phút. Vẫn rõ.
+N confused: Một tiếng rưỡi. Mình không mờ lấy một giây.
+T neutral: Em Mia, nêu ví dụ về phản xạ có điều kiện.
+M neutral: Thưa thầy, ví dụ như nghe tiếng Peter cười là em...
+!beat 1.4
+M panic: Là em... thấy ồn.
+P sad: Tớ có cười to vậy đâu.
+M rage: Cậu im đi.
+P confused: Mà lạ ghê. Ngồi đây tớ rõ hơn mọi chỗ.
+M neutral: Rõ gì?
+P neutral: Không có gì. Chắc tại lớp này đông người nghĩ tới tớ.
+!beat 1.0
+X neutral: Ai ngồi cạnh Mia vậy?
+X deadpan: Không biết. Chưa để ý bao giờ.
+
+@ Phát hiện | yard | peter=900 yuki=520 bella=1300
+!card BÁO CÁO THỐNG KÊ
+Y neutral: Tớ bấm giờ cậu cả ngày.
+!prop phone yuki
+Y deadpan: Với Bella, cậu hiện bốn phút. Toàn lúc đói.
+B smug: Tớ đói đều mà.
+Y deadpan: Với mẹ, một tiếng. Với Vivian, hai mươi phút, toàn lúc cô ấy cầm nắp nồi.
+P neutral: Còn lại?
+Y neutral: Còn lại là mười một tiếng.
+P shock: Của ai?
+Y scheme: Trùng khít với lịch của một người.
+B joy: Ô hô hô. Ô hô hô hô!
+P confused: Cậu cười cái gì?
+B smug: Cậu học môn gì mà dốt thế. Đoán đi.
+P neutral: Thầy chủ nhiệm?
+Y deadpan: Thầy không nghĩ tới cậu lúc ba giờ sáng.
+!beat 1.6
+P shock: Ba giờ sáng tớ cũng hiện?
+Y neutral: Camera phòng khách ký túc xá. Cậu rõ nét như ảnh thẻ.
+B scheme: Có người mất ngủ vì ai đó.
+P panic: Đừng nói nữa. Tớ không muốn đoán sau lưng cậu ấy.
+B confused: Ơ, chính cậu hỏi mà.
+P plead: Chuyện đó là của cậu ấy. Cậu ấy chưa đưa cho tớ.
+!unprop phone
+
+@ Mia biết luật | mia_room | peter=760 mia=1180
+!card CHIỀU HÔM ĐÓ
+M neutral: Bella kể tớ nghe rồi. Cái luật của cậu.
+P panic: Bella nói gì?
+M neutral: Cậu chỉ hiện khi có người nghĩ tới.
+!beat 1.4
+M shock: Vậy mấy hôm nay, hễ tớ...
+P neutral: Tớ không nghe gì hết. Không biết gì hết.
+M rage: Tốt. Vậy thì tớ sẽ không nghĩ tới cậu nữa.
+P confused: Làm được hả?
+M smug: Dễ. Ý chí.
+!beat 1.0
+M neutral: Một con cừu. Hai con cừu.
+!hide peter
+M joy: Đó. Thấy chưa.
+P neutral: Ừ, tớ mờ rồi.
+M neutral: Ba con cừu. Bốn con cừu.
+M neutral: Con cừu thứ năm mặc áo khoác giống Peter.
+!flash
+!show peter
+M panic: Con cừu đó bị loại!
+!hide peter
+M neutral: Sáu con cừu. Bảy con. Con này đi đứng hậu đậu.
+!flash
+!show peter
+M rage: Sao con nào cũng hậu đậu!
+P joy: Ha ha!
+M plead: Đừng cười. Cậu cười là tớ càng...
+!beat 1.8
+P neutral: Càng gì?
+M scheme: Càng đếm nhầm.
+P sad: Vậy tớ về. Để cậu đếm cho đúng.
+M sad: Cậu đi đâu? Ra ngoài kia không ai thấy.
+P neutral: Thì không thấy. Còn hơn bắt cậu chiến đấu với đàn cừu.
+!beat 1.6
+M plead: Ngồi xuống. Tớ chưa đuổi.
+
+@ Trà chiều trong phòng | mia_room | peter=800 mia=1160
+M neutral: Cậu muốn hiện lâu không?
+P confused: Muốn chứ.
+M scheme: Vậy làm gì đó cho tớ phải nghĩ.
+P neutral: Tớ biết gấp máy bay giấy.
+M deadpan: Hai mươi tuổi rồi.
+!prop paper peter
+P smug: Máy bay này bay được mười mét.
+!unprop paper
+!throw stick 800 500 1180 700 0.8
+!sfx whoosh
+M rage: Trúng trán tớ!
+P panic: Xin lỗi! Đưa tớ coi!
+!move peter 1020 0.6
+P neutral: Đỏ một chút. Để tớ thổi.
+M shock: Thổi cái gì! Cậu... gần quá.
+P confused: Gần mới thấy đỏ chỗ nào.
+M plead: Ở đây nè. Không, sang trái. Xuống chút.
+!beat 1.8
+M scheme: Cậu run tay.
+P panic: Tại tớ đang trong suốt một nửa!
+M smug: Đâu có. Cậu rõ lắm. Rõ tới từng cọng mi.
+!beat 2.0
+N neutral: Cô ấy nói câu đó, rồi tự đỏ mặt trước.
+
+@ Cái bẫy của sự tiện lợi | cafe | peter=760 vivian=1200
+!hide peter
+P neutral: Vivian. Tớ tàng hình đây.
+V neutral: Tôi biết. Cái ống hút đang tự nhấp nhô.
+V scheme: Tiện nhỉ. Vô hình thì muốn nghe gì cũng được.
+P confused: Ý cậu là?
+V neutral: Tối nay Mia gọi điện cho chị họ. Cậu đứng cạnh. Biết hết. Khỏi phải đoán.
+!beat 2.0
+N sad: Mình đã đứng dậy thật. Đi được nửa đường thật.
+V smug: Cậu sợ nhất là bị từ chối. Đây là cách không bao giờ bị.
+!flash
+!show peter
+P shock: Ai đang nghĩ tới tớ vậy?
+V neutral: Đoán xem.
+P sad: Cậu ấy.
+!beat 1.4
+P neutral: Cậu ấy đang tin là tớ không làm mấy trò này.
+V confused: Cậu đâu biết cô ấy nghĩ gì.
+P neutral: Không biết. Nên tớ cũng không được lấy trộm.
+V deadpan: Chán. Người tốt chán thật.
+V neutral: Thế đền bục đi.
+P panic: Á!
+
+@ Lời nói lỡ | garden | peter=760 mia=1180 bella=1500
+!hide bella
+M neutral: Tớ có chuyện hỏi. Chiều qua cậu đi đâu?
+P neutral: Đi trồng lại cái cây tớ làm đổ.
+!enter bella
+B joy: Mia! Cậu còn giả bộ. Nó hiện mười một tiếng một ngày là nhờ ai?
+M panic: Bella!
+B smug: Nhờ cậu chứ ai! Ba giờ sáng còn nhớ!
+!sfx snap
+!shake
+M shock: ...
+M rage: Ai cho cậu nói!
+B confused: Tớ tưởng hai người biết hết rồi.
+!exit bella
+!beat 2.0
+P panic: Tớ không nghe thấy. Bella nói nhỏ quá.
+M sad: Cậu ấy hét.
+P sad: Ừ. Hét.
+M rage: Cười đi. Con gái gì mà nghĩ tới người ta cả đêm.
+P plead: Tớ đâu có cười.
+M sad: Vậy thì tớ thôi. Tớ không nghĩ tới cậu nữa. Lần này làm thật.
+!beat 1.4
+!hide peter
+P confused: Mia?
+M neutral: Đừng gọi.
+P sad: Được.
+!exit mia
+N sad: Lần này cô ấy đếm cừu giỏi hơn nhiều.
+
+@ Ngày thứ ba | hallway | peter=760 bella=1150
+!card NGÀY THỨ BA
+!hide peter
+P neutral: Bella.
+B neutral: Hử? Gió à?
+P sad: Tớ đây. Nghĩ về bún bò đi.
+B sad: Tớ đang đau bụng. Không nghĩ nổi.
+P plead: Mẹ ơi.
+E neutral: Con gọi trễ quá, mẹ ngủ rồi.
+N neutral: Sophie nói đúng. Mỗi lúc mình mờ lâu hơn.
+N sad: Đến trưa, mình không còn nhìn thấy cả bàn tay mình.
+N neutral: Và lạ là, mình nghĩ, thôi cũng được.
+N sad: Mình vốn quen đứng ở chỗ không ai để ý.
+B confused: Peter? Cậu còn đó không?
+B sad: Tớ xin lỗi chuyện hôm qua.
+B plead: Nói gì đi. Gõ cửa cũng được.
+!sfx door
+B joy: Còn đó! Tốt!
+B scheme: Đừng có bỏ cuộc. Có người từ sáng tới giờ đi hỏi khắp trường.
+P shock: Ai?
+B smug: Lần này tớ không nói. Rút kinh nghiệm rồi.
+
+@ Đi tìm | yard | mia=1180 peter=620
+!hide peter
+!rain on
+M plead: Peter!
+M sad: Cậu có ở đây không?
+M neutral: Tớ đi phòng học rồi. Quán nước rồi. Chỗ máy bán nước rồi.
+M sad: Tớ không thấy cậu. Tớ đang nghĩ tới cậu mà.
+N neutral: Mình đứng ngay đó. Nhưng điều ước đã kẹt quá lâu.
+N sad: Chị Sophie dặn rồi. Người khác nhớ thôi chưa đủ, mình phải tự đứng ra.
+!sfx thunder
+M plead: Cậu không cần hiện ra đẹp đẽ gì đâu.
+M neutral: Đọc nhầm cũng được. Ngã trên bục cũng được.
+M sad: Tớ nhớ cái hôm đó. Cậu chuẩn bị cả tuần, ngã xong còn xin lỗi cái bục.
+M joy: Buồn cười lắm. Tớ thích lắm.
+!beat 1.8
+P sad: Cậu thích cái lúc tớ quê nhất?
+M shock: Cậu đó hả?
+M rage: Ở đó nãy giờ mà không lên tiếng!
+P sad: Tớ sợ cậu gọi nhầm người.
+M confused: Gọi tên cậu mà nhầm ai?
+P plead: Tớ không nghĩ có người đi tìm.
+!beat 2.0
+M neutral: Đưa tay đây.
+P confused: Cậu đâu thấy tay tớ.
+M scheme: Thì cậu tìm tay tớ.
+!beat 1.6
+!sfx chime
+!flash
+!show peter
+!pos peter=980
+M sad: Đây rồi. Lạnh ngắt.
+P joy: Ấm lên rồi.
+!prop umbrella mia open
+M neutral: Lần này tớ che. Cậu đứng sát vô.
+P panic: Sát vậy, lỡ tớ hiện rõ quá thì sao?
+M smug: Thì tớ ngắm.
+!rain off
+!unprop umbrella
+
+@ Sau cơn mưa | rooftop | peter=800 mia=1140
+M neutral: Tớ nói một lần thôi.
+P neutral: Ừ.
+M neutral: Tớ nghĩ tới cậu nhiều lắm. Trước cả khi cậu biết tàng hình là gì.
+M sad: Chỉ là tớ toàn giả vờ đang coi điện thoại.
+P neutral: Vậy hai mươi tiếng...
+M rage: Mười một! Đừng làm tròn lên!
+P joy: Được, mười một.
+M scheme: Còn cậu? Không ai tàng hình để tớ đo hết.
+P neutral: Cậu muốn đo thì đo đi.
+M plead: Đo bằng gì?
+P neutral: Hôm nào cậu rảnh, ngồi đếm với tớ. Đếm tới khi nào chán thì thôi.
+M joy: Lỡ không chán?
+P scheme: Thì cậu trễ học.
+!beat 1.6
+M confused: Ai dạy cậu nói mấy câu này?
+P panic: Không ai! Tớ nói xong cũng sốc.
+M joy: Ha ha. Tai đỏ kìa. Rõ nét quá ha.
+!move mia 1060 1.2
+!beat 2.0
+M smug: Nhắm mắt lại đi.
+P panic: Nhắm rồi tớ có biến mất không?
+M plead: Không. Tớ đang nghĩ rất kỹ.
+
+@ Kết | cafe | peter=620 mia=1060 vivian=1500
+!hide vivian
+M joy: Trà đào ít đá. Lần này gọi một ly thôi.
+P confused: Của tớ đâu?
+M scheme: Hai ống hút.
+P panic: Người ta nhìn!
+M smug: Thì cậu hết sợ không ai thấy.
+!enter vivian
+!prop phone peter
+P confused: Ủa, cái gì đây? "Tìm người thử nút tua qua lúc ngại ngùng."
+V scheme: Yuki đang tìm chuột bạch. Tôi đăng ký tên cậu rồi.
+!unprop phone
+P smug: Cái này thì tớ cần thật.
+M confused: Cậu định tua qua cái gì?
+P panic: Không có gì!
+!sfx ping
+!flash
+!black
+!beat 1.2
+N neutral: Nếu chỉ hiện ra khi có người nhớ, bạn nghĩ mình rõ nét được mấy tiếng một ngày? Bình luận cho mình biết nha.

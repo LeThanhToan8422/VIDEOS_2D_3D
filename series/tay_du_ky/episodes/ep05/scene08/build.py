@@ -21,6 +21,29 @@ def FALL(**k): return dict(pose='fall', eyes='x', mouth='vO', **k)
 cfg = dict(dir=HERE, ep='ep05', sc='scene08', bg='heaven_room', feet=880, LINES=LINES, KIND=KIND,
   cast=dict(tquan=dict(fn=tbkt, x=560, R=118, kw=dict(elder=False, robe='#9FB4E8')), tbkt=dict(fn=tbkt, x=1060, R=125, kw=dict(elder=True)), bachlong=dict(fn=horse, x=1430, R=105, kw=dict(flip=False, saddle=False)), minh=dict(fn=tang, x=1280, R=125, kw=dict(staff=True)), sys=dict(fn=system_orb, x=1100, R=125, orb=True)),
   beats_after={'l10': [('cut', .9)], 'l14': [('black', 1.0), ('title', 3.6)]}, head=[('open', 1.0)], tail=[('end', .6)])
+def holo(cr, t):
+    """3 man hinh o Thien Dinh: vien/khung giu nguyen, ben trong song + cot bieu do chay that (thay hinh bake dung yen)"""
+    for k, (x0, y0, x1, y1) in enumerate(((322, 112, 728, 368), (848, 52, 1246, 330), (1366, 112, 1792, 368))):
+        w, h = x1-x0, y1-y0
+        cr.save(); cr.rectangle(x0, y0, w, h); cr.clip()
+        cr.set_source_rgba(.03, .09, .28, .96); cr.paint()
+        cr.set_source_rgba(.2, .7, 1, .16); cr.set_line_width(1.5)
+        for i in range(1, 6): cr.move_to(x0, y0+h*i/6); cr.line_to(x1, y0+h*i/6)
+        for i in range(1, 9): cr.move_to(x0+w*i/9, y0); cr.line_to(x0+w*i/9, y1)
+        cr.stroke()
+        for j, col in enumerate(((.3, .85, 1), (1, .55, .75))):
+            cr.new_path()
+            for i in range(0, 61):
+                xx = x0+w*i/60; yy = y0+h*(.36+.12*j)+h*.16*math.sin(i*.33+t*(2.2+k*.7)+j*2)*(.6+.4*math.sin(t*.9+k))+h*.05*math.sin(i*.9-t*5)
+                (cr.move_to if i == 0 else cr.line_to)(xx, yy)
+            cr.set_source_rgba(col[0], col[1], col[2], .9); cr.set_line_width(3.2); cr.stroke()
+        for i in range(9):
+            bh = h*(.12+.22*abs(math.sin(t*(1.3+.2*i)+i*1.7+k)))
+            cr.rectangle(x0+w*(.05+i*.105), y1-h*.06-bh, w*.06, bh); cr.set_source_rgba(.25, .75, 1, .8); cr.fill()
+        sw = (t*.55+k*.3) % 1.0; cr.set_source_rgba(.5, 1, 1, .16); cr.rectangle(x0, y0+h*sw-4, w, 8); cr.fill()
+        cr.restore()
+
+
 def stage(S, t, TL, u):
     SC = TL.SCHED; lid = S['lid']; n = int(lid[1:]) if lid else 0
     X = S.setdefault('x', {}); D = S['dy']
@@ -30,7 +53,7 @@ def stage(S, t, TL, u):
     S['base']['tquan'] = dict(pose='stand'); S['base']['tbkt'] = dict(pose='stand')
     if t < cut[0]:
         S['show'].discard('minh'); S['show'].discard('bachlong')
-        S['zoom'] = 1.15; S['focus'] = (860, 680)
+        S['zoom'] = 1.15; S['focus'] = (860, 680); S['screen'].insert(0, lambda cr, t=t: holo(cr, t))
         if lid in ('l4', 'l10'): S['base']['tbkt'] = dict(pose='tantrum')
         if lid == 'l6': S['base']['tbkt'] = dict(pose='cross')
         if lid == 'l7': S['screen'].append(lambda cr: silhouette(cr, 1560, 1030, 860, .6)); fog(S, .2); glitch(S, t, .3)
@@ -44,7 +67,9 @@ def stage(S, t, TL, u):
         S['bg'] = 'mountain_road'; S['show'] = set(w for w in S['show'] if w in ('minh', 'bachlong', 'sys')); tint(S, (1, .5, .15, .16))
         S['show'].discard('tquan'); S['show'].discard('tbkt'); S['show'].add('minh'); S['show'].add('bachlong')
         dr = 14*(t-cut[1]); X.update(bachlong=1100+dr, minh=932+dr); S['base']['bachlong'] = dict(pose=walk(t, 3)); S['base']['minh'] = dict(pose='sit'); D['minh'] = -150
-        S['items'].append((book, 932+dr+40, 600, .9))
+        bob = abs(math.sin((t-cut[1])*5.8)); D['bachlong'] = -11*bob; D['minh'] = -150-11*abs(math.sin((t-cut[1])*5.8-.5))
+        ex = S.setdefault('ex', {}); ex.setdefault('minh', {})['tilt'] = .045*math.sin((t-cut[1])*2.9); ex.setdefault('bachlong', {})['tilt'] = .018*math.sin((t-cut[1])*5.8+1)
+        S['items'].append((book, 932+dr+40, 600-11*bob, .9))
         S['zoom'] = 1.15; S['focus'] = (900+dr, 650)
     if 'black' in SC and t >= SC['black'][0]: S['screen'].append(lambda cr: (cr.set_source_rgb(0, 0, 0), cr.rectangle(0, 0, W, HH), cr.fill()))
     if 'title' in SC and t >= SC['title'][0]:

@@ -1,0 +1,443 @@
+TITLE NẾU CRUSH MẤT TRÍ NHỚ VÀ CHỈ QUÊN MỖI BẠN?
+
+@ Móc câu | infirmary | mia=1120 peter=420
+!hide peter
+M neutral: Đây là Bella. Đây là Yuki. Con mèo nhà hàng xóm tên Bánh Bao.
+M joy: Mật khẩu điện thoại, mình cũng nhớ. Mình ổn mà.
+!sfx door
+!prop flowers peter
+!enter peter
+!pos peter=700
+P panic: Mia! Cậu có sao không?
+!beat 1.4
+M neutral: Bạn là shipper à? Mình đâu có đặt hoa.
+!beat 1.2
+!prop flowers peter broken
+M confused: Sao shipper lại sắp khóc vậy?
+!title
+N sad: Cô ấy nhớ tên một con mèo. Còn mình thì không.
+N neutral: Mà tệ nhất là, hôm qua cô ấy vừa hẹn nói với mình một chuyện.
+
+@ Tối hôm trước | rooftop | peter=760 mia=1180
+!card TỐI HÔM TRƯỚC
+!sepia on
+M neutral: Mai rảnh không?
+P panic: Rảnh! Rảnh cả đời!
+M joy: Tớ có chuyện muốn nói với cậu. Chuyện quan trọng.
+P confused: Nói luôn đi.
+M scheme: Không. Chuyện này phải nói gần hơn, và cậu không được cười.
+P plead: Gần cỡ nào?
+M smug: Gần hơn bây giờ.
+!move mia 1020 1.2
+!beat 1.6
+M plead: Năm giờ. Gốc cây bàng. Đừng trễ.
+!sepia off
+N sad: Sáng hôm sau, cô ấy uống nhầm một chai nước trong phòng thí nghiệm.
+
+@ Chẩn đoán | infirmary | peter=620 sophie=1000 mia=1380
+!tag sophie Y TÁ TRỰC
+S neutral: Uống nhầm thứ gì đó. Quên đúng một mảng.
+P confused: Mảng nào ạ?
+S deadpan: Mảng em.
+P shock: Sao lại có nguyên một mảng tên em?
+S smug: Não xếp kỷ niệm theo ngăn. Ngăn nào đầy quá thì dễ đổ.
+M confused: Ngăn đầy là sao chị? Em với bạn này thân lắm ạ?
+S scheme: Cái đó chị không được trả lời thay. Đừng nhồi nhét.
+P plead: Bao lâu thì cậu ấy nhớ?
+S neutral: Mai. Tuần sau. Hoặc không bao giờ.
+!sfx thud
+!pose peter kneel 2.5
+P sad: Chị nói câu cuối nhỏ lại được không?
+S deadpan: Hoặc không bao giờ.
+
+@ Bước đầu làm quen lại | infirmary | peter=760 mia=1180
+M neutral: Vậy bạn là ai?
+P plead: Tớ là Peter. Mình học chung. Hay ăn chung.
+M confused: Ăn chung? Mình chịu ăn chung với người lạ à?
+P sad: Hồi đó tớ không lạ.
+M scheme: Bạn chứng minh đi. Mình thích gì nhất?
+P joy: Trà đào ít đá. Ghét hành. Sợ tối. Ngủ phải để đèn vàng.
+!beat 1.6
+M shock: Sao bạn biết mình ngủ để đèn gì?
+P panic: Không phải như cậu nghĩ! Cậu gọi điện cho tớ lúc nửa đêm!
+M confused: Mình gọi cho bạn lúc nửa đêm?
+P neutral: Cũng hay gọi.
+M smug: Vậy à. Hai đứa mình gọi nhau nói gì giờ đó?
+P sad: Toàn chuyện tào lao. Tới lúc cậu ngủ quên.
+M neutral: Mình ngủ quên khi đang nghe bạn nói?
+P joy: Ngáy nữa.
+M rage: Không có!
+P smug: Đó. Câu "không có" này y như cũ.
+
+@ Đo nhịp tim | infirmary | peter=620 sophie=1400 mia=1060
+!hide peter
+S neutral: Đeo cái này vào. Máy đo nhịp tim. Chị đọc tên, em nghe.
+!hud Nhịp tim: 72
+S neutral: Bella.
+M neutral: Bình thường ạ.
+S neutral: Yuki. Bài kiểm tra. Nợ học phí.
+!hud Nhịp tim: 80
+M sad: Cái cuối hơi đau.
+S scheme: Trà đào. Đèn vàng. Peter.
+!hud Nhịp tim: 128
+M shock: Ủa? Máy hư hả chị?
+S smug: Máy mới mua.
+!enter peter
+!hud Nhịp tim: 141
+P confused: Chị ơi, em mang cháo tới.
+M panic: Đừng lại gần! Nó đang kêu!
+!sfx ping
+!sfx ping
+P panic: Cậu bị sao? Tớ gọi cấp cứu nha!
+M confused: Không biết! Cứ thấy bạn là nó nhảy!
+S deadpan: Trí nhớ thì quên, chứ tim nó chưa được thông báo.
+!beat 1.6
+N shock: Mình cầm tô cháo đứng đó, không dám thở.
+M scheme: Bạn... nãy giờ cũng đỏ mặt. Đeo thử cái máy đi.
+P panic: Tớ không cần máy! Tớ tự biết là nó đang hỏng!
+!hud -
+
+@ Tin nhắn nửa đêm | dorm_night | mia=900
+!prop phone mia
+N neutral: Đêm đó mình không ngủ được. Hóa ra cô ấy cũng vậy.
+!sfx ping
+M confused: Shipper ơi. Ủa nhầm. Peter ơi. Sao số bạn được ghim đầu danh bạ?
+P sad: Chắc tại cậu bấm nhầm.
+M scheme: Tên lưu là "Đừng nhắn trước, giữ giá".
+P shock: Hả?
+M neutral: Kéo lên thì thấy mình toàn nhắn trước.
+!beat 1.8
+P confused: Cậu... đọc hết chưa?
+M sad: Chưa. Đọc tin nhắn của chính mình mà thấy như nhìn trộm người khác.
+M plead: Nghe giọng bạn thì dễ chịu. Kỳ ghê.
+P joy: Vậy tớ nói tiếp nhé?
+M joy: Nói đi. Nhỏ thôi, mình đang đắp chăn.
+!beat 1.2
+
+@ Đạo diễn Bella | yard | peter=620 bella=1000 mia=1400
+!card KẾ HOẠCH 1: DIỄN LẠI
+B joy: Cảnh một! Nam chính đi ngang, nữ chính đánh rơi sách. Diễn!
+M confused: Sao mình phải đánh rơi sách?
+B rage: Nghệ thuật!
+!prop book mia
+!beat 0.8
+!unprop book
+!item sach book 1240 940 1.0
+!item chuoi banana 760 950 1.0
+!jump peter 1150 180 0.9
+!sfx whoosh
+!pose peter fall 2.4
+!sfx splash
+!shake
+P panic: Á! Cái xe nước!
+M shock: Lần đầu tụi mình gặp là vậy hả?
+P dizzy: Gần giống. Lần đó không có chuối.
+B smug: Đạo cụ tớ thêm cho kịch tính.
+!unitem chuoi
+!unitem sach
+!pos peter=760
+B scheme: Cảnh hai! Nam chính tựa tường, hất tóc, ra vẻ từng trải.
+P smug: Chào cô bé. Trùng hợp quá nhỉ.
+!beat 1.2
+M panic: Mình gọi bảo vệ được không?
+P shock: Không được!
+B deadpan: Tớ bảo từng trải, không bảo có tiền án.
+
+@ Hai phiên bản lịch sử | cafe | bella=520 yuki=830 mia=1150 peter=1470
+!card NHÂN CHỨNG
+N neutral: Mình đi gọi nhân chứng. Sai lầm.
+Y deadpan: Peter là thủ lĩnh bang hội của bọn mình. Một mình cân ba trùm.
+M shock: Ghê vậy?
+P neutral: Tớ hồi máu. Và hay chết.
+B joy: Không! Nó là thiếu gia ẩn danh. Giả nghèo để đi tìm tình yêu đích thực.
+!beat 0.8
+M confused: Đôi giày rách kia... giả kỹ thật.
+P sad: Cái đó không phải giả.
+Y neutral: Cậu ấy từng đỡ cho cậu một quả bóng bằng mặt.
+P neutral: Cái đó đúng.
+B scheme: Còn cậu từng lau máu mũi cho nó, rồi cầm tay nó mười phút.
+M shock: Mình cầm tay bạn này?
+P panic: Tại máu chảy nhiều.
+B smug: Máu cầm ở phút thứ ba.
+!beat 1.4
+M neutral: Vậy trong mấy chuyện đó, chuyện nào thật?
+B rage: Của nó bịa!
+Y rage: Của cậu bịa!
+
+@ Đường cũ | yard | peter=760 mia=1180
+!card KẾ HOẠCH 2: ĐI LẠI ĐƯỜNG CŨ
+P neutral: Ở máy bán nước này, cậu từng cho tớ một lon nước.
+M joy: Mình tốt vậy sao?
+P deadpan: Tại cậu bấm nhầm vị cậu ghét.
+M neutral: Còn cái ghế đá kia?
+P neutral: Ở đó cậu ngủ gật lên vai tớ.
+M shock: Rồi... rồi sao nữa?
+P sad: Tớ ngồi im hai tiếng. Lỡ luôn giờ thi.
+M confused: Bạn bỏ thi vì không dám đánh thức mình?
+P neutral: Thi lại được. Cái vai đó đâu biết bao giờ mới được dùng lần nữa.
+!beat 2.2
+M plead: Ngồi thử đi.
+P confused: Ngồi gì?
+M scheme: Ngồi như hôm đó. Biết đâu mình nhớ ra.
+!move peter 900 0.8
+!move mia 1030 0.8
+!beat 1.6
+M neutral: Vai bạn cứng đơ.
+P panic: Tại tớ đang nín thở.
+M joy: Thở đi. Tóc mình không cắn đâu.
+M confused: Mùi áo này... hơi quen.
+!beat 1.8
+M sad: ...Không. Vẫn chưa nhớ ra.
+P sad: Không sao. Vai tớ cũng chưa mỏi.
+N sad: Mỏi chứ. Chỉ là không phải ở vai.
+
+@ Lời khuyên nguy hiểm | garden | peter=760 vivian=1200
+V neutral: Cậu đang được cho thứ mà cả thế giới thèm.
+P sad: Bị quên á?
+V scheme: Được làm lại ấn tượng đầu tiên. Bỏ cái người lắp bắp đi.
+!prop paper vivian
+V smug: Biết đàn. Đọc thơ Pháp. Sáng chạy mười cây số.
+P confused: Tớ chạy mười bước đã xin dừng.
+V deadpan: Cô ấy đâu nhớ.
+!unprop paper
+!prop paper peter
+!beat 1.8
+N sad: Phải thú thật là mình đã nghĩ tới. Nghĩ khá lâu.
+P plead: Lỡ phiên bản đó cậu ấy thích hơn thì sao?
+V neutral: Thì cậu sống làm người đó cả đời. Đổi lại có được cô ấy.
+!beat 1.2
+P confused: Nghe lời cậu y như hợp đồng bán linh hồn.
+V smug: Linh hồn cậu giá bao nhiêu mà sợ?
+
+@ Phiên bản hoàn hảo | cafe | peter=760 mia=1180
+!card KẾ HOẠCH 3: NGƯỜI ĐÀN ÔNG HOÀN HẢO
+!wear peter glasses
+!item sachtho book 970 800 1.0
+P smug: Sáng nay chạy xong mười cây, mình đọc vài trang thơ.
+M joy: Hay quá. Đọc một câu đi.
+!prop book peter
+!unitem sachtho
+P panic: Bông... rua.
+M confused: Rồi còn gì nữa?
+P panic: Méc... xi.
+M deadpan: Sách cầm ngược kìa.
+P smug: Người đọc nhiều thì đọc kiểu nào cũng được.
+M scheme: Vậy đàn một bài nhé?
+!unprop book
+!prop guitar peter
+P neutral: Bản này tên là "Gió".
+!sfx snap
+!beat 0.6
+!sfx snap
+P panic: Bản này... tối giản.
+M joy: Phì... ha ha...
+!beat 1.4
+M neutral: Bạn biết không, mình đang cố tìm xem người này có gì mà khiến mình quên mất.
+M sad: Mà chẳng thấy quen chút nào.
+!unprop guitar
+!wear peter -
+!beat 1.8
+P sad: Vì người đó không có thật.
+M confused: Vậy người thật đâu?
+P sad: Người thật... đang đi về.
+!exit peter
+
+@ Suýt bỏ cuộc | hallway | peter=760 bella=1120 yuki=1450
+!hide yuki
+P sad: Hay là thôi. Cậu ấy đang vui. Không có tớ cũng vui.
+!throw lid 1100 640 760 640 0.4
+!sfx thud
+!shake
+P rage: Đau!
+B rage: Tỉnh chưa?
+P confused: Cậu ném nắp nồi vào mặt người đang buồn?
+B neutral: Cậu ấy chỉ quên chuyện cũ. Có quên cách thích người tử tế đâu.
+!enter yuki
+Y deadpan: Nhân vật bị mất dữ liệu thì chơi lại từ đầu. Không ai xóa luôn cả game.
+B scheme: Mà lần này đừng diễn. Cậu diễn dở lắm.
+P sad: Tớ biết.
+B rage: Dở kinh khủng.
+P rage: Tớ biết rồi mà!
+Y neutral: Với lại lúc cậu bỏ đi, cậu ấy nhìn theo lâu lắm.
+!beat 1.2
+P shock: Bao lâu?
+Y smug: Đủ để tớ bấm giờ. Một phút bốn giây.
+
+@ Kể thật | garden | peter=760 mia=1180
+!card BẢN KHÔNG CHỈNH SỬA
+P neutral: Tớ kể lại nhé. Không đàn, không thơ.
+P neutral: Lần đầu gặp, tớ vào nhầm lớp. Ngồi cạnh cậu hết một tiết, không dám đứng dậy.
+M confused: Cả tiết?
+P sad: Môn đó là hộ sinh. Tớ học công nghệ thông tin.
+M joy: Ha ha ha! Trời đất ơi!
+P neutral: Lần trời mưa, tớ định đưa cậu cái ô. Đưa nhầm cây lau nhà.
+P sad: Lần cậu ốm, tớ nấu cháo. Cậu ăn một muỗng rồi ốm nặng hơn.
+M joy: Sao bạn toàn kể chuyện xấu của mình vậy?
+P neutral: Vì mấy chuyện đó tớ nhớ rõ nhất. Tại lần nào cậu cũng cười như thế này.
+!beat 2.0
+P neutral: Nhớ lại được thì tốt. Không nhớ cũng không sao.
+P plead: Cậu không nợ tớ cảm giác nào, chỉ vì ngày xưa cậu từng có.
+!beat 2.4
+M sad: ...Bạn nói vậy, sao tay lại run?
+P sad: Lạnh.
+M scheme: Ba mươi tám độ mà lạnh?
+!move mia 1040 1.0
+M plead: Đưa tay đây. Mình ủ cho.
+P panic: Cậu... cậu đâu có quen tớ.
+M neutral: Ừ. Vậy mà tay mình nó tự đưa ra.
+
+@ Chung một cái ô | yard | peter=900 mia=1060
+!rain on
+!sfx thunder
+!prop umbrella peter open
+M confused: Trời mưa rồi. Bạn đứng ngoài ướt hết vai kìa.
+P neutral: Ô nhỏ. Cậu che đi.
+M neutral: Ô này đủ hai người nếu đứng sát.
+P panic: Sát... cỡ nào?
+M scheme: Cỡ này.
+!move mia 975 0.8
+!beat 1.6
+M plead: Người lạ mà sao mình muốn nép vào vậy ta?
+P sad: Chắc tại lạnh.
+M neutral: Mình đâu có lạnh. Mặt mình đang nóng đây này.
+P neutral: Vậy là sốt. Về phòng y tế.
+M rage: Bạn ngốc thật hay giả vờ ngốc vậy?
+P confused: Thật. Trăm phần trăm.
+M joy: Câu đó nghe quen ghê.
+!beat 2.0
+N sad: Một giây thôi, cô ấy nhìn mình đúng kiểu ngày xưa. Rồi lại thôi.
+M sad: Vừa có gì đó lướt qua. Mình không giữ kịp.
+P plead: Đừng cố. Đau đầu đó.
+M scheme: Vậy mai che chung nữa nha. Lỡ nó quay lại.
+P joy: Mai dự báo nắng.
+M smug: Thì che nắng.
+!rain off
+!unprop umbrella
+
+@ Câu hỏi của Mia | garden | peter=760 mia=1060 vivian=1500
+!hide vivian
+M neutral: Cho mình hỏi. Hồi đó... mình có thích bạn không?
+!enter vivian
+N shock: Mình chỉ cần gật đầu. Một cái gật, và không ai cãi được.
+!beat 3.0
+P neutral: Tớ không biết.
+M confused: Thật?
+P sad: Cậu chưa nói. Tớ chưa dám hỏi.
+P neutral: Giờ tớ nói "có" thì cậu cũng tin. Nhưng đó không phải chuyện tớ được kể hộ.
+M sad: Kể cả khi nói dối thì bạn được lợi?
+P neutral: Được lợi kiểu đó, tớ không dám nhìn cậu.
+!beat 1.8
+V sad: Ngốc. Cho không đáp án cũng không lấy.
+!prop paper vivian
+V neutral: Phí công mình viết.
+!unprop paper
+!exit vivian
+
+@ Nồi cháo thứ hai | dorm | peter=760 mia=1180
+!card NẤU LẠI
+M scheme: Bạn nói mình từng ăn cháo bạn nấu rồi ốm thêm. Nấu lại đi.
+P panic: Cậu muốn nhập viện hả?
+M neutral: Vị giác nhớ lâu hơn não. Mình đọc trên mạng.
+!prop ladle peter
+!item noi pot 970 860 0.9
+P confused: Một muỗng muối. Hay một nắm ta?
+M shock: Một nhúm!
+P panic: Lỡ đổ một nắm rồi!
+!sfx splash
+!unitem noi
+!unprop ladle
+!prop ladle mia
+M neutral: Đứng yên. Há miệng nếm cùng mình.
+P confused: Chung muỗng hả?
+M smug: Phòng bạn có đúng một cái muỗng.
+!beat 1.8
+P dizzy: Mặn quá...
+M joy: Mặn thật. Mặn khủng khiếp.
+!beat 1.2
+M sad: ...Cái vị mặn này, mình nếm rồi. Đúng không?
+P shock: Cậu nhớ hả?
+M confused: Không nhớ hình. Chỉ nhớ là mặn, mà vui.
+!unprop ladle
+M plead: Dính cháo trên môi kìa.
+P panic: Đâu? Đâu?
+!move mia 940 1.0
+!beat 1.8
+M neutral: Xong. Sao bạn nhắm mắt?
+P panic: Cháo bay vào!
+M smug: Cháo bay vào cả hai mắt cùng lúc hả?
+
+@ Cuốn sổ | dorm_night | mia=900 peter=1300
+!card TỐI ĐÓ
+!hide peter
+!prop book mia
+M confused: Sổ này để dưới gối. Chữ của mình.
+M neutral: "Ngày mùng ba. Có bạn ngồi nhầm lớp hộ sinh, mặt đỏ suốt năm mươi phút."
+M joy: "Hôm nay được tặng cây lau nhà. Mình mang về luôn."
+M neutral: "Cháo dở kinh khủng. Ăn hết."
+!beat 1.6
+M confused: "Vai cậu ấy rất êm. Mình không ngủ. Mình giả vờ."
+!beat 2.0
+M shock: Giả vờ?!
+M sad: Trang cuối. "Mai năm giờ mình sẽ nói. Nếu cậu ấy lại hỏi giờ, mình nói luôn."
+!unprop book
+!prop phone mia
+!sfx ping
+M plead: Bạn còn thức không? Qua ký túc xá mình một chút được không?
+!unprop phone
+!sfx door
+!enter peter
+P panic: Cậu sao vậy? Đau đầu hả?
+M neutral: Mình chỉ muốn đọc cho bạn nghe. Ngồi đây.
+M neutral: "Cháo dở kinh khủng. Ăn hết."
+P confused: Cậu ăn có một muỗng.
+M sad: Trước mặt bạn thì một muỗng.
+!beat 2.0
+P sad: Ơ... bụi. Phòng cậu bụi quá.
+M smug: Bụi to cỡ nào?
+P sad: Bằng cây lau nhà.
+
+@ Làm quen lại | dorm_night | mia=1000 peter=1300
+M neutral: Mình vẫn chưa nhớ ra gì hết.
+P neutral: Ừ.
+M neutral: Nhưng người trong cuốn sổ này, mình muốn làm quen lại.
+M joy: Chào. Mình là Mia.
+P joy: Peter. Không phải shipper.
+!beat 1.4
+M scheme: Peter nè. Trong sổ có chỗ ghi mình còn nợ bạn một chuyện.
+P panic: Chuyện gì?
+M plead: Chuyện phải nói thật gần. Gần hơn bây giờ.
+!move mia 1160 1.4
+P shock: Cậu nhớ câu đó?
+M confused: Mình đâu có đọc câu đó. Nó... tự ra.
+!beat 2.0
+!sfx chime
+M neutral: Mình chưa nhớ ra ngày xưa. Nhưng ngay lúc này mình biết mình thích ai.
+P dizzy: Ai?
+M joy: Đoán đi. Trả lời sai là mai mình quên nữa đó.
+
+@ Dư âm | cafe | bella=520 yuki=830 mia=1150 peter=1470
+B confused: Vậy là hai đứa về số không?
+M smug: Số một chứ. Được một ngày rồi.
+Y neutral: Lưu game đi.
+!prop book mia
+M joy: "Ngày một, lần hai. Bạn ấy vẫn vụng. Mình vẫn thích xem."
+!sfx splash
+B shock: Nó phun cả ly lên mặt tớ!
+P panic: Tại cậu ấy đọc to quá!
+!unprop book
+
+@ Kết | infirmary | sophie=760 peter=1180
+!prop paper sophie
+S scheme: Em là người duy nhất kể thật. Đúng đối tượng chị đang cần.
+!unprop paper
+!prop paper peter
+P confused: "Thử thách hai mươi bốn giờ không nói dối. Ký tên bên dưới."
+P smug: Dễ ẹc. Em ký.
+!unprop paper
+!prop bottle sophie
+S joy: Ngoan. Há miệng.
+!sfx whoosh
+!flash
+!black
+!beat 1.2
+N neutral: Nếu người ấy quên bạn, chuyện đầu tiên bạn kể lại là gì? Viết cho mình ở phần bình luận nha.

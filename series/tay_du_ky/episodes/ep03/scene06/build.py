@@ -9,7 +9,8 @@ from stage import *
 from characters import *
 from bg import H, rrect, ell, fs, poly
 from dialogue import lerp, ease, walk
-import play, acting
+import play, acting, fightfx
+sys.path.insert(0, str(HERE.parents[1])); import fights
 from shared import *
 from lines import LINES, KIND
 
@@ -20,7 +21,7 @@ def FALL(**k): return dict(pose='fall', eyes='x', mouth='vO', **k)
 
 cfg = dict(dir=HERE, ep='ep03', sc='scene06', bg='village', feet=880, LINES=LINES, KIND=KIND,
   cast=dict(minh=dict(fn=tang, x=480, R=125, kw=dict(staff=True)), wukong=dict(fn=wukong, x=760, R=125, kw=dict(staff=False)), bajie=dict(fn=bajie, x=980, R=125, kw=dict(rake=True)), sys=dict(fn=system_orb, x=650, R=125, orb=True), imp1=dict(fn=imp, x=1700, R=112, kw=dict(club=True)), imp2=dict(fn=imp, x=1790, R=112, kw=dict(club=True)), imp3=dict(fn=imp, x=1900, R=112, kw=dict(club=True)), impboss=dict(fn=imp, x=1500, R=130, kw=dict(boss=True))),
-  beats_after={'l19': [('smash', 2.6)]}, head=[('clash', 2.8)], tail=[('end', 1.4)])
+  beats_after={'l19': [('smash', 6.0)]}, head=[('clash', 8.0)], tail=[('end', 1.4)])
 def stage(S, t, TL, u):
     SC = TL.SCHED; lid = S['lid']; n = int(lid[1:]) if lid else 0
     X = S.setdefault('x', {}); D = S['dy']
@@ -88,6 +89,8 @@ def stage(S, t, TL, u):
         cam(S, TL, t, {'minh': 480, 'wukong': 760, 'bajie': 1090, 'impboss': 1250}, z0=1.4, z1=1.55, wide=(1.2, 1.3))
         if lid is None: S['zoom'] = 1.3; S['focus'] = (1000, 690)
     if t >= SC['end'][0]: S['fade'] = ease(u('end'))
+    if t < SC['clash'][1]: S['x']['bajie'] = 250; S['x']['minh'] = 420; S['base']['bajie'] = dict(pose='cheer'); S['base']['minh'] = dict(pose='headhold')   # 2 nguoi dung ngoai rìa cổ vũ/hốt hoảng, nhường sân cho Ngộ Không
+    fightfx.hook(S, t, TL, fights.ep03_s6)
 NS = play.run(dict(cfg, stage=stage))
 
 if __name__ == '__main__':

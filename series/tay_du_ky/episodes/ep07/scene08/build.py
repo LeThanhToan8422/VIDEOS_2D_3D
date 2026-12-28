@@ -42,8 +42,8 @@ def stage(S, t, TL, u):
     else:
         S['bg'] = 'mountain_road'; only(S, ('minh', 'wukong', 'bajie', 'satang', 'bachlong', 'sys'))
         if t < c1[1]+.4: black(1-cl((t-c1[1])/.4))
-        dd = 13*(t-c1[1])
-        X.update(bachlong=330+dd, satang=620+dd, bajie=850+dd, wukong=1070+dd, minh=1290+dd)
+        dd = 5*(t-c1[1])
+        X.update(bachlong=250+dd, satang=500+dd, bajie=730+dd, wukong=950+dd, minh=1160+dd)
         for w in ('bachlong', 'satang', 'bajie', 'wukong', 'minh'): S['base'][w] = dict(pose=walk(t, 6))
         S['items'].append((lambda cr, x, y, s, t=t: drone_item(cr, x, y, s, 0.0, 1, .15), X['minh']+120, 600, .45))
         if lid in ('l11', 'l13', 'l15', 'l16', 'l20', 'l21', 'l22', 'l24', 'l25', 'l26', 'l27'):

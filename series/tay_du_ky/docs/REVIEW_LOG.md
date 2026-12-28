@@ -208,3 +208,123 @@ Tự chấm (người dùng quyết định cuối):
 - Đã sửa chữ "HẾT MÙA 1" đè phụ đề cảnh 8.
 - Giọng nhân vật mới chưa được người dùng xác nhận.
 - Kết luận: chưa chắc mọi mục ≥9 (cảnh đông, VFX); xếp hàng render, người dùng quyết định cuối.
+
+## Ep02 cảnh 01 – render lại với engine nâng cấp (2026-12-24, đêm)
+Đã xem 6 khung từ mp4 thật (t=1,6,12,18,25,33) + 1 khung 100%. Chưa nghe âm thanh (chỉ kiểm tra file: 36,83 s, có audio, không clip).
+- Bối cảnh + môi trường (cỏ tiền cảnh lay, lá, bụi, chim, tia nắng): 8,5 – có sống động hơn nhưng còn nhẹ, nền bake vẫn tĩnh.
+- Ánh sáng nhân vật (rim-light): 8,5 – có, rất tinh tế.
+- Camera: 8,5 – khung gọn, không lỗi nền.
+- Diễn xuất toàn thân: 8,0 – cảnh Đường Tăng đứng thẳng tay buông khi nói (t=25): chưa đủ.
+- Biểu tượng cảm xúc: 8,5 – "?" chỉ còn ở đầu câu; tiêu đề không còn đè đầu nhân vật.
+- Âm thanh: CHƯA CHẤM (chưa nghe).
+=> KHÔNG ĐẠT (<9). Việc cần làm: diễn xuất thân rõ hơn khi tư thế 'stand'; chuyển động nền (nước, mây, cờ); nghe thử âm thanh.
+
+## Ep06 "Drone" – duyệt lại với engine nâng cấp (2026-12-26, người duyệt khó tính)
+Đã xem 6 khung x 8 cảnh (contact sheet từ engine hiện tại, KHÔNG phải mp4 render). Chưa nghe âm thanh.
+- Nghệ thuật + môi trường (cỏ, lá, chim, nắng, rim-light): 8,5–9 – đẹp, nhất quán.
+- Cảnh thoại 01,02,03,05,07: nhân vật thành MỘT HÀNG đứng sát nhau, chủ yếu đổi mặt; ít bước tới/lùi, ít chuyển tầng – diễn xuất thân ~8.
+- Khung hình cảnh đông (07, 08): nhân vật ở mép bị CẮT (Đường Tăng mép trái, ngựa/yêu quái mép phải) – lỗi bố cục, ~7.5–8.
+- Cảnh đánh 06: Ngộ Không trên mây vs yêu quái, có chiêu/chữ CHÁT, bố cục thoáng ~8.5; drone bay chồng lên mặt Ngộ Không vài khung (~8).
+- Cảnh 04 (doanh trại yêu quái): bố cục thoáng, đạt ~8.5–9.
+=> Tập: ~8,2 – KHÔNG ĐẠT (<9). Việc phải sửa: (1) camera/độ rộng khung cho cảnh >=5 nhân vật để không cắt nhân vật; (2) bố trí hàng trước/sau + bước di chuyển rõ hơn; (3) drone không chồng lên mặt.
+- Sửa sau duyệt (2026-12-26): thêm `director.fit()` (cảnh >=5 nhân vật: nén khoảng cách + giữ tiêu điểm để không ai bị cắt ở mép). Xem lại cảnh 07 (3 khung) và 08 (2 khung): không còn ai bị cắt mép -> bố cục cảnh đông ~8,5.
+- Điểm lại ep06: nghệ thuật/môi trường 8,5–9; bố cục cảnh đông 8,5; diễn xuất thân cảnh thoại vẫn ~8 (hàng ngang); cảnh đánh 8,5. => ~8,4 KHÔNG ĐẠT. Chưa chuyển sang ep07.
+- Phương án B (2026-12-26): `director.crowd` áp cho cảnh >=3 nhân vật (hàng trước/sau), người nói bước vào giữa nhóm + to hơn (rs 1.13, dy +26, dx tối đa 60), người nghe lùi nhẹ; thêm `director.fit` (không cắt mép). Xem lại ep06 cảnh 03 (6 khung), 04 (3 khung), 06 (3 khung): không lỗi mới; hàng ngang đã có độ sâu/di chuyển rõ hơn nhưng vẫn là cảnh đứng-nói. Tự chấm cảnh thoại ~8,5 (chưa 9). Áp tự động cho ep06–ep20 (mọi cảnh play.run).
+
+## Ep07 "Bạch Cốt Tinh và cú lừa thế kỷ" – duyệt nhanh (2026-12-26; người dùng chấp nhận mức ~8,5 cho cảnh thoại, chưa render)
+Xem 6 khung x 8 cảnh (engine hiện tại). Chưa nghe âm thanh.
+- Rừng sâu/hang/đường núi, môi trường + rim-light: 8,5–9. Cảnh đông (Bạch Cốt + bộ xương): 8,5. Hộp UI hệ thống đọc rõ, không đè mặt.
+- Lỗi tìm thấy + đã sửa: cảnh 08 nhóm đi bộ trôi sang phải (dd=13*t → Đường Tăng ra ngoài mép nền, bị cắt). Đổi dd=5*t, dời nhóm sang trái; xem lại 4 khung: đủ khung (chỉ ngựa chạm mép trái, chấp nhận).
+- Tự chấm tập: ~8,5 (chấp nhận theo người dùng). Chưa render.
+
+## Ep08 "Robot R001" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh.
+- Cảnh đánh 05 (Ngộ Không vs R001): chữ RẦM!/CHÁT!, banner ĐỊA LIỆT TRẢM, nền rừng phản ứng: ~8,5. Robot thiết kế đọc rõ, panel UI không đè mặt.
+- Lỗi nhẹ: vài khung cảnh 05–06 nhân vật hàng sau (Sa Tăng/ngựa) chạm mép trái khung (không cắt mặt). Chưa sửa.
+- Tự chấm tập ~8,5 (chấp nhận theo người dùng).
+
+## Ep09 "Mở cửa hàng" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Chợ ban ngày, cửa hàng, mái nhà ban đêm, hang: nền đẹp, nhân vật đủ khung, panel UI không đè mặt, hiệu ứng cảm xúc rõ. Không thấy lỗi cắt khung/đè nhân vật. Cảnh thoại vẫn kiểu đứng nói. Tự chấm tập ~8,5 (chấp nhận theo người dùng).
+
+## Ep10 "Giấy triệu tập" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Chợ, cổng Thiên Đình, điện Lăng Tiêu: nền sạch, nhóm 7–8 nhân vật đủ khung nhờ `fit`, panel UI không đè mặt. Điểm yếu: cảnh đông xếp chặt, che nhau nhiều (~8). Không có cắt mép đáng kể. Tự chấm tập ~8,3–8,5 (chấp nhận theo người dùng).
+
+## Ep11 "Hỏa Vân Sơn / Hồng Hài Nhi" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Núi lửa, ruộng, hang, lò: nền đẹp, đủ khung. Cảnh đánh 04 (Hồng Hài Nhi phun lửa) có chữ RẦM/CHÁT/BÙNG/BỐP, bụi, rung: ~8,5. Điểm yếu: cảnh đông xếp chặt, tông cam nặng. Không lỗi cắt khung. Tự chấm tập ~8,5 (chấp nhận theo người dùng).
+
+## Ep12 "Nợ Ngưu Ma Vương" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Sảnh Ngưu Ma Vương, sân thử thách, cổng: nền đủ khung, nhân vật không bị cắt. Cảnh đánh 06 (thử thách, chiêu Như Ý Kim Cô Bổng, RẦM!!/CHÁT!) có banner + zoom nhòe: ~8,5; khán giả (Bát Giới, Đường Tăng, robot) đứng nhỏ, tĩnh. Cảnh sảnh đông xếp chặt. Tự chấm tập ~8,5 (chấp nhận theo người dùng).
+
+## Ep13 "Hồng Hài Nhi gia nhập" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Không lỗi cắt khung/đè UI. Điểm yếu thật: toàn tập là 6 nhân vật đứng một hàng ở mọi cảnh, đổi nền nhưng bố cục lặp lại (đơn điệu), không có cảnh hành động; ~8–8,3. Cảnh lò (04–05) với cánh tay máy đỏ là điểm nhấn. Chấp nhận theo người dùng (~8,2).
+
+## Ep14 "Nhị Lang Thần" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Điện Thiên Đình, bờ sông: đủ khung, không cắt nhân vật. Cảnh đánh 05 (Ngộ Không vs Nhị Lang Thần): bay lên trời đổi bối cảnh, BỐP!/ẦM!, vết nứt, có chiêu: ~8,5 (đoạn đổi bối cảnh đẹp). Các cảnh thoại còn lại lặp bố cục hàng ngang (~8). Tự chấm tập ~8,4 (chấp nhận theo người dùng).
+
+## Ep15 "Core Regulator" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh, xem lại cảnh 05 và 07 sau sửa. Chưa nghe âm thanh.
+- Lỗi đã sửa: (1) cảnh 05 ngựa Bạch Long lơ lửng trên cao (cảnh đặt dy=-230, không có mây) -> đặt xuống đất, tư thế đứng; (2) `director.fit` nén nhóm thành một cục khi camera cận -> chỉ áp khi zoom <=1,25 và nén tối đa 72%; (3) hàng sau không còn nâng ngựa lên (`bachlong` luôn ở hàng trước, nâng hàng sau 42->30px).
+- Lỗi còn lại: cảnh 07 (hang, đánh lệch dòng năng lượng) đoạn cuối cả đội dồn chồng lên nhau quanh cỗ máy, khó đọc (~7,5). Cảnh 05 có cảnh bay (đổi bối cảnh, CHOANG!, UỲNH!!) tốt ~8,5.
+- Tự chấm tập ~8,2 (chấp nhận theo người dùng, nhưng cảnh 07 nên sửa nếu có thời gian).
+
+## Ep16 "Hệ thống bị lỗi" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Rừng, hang, không gian dữ liệu: đủ khung, panel hệ thống đọc rõ, không đè mặt. Cảnh 04 (R001 bị điều khiển tấn công Ngộ Không) có chữ CHÁT/ẦM/UỲNH và vết nứt: ~8,3 (đòn ngắn). Cảnh 7 (bóng đen + panel dữ liệu) ~8,5. Phần còn lại là hàng ngang đứng nói (~8). Tự chấm tập ~8,3 (chấp nhận theo người dùng).
+
+## Ep17 "Người xuyên không thứ hai" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Nhân vật mới Trần Kha đọc rõ, nền trà quán/quán trọ/mái nhà/đêm sạch; cảnh bản ghi ký ức (07) có không khí tốt (~8,5). Nhóm 8 nhân vật đứng chật một hàng, không cắt khung. Không có cảnh hành động. Tự chấm tập ~8,3 (chấp nhận theo người dùng).
+
+## Ep18 "Quan Âm đích thân xuất hiện" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh.
+- LỖI NGHIÊM TRỌNG đã sửa: cảnh 05 crash giữa cảnh (`add_color_stop_rgba() takes exactly 5 arguments (4 given)` ở `episodes/ep18/shared.py:671` – gradient vòng bảo vệ thiếu alpha). Nếu render sẽ hỏng cảnh. Đã sửa `(1, 1, 1, 1, .6)`; xem lại 6 khung cảnh 05: đủ, thấy vòng bảo vệ.
+- Quét log lấy khung ep07–ep18: không còn lỗi code nào khác.
+- Nhận xét: cảnh 03–06 (cõi kết giới) dùng cùng một bố cục (7 nhân vật dồn một khối + Quan Âm bên phải) -> đơn điệu, chen chúc (nén `fit`) ~8; nền kết giới đẹp ~8,5. Cảnh 07 (bóng đen) tốt.
+- Tự chấm tập ~8,2 (chấp nhận theo người dùng).
+
+## Ep19 "Kẻ phản bội trong đội" – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Không có lỗi code/cắt khung. Điểm yếu thật: 6/8 cảnh trong cùng một hang tối tím với 8 nhân vật xếp hàng -> đơn điệu và tối (~8); cảnh giao tranh 06: rồng trắng chỉ là một vòng cung chạy trước nhóm, không quấn R001 (~7,5–8, điểm yếu đã biết từ trước); cảnh 07 (bóng đen + sphere) ~8,5. Tự chấm tập ~8,0 (chấp nhận theo người dùng; cảnh 06 nên làm rồng tử tế nếu có thời gian).
+
+## Ep20 "Kịch bản Tây Du bị phá" (finale mùa 1) – duyệt nhanh (2026-12-26, chưa render)
+Xem 6 khung x 8 cảnh. Chưa nghe âm thanh. Không lỗi code. Điểm yếu: cảnh 01–03 (hang) và 04–05: Bát Giới ở mép trái và ngựa ở mép phải bị cắt một phần khi camera cận (hàm `fit` không áp khi zoom >1,25); cảnh 06 (không gian dữ liệu) và 07 hợp không khí; chưa có cảnh cao trào/VFX chung cuộc (chỉ panel), ~8. Tự chấm tập ~8,0 (chấp nhận theo người dùng).
+
+## Tổng kết duyệt nhanh ep06–ep20 (2026-12-26) — CHƯA RENDER
+Điểm tự chấm: ep06 8,4 | ep07 8,5 | ep08 8,5 | ep09 8,5 | ep10 8,4 | ep11 8,5 | ep12 8,5 | ep13 8,2 | ep14 8,4 | ep15 8,2 | ep16 8,3 | ep17 8,3 | ep18 8,2 | ep19 8,0 | ep20 8,0. Không tập nào >=9 (người dùng đã chấp nhận ~8,5 cho cảnh thoại).
+Lỗi sửa: ep07 s08 (nhóm trôi ra khỏi nền), ep15 s05 (ngựa lơ lửng) + fit nén cục khi cận, ep18 s05 (CRASH gradient thiếu alpha), ep06–07 s07–08 (cắt mép: director.fit). Còn tồn đọng: ep15 s07 (đống chồng nhau), ep19 s06 (rồng chỉ là vòng cung), ep20 cắt mép khi cận, mọi cảnh thoại vẫn dạng hàng ngang. Âm thanh mới (ambience/auto_sfx) chưa ai nghe.
+
+## 2026-12-28 – Review tổng quan hệ thống văn phòng (từ mã + ảnh chụp)
+| Hạng mục | Điểm | Kết luận |
+|---|---|---|
+| Giao diện 3D | 8 | KHÔNG ĐẠT |
+| Sinh hoạt/thoại nhân viên | 7.5 | KHÔNG ĐẠT |
+| Bảng điều khiển | 6.5 | KHÔNG ĐẠT |
+| Sản xuất (render) | 7 | KHÔNG ĐẠT |
+| Kiểm duyệt trước khi đăng | 5 | KHÔNG ĐẠT |
+| Đăng bài + cảnh báo lỗi | 6 | KHÔNG ĐẠT |
+| Phân tích | 5.5 | KHÔNG ĐẠT |
+| Nội dung dài hạn (sau ep20) | 4 | KHÔNG ĐẠT |
+
+Lỗi thấy được: bảng "Các tập" ghi ep10 "Đang render" khi render đã dừng; ngăn Đăng bài còn ghi "mỗi ngày một tập"; publish.py lỗi đăng vẫn thoát 0 (không ai được báo).
+Cùng ngày: đã làm 5 mục (sửa 3 lỗi, giữ lại/chờ 3 giờ/quét hình, kiểm tra bài FB+TikTok, lịch + biểu đồ, việc thật trên 3D + màn hẹp). Đã thử giả lập và ảnh chụp; CHƯA chạy thật trên GitHub Actions nên chưa chấm lại đạt.
+
+## 2026-12-28 – Nâng cấp văn phòng 3D: giờ thật, thời tiết, sự cố, tiết kiệm máy
+Đo (Radeon 740M, toàn cảnh): 15,7 -> 10,3 ms/khung (Đẹp), 8,8 ms (Nhẹ); lệnh vẽ 991 -> 345; khung hình giới hạn 30/20. Đã xem ảnh giả lập; chưa bấm thử thật các ô chọn.
+
+## 2026-12-28 · Văn phòng 3D – giao diện kiểu game + Sếp Claude
+- Giao diện (thẻ, thanh trên, nút phải, thanh dưới, bảng thao tác): 8,5/10. Khung cảnh 3D so với ảnh mẫu người dùng gửi: 7,5/10. CHƯA ĐẠT 9/10, chờ người dùng quyết định.
+- Đã kiểm: ảnh chụp toàn cảnh/cận/mưa/điện thoại, bấm thử mọi nút trên server thử, giá vẽ 1 khung 12,2 ms (Đẹp) / 10,1 ms (Nhẹ). Sếp chưa được gọi Claude thật lần nào.
+
+## 2026-12-28 · Văn phòng 3D – bản tối kiểu tầng thượng (theo ảnh mẫu thứ hai)
+- Giao diện (thanh trên, bảng trái, trò chuyện, nút phải, thanh dưới): 8,5/10. Khung cảnh 3D so với ảnh mẫu: 7,5/10. CHƯA ĐẠT 9/10, chờ người dùng duyệt.
+- Đã kiểm: ảnh toàn cảnh, cận, điện thoại, bấm thử mọi nút trên server thử. Giá vẽ tăng khoảng 11-14% so với bản trước (đo khi máy đang render).
+
+## 2026-12-28 · Văn phòng 3D – nội thất riêng từng phòng
+- 6 phòng: bàn phụ hai màn hình, tường/màn hình theo nghề, giá lưu trữ, loa, đèn bàn, tường hông. Khung cảnh so với ảnh mẫu: 8/10. CHƯA ĐẠT 9/10, chờ người dùng duyệt.
+- Đã kiểm: toàn cảnh và cận 5 lượt, không lỗi console; giá vẽ tăng khoảng 3% (13,5 so với 13,2 ms mức Đẹp).
+
+## 2026-12-28 · Văn phòng – hồ sơ nhiều series (bước 1/3)
+- series/<tên>/series.json + series/lich_dang.json; bảng Series và ô chọn series. Lịch mới là KẾ HOẠCH, publish.py chưa dùng. Đã thử trên bản sao lịch, không lỗi console.
+
+## 2026-12-28 · Văn phòng – hàng đợi render chung (bước 2/3)
+- tools/renderq.py + tools/render_queue.py thay cho file ngoài repo. Đã thử bằng series giả trên thư mục tạm (thứ tự, hỏng 3 lần, chặn tập thiếu giọng, phát hiện render khác). Chưa render thật lần nào qua trình chạy mới.
+
+## 2026-12-28 · Văn phòng – nội quy từng vai
+- series/noi_quy.json + tools/rules.py. Thêm cổng kiểm tra máy cho nút duyệt tay, kiểm khuôn kịch bản, chặn render khi ổ dưới 5 GB, gửi nội quy kèm lời dặn Claude. Đã thử, không đăng và không gọi Claude thật.

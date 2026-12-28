@@ -9,7 +9,8 @@ from stage import *
 from characters import *
 from bg import H, rrect, ell, fs, poly
 from dialogue import lerp, ease, walk
-import play, acting
+import play, acting, fightfx
+sys.path.insert(0, str(HERE.parents[1])); import fights
 from shared import *
 from lines import LINES, KIND
 
@@ -20,7 +21,7 @@ def FALL(**k): return dict(pose='fall', eyes='x', mouth='vO', **k)
 
 cfg = dict(dir=HERE, ep='ep04', sc='scene06', bg='riverbank', feet=880, LINES=LINES, KIND=KIND,
   cast=dict(minh=dict(fn=tang, x=300, R=125, kw=dict(staff=True)), wukong=dict(fn=wukong, x=560, R=125, kw=dict(staff=False)), bajie=dict(fn=bajie, x=790, R=125, kw=dict(rake=True)), satang=dict(fn=satang, x=1010, R=125, kw=dict(staff=True)), wboss=dict(fn=naga, x=1650, R=135, dy=-75, kw=dict(boss=True, spear=False)), wimp=dict(fn=naga, x=1400, R=112, kw=dict(spear=False), dy=-62), wimp2=dict(fn=naga, x=1500, R=112, kw=dict(spear=False), dy=-62), wimp3=dict(fn=naga, x=1880, R=112, kw=dict(spear=False), dy=-62), sys=dict(fn=system_orb, x=700, R=125, orb=True)),
-  beats_after={'l21': [('smash', 2.6)]}, head=[('horn', 2.2)], tail=[('end', 1.4)])
+  beats_after={'l21': [('smash', 6.0)]}, head=[('horn', 2.2)], tail=[('end', 1.4)])
 def stage(S, t, TL, u):
     SC = TL.SCHED; lid = S['lid']; n = int(lid[1:]) if lid else 0
     X = S.setdefault('x', {}); D = S['dy']
@@ -103,6 +104,7 @@ def stage(S, t, TL, u):
             if sp in ('wboss', 'wimp'): S['zoom'] = lerp(1.25, 1.4, TL.u_of(lid, t)); S['focus'] = (1600, 690)
             elif sp in X and lid not in ('l5', 'l7', 'l14'): S['zoom'] = lerp(1.3, 1.45, TL.u_of(lid, t)); S['focus'] = (min(max(X[sp], 680), 1250), 690)
     if t >= SC['end'][0]: S['fade'] = ease(u('end'))
+    fightfx.hook(S, t, TL, fights.ep04_s6)
 NS = play.run(dict(cfg, stage=stage))
 
 if __name__ == '__main__':

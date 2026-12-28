@@ -101,3 +101,52 @@ Bỏ hoàn toàn kiểu vẽ 1 khối dày (gây cảm giác cục/củ/quả ch
 - Đã tách nền RGBA cắt gọn và lưu đủ 6 sprite trang phục vào `series/what_if/assets/outfits/` (`peter_torso.png`, `crush_torso.png`, `bestie_torso.png`, `gamer_torso.png`, `rival_torso.png`, `side_torso.png`), nạp qua `_outfit_png()` giữ nguyên tỉ lệ gốc không méo hình.
 - Bỏ hoàn toàn các mảng áo vector thừa phía sau thân; đồng bộ vớ đùi đen xuyên thấu + cao gót đen cho **SIDE** khớp chân váy caro navy.
 - Kiểm tra `main6_review.png`, `cast.png`, `expressions.png`, `poses.png`, `room1.png` – 6/6 nhân vật đạt chất lượng hoạt hình anime-chibi hoàn chỉnh, khớp chuyển động mượt.
+
+## 2026-12-26 – Kịch bản tập 1 "Ngày tỏ tình lặp lại" (tự chấm, chờ người dùng duyệt)
+| Hạng mục | Điểm | Ghi chú |
+|---|---|---|
+| Móc câu & đề tài | 9.2 | Không trùng 12 video trong PUBLISHED.md. |
+| Cốt truyện & lật bài | 9.2 | Đã sửa 2 lỗi logic (Mia trách đọc nhật ký; lệch số vòng lặp). |
+| Hài & cảm xúc | 9.0 | Chỉ đọc trên giấy, chưa nghe giọng. |
+| Độ dài | 9.0 | Khoảng 960 âm tiết thoại; ước 6–7 phút, chưa đo bằng TTS. |
+
+## 2026-12-26 – Người dùng duyệt kịch bản tập 1; viết tập 2–5 (tự chấm, chờ duyệt)
+| Tập | Thoại (âm tiết, gồm lời dẫn) | Điểm | Ghi chú |
+|---|---|---|---|
+| 2 Hoán đổi thân xác | ~850 | 9.0 | Khi thu giọng phải theo thân xác, lời dẫn theo Peter. |
+| 3 Mất trí nhớ | ~860 | 9.2 | Cảm xúc mạnh nhất. |
+| 4 24 giờ nói thật | ~780 | 9.0 | Gần tập đọc suy nghĩ đã đăng (12-04). |
+| 5 Vào game | ~710 | 9.0 | Nhiều cảnh đánh, tốn công dựng nhất. |
+Độ dài video chưa đo bằng TTS. Điểm chấm trên chữ, chưa nghe giọng.
+
+## 2026-12-26 — Chuẩn bị tập 1–5 (chưa render video)
+
+Người duyệt: Claude. Điểm của người dùng là quyết định cuối. Chấm trên khung tĩnh và đọc kịch bản; **chưa xem chuyển động, chưa nghe âm thanh**.
+
+| Hạng mục | Điểm | Ghi chú |
+|---|---|---|
+| Kịch bản tập 2–5 (bản đầy đủ) | 9.0 | Đã sửa lộ nút thắt cuốn sổ (tập 3), trái tim hiện sớm (tập 5), vài chỗ mâu thuẫn. Chờ người dùng đọc. |
+| 11 bối cảnh mới | 9.0 | Xem toàn khung dạng thu nhỏ, chưa soi crop 100%. |
+| Khung tĩnh tập 2–5 (bố cục, đạo cụ, bảng tên) | 9.0 | Mỗi cảnh ít nhất 1 khung. Đã sửa bảng tên bị cắt, góc đếm đè bảng, nhân vật che nhau. Cảnh đông người vẫn có người đứng sau bị che một phần. |
+| Giọng đọc | chưa chấm | Tạo xong, chưa nghe. |
+
+Thời lượng đo được (chưa trừ chuyển cảnh 0,4 s): tập 1 9,6 phút; tập 2 8,4; tập 3 8,6; tập 4 8,3; tập 5 8,1.
+
+## 2026-12-28 — Render tập 1–5 trên Kaggle (tự chấm, chờ người dùng duyệt)
+
+Người duyệt: Claude. Chỉ xem khung tĩnh (4 khung mỗi cảnh) + kiểm tra kỹ thuật (độ dài, có tiếng, kích thước). **Chưa xem chuyển động, chưa nghe giọng.**
+
+Thay đổi so với bản trên máy:
+- Bỏ phụ đề (người dùng yêu cầu).
+- Font DejaVu Sans thay Verdana / Segoe UI / Consolas (font mặc định trên Linux mất dấu tiếng Việt).
+- Sửa ánh sáng `dorm_night`, `lab`, `yuki_room`, `castle` trong `lighting.py`: tint xanh/tím làm da mặt thành trắng. Các cảnh bị ảnh hưởng đã render lại.
+
+| Hạng mục | Điểm | Ghi chú |
+|---|---|---|
+| Lỗi render (hỏng hình, thiếu tiếng, mất dấu) | 9.2 | Không còn thấy trên khung mẫu. |
+| Màu da ở cảnh tối sau khi sửa | 9.0 | Hầm ngục (`dungeon`) da hơi vàng nhạt, chưa sửa. |
+| Bố cục khung ngang | 8.5 KHÔNG ĐẠT | Thỉnh thoảng bảng tên/bảng "Thiện cảm" đè nhau, nhân vật bị cắt ở mép khung (cảnh đông người, ep05). |
+| Bố cục Shorts | 8.0 KHÔNG ĐẠT | `run.py` cắt giữa 1440x1080 nên nhân vật đứng sát mép bị cắt nửa người. |
+| Chuyển động, âm thanh | chưa chấm | |
+
+Độ dài: ep05 FULL 7:57, hụt so với yêu cầu trên 8 phút.

@@ -668,7 +668,7 @@ def white_shield(cr, x, y, k, t, R=330):
     """Lá chắn trắng-xanh của Quan Âm; k>0 co giãn, nứt khi k lớn."""
     if k <= 0: return
     cr.save(); cr.translate(x, y); r = R*k
-    g = cairo.RadialGradient(0, -r*.35, r*.2, 0, -r*.35, r); g.add_color_stop_rgba(0, .8, .95, 1, .04); g.add_color_stop_rgba(.8, .8, .95, 1, .22); g.add_color_stop_rgba(1, 1, 1, .6)
+    g = cairo.RadialGradient(0, -r*.35, r*.2, 0, -r*.35, r); g.add_color_stop_rgba(0, .8, .95, 1, .04); g.add_color_stop_rgba(.8, .8, .95, 1, .22); g.add_color_stop_rgba(1, 1, 1, 1, .6)
     cr.new_path(); cr.save(); cr.scale(1, 1.1); cr.arc(0, 0, r, math.pi, 2*math.pi); cr.restore(); cr.close_path(); cr.set_source(g); cr.fill()
     cr.new_path(); cr.save(); cr.scale(1, 1.1); cr.arc(0, 0, r, math.pi, 2*math.pi); cr.restore(); cr.set_source_rgba(.9, 1, 1, .95); cr.set_line_width(6); cr.stroke()
     for i in range(5):

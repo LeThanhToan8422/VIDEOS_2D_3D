@@ -9,7 +9,8 @@ from stage import *
 from characters import *
 from bg import H, rrect, ell, fs, poly
 from dialogue import lerp, ease, walk
-import play, acting
+import play, acting, fightfx
+sys.path.insert(0, str(HERE.parents[1])); import fights
 from shared import *
 from lines import LINES, KIND
 
@@ -60,6 +61,7 @@ def stage(S, t, TL, u):
     if lid in ('l11', 'l12', 'l13', 'l14'): S['zoom'] = 1.05; S['focus'] = (960, 600)
     if lid == 'l8': S['base']['bajie'] = dict(pose='cheer')
     if t >= SC['end'][0]: S['fade'] = ease(u('end'))
+    fightfx.hook(S, t, TL, fights.ep04_s3)
 NS = play.run(dict(cfg, stage=stage))
 
 if __name__ == '__main__':

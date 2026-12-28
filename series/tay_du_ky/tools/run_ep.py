@@ -70,6 +70,14 @@ for sc in SCENES:
 bad = [s for s, ok in res.items() if not ok]
 missing = [s for s in ['scene%02d' % i for i in range(1, 9)] if not (OUT/f'{ep}_{s}.mp4').exists()]
 if missing: log(f'KHONG ghep FULL, thieu: {missing}')
-else: log('FULL + SHORTS ' + ('XONG' if run([PY, str(SER/'tools'/'finalize_ep.py'), ep], ROOT, 'finalize') else 'FAILED (xem finalize.log)'))
+else:
+    fin = run([PY, str(SER/'tools'/'finalize_ep.py'), ep], ROOT, 'finalize')
+    log('FULL + SHORTS ' + ('XONG' if fin else 'FAILED (xem finalize.log)'))
+    full = OUT/f'{ep}_FULL.mp4'
+    if fin and full.exists() and full.stat().st_size > 50e6 and list((OUT/'shorts').glob(f'{ep}_short_*.mp4')):
+        for s_ in ['scene%02d' % i for i in range(1, 9)]:  # giai phong o dia: bo canh le sau khi da co FULL + Shorts
+            try: (OUT/f'{ep}_{s_}.mp4').unlink()
+            except OSError: pass
+        log('da xoa canh le de tiet kiem o dia')
 log('KET THUC' + (f' - LOI: {bad}' if bad else ' - khong loi'))
 (WORKD/f'run_{ep}.done').write_text('done')

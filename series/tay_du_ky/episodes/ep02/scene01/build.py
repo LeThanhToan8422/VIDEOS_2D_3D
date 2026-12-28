@@ -29,7 +29,7 @@ def stage(S, t, TL, u):
         S['zoom'] = 1.4; S['focus'] = (mx+120, 690)
         if lid in ('l4', 'l6'): S['zoom'] = 1.3; S['focus'] = (mx+160, 650)
         if t < SC['l1'][0]:
-            caption(S, 'TẬP 02', y=300, size=96, a=min(1, t/.8)); caption(S, 'LÃO TÔN KHÔNG CẦN SƯ PHỤ', y=420, size=58, a=min(1, t/.8)); S['zoom'] = 1.15; S['focus'] = (mx+200, 650)
+            caption(S, 'TẬP 02', y=190, size=96, a=min(1, t/.8)); caption(S, 'LÃO TÔN KHÔNG CẦN SƯ PHỤ', y=300, size=58, a=min(1, t/.8)); S['zoom'] = 1.15; S['focus'] = (mx+200, 650)
     else:
         S['bg'] = 'ngu_hanh_son'; S['base']['minh'] = dict(pose='stand')
         if t < SC['l10'][0]: S['base']['wukong'] = dict(eyes='closed')

@@ -1,0 +1,476 @@
+TITLE NẾU CẢ TRIỆU NGƯỜI XEM BẠN LẮP BẮP TỎ TÌNH CRUSH?
+
+@ Móc câu | yard | peter=900 bella=520 yuki=1350
+X joy: Anh Sinh Đẻ kìa! Anh Sinh Đẻ!
+X joy: Ký lên trán em đi anh!
+P panic: Tớ tên Peter!
+B joy: Ba triệu lượt xem rồi!
+Y deadpan: Có người xăm câu đó lên bắp tay.
+P shock: Câu gì?
+Y neutral: "Chúc mừng sinh đẻ".
+!sfx alarm
+!shake
+!title
+N neutral: Mình từng ước được mọi người biết đến.
+N sad: Mình quên ghi rõ là biết đến vì cái gì.
+
+@ Đoạn phim | dorm | peter=760 mia=1180
+!card SÁNG NAY
+!prop phone peter
+P sad: "Chàng trai lắp bắp nhất Việt Nam". Có nhạc nền nữa.
+M joy: Đoạn zoom vào lỗ mũi cậu đỉnh thật.
+P rage: Cậu đừng coi!
+M neutral: Tớ đâu cần coi. Tớ ở đó.
+M sad: Mà tớ cũng ở trong đoạn phim. Lúc tớ sắp khóc.
+!beat 1.6
+P sad: Cậu có sao không?
+M neutral: Kỳ thôi. Lúc đó là của hai đứa.
+!unprop phone
+N neutral: Mình nghe câu đó, gật gật, rồi quên mất trong đúng một tiếng.
+
+@ Ngôi sao đi ăn trưa | canteen | peter=760 bella=1180
+!card GIỜ CƠM
+X joy: Ngôi sao tới! Nhường chỗ!
+P joy: Được chen hàng hả?
+B smug: Quyền lợi đó.
+P smug: Cô ơi, cho con phần sườn.
+X neutral: Nói câu đó rồi cô múc.
+P confused: Câu nào?
+X joy: Câu sinh đẻ.
+P panic: Trước cả căng tin?
+X scheme: Không nói thì chỉ có rau.
+!beat 1.4
+P sad: Chúc mừng sinh đẻ.
+X joy: Hoan hô! Sườn đây!
+B joy: Tiếng tăm nuôi sống con người.
+P dizzy: Ăn miếng sườn này sao nó đắng.
+B deadpan: Tại cậu cắn trúng lá hành.
+P joy: À. Vậy nổi tiếng cũng ngon.
+B neutral: Mia ngồi bàn đằng kia kìa. Để phần ghế cho cậu.
+P confused: Có người xin chụp hình. Xíu tớ qua.
+N sad: Cái xíu đó kéo dài hết giờ ăn.
+
+@ Đọc bình luận | cafe | peter=760 bella=1180 yuki=450
+!card CƠN SỐT
+!prop phone bella
+B joy: "Nhìn anh này tự tin lên hẳn, vì có người ngố hơn mình."
+P deadpan: Cảm ơn.
+B joy: "Cho em xin địa chỉ trường để tới coi tận mắt."
+P panic: Đừng cho!
+Y neutral: Cho rồi. Tên trường thêu trên áo cậu.
+!unprop phone
+P shock: Còn ai bênh tớ không?
+!prop phone yuki
+Y neutral: Có. "Ảnh sợ vậy mà vẫn nói hết câu. Dễ thương."
+!beat 1.4
+P joy: Ai viết đó?
+Y deadpan: Tài khoản tên Cây Không Cần Tưới.
+B scheme: Ủa, nghe quen quen.
+P confused: Quen chỗ nào?
+B deadpan: Thôi, đồ chậm.
+!unprop phone
+
+@ Bà bầu sô | cafe | peter=760 vivian=1200
+!prop paper vivian
+V scheme: Nổi tiếng có hạn sử dụng. Cậu còn khoảng mười ngày.
+P confused: Rồi sao?
+V neutral: Kiếm tiền. Quảng cáo sữa bầu.
+P shock: Sữa bầu?!
+V smug: Hợp thương hiệu.
+P panic: Không!
+V neutral: Tiền một clip bằng nửa năm làm thêm.
+!beat 1.6
+P confused: Nửa năm?
+V scheme: Tiền trọ, tiền học, cái giày há mõm của cậu.
+!unprop paper
+!prop paper peter
+P neutral: "Điều khoản một: luôn lắp bắp trước ống kính."
+P confused: "Điều khoản hai: công khai độc thân."
+!beat 2.0
+V neutral: Fan thích mơ. Có bạn gái là tụt một nửa.
+P sad: Tớ với cậu ấy đang...
+V deadpan: Đang gì? Đã ai gọi tên chưa?
+P sad: ...Chưa.
+V smug: Chưa thì ký không phải nói dối.
+!unprop paper
+N sad: Mình ký. Mình tự nhủ, chỉ mười ngày.
+
+@ Buổi quay đầu tiên | hallway | peter=900 vivian=1350 yuki=520
+!card NGÀY 1
+!prop mic peter
+V neutral: Diễn lại cú lắp bắp. Ba, hai, một.
+P neutral: Chúc mừng sinh đẻ.
+V rage: Trơn tru quá! Vấp vào!
+P panic: Chúc... chúc... mừng...
+V neutral: Giả. Nghe là biết giả.
+Y deadpan: Lần đầu cậu ấy run thật. Giờ cậu ấy bán cái run.
+V scheme: Vậy thả gà cho nó giật mình.
+!throw chicken 1350 700 900 640 0.6
+!sfx boing
+!shake
+P panic: Á á á!
+V joy: Đẹp! Giữ nguyên nỗi sợ đó!
+!unprop mic
+
+@ Fan | canteen | peter=760 bella=1180
+B smug: Tớ là chủ tịch câu lạc bộ người hâm mộ.
+P confused: Từ bao giờ?
+B neutral: Từ lúc bán được áo.
+!wear peter mask
+P neutral: Tớ đeo khẩu trang cho đỡ bị nhận ra.
+X shock: Nhìn kìa! Cái dáng đứng ngơ đó! Đúng ảnh rồi!
+P panic: Nhận bằng dáng ngơ?!
+!wear peter -
+!wear peter box
+P neutral: Đội thùng.
+B deadpan: Cậu từng nổi tiếng vì ngố. Đội thùng là thêm mùa hai.
+!wear peter -
+!sfx whoosh
+!skill CHẠY TRỐN NGƯỜI HÂM MỘ
+!move peter 300 0.5
+!move peter 1500 0.7
+!pose peter fall 2.0
+!sfx thud
+!shake
+B joy: Vô giá! Quay được rồi!
+
+@ Giảng đường thành sân khấu | classroom | peter=900
+!card NGÀY 2
+T joy: Cả lớp nhiệt liệt chào ngôi sao của khoa!
+X joy: Anh ơi nói câu đó đi!
+T neutral: Thầy cũng xin phép quay một đoạn cho con gái thầy.
+P panic: Thầy cũng vậy nữa hả!
+T plead: Nó không tin thầy dạy người nổi tiếng.
+P neutral: Chúc mừng... sinh đẻ.
+X joy: Hoan hô!
+T joy: Hay quá! Cộng em một điểm.
+P confused: Dễ vậy hả thầy?
+T deadpan: Điểm chuyên cần cả kỳ em còn thiếu năm. Nói thêm bốn lần.
+!beat 1.4
+P joy: Chúc mừng sinh đẻ! Chúc mừng sinh đẻ!
+N neutral: Lần thứ ba thì mình hết run. Lần thứ năm mình thấy mình nói hay.
+
+@ Cuộc hẹn bị hủy | garden | peter=760 mia=1180
+!card NGÀY 3
+M neutral: Chiều nay tưới cây chung nha.
+P sad: Chiều nay tớ quay.
+M neutral: Vậy tối.
+P sad: Tối phát trực tiếp.
+M neutral: Vậy bao giờ?
+!beat 1.4
+P joy: Sau mười ngày! Tớ sẽ bao cậu ăn cả thực đơn.
+M confused: Tớ đâu cần cả thực đơn.
+M scheme: Tớ cần cái người ăn chung.
+!sfx ping
+P panic: Vivian gọi. Tớ đi nha.
+!move peter 500 0.6
+M plead: Peter.
+P confused: Hả?
+M sad: ...Áo cậu lệch cúc.
+P joy: Fan thích vậy đó!
+!exit peter
+M sad: Trước kia cậu đỏ mặt rồi để tớ cài lại.
+
+@ Người bắt chước | yard | peter=760 vivian=1200
+!card NGÀY 4
+X joy: Chúc... chúc... chúc mừng sinh đẻ!
+P shock: Ai đó?
+V neutral: Đối thủ. Nó lắp ba nhịp, cậu có hai.
+P rage: Nó ăn cắp nỗi quê của tớ!
+V scheme: Vậy cậu phải ngố hơn. Ngã vào hồ nước.
+P confused: Hồ cạn mà.
+V smug: Tôi bơm.
+!sfx splash
+!shake
+!pose peter fall 2.0
+P dizzy: Lạnh quá...
+V joy: Đẹp! Làm lại, mặt ngu hơn chút!
+P sad: Tớ đang lạnh thật.
+V neutral: Lạnh thật thì lên hình càng thật.
+!beat 1.6
+P confused: Vivian, cậu có thấy vui không?
+V deadpan: Vui là gì. Lượt xem tăng.
+N neutral: Người đứng sau máy quay chưa cười lần nào.
+
+@ Phát trực tiếp | dorm | peter=760 vivian=1200
+!prop mic peter
+X joy: Anh ơi anh có người yêu chưa?
+!beat 1.4
+V scheme: Trả lời.
+P neutral: ...Chưa. Tớ độc thân.
+X joy: Hoan hô!
+X confused: Còn chị trong clip?
+V neutral: Đọc theo bảng.
+!prop paper vivian
+P sad: Đó... chỉ là... bạn diễn.
+!beat 2.4
+N sad: Câu đó mình đọc không vấp một chữ nào.
+!unprop paper
+!unprop mic
+!sfx ping
+!prop phone peter
+P shock: Mia vừa thoát khỏi buổi phát.
+V neutral: Một người xem. Còn hai trăm ngàn.
+P sad: Một người đó...
+!unprop phone
+
+@ Phía bên kia màn hình | mia_room | mia=1000 bella=1450
+!prop phone mia
+M sad: "Bạn diễn."
+B rage: Tớ đi nhổ tóc nó.
+M neutral: Đừng.
+!unprop phone
+B confused: Hai người đã chính thức đâu, nhưng rõ ràng là...
+M sad: Ừ. Chưa ai gọi tên, nên cậu ấy gọi giùm.
+B sad: Nó vì tiền thôi.
+M neutral: Tiền thì tớ hiểu. Giày nó há mõm thiệt.
+!beat 1.8
+M sad: Tớ buồn cái này. Hôm đó cậu ấy run là run cho một mình tớ.
+M sad: Giờ ai bấm vào cũng được coi. Bấm quảng cáo sữa xong là tới.
+B neutral: Cậu có nói với nó chưa?
+M neutral: Lúc đầu có. Cậu ấy gật.
+B deadpan: Nó gật kiểu không nghe.
+M joy: Đúng cái kiểu đó.
+M plead: Cậu đừng nói giùm. Để coi cậu ấy tự nhận ra không.
+B panic: Lại bắt tớ giữ miệng!
+
+@ Đêm đếm số | dorm_night | peter=900
+!prop phone peter
+P neutral: Hai triệu người theo dõi.
+P confused: Bốn nghìn tin nhắn. Không tin nào hỏi tớ ăn chưa.
+E neutral: Alô, con ăn chưa?
+P sad: ...Trừ mẹ.
+E confused: Mẹ coi buổi phát rồi. Bạn diễn là sao con?
+P panic: Công việc mà mẹ.
+E neutral: Mẹ không hiểu công việc. Mẹ hiểu cái mặt con lúc đọc câu đó.
+E sad: Mặt con giống hồi làm vỡ bình hoa rồi đổ cho con mèo.
+!unprop phone
+N sad: Nhà mình không nuôi mèo.
+
+@ Bạn bè nói thật | cafe | peter=760 bella=1180 yuki=450
+B neutral: Tớ giải tán câu lạc bộ.
+P shock: Sao vậy?
+B sad: Cậu diễn ngố chán lắm. Ngố thật mới vui.
+Y deadpan: Với lại Mia bỏ nhóm chat rồi.
+P panic: Bỏ khi nào?
+Y neutral: Tối qua. Sau chữ bạn diễn.
+P plead: Cậu ấy nói gì không?
+Y neutral: Hỏi tớ một câu. "Hay là từ đầu tớ tưởng tượng?"
+!beat 2.0
+P sad: Không phải tưởng tượng.
+B rage: Nói với tụi tớ làm gì!
+P confused: Hợp đồng còn năm ngày. Phá là đền tiền.
+B neutral: Đền bao nhiêu?
+P sad: Hơn cả số đã kiếm.
+B shock: Ai viết hợp đồng ác vậy!
+Y deadpan: Người cậu ấy không đọc kỹ.
+
+@ Gõ cửa bằng kịch bản | garden | peter=760 mia=1180
+!card NGÀY 5
+P joy: Mia! Cho tớ ba phút.
+M neutral: Nói đi.
+P smug: Cậu biết không, giữa hàng triệu ánh mắt, tớ chỉ tìm một ánh mắt.
+M deadpan: Câu này ở đâu ra?
+P neutral: Tớ tự nghĩ.
+M confused: Vivian viết đúng không?
+P sad: Có... sửa giùm chút.
+M neutral: Cậu nói trơn lắm. Không vấp chữ nào.
+P joy: Tớ tập cả tối đó!
+!beat 1.6
+M sad: Ừ. Cậu tập.
+P confused: Tập là vì tớ coi trọng cậu mà.
+M sad: Cái đứa coi trọng tớ hồi trước nói "sinh đẻ".
+!exit mia
+!beat 2.0
+N sad: Mình thử lắp bắp lại cho giống. Nghe đúng như đoạn quảng cáo.
+N sad: Cái run đem bán nhiều lần quá, mình không biết cái nào còn là thật.
+
+@ Vivian hạ màn | hallway | peter=760 vivian=1200
+P neutral: Tớ nghỉ.
+V deadpan: Đền tiền.
+P neutral: Tớ làm thêm trả dần.
+V confused: Cậu ngu thật à? Đang đỉnh cao.
+P sad: Đỉnh cao mà tớ phải nói cậu ấy là bạn diễn.
+V neutral: Đó là một câu.
+P neutral: Câu đó cậu ấy nghe.
+!beat 2.0
+V sad: Hồi nhỏ tôi nổi tiếng một lần. Bé hát nhép.
+P shock: Bé Hát Nhép là cậu?
+V rage: Cười là chết.
+V sad: Cả lớp gọi ba năm. Đứa bạn thân nhất cũng gọi.
+V neutral: Nên tôi tính, đã bị cười thì phải thu tiền.
+P neutral: Thu tiền xong có hết đau không?
+!beat 2.4
+V sad: ...Không.
+!prop paper vivian
+!sfx snap
+V neutral: Với lại phần chữ ký của tôi, tôi chưa ký. Coi như vô hiệu.
+P joy: Vivian!
+V rage: Đừng ôm. Đi đi trước khi tôi in lại.
+!unprop paper
+
+@ Trang cuối kịch bản | dorm | peter=760 yuki=1180
+P sad: Yuki, tớ không biết nói thật kiểu gì nữa.
+Y neutral: Kể từng việc. Đừng kể cảm xúc.
+P confused: Sao vậy?
+Y deadpan: Cảm xúc cậu đang lỗi phần mềm. Việc làm thì không.
+P neutral: Tớ bỏ hợp đồng. Tớ tắt điện thoại. Tớ...
+!beat 1.4
+Y neutral: Còn gì?
+P sad: Tớ chưa hỏi cậu ấy đã ăn chưa. Năm ngày rồi.
+Y neutral: Đó. Bắt đầu từ đó.
+P confused: Không cần hoa hay câu hay?
+Y smug: Mang cơm. Người ta đói thì dễ tha.
+!prop bun peter
+P joy: Cậu giỏi ghê.
+Y deadpan: Tớ cày game hẹn hò năm trăm giờ.
+!unprop bun
+
+@ Hộp cơm | hallway | peter=760 bella=1180
+!prop bun peter
+B neutral: Đứng lại. Cửa này có bảo vệ.
+P plead: Tớ mang cơm cho Mia.
+B deadpan: Cơm này để quay quảng cáo cơm hả?
+P sad: Không. Không quay gì hết.
+B scheme: Trả lời đúng ba câu mới qua. Cổ ăn hành không?
+P neutral: Không. Cổ gắp hết sang chén tớ.
+B neutral: Cổ sợ gì?
+P neutral: Sợ sấm. Sợ gián. Sợ hỏi thẳng rồi người ta lảng.
+!beat 1.6
+B confused: Câu cuối ai dạy?
+P sad: Không ai. Tớ lảng cậu ấy cả tuần.
+B neutral: Câu ba. Lỡ cổ đóng cửa vô mặt cậu?
+P neutral: Thì tớ để cơm ngoài cửa. Mai mang nữa.
+!beat 1.8
+B joy: Qua. Mà nguội rồi đó, đồ chậm.
+P confused: Cậu đứng giữ cửa từ bao giờ?
+B smug: Từ lúc tớ giải tán câu lạc bộ. Rảnh.
+!unprop bun
+
+@ Sau hộp cơm | rooftop | peter=800 mia=1140
+!card TỐI ĐÓ
+!prop bun mia
+M neutral: Cơm nguội ngắt. Mà tớ ăn hết rồi.
+!unprop bun
+P neutral: Cho tớ năm phút.
+M neutral: Đang quay không?
+P sad: Không.
+M neutral: Có ai trốn đâu không?
+P neutral: Không. Điện thoại tớ tắt.
+M deadpan: Vậy nói đi, bạn diễn.
+!beat 2.0
+P sad: Tớ nói dối. Trước hai trăm ngàn người.
+M neutral: Vì tiền.
+P sad: Vì tiền. Với lại tớ thích được người ta reo tên.
+M confused: Cậu không chối?
+P neutral: Chối nữa là thêm một câu dối.
+!beat 2.0
+M sad: Tớ không giận cậu nổi tiếng.
+M sad: Tớ giận là cái lúc cậu run vì tớ, cậu đem bán.
+P sad: Ừ.
+M neutral: Rồi giờ cậu định làm gì? Đăng clip xin lỗi?
+P confused: Cậu muốn không?
+M rage: Đừng có đăng gì hết! Chuyện này của hai đứa.
+P neutral: Vậy không đăng.
+M scheme: Thế còn gì chứng minh là cậu thật lòng? Không ai thấy hết.
+P neutral: Cậu thấy.
+!beat 2.4
+M sad: ...Áo lại lệch cúc kìa.
+P panic: Tớ... lần này không cố tình.
+M plead: Đứng yên.
+!move mia 970 1.2
+!beat 2.4
+M neutral: Tim cậu đập nhanh quá.
+P panic: Tại... tại... chúc mừng...
+M joy: Đó. Cái lắp bắp này không bán được.
+P confused: Sao vậy?
+M smug: Tớ mua đứt rồi.
+
+@ Giá của việc hết nổi tiếng | canteen | peter=760 yuki=1180
+!card MỘT TUẦN SAU
+X neutral: Ê, anh gì đó... Anh Sinh Gì?
+Y deadpan: Hết hạn rồi. Giờ người ta hóng con vịt biết đạp xe.
+P joy: Cảm ơn con vịt.
+Y neutral: Còn tiền đền?
+P sad: Không phải đền. Nhưng tiền quảng cáo tớ trả lại hết.
+Y shock: Trả hết? Giày cậu vẫn há mõm.
+P neutral: Nó há quen rồi.
+!prop paper yuki
+Y neutral: Vivian gửi cái này. Lịch làm thêm ở gian vẽ của cổ, có lương.
+P confused: Cậu ấy tử tế vậy?
+Y smug: Cuối trang ghi: "làm người mẫu ổ bánh mì".
+!unprop paper
+
+@ Đoạn phim duy nhất | mia_room | peter=800 mia=1160
+!prop phone mia
+M neutral: Tớ có một đoạn chưa ai coi.
+P panic: Đoạn nữa hả!
+M joy: Coi đi.
+M neutral: Hôm sinh nhật, máy tớ để trên bàn, quay từ đầu.
+P confused: Cái này đâu có tớ nói gì.
+M plead: Coi đoạn cậu chạy được nửa bước rồi quay lại.
+!beat 2.4
+M sad: Người ta cười đoạn lắp bắp. Tớ coi đoạn này hoài.
+P sad: Đoạn này thì có gì?
+M neutral: Cậu sợ muốn chết mà vẫn đứng lại.
+!beat 2.0
+P panic: Cậu... coi mấy lần rồi?
+M rage: Hỏi nhiều!
+P scheme: Hơn mười không?
+M panic: Đưa máy đây!
+!move peter 1000 0.5
+P joy: "Đã phát: hai trăm mười bảy lần."
+M rage: Peter!
+!sfx thud
+!pose peter fall 2.0
+!shake
+M shock: Ơ, cậu có sao không?
+P dizzy: Đau. Nhưng mà hai trăm mười bảy.
+M plead: Nằm yên. Để tớ coi trán.
+!beat 1.8
+P confused: Cậu coi trán hay coi gì mà gần vậy?
+M scheme: Coi người thật. Xem lại hoài cũng chán.
+!unprop phone
+
+@ Đi dạo | yard | peter=780 mia=1140
+M neutral: Không ai nhìn mình nữa rồi.
+P neutral: Buồn không?
+M joy: Buồn gì. Nắm tay khỏi lên mạng.
+P panic: Nắm... bây giờ?
+M smug: Hợp đồng độc thân hết hiệu lực rồi mà.
+P neutral: Vậy giờ mình là gì?
+!beat 1.8
+M scheme: Cậu gọi tên đi.
+P panic: Người... người yêu?
+M confused: Cậu hỏi hay cậu nói?
+P neutral: Nói.
+!beat 2.0
+M joy: Được. Duyệt.
+!move mia 990 1.0
+!sfx chime
+X shock: Trời ơi, Anh Sinh Đẻ có người yêu!
+!sfx alarm
+P panic: Chạy!
+M joy: Ha ha ha!
+!move peter 300 0.6
+!move mia 450 0.6
+
+@ Kết | garden | peter=760 mia=1180 sophie=1500
+!hide sophie
+M neutral: Cái cây sinh nhật lên lá mới nè.
+P joy: Tớ tưới đó.
+M shock: Cậu tưới mà nó còn sống hả?
+!enter sophie
+!prop bottle sophie
+S scheme: Hai đứa uống thử cái này không? Thí nghiệm mới.
+M confused: Nó làm gì ạ?
+S neutral: Đổi ước mơ của hai người cho nhau một tuần.
+P panic: Chị ơi, em vừa yên được có một hôm!
+!unprop bottle
+M scheme: Tớ hơi tò mò cậu mơ cái gì.
+P shock: Đừng!
+!sfx whoosh
+!flash
+!black
+!beat 1.2
+N neutral: Nếu nổi tiếng một đêm, bạn muốn được biết đến vì điều gì? Bình luận cho mình biết nha. Hẹn gặp lại.
