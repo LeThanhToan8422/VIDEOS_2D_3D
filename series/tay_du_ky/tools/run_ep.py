@@ -13,7 +13,7 @@ ep = sys.argv[1] if len(sys.argv) > 1 else 'ep01'
 args = [a for a in sys.argv[2:] if not a.startswith('--')]; FORCE = '--force' in sys.argv
 SCENES = args or ['scene%02d' % i for i in range(1, 9)]
 SER = paths.SERIES_DIR; ROOT = SER.parents[1]; OUT = SER/'output'; OUT.mkdir(exist_ok=True)
-WORKD = pathlib.Path(r'C:\Users\as\tdk_work')
+WORKD = paths.WORK.parent; WORKD.mkdir(parents=True, exist_ok=True)
 STATUS = WORKD/f'run_{ep}.status.txt'; PY = sys.executable
 
 

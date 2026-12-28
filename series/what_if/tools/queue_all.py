@@ -1,7 +1,7 @@
 """Render several episodes one after another (detached, resumable).  python queue_all.py ep01 ep02 ...
 Status: <TDK_WORK>/what_if/queue.status.txt ; per-episode log: queue_<ep>.log . Keeps the PC awake while running."""
 import os, sys, pathlib, subprocess, time, json, ctypes
-os.environ.setdefault('TDK_WORK', 'C:/Users/as/tdk_work'); os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
+os.environ.setdefault('TDK_WORK', os.path.expanduser('~/tdk_work')); os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import wi
 W = pathlib.Path(os.environ['TDK_WORK'])/'what_if'; W.mkdir(parents=True, exist_ok=True)

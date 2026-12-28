@@ -88,7 +88,7 @@ def art(n, big, k=1):
 
 
 def main(eps):
-    prev = '--preview' in eps; eps = [e for e in eps if e != '--preview']; od = pathlib.Path(r'C:\Users\as\tdk_work\rv\thumb_art') if prev else thumbs.OUT; od.mkdir(parents=True, exist_ok=True)
+    prev = '--preview' in eps; eps = [e for e in eps if e != '--preview']; od = paths.WORK.parent/'rv'/'thumb_art' if prev else thumbs.OUT; od.mkdir(parents=True, exist_ok=True)
     for it in publish.items():
         if eps and it['ep'] not in eps: continue
         if it['n'] not in SPEC: continue

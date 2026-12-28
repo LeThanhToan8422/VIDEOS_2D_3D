@@ -4,7 +4,7 @@ for _a in pathlib.Path(__file__).resolve().parents:
 import paths
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 import numpy as np, playaudio, proto_action as B
-OUT = pathlib.Path(r'C:\Users\as\tdk_work\proto_audio')   # tru mix rieng, khong ghi de mix that cua canh
+OUT = pathlib.Path.home()/'tdk_work'/'proto_audio'   # tru mix rieng, khong ghi de mix that cua canh
 def sfx(a, SC):
     A = B.A; R = A.real
     for l in ('l1', 'l4', 'l7'): a.boom(SC[l][0]+.3, .2)

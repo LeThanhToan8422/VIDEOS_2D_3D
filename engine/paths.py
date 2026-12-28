@@ -7,7 +7,7 @@ SERIES_DIR = ROOT/'series'/SERIES
 BG_DIR = SERIES_DIR/'assets'/'backgrounds'            # exported background layers (png + json)
 EPISODES = SERIES_DIR/'episodes'
 OUTPUT = SERIES_DIR/'output'
-WORK = pathlib.Path(os.environ.get('TDK_WORK', 'C:/Users/as/tdk_work'))/SERIES   # frames, scratch
+WORK = pathlib.Path(os.environ.get('TDK_WORK', str(pathlib.Path.home()/'tdk_work')))/SERIES   # frames, scratch
 for p in (ROOT/'engine', SERIES_DIR, SERIES_DIR/'backgrounds'):
     if str(p) not in sys.path: sys.path.insert(0, str(p))
 def work(*parts):
