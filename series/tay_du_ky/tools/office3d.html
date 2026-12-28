@@ -132,6 +132,7 @@
   .chip{background:rgba(255,255,255,.1);color:#cfdaf5} .chip.ok{background:rgba(40,190,110,.2);color:#6ee7a0} .chip.bad{background:rgba(240,70,90,.2);color:#ff9aa5}
   @media (max-width:1250px){ #who{left:50%} #log{display:none} }
   @media (max-width:760px){ #brand div{display:none} #brand{right:auto;width:64px} #tools{top:18px;right:10px} #hud{top:80px} #who{left:8px;right:8px;transform:none} #who button{min-width:0} #who button em{display:none} .rail{padding:4px} }
+  #alerts{max-height:60vh;overflow:auto} #alerts div{background:rgba(255,120,130,.12);color:var(--ink);border:1px solid rgba(255,120,130,.3);box-shadow:none;margin-top:8px} #alerts small{color:#98a6c4;font-weight:500} #alerts button{margin-top:6px;padding:5px 12px;border-radius:9px;cursor:pointer;font:700 12.5px "Segoe UI"}
 </style>
 </head>
 <body>
@@ -1180,11 +1181,14 @@ document.getElementById('manage').onclick = () => openSheet('video');
 // ---------- cap nhat thanh tren + the goc trai
 function chrome(){
   if (!S) return;
-  const on = S.render, n = Object.values(active).filter(c => c.inc.key !== 'vui').length;
+  const on = S.render;
   document.getElementById('top').innerHTML = `<span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Mất kết nối' : on ? 'Đang sản xuất' : 'Đang hoạt động'}</span><span class="extra">${ico('team')}7 nhân sự</span><span class="extra">${ico('eye')}${num(S.views)} view</span><span>${ico('clock')}Kho ${S.days} ngày</span>`;
-  document.getElementById('badge-bell').textContent = n || '';
   document.getElementById('badge-tasks').textContent = tasksList(S).length || '';
-  const bellBox = document.getElementById('alerts'), html = (S.alerts || []).map(a => `<div>⚠ ${esc(a)}</div>`).join('') || '<p class="mute">Không có cảnh báo.</p>';
+  // chuong: su co dang co (kem cach xu ly) + canh bao tu may chu; so tren chuong dem dung danh sach nay
+  const issues = Object.values(active).filter(c => c.inc.key !== 'vui'), extra = (S.alerts || []).filter(a => !issues.some(c => c.msg === a));
+  const bellBox = document.getElementById('alerts'), html = issues.map(c => { const plan = planOf(c.inc.key); return `<div>${c.inc.icon} ${esc(c.msg)}${plan ? `<br><small>${WHO_FIXES[plan[0]]}: ${esc(plan[1])}</small>${plan[2] ? '<br>' + plan[2] : ''}` : ''}</div>`; }).join('')
+    + extra.map(a => `<div>⚠ ${esc(a)}</div>`).join('') || '<p class="mute">Không có cảnh báo.</p>';
+  document.getElementById('badge-bell').textContent = issues.length + extra.length || '';
   if (bellBox._h !== html) bellBox.innerHTML = bellBox._h = html;
   drawSheet();
 }
@@ -1321,7 +1325,7 @@ function drawSide(){
   if (el._h !== html) el.innerHTML = el._h = html;          // khong ve lai khi khong doi, de nut khong bi mat luc dang bam
   el.style.display = 'block';
 }
-for (const id of ['side', 'world', 'body']) document.getElementById(id).addEventListener('click', async e => {
+for (const id of ['side', 'world', 'body', 'alerts']) document.getElementById(id).addEventListener('click', async e => {
   const d = e.target.dataset; if (d.open) return openSheet(d.open); if (!d.act || (d.ask && !confirm(d.ask))) return;
   const reason = d.reason || (d.why === '1' ? prompt('Vì sao bỏ? (lần sau Biên kịch sẽ tránh)') : ''); if (reason === null) return;
   e.target.disabled = true;
