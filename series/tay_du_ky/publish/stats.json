@@ -53,7 +53,7 @@
     "video": "tF4DYK3x4CM",
     "public": true,
     "length": 171,
-    "views": 70,
+    "views": 71,
     "likes": 0,
     "comments": 0
    },
@@ -61,7 +61,7 @@
     "video": "XFcAqeIaFB0",
     "public": true,
     "length": 138,
-    "views": 1689,
+    "views": 1710,
     "likes": 6,
     "comments": 0
    },
@@ -85,7 +85,7 @@
     "video": "LWvbONGHu9Y",
     "public": true,
     "length": 80,
-    "views": 940,
+    "views": 941,
     "likes": 5,
     "comments": 0
    },
@@ -93,8 +93,8 @@
     "video": "hBHaqkBT8Us",
     "public": true,
     "length": 109,
-    "views": 929,
-    "likes": 9,
+    "views": 949,
+    "likes": 8,
     "comments": 0
    },
    "ep03-s3": {
@@ -109,7 +109,7 @@
     "video": "o6s1RXlmZ9k",
     "public": true,
     "length": 128,
-    "views": 232,
+    "views": 234,
     "likes": 2,
     "comments": 0
    },
@@ -133,7 +133,7 @@
     "video": "RJg59JL9Zzg",
     "public": true,
     "length": 135,
-    "views": 158,
+    "views": 163,
     "likes": 1,
     "comments": 0
    },
@@ -141,13 +141,13 @@
     "video": "bwpZ51xlVZk",
     "public": true,
     "length": 130,
-    "views": 274,
-    "likes": 1,
+    "views": 283,
+    "likes": 2,
     "comments": 0
    },
    "ep05-full": {
     "video": "tVQQSge-PSg",
-    "public": false,
+    "public": true,
     "length": 396,
     "views": 0,
     "likes": 0,
@@ -155,24 +155,64 @@
    },
    "ep05-s1": {
     "video": "FjnHZxUbheQ",
-    "public": false,
+    "public": true,
     "length": 168,
-    "views": 0,
+    "views": 4,
     "likes": 0,
     "comments": 0
    },
    "ep05-s2": {
     "video": "MjJLVE7J8XA",
-    "public": false,
+    "public": true,
     "length": 101,
-    "views": 0,
+    "views": 4,
     "likes": 0,
     "comments": 0
    },
    "ep05-s3": {
     "video": "0s0lhiCGXdM",
+    "public": true,
+    "length": 130,
+    "views": 2,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep06-full": {
+    "video": "foal4I8W2_4",
+    "public": false,
+    "length": 485,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep06-s1": {
+    "video": "IpbudPpfLfM",
     "public": false,
     "length": 130,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep06-s2": {
+    "video": "vwaLvve_UH0",
+    "public": false,
+    "length": 154,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep06-s3": {
+    "video": "SBrlDG18sTI",
+    "public": false,
+    "length": 0,
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ep06-s4": {
+    "video": "M0VHXUX2x9U",
+    "public": false,
+    "length": 0,
     "views": 0,
     "likes": 0,
     "comments": 0

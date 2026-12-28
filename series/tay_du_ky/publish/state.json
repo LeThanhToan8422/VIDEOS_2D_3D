@@ -4,7 +4,8 @@
   "ep02": "2026-12-25",
   "ep03": "2026-12-26",
   "ep04": "2026-12-27",
-  "ep05": "2026-12-28"
+  "ep05": "2026-12-28",
+  "ep06": "2026-12-29"
  },
  "ep01-full": {
   "youtube": {
@@ -378,6 +379,91 @@
    "state": "queued",
    "id": "6b30c0773b7750b7ea5bdc64",
    "dueAt": "2026-12-28T05:00:00.000Z"
+  }
+ },
+ "ep06-full": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "foal4I8W2_4",
+   "thumb": "không có ảnh"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b32201b1ba997d51635f96f",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b32201c292e10551fc5d3ad",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  }
+ },
+ "ep06-s1": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "IpbudPpfLfM",
+   "thumb": "không có ảnh"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b322023db0813d082b9c272",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b322023db0813d082b9c282",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  }
+ },
+ "ep06-s2": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "vwaLvve_UH0",
+   "thumb": "không có ảnh"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b32202a71989f3988081b00",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b32202bf9cc51f51ec37742",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  }
+ },
+ "ep06-s3": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "SBrlDG18sTI",
+   "thumb": "không có ảnh"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b3220321ba997d51635ff98",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b322033f9cc51f51ec37926",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  }
+ },
+ "ep06-s4": {
+  "youtube": {
+   "state": "uploaded",
+   "id": "M0VHXUX2x9U",
+   "thumb": "không có ảnh"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b32203a566862e1b5b6c085",
+   "dueAt": "2026-12-29T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b32203b566862e1b5b6c144",
+   "dueAt": "2026-12-29T05:00:00.000Z"
   }
  }
 }
