@@ -20,7 +20,7 @@
   .warn{color:#b91c1c;font-weight:600} .mute{color:#6b7280;font-size:12px}
   #side{right:16px;top:16px;width:300px;max-height:calc(100% - 100px);overflow:auto;display:none}
   #side h3{margin:0 0 2px;font-size:17px} #side .row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e5e7eb}
-  #side button,#hud button{font:600 13px "Segoe UI",system-ui;border:1px solid #d5d9e2;border-radius:9px;padding:6px 11px;background:#fff;cursor:pointer;margin:6px 4px 0 0}
+  #world{max-height:40vh;overflow:auto} #world button{margin:4px 4px 2px 0} #side button,#hud button{font:600 13px "Segoe UI",system-ui;border:1px solid #d5d9e2;border-radius:9px;padding:6px 11px;background:#fff;cursor:pointer;margin:6px 4px 0 0}
   #side button.primary{background:#4f46e5;border-color:#4f46e5;color:#fff}
   #alerts{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:3;max-width:44%}
   #alerts div{background:#fee2e2;color:#991b1b;border-radius:10px;padding:6px 14px;font-weight:600;box-shadow:0 4px 14px rgba(30,45,90,.2)}
@@ -34,15 +34,76 @@
   #world{margin-top:8px;padding-top:8px;border-top:1px solid #d5d9e2;font-size:13px;max-width:300px}
   #opts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12px;max-width:300px} #opts select{font:12px "Segoe UI";border:1px solid #d5d9e2;border-radius:8px;padding:3px 6px;background:#fff}
   @media (max-width:760px){ #opts{display:none} }
+  /* ---------- giao dien kieu game ---------- */
+  :root{--ink:#14265c;--blue:#2f63e0;--blue2:#4d86ff;--panel:rgba(244,248,255,.95);--edge:#a9c2f5}
+  html,body{color:var(--ink);font-weight:500}
+  .box{background:var(--panel);border:3px solid var(--edge);border-radius:22px;box-shadow:0 12px 30px rgba(20,38,92,.3),inset 0 0 0 2px #fff}
+  .tag{border:2px solid var(--edge);color:var(--ink);font-weight:700;padding:3px 12px}
+  .bubble{border:2px solid var(--blue2);color:var(--ink);font-weight:600}
+  svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+  #hud{left:14px;top:14px;width:322px;padding:12px 16px}
+  #hud h1{font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+  #hud h1 span{background:linear-gradient(#5b90ff,#2f63e0);color:#fff;border-radius:11px;width:34px;height:34px;display:grid;place-items:center}
+  .line{display:flex;gap:9px;align-items:center;margin:4px 0} .line svg.i{color:var(--blue)} .line.warn svg.i{color:#d6303a}
+  #world{max-width:none;font-size:13px}
+  #log{left:14px;bottom:14px;width:370px;max-height:180px;padding:10px 16px}
+  #log b.head{display:flex;justify-content:space-between;cursor:pointer;font-size:15px;border-bottom:2px solid #d5e2fb;padding-bottom:5px;margin-bottom:4px}
+  #log.min #lines{display:none} #log.min b.head{border:0;margin:0;padding:0}
+  #top{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:16px;align-items:center;padding:7px 20px;border-radius:99px;background:linear-gradient(#28407f,#182a5c);border:3px solid #7f9be6;color:#fff;font-weight:700;z-index:4;white-space:nowrap}
+  #top span{display:flex;gap:7px;align-items:center} #top i.dot{width:10px;height:10px;border-radius:50%;background:#3fe07c;box-shadow:0 0 8px #3fe07c} #top i.dot.off{background:#ff5b6a;box-shadow:0 0 8px #ff5b6a}
+  #tools{position:fixed;right:16px;top:14px;display:flex;gap:10px;z-index:5}
+  .round{width:46px;height:46px;border-radius:50%;border:3px solid #9db8ff;background:linear-gradient(#5b90ff,#2f63e0);color:#fff;display:grid;place-items:center;cursor:pointer;position:relative;box-shadow:0 6px 14px rgba(20,38,92,.35)}
+  .round:hover,.rail button:hover{filter:brightness(1.12);transform:translateY(-1px)} .round svg.i{width:22px;height:22px}
+  .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ef3b4d;color:#fff;font:800 12px/20px "Segoe UI";text-align:center;border:2px solid #fff}
+  .badge:empty{display:none}
+  .pop{position:fixed;right:16px;top:70px;width:290px;padding:14px 16px;display:none;z-index:6}
+  .pop select{font:inherit;border:2px solid var(--edge);border-radius:10px;padding:4px 8px;background:#fff;color:var(--ink)}
+  #alerts{position:static;transform:none;max-width:none} #alerts div{margin-bottom:6px;border-radius:12px;font-size:13px}
+  .rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+  .rail button{width:82px;padding:9px 4px 7px;border-radius:18px;border:3px solid #8fa8ea;background:linear-gradient(#2c4588,#1b2d63);color:#fff;font:700 12px "Segoe UI";cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;box-shadow:0 8px 18px rgba(20,38,92,.35)}
+  .rail button svg.i{width:28px;height:28px;color:#ffd45a}
+  #who{right:14px;bottom:14px;max-width:none;gap:6px;background:var(--panel);border:3px solid var(--edge);border-radius:22px;padding:7px;flex-wrap:nowrap;box-shadow:0 12px 30px rgba(20,38,92,.3)}
+  #who button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:60px;border-radius:15px;background:#fff;color:var(--ink);padding:7px 8px;box-shadow:none;border:2px solid #dbe6fb}
+  #who button svg.i{width:22px;height:22px;color:var(--c,var(--blue))}
+  #who button.on,#who button:hover{background:linear-gradient(#4d86ff,#2f63e0);color:#fff;border-color:#2f63e0} #who button.on svg.i,#who button:hover svg.i{color:#fff}
+  #side{top:74px;right:108px;width:310px;max-height:calc(100% - 190px);z-index:4}
+  #modal{position:fixed;inset:0;background:rgba(10,20,52,.45);display:none;align-items:center;justify-content:center;z-index:20}
+  #sheet{width:min(920px,94vw);max-height:86vh;display:flex;flex-direction:column;padding:0;position:static;overflow:hidden}
+  #sheet header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:linear-gradient(#4d86ff,#2f63e0);color:#fff;font:800 18px "Segoe UI"}
+  #sheet header button{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:50%;width:32px;height:32px;font:800 16px "Segoe UI";cursor:pointer}
+  #body{overflow:auto;padding:16px 20px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));align-content:start}
+  .card{background:#fff;border:2px solid #dbe6fb;border-radius:16px;padding:12px 16px} .card.wide{grid-column:1/-1} .card h3{margin:0 0 8px;font-size:15px}
+  .card .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #e8eefb} .card .row:last-child{border:0}
+  #modal button.act,.card button{font:700 13px "Segoe UI";border:2px solid var(--edge);border-radius:11px;padding:6px 12px;background:#fff;color:var(--ink);cursor:pointer;margin:6px 6px 0 0}
+  .card button.primary,#side button.primary{background:linear-gradient(#4d86ff,#2f63e0);border-color:#2f63e0;color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px} .kpi{background:#eef4ff;border-radius:14px;padding:10px 14px} .kpi b{display:block;font-size:26px} .kpi span{font-size:12px;color:#5a6a96}
+  .vrow{display:grid;grid-template-columns:60px 1fr;gap:10px;align-items:center;margin:8px 0} .vbar{display:flex;gap:8px;align-items:center;margin:2px 0;font-size:12px;color:#5a6a96} .vbar i{height:10px;min-width:2px;border-radius:0 4px 4px 0}
+  .s1{background:#2a78d6} .s2{background:#1baf7a} .legend{display:flex;gap:16px;font-size:12px} .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  table{width:100%;border-collapse:collapse;font-size:13px} td{padding:5px 8px;border-bottom:1px solid #e8eefb}
+  .chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;background:#eef0f6} .chip.ok{background:#dcfce7;color:#15803d} .chip.bad{background:#fee2e2;color:#b91c1c}
+  .lite .box{background:#f4f8ff}
+  @media (max-width:1100px){ #top span.extra{display:none} #who button{min-width:0} #who button small{display:none} #log{width:300px} }
+  @media (max-width:760px){
+    #top{display:none} .rail{top:auto;bottom:86px;right:8px;left:8px;transform:none;flex-direction:row;justify-content:center} .rail button{width:auto;flex:1}
+    #who{left:8px;right:8px;bottom:8px;justify-content:space-between;overflow:auto} #side{right:8px;left:8px;bottom:170px;top:auto;width:auto} #body{grid-template-columns:1fr}
+    #hud{width:auto;right:8px;left:8px;top:64px} #tools{top:8px} #stat,#hud h1{display:none} .rail button{font-size:11px;padding:6px 2px} .rail button svg.i{width:22px;height:22px}
+  }
 </style>
 </head>
 <body>
-<div class="box" id="hud"><b>Văn phòng Đường Tăng 4.0</b><div id="stat">Đang tải…</div><p style="margin:8px 0 0"><a href="/">← Bảng điều khiển / duyệt video</a></p><div id="world"></div><div id="opts"><select id="city" title="Thành phố để lấy thời tiết"></select><select id="quality" title="Chất lượng vẽ"><option value="auto">Tự động</option><option value="dep">Đẹp</option><option value="nhe">Nhẹ</option></select><label><input type="checkbox" id="fake"> Chuyện vặt 🎭</label></div><button id="notify">🔔 Bật thông báo</button>
-<div class="mute">Kéo để xoay · lăn để phóng to · bấm vào người để theo dõi</div></div>
-<div class="box" id="log"><b>Chuyện trong công ty</b><div id="lines"></div></div>
-<div id="alerts"></div>
+<div class="box" id="hud"><h1><span><svg class="i" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span>Văn phòng Đường Tăng 4.0</h1><div id="stat">Đang tải…</div><div id="world"></div></div>
+<div id="top"></div>
+<div id="tools"><button class="round" id="b-bell" title="Cảnh báo"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4"/></svg><span class="badge" id="badge-bell"></span></button>
+<button class="round" id="b-gear" title="Cài đặt"><svg class="i" viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+<button class="round" id="b-help" title="Hướng dẫn"><svg class="i" viewBox="0 0 24 24"><path d="M9 9a3 3 0 115 2c-1.500 1-2 1.500-2 3M12 18v.500"/></svg></button></div>
+<div class="box pop" id="p-bell"><b>Cảnh báo</b><div id="alerts"></div></div>
+<div class="box pop" id="p-gear"><b>Cài đặt</b><div id="opts"><label>Thời tiết ở <select id="city"></select></label><label>Chất lượng <select id="quality"><option value="auto">Tự động</option><option value="dep">Đẹp</option><option value="nhe">Nhẹ</option></select></label><label><input type="checkbox" id="fake"> Chuyện vặt 🎭</label></div><button id="notify">🔔 Bật thông báo máy tính</button><p class="mute"><a href="/dashboard">Mở bảng điều khiển kiểu cũ</a></p></div>
+<div class="box pop" id="p-help"><b>Cách dùng</b><p>Kéo để xoay, lăn để phóng to, giữ Shift và kéo để dời. Bấm vào một người để theo dõi.</p><p>Các nút bên phải mở bảng thao tác. Sự cố nào cần bạn sẽ hiện trong “Nhiệm vụ”.</p></div>
+<nav class="rail"><button data-s="tasks" data-i="list">Nhiệm vụ<span class="badge" id="badge-tasks"></span></button><button data-s="video" data-i="play">Video</button><button data-s="make" data-i="clap">Sản xuất</button><button data-s="stats" data-i="bars">Thống kê</button><button data-s="wins" data-i="star">Thành tích</button><button data-s="boss" data-i="crown">Sếp</button></nav>
+<div class="box" id="log"><b class="head">📣 Chuyện trong công ty <span>▾</span></b><div id="lines"></div></div>
 <div class="box" id="side"></div>
 <div id="who"></div>
+<div id="modal"><div class="box" id="sheet"><header><span id="title"></span><button id="close">✕</button></header><div id="body"></div></div></div>
 <script src="/file/publish/office/three.min.js"></script>
 <script>
 'use strict';
@@ -707,7 +768,7 @@ function update(dt){
     a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
     a.tag.el.textContent = `${trouble(a.key) ? trouble(a.key).inc.icon + ' ' : ''}${busy(a) ? '🔵 ' : ''}${MOODS[a.mood].icon} ${a.name} · ${a.room.name}${ICON_ACT[a.mode] ? ' ' + ICON_ACT[a.mode] : ''}`;
   }
-  worldTick(dt);
+  worldTick(dt); uiTick(dt);
   if (S){ runMeeting(); clockEvents(); idle(); }
 }
 // ================================================================ the gioi that: chat luong ve, gio trong ngay, thoi tiet, su co
@@ -848,16 +909,35 @@ const INCIDENTS = [
   {key:'o', icon:'💾', who:'kho', help:'sanxuat', test:() => { const d = Object.entries(S.disks || {}).find(([, v]) => v < 8); return d && `Ổ ${d[0]} chỉ còn ${d[1]} GB`; }, cry:['Kho sắp hết chỗ để rồi!', 'Ổ đĩa đỏ lòm rồi kìa.'], fix:['Dọn video đã đăng xong đi anh.', 'Để em xem thư mục tạm.']},
   {key:'render', icon:'🛑', who:'sanxuat', help:'duyet', test:() => S.render === false && S.queue && S.queue.length && `Render đang dừng, còn ${S.queue.length} tập chờ`, cry:['Render đứng rồi chị ơi!', 'Máy render im re, còn cả đống tập.'], fix:['Bấm “Chạy render” là chạy tiếp.', 'Coi nhật ký xem kẹt ở cảnh nào.']},
   {key:'loidang', icon:'❌', who:'dangbai', help:'phantich', test:() => S.errors && S.errors.length && `Có ${S.errors.length} bài đăng lỗi`, cry:['Đăng lỗi rồi, em bấm mãi không được.', 'Có bài không lên kênh!'], fix:['Đọc thông báo lỗi trên bảng điều khiển đã.', 'Kiểm tra lại quyền đăng của kênh xem.']},
+  {key:'hong', icon:'🧨', who:'sanxuat', help:'bienkich', test:() => S.failed && S.failed.length && `Render hỏng nhiều lần: ${S.failed.map(ep).join(', ')}`, cry:['Tập này render mãi không qua anh ơi.', 'Hỏng ba lần rồi, em chịu.'], fix:['Để anh coi nhật ký lỗi.', 'Phải xem lại cảnh đó thôi.']},
   {key:'giulai', icon:'✋', who:'duyet', help:'bienkich', test:() => S.held && (S.waiting || []).some(w => S.held[w]) && 'Có tập không qua kiểm tra máy', cry:['Tập này máy chê, chị không cho qua.', 'Video có vấn đề, cần người xem lại.'], fix:['Mở video ra xem đúng đoạn máy báo.', 'Để anh coi lại cảnh đó.']},
   {key:'bao', icon:'🌊', who:'kho', help:'dangbai', test:() => WX.flood ? 'Mưa rất lớn, coi chừng ngập' : WX.kind === 'bao' && 'Gió bão ngoài trời', cry:['Nước dâng kìa, kê thùng video lên!', 'Gió to quá, đóng cửa sổ lại đi.'], fix:['Em phụ kê đồ lên cao.', 'Rút bớt phích cắm cho an toàn.']},
 ];
 const FAKE = [['🖨️','Máy in kẹt giấy','Máy in nuốt giấy rồi!','Kéo nhẹ thôi, rách bây giờ.'], ['🖱️','Chuột hết pin','Chuột không nhúc nhích nữa.','Đây, pin dự phòng.'], ['☕','Đổ cà phê lên bàn','Chết rồi, đổ cà phê!','Khăn đây, cứu bàn phím trước.'],
   ['🪑','Ghế bị tụt','Ghế tự nhiên tụt xuống!','Cần gạt lỏng rồi, để mình chỉnh.'], ['🔑','Quên mật khẩu','Mật khẩu gì quên mất tiêu.','Bấm “quên mật khẩu” đi, đừng đoán nữa.'], ['❄️','Máy lạnh nhỏ nước','Máy lạnh nhỏ nước xuống đầu em.','Kê tạm cái xô, mai gọi thợ.']];
+// moi su co: ai xu ly (auto = may dang tu lo, retry = se thu lai, you = can ban), va nut xu ly neu co
+const act = (name, label, epn, ask) => btn(label, name, epn, '', ask);
+const PLAN = {
+  maychu:() => ['you', 'mở lại start.bat'],
+  mang:() => ['retry', 'tự thử lại, có mạng là chạy tiếp'],
+  cpu:() => ['retry', 'chờ render xong, đừng mở thêm việc nặng'],
+  ram:() => ['you', 'đóng bớt chương trình'],
+  pin:() => ['you', 'cắm sạc (máy chỉ tự giữ thức, không tự sạc được)'],
+  o:() => S.cleanable ? ['auto', 'tự dọn khung tạm khi còn dưới 10 GB', act('clean', 'Dọn ngay')] : ['you', 'không còn khung tạm để dọn, cần xóa bớt file'],
+  render:() => S.auto && !S.stopping ? ['auto', 'tự mở lại trong vài phút', act('render-start', 'Chạy ngay')] : ['you', 'bấm chạy render', act('render-start', 'Chạy render')],
+  loidang:() => ['retry', 'lượt 08:30 sẽ thử lại', act('publish-now', 'Đăng lại ngay', '', 'Cho GitHub chạy lượt đăng ngay bây giờ?')],
+  giulai:() => { const w = (S.waiting || []).find(x => S.held[x]); return ['you', `xem ${ep(w)} rồi quyết`, act('view', 'Xem', w) + act('rerender', 'Render lại', w)]; },
+  hong:() => ['you', 'xem nhật ký rồi render lại', S.failed.map(x => act('rerender', `Render lại ${ep(x)}`, x)).join('')],
+  bao:() => ['retry', 'chờ trời tạnh'],
+};
+const WHO_FIXES = {auto:'✅ đang tự xử lý', retry:'🔁 sẽ thử lại', you:'👉 cần bạn'};
+const planOf = key => (PLAN[key] || (() => null))();
 const active = {}; let offline = false, checkAt = 6, fakeAt = 60 + Math.random()*120, fakeInc = null;
 function assist(inc){
   const a = staff[inc.who], h = staff[inc.help];
   if (pending || !free(a) || !free(h) || !a.seated) return false;
-  const cry = fresh(() => pick(inc.cry)), fix = fresh(() => pick(inc.fix));
+  const plan = planOf(inc.key), cry = fresh(() => pick(inc.cry));
+  const fix = !plan ? fresh(() => pick(inc.fix)) : plan[0] === 'auto' ? `Máy đang tự lo: ${plan[1]}.` : plan[0] === 'retry' ? `Chưa sửa ngay được, ${plan[1]}.` : `Cái này cần sếp: ${plan[1]}.`;
   talk(a, cry, 3);
   wait(h, 2.5); go(h, spot(aisle(a.room), a.home.z), {face:-Math.PI/2});
   talk(h, `${inc.icon} ${fix}`, 3.2); doing(h, 'fix', 6); home(h);
@@ -890,7 +970,9 @@ const trouble = key => Object.values(active).find(c => c.inc.who === key);
 // ---------- bang nho tren goc trai
 function hud(){
   const el = document.getElementById('world'), p = periodNow(), [icon, name] = KINDS[WX.kind] || KINDS.nang;
-  const list = Object.values(active).slice(0, 4).map(c => `<div class="${c.inc.key === 'vui' ? 'mute' : 'warn'}">${c.inc.icon} ${esc(c.msg)}</div>`).join('');
+  const rank = {you:0, retry:1, auto:2}, all = Object.values(active).sort((x, y) => (rank[(S && planOf(x.inc.key) || [])[0]] ?? 3) - (rank[(S && planOf(y.inc.key) || [])[0]] ?? 3));   // viec can ban len truoc
+  const list = all.slice(0, 4).map(c => { const plan = S && planOf(c.inc.key);
+    return `<div class="${c.inc.key === 'vui' ? 'mute' : 'warn'}">${c.inc.icon} ${esc(c.msg)}</div>` + (plan ? `<div class="mute">${WHO_FIXES[plan[0]]}: ${esc(plan[1])}</div>${plan[2] || ''}` : ''); }).join('') + (all.length > 4 ? `<div class="mute">+ ${all.length - 4} việc khác</div>` : '');
   const html = `${p[2]} ${p[1][0].toUpperCase() + p[1].slice(1)} · ${WX.known ? `${icon} ${name} ${WX.temp}°C (${CITIES[prefs.city][0]})${WX.flood ? ' · nguy cơ ngập' : ''}` : 'chưa lấy được thời tiết'}${list}`;
   if (el._h !== html) el.innerHTML = el._h = html;
 }
@@ -908,14 +990,183 @@ function worldTick(dt){
 }
 weather(); setInterval(weather, 600000); setInterval(() => { clockTex.redraw(); chartTex.redraw(S && S.top); }, 30000);
 
-merge(scene, true, [...crates, ...spinners, water, ...Object.values(staff).map(a => a.root)]);
+// ================================================================ giao dien kieu game + Sep Claude
+const ICONS = {
+  home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10', user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0', clap:'M4 10h16v10H4zM4 10l2-6 14 3-1 3M9 5l2 5M14 6l2 5', heart:'M12 20S3 14 3 8.500a4.500 4.500 0 019-1 4.500 4.500 0 019 1C21 14 12 20 12 20z',
+  bars:'M5 21V10M12 21V3M19 21v-7', star:'M12 3l2.700 5.800 6.300.700-4.700 4.300 1.300 6.200L12 16.800 6.400 20l1.300-6.200L3 9.500l6.300-.700z', box:'M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8', crown:'M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z',
+  bell:'M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4', gear:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', help:'M9 9a3 3 0 115 2c-1.500 1-2 1.500-2 3M12 18v.500',
+  list:'M9 6h11M9 12h11M9 18h11M4 6h.500M4 12h.500M4 18h.500', play:'M7 4l13 8-13 8z', clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z', team:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2 20c1-5 13-5 14 0M17 11a3 3 0 100-6M18 15c2 .500 3.500 2 4 5', warn:'M12 3l10 18H2zM12 10v5M12 18v.500',
+};
+const ico = n => `<svg class="i" viewBox="0 0 24 24"><path d="${ICONS[n]}"/></svg>`;
+const WHO_ICON = {'':['home','#2f63e0'], bienkich:['user','#3e6fb0'], sanxuat:['clap','#4f5bd5'], duyet:['heart','#d6416c'], dangbai:['bars','#249b7e'], phantich:['star','#e2a312'], kho:['box','#c9731f'], boss:['crown','#d97757']};
+const pop = (id) => { for (const p of document.querySelectorAll('.pop')) p.style.display = p.id === id && p.style.display !== 'block' ? 'block' : 'none'; };
+document.getElementById('b-bell').onclick = () => pop('p-bell');
+document.getElementById('b-gear').onclick = () => pop('p-gear');
+document.getElementById('b-help').onclick = () => pop('p-help');
+document.querySelector('#log b.head').onclick = () => document.getElementById('log').classList.toggle('min');
+
+// ---------- nhan vat Sep Claude (nhan vat cua he thong, khong tham gia tan gau ngau nhien)
+const bossDef = {shirt:0x2b2f3a, pants:0x1f232c, hair:0x6b4a35, style:'short', skin:0xf3c39c};
+rbox(4.2, .04, 7.6, .6, 0xf3d9c9, -18, -.2, -9.2).castShadow = false;
+rbox(4.2, 3.1, .3, .08, 0xf0cdb9, -18, 1.3, -13.2); panel(sign('Phòng Sếp', '👑', '#d97757'), 3.6, .75, -18, -.14, -6.3).rotation.x = -Math.PI/2;
+partition(-20.1, -9.2, .12, 7.6, 1.2); partition(-15.9, -11, .12, 4, 1.2);
+chair(-18, -11, 0, 0xd97757); desk(-18, -9.75, 0xd97757); plant(-19.4, -12.2, .8);
+const boss = Object.assign(person(bossDef), {key:'boss', name:'Sếp Claude', tasks:[], step:null, t:0, until:0, seed:17, mode:'type', seated:true, up:null, face:0, home:new THREE.Vector3(-18, 0, -11)});
+boss.root.position.copy(boss.home);
+box(.07, .34, .02, 0xd97757, 0, .34, .155, boss.spine);                                             // ca vat cam
+for (const x of [-.078, .078]) mesh(new THREE.TorusGeometry(.062, .009, 8, 20), mat(0x23262e), boss.head, x, .012, .215);
+box(.045, .01, .01, 0x23262e, 0, .02, .222, boss.head);
+for (const a of [...Object.values(staff), boss]) a.head.scale.setScalar(1.32);                        // dau to kieu chibi
+boss.tag = label('👑 Sếp Claude', new THREE.Vector3());
+
+function updateBoss(dt){
+  const a = boss, p = a.root.position;
+  if (!a.step && a.tasks.length){ a.step = a.tasks.shift(); a.t = 0; if (a.step.walk){ a.step.pts = path(p, a.step.walk); a.seated = false; } if (a.step.call) a.step.call(); }
+  const st = a.step, talking = a.until > clock; a.t += dt; let walking = false, faceTo = a.face;
+  if (st && st.walk){ walking = true; let move = 3.6*dt;
+    while (move > 0 && st.pts.length){ const d = st.pts[0].clone().sub(p), len = d.length(); if (len <= move){ p.copy(st.pts.shift()); move -= len; } else { d.normalize(); p.addScaledVector(d, move); faceTo = Math.atan2(d.x, d.z); move = 0; } }
+    if (!st.pts.length){ a.face = st.face || 0; a.seated = !!st.sit; a.step = null; }
+  } else if (st && a.t > (st.wait || 0)) a.step = null;
+  const busyNow = S && S.boss && S.boss.busy;
+  a.mode = walking ? 'walk' : !a.seated ? (talking ? 'standtalk' : 'ponder') : talking ? 'sittalk' : busyNow ? 'type' : Math.sin(clock*.11) > .4 ? 'read' : Math.sin(clock*.07) > .5 ? 'think' : 'type';
+  let diff = ((faceTo - a.root.rotation.y + Math.PI*3) % (Math.PI*2)) - Math.PI; a.root.rotation.y += diff*Math.min(1, dt*9);
+  const goalP = pose(a, clock), k = a.up ? Math.min(1, dt*(walking ? 18 : 9)) : 1; a.up = a.up ? a.up.map((v, i) => v + (goalP[i] - v)*k) : goalP;
+  const q = a.up; a.hips.position.y = q[0]; a.spine.rotation.x = q[1]; a.head.rotation.set(q[2], q[3], 0);
+  for (let i = 0; i < 2; i++){ const side = i ? 1 : -1; a.arm[i].rotation.set(q[4+i], 0, side*q[12]); a.fore[i].rotation.x = q[6+i]; a.leg[i].rotation.x = q[8+i]; a.shin[i].rotation.x = q[10+i]; }
+  a.mouth.scale.y = talking ? .3 + Math.abs(Math.sin(clock*11))*.75 : .28;
+  a.tag.pos.set(p.x, a.seated ? 3.2 : 3.75, p.z); a.tag.el.textContent = `👑 Sếp Claude${busyNow ? ' · đang xem 🔎' : ''}`;
+}
+
+// ---------- bao len Sep: chi nhung viec khong tu xu ly duoc
+const reported = new Set(); let escCheck = 10, seenReport = null;
+function escalate(){
+  if (clock < escCheck || !S || pending) return; escCheck = clock + 3;
+  const report = S.boss && S.boss.report;
+  if (report && report.time !== seenReport){
+    if (seenReport !== null){ say(boss, 'Sếp xem xong rồi, mở mục Sếp nhé.', 5); log(`Sếp Claude: ${report.chan_doan.slice(0, 90)}…`); }
+    seenReport = report.time;
+  }
+  if (seenReport === null) seenReport = '';
+  for (const c of Object.values(active)){
+    const plan = planOf(c.inc.key); if (!plan || plan[0] !== 'you' || reported.has(c.inc.key)) continue;
+    const a = staff[c.inc.who]; if (!free(a) || !a.seated || boss.tasks.length) continue;
+    reported.add(c.inc.key);
+    go(a, spot(-18, -8.3), {face:Math.PI});
+    a.tasks.push({call:() => { say(a, `Sếp ơi, ${c.msg.charAt(0).toLowerCase() + c.msg.slice(1)}.`, 3.6); log(`${a.name} → Sếp: ${c.msg}`); }}); wait(a, 3.6);
+    a.tasks.push({call:() => say(boss, fresh(() => pick(['Để sếp xem. Cần thì bấm “Nhờ Sếp”.', 'Ghi nhận rồi, sếp đứng đây.', 'Được, việc này để sếp lo.'])), 3.6)}); wait(a, 3.4); home(a);
+    break;
+  }
+  for (const k of reported) if (!active[k]) reported.delete(k);
+}
+
+// ---------- cac bang trong van phong (thay cho trang dashboard cu)
+const kpi = (title, value, note) => `<div class="kpi"><span>${title}</span><b>${value}</b><span>${note || ''}</span></div>`;
+const card = (title, html, wide) => `<div class="card${wide ? ' wide' : ''}"><h3>${title}</h3>${html}</div>`;
+const num = n => (n || 0).toLocaleString('vi');
+function chart(s){
+  const data = s.chart || []; if (!data.length) return '<p class="mute">Chưa có số liệu view.</p>';
+  const top = Math.max(1, ...data.map(d => Math.max(d[1], d[2])));
+  const bar = (n, cls, title) => `<div class="vbar" title="${title}: ${n} view"><i class="${cls}" style="width:${(n/top*82).toFixed(1)}%"></i>${num(n)}</div>`;
+  return '<div class="legend"><span><i class="s1"></i>Bản đầy đủ</span><span><i class="s2"></i>Tổng các Short</span></div>' + data.map(([e, f, sh]) => `<div class="vrow"><b>${ep(e)}</b><div>${bar(f, 's1', ep(e) + ', bản đầy đủ')}${bar(sh, 's2', ep(e) + ', các Short')}</div></div>`).join('');
+}
+const calendarHtml = s => '<table>' + (s.calendar || []).map(([d, t, c, lb]) => `<tr><td>${dm(d)}</td><td>${esc(t)}</td><td><span class="chip ${c}">${lb}</span></td></tr>`).join('') + '</table>';
+function tasksList(s){
+  const list = [];
+  for (const w of s.waiting || []) if (!s.autopub && !(s.hold || {})[w]) list.push([`Duyệt ${ep(w)}`, btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} theo lịch?`)]);
+  for (const c of Object.values(active)){ const plan = planOf(c.inc.key); if (plan && plan[0] === 'you') list.push([esc(c.msg), (plan[2] || '') + `<span class="mute">${esc(plan[1])}</span>`]); }
+  for (const d of s.drafts || []) list.push([`Đọc kịch bản nháp: ${esc(d.title)}`, '']);
+  return list;
+}
+function bossSheet(s){
+  const b = s.boss || {report:null, left:0, busy:false, error:''}, r = b.report;
+  const problems = Object.values(active).filter(c => c.inc.key !== 'vui');
+  const ask = (label, text) => `<button class="primary" data-act="boss" data-why="0" data-reason="${esc(text)}" data-ask="Gọi Claude sẽ tốn token trong gói của bạn. Gửi?">${label}</button>`;
+  if (!s.boss) return card('Phòng Sếp chưa mở', '<p>Trung tâm đang chạy bản cũ. Đóng cửa sổ start.bat rồi mở lại (giữ nguyên cửa sổ render).</p>', true);
+  return card('Nhờ Sếp giải quyết', `<p class="mute">Bình thường Sếp không tốn gì. Chỉ khi bạn bấm nút dưới đây mới gọi Claude. Còn ${b.left} lượt hôm nay. Sếp chỉ đọc và đề xuất, bạn bấm mới làm.</p>`
+      + (b.busy ? '<p><b>Sếp đang xem xét…</b></p>' : problems.map(c => `<div class="row"><span>${esc(c.msg)}</span>${ask('Nhờ Sếp', c.msg)}</div>`).join('') + ask('Sếp kiểm tra toàn hệ thống', 'Kiểm tra toàn hệ thống, tìm lỗi và việc cần làm'))
+      + (b.error ? `<p class="warn">${esc(b.error)}</p>` : ''))
+    + card('Kết luận gần nhất', r ? `<p class="mute">${r.time} · về: ${esc(r.problem)}</p><p>${esc(r.chan_doan)}</p>`
+      + r.hanh_dong.map(h => `<div class="row"><span>${esc(h.ly_do)}</span>${btn(h.nhan, h.ma, h.ep, 'primary', `Làm việc này: ${h.nhan}?`)}</div>`).join('')
+      + (r.viec_cho_ban.length ? '<p><b>Việc cần bạn làm</b></p><ul>' + r.viec_cho_ban.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') : '<p class="mute">Chưa nhờ lần nào.</p>');
+}
+const SHEETS = {
+  tasks:['Nhiệm vụ của bạn', s => { const l = tasksList(s); return card('Cần làm', l.length ? l.map(([a, b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join('') : '<p>Không có gì phải làm. Máy đang tự lo.</p>', true); }],
+  stats:['Thống kê', s => card('Tổng quan', `<div class="kpis">${kpi('Đủ video để đăng', `${s.days} ngày`)}${kpi('Tập đã ra video', `${s.made ?? s.rendered}/20`, `${s.pushed ?? 0} tập đã lên GitHub`)}${kpi('View YouTube', num(s.views))}${kpi('Facebook', s.social ? num(s.social.facebook) : '–', 'lượt hiển thị')}${kpi('TikTok', s.social ? num(s.social.tiktok) : '–', 'lượt xem')}${kpi('Bài đã xếp lịch', s.queued ?? '–')}</div>`, true)
+      + card('View theo tập', chart(s)) + card('Phòng phân tích', PANEL.phantich(s))],
+  video:['Duyệt video & lịch đăng', s => card('Kiểm duyệt', PANEL.duyet(s)) + card('Lịch 14 ngày tới', calendarHtml(s))],
+  make:['Sản xuất', s => card('Render', PANEL.sanxuat(s) + btn('Dọn khung tạm', 'clean')) + card('Đăng bài', PANEL.dangbai(s) + btn('Đăng lại ngay', 'publish-now', '', '', 'Cho GitHub chạy lượt đăng ngay bây giờ?'))
+      + card('Kịch bản', PANEL.bienkich(s)) + card('Kho', PANEL.kho(s) + '<p class="mute">' + (s.log || []).map(esc).join('<br>') + '</p>')],
+  wins:['Thành tích', s => { const best = (s.top || [])[0]; const marks = [['Tập đầu tiên lên kênh', s.pushed, 1], ['10 tập đã ra video', s.made, 10], ['Đủ 20 tập mùa 1', s.made, 20], ['1.000 view YouTube', s.views, 1000], ['10.000 view YouTube', s.views, 10000], ['100.000 view YouTube', s.views, 100000], ['Kho đủ 30 ngày', s.days, 30]];
+      return card('Cột mốc', marks.map(([t, v, need]) => `<div class="row"><span>${(v || 0) >= need ? '🏆' : '🔒'} ${t}</span><span class="chip ${(v || 0) >= need ? 'ok' : ''}">${num(Math.min(v || 0, need))}/${num(need)}</span></div>`).join(''))
+        + card('Video hay nhất', best ? `<p><b>${esc(best[1])}</b>: ${num(best[0])} view</p><a href="https://youtu.be/${esc(best[2])}" target="_blank">Mở trên YouTube</a>` : '<p class="mute">Chưa có số liệu.</p>'); }],
+  boss:['Phòng Sếp Claude', bossSheet],
+};
+let sheet = null;
+function drawSheet(){
+  const m = document.getElementById('modal');
+  if (!sheet || !S){ m.style.display = 'none'; return; }
+  const [title, make] = SHEETS[sheet]; document.getElementById('title').textContent = title;
+  const el = document.getElementById('body'), html = make(S);
+  if (el._h !== html){ const top = el.scrollTop; el.innerHTML = el._h = html; el.scrollTop = top; }
+  m.style.display = 'flex';
+}
+function openSheet(k){ sheet = k; document.getElementById('body')._h = ''; pop(''); drawSheet(); }
+for (const b of document.querySelectorAll('.rail button')){ b.insertAdjacentHTML('afterbegin', ico(b.dataset.i)); b.onclick = () => openSheet(b.dataset.s); }
+document.getElementById('close').onclick = () => openSheet(null);
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') openSheet(null); });
+addEventListener('keydown', e => { if (e.key === 'Escape') openSheet(null); });
+if (QP.get('sheet')) sheet = QP.get('sheet');
+
+// ---------- cap nhat thanh tren + the goc trai
+function chrome(){
+  if (!S) return;
+  const on = S.render, n = Object.values(active).filter(c => c.inc.key !== 'vui').length;
+  document.getElementById('top').innerHTML = `<span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Mất kết nối' : on ? 'Đang sản xuất' : 'Đang hoạt động'}</span><span class="extra">${ico('team')}7 nhân sự</span><span class="extra">${ico('eye')}${num(S.views)} view</span><span>${ico('clock')}Kho ${S.days} ngày</span>`;
+  document.getElementById('badge-bell').textContent = n || '';
+  document.getElementById('badge-tasks').textContent = tasksList(S).length || '';
+  const bellBox = document.getElementById('alerts'), html = (S.alerts || []).map(a => `<div>⚠ ${esc(a)}</div>`).join('') || '<p class="mute">Không có cảnh báo.</p>';
+  if (bellBox._h !== html) bellBox.innerHTML = bellBox._h = html;
+  drawSheet();
+}
+function uiTick(dt){ updateBoss(dt); escalate(); if (!lite) moveCars(dt); }
+setInterval(chrome, 1000);
+
+// ---------- ngoai van phong: bai co, duong, xe, cay, nha
+const ground = (w, d, c, x, z, y) => { const m = mesh(new THREE.PlaneGeometry(w, d), mat(c), null, x, y, z); m.rotation.x = -Math.PI/2; m.castShadow = false; return m; };
+ground(150, 100, 0x86bd6a, 3, 0, -1.05);
+ground(150, 5, 0x6d7280, 3, 20.5, -1.02); ground(5, 100, 0x6d7280, -28, 0, -1.01); ground(5, 100, 0x6d7280, 35, 0, -1.0);
+ground(150, 1.4, 0xd9d4c7, 3, 17.2, -1.0); ground(150, 1.4, 0xd9d4c7, 3, 23.8, -1.0);
+for (let x = -66; x < 72; x += 4.5) ground(2, .22, 0xffffff, x, 20.5, -.99);
+for (let i = 0; i < 6; i++) ground(.7, 4.4, 0xffffff, -4 + i*1.3, 20.5, -.98);
+function tree(x, z, k){
+  cyl(.18*k, .26*k, 1.5*k, 0x8a6242, x, -1 + .75*k, z);
+  [[0, 2.2, 0, 1], [.6, 1.8, .2, .72], [-.55, 1.85, -.25, .7], [.05, 2.9, -.1, .66]].forEach(([dx, dy, dz, r], i) => mesh(new THREE.IcosahedronGeometry(r*k, 1), mat([0x3f9b4f,0x55b25c,0x34874a,0x67c268][i]), null, x + dx*k, -1 + dy*k, z + dz*k));
+}
+for (let i = 0; i < 17; i++) tree(-52 + i*6.6 + (i%3), 26 + (i%2)*2.4, 1 + (i%3)*.18);
+for (let i = 0; i < 8; i++){ tree(-23.5 - (i%2)*1.2, -15 + i*4.3, .95 + (i%3)*.15); tree(29.6 + (i%2)*1.4, -15 + i*4.3, 1 + (i%3)*.12); }
+for (let i = 0; i < 14; i++) tree(-44 + i*7.1, -18 - (i%2)*1.5, .9 + (i%3)*.2);
+const winTex = canvasTex(128, 192, g => { g.fillStyle = '#e9eef6'; g.fillRect(0, 0, 128, 192); g.fillStyle = '#6f93c8'; for (let y = 12; y < 180; y += 30) for (let x = 12; x < 116; x += 30) g.fillRect(x, y, 18, 20); }); winTex.redraw();
+const bmat = [0xffffff, 0xf3d9c0, 0xcfe0f5, 0xe7d3ef].map(c => new THREE.MeshLambertMaterial({color:c, map:winTex}));
+for (let i = 0; i < 13; i++){ const h = 5 + (i*37)%9, x = -50 + i*9, z = -27 - (i%3)*3; mesh(new THREE.BoxGeometry(6, h, 5), bmat[i%4], null, x, -1 + h/2, z); box(6.3, .35, 5.3, 0x9aa6bd, x, -1 + h + .17, z); }
+const cars = [];
+function car(z, color, speed, x){
+  const g = group(x, z, speed > 0 ? Math.PI/2 : -Math.PI/2); g.position.y = -1; rbox(1.5, .55, 3, .4, color, 0, .55, 0, g); rbox(1.35, .5, 1.6, .35, 0xbfe2ff, 0, 1.05, -.2, g);
+  for (const wx of [-.72, .72]) for (const wz of [-1, 1]) cyl(.32, .32, .22, 0x23262e, wx, .32, wz, g).rotation.z = Math.PI/2;
+  g.userData.speed = speed; cars.push(g);
+}
+car(19.4, 0xe4605e, 5, -30); car(21.6, 0x4f8fd6, -4, 30); car(19.4, 0xf5ab3d, 3.4, 20);
+function moveCars(dt){ const slow = wet() ? .6 : 1; for (const c of cars){ c.position.x += c.userData.speed*slow*dt; if (c.position.x > 60) c.position.x = -55; if (c.position.x < -55) c.position.x = 60; } }
+
+merge(scene, true, [boss.root, ...cars, ...crates, ...spinners, water, ...Object.values(staff).map(a => a.root)]);
 
 async function poll(){
   try{
     const s = await (await fetch('/api/state', {cache:'no-store'})).json();
     offline = false; const prev = S; S = s; chartTex.redraw(s.top); react(prev, s); tv.redraw(s); notify(prev, s); if (!prev && follow) opened = follow.key; drawSide();
-    document.getElementById('stat').innerHTML = `Render: <b>${s.render ? s.at || 'đang chạy' : 'đã dừng'}</b><br>Chờ duyệt: ${s.waiting.length ? s.waiting.map(ep).join(', ') : 'không có'}`
-      + (s.upload ? `<br>Đang tải lên: ${ep(s.upload)}` : '') + `<br><span class="${s.days <= 3 ? 'warn' : ''}">Kho video còn ${s.days} ngày</span><br>${s.views.toLocaleString('vi')} view`;
+    const line = (icon, html, cls) => `<div class="line ${cls || ''}">${ico(icon)}<span>${html}</span></div>`;
+    document.getElementById('stat').innerHTML = line('clap', `Render: <b>${s.render ? s.at || 'đang chạy' : 'đã dừng'}</b>`) + line('clock', `Chờ duyệt: ${s.waiting.length ? s.waiting.map(ep).join(', ') : 'không có'}`)
+      + (s.upload ? line('play', `Đang tải lên: ${ep(s.upload)}`) : '') + line('box', `Kho video còn ${s.days} ngày`, s.days <= 3 ? 'warn' : '') + line('eye', `${s.views.toLocaleString('vi')} view`);
+    chrome();
     crates.forEach((c, i) => c.visible = i < s.days);
     const warp = +new URLSearchParams(location.search).get('warp');      // ?warp=20: tua truoc 20 giay (de kiem tra)
     if (!prev) for (let i = 0; i < warp*20; i++) update(.05);
@@ -934,7 +1185,7 @@ const PANEL = {
       + doc(`publish/drafts/${d.name}.md`, 'Đọc kịch bản') + doc(`publish/drafts/${d.name}.json`, 'Xem góp ý')
       + `<button class="primary" data-act="script-ok" data-name="${d.name}" data-ask="Duyệt kịch bản này?">Duyệt</button><button data-act="script-no" data-name="${d.name}" data-why="1">Bỏ, ghi lý do</button>`).join('')
     + (s.writing ? '<p><b>Đang viết…</b></p>' : s.drafts.length ? '' : btn('Viết tập mới ngay', 'write', '', '', 'Gọi Claude viết và chấm sẽ tốn khá nhiều token. Chạy?')) + row('Kịch bản đã viết', `${s.scripts}/20`) + doc('docs/SERIES_BIBLE.md', 'Hồ sơ series') + doc('docs/SCRIPT_RUBRIC.md', 'Tiêu chí chấm kịch bản') + doc('TAY_DU_KY_MUA_1', 'Danh sách kịch bản'),
-  sanxuat: s => row('Trạng thái', s.render ? esc(s.at || 'đang chạy') : 'đã dừng') + row('Đã ra video', `${s.rendered}/20`) + row('Còn trong hàng chờ', s.queue.length ? s.queue.slice(0, 4).map(ep).join(', ') + (s.queue.length > 4 ? '…' : '') : 'hết')
+  sanxuat: s => row('Trạng thái', s.render ? esc(s.at || 'đang chạy') : 'đã dừng') + row('Giữ máy thức', s.awake ? 'đang giữ' : 'không cần') + row('Đã ra video', `${s.rendered}/20`) + row('Còn trong hàng chờ', s.queue.length ? s.queue.slice(0, 4).map(ep).join(', ') + (s.queue.length > 4 ? '…' : '') : 'hết')
     + (s.render && !s.stopping ? btn('Dừng sau tập này', 'render-stop') : btn('Chạy render', 'render-start', '', 'primary'))
     + (s.auto ? btn('Tự mở lại khi tắt ngang: BẬT', 'auto-off') : btn('Tự mở lại khi tắt ngang: TẮT', 'auto-on')),
   duyet: s => '<p>' + (s.autopub ? '<span class="warn">Tự đăng đang BẬT</span>' : 'Tự đăng đang tắt') + '</p>'
@@ -964,23 +1215,27 @@ const holdBtn = (s, n) => s.hold[n] ? btn('Bỏ giữ', 'unhold', n) : btn('Gi�
 function drawSide(){
   const el = document.getElementById('side');
   if (!opened || !S){ el.style.display = 'none'; return; }
+  if (opened === 'boss'){
+    const r = S.boss && S.boss.report, h = `<h3>👑 Sếp Claude</h3><div class="mute">Chỉ vào cuộc khi bạn nhờ, lúc đó mới tốn token.</div><p><b>Việc đang làm:</b> ${S.boss && S.boss.busy ? 'đang đọc log, tìm nguyên nhân' : 'trực phòng Sếp'}</p>${r ? `<p>${esc(r.chan_doan)}</p>` : ''}<button class="primary" data-open="boss">Mở phòng Sếp</button>`;
+    if (el._h !== h) el.innerHTML = el._h = h; el.style.display = 'block'; return;
+  }
   const a = staff[opened], html = `<h3>${a.room.icon} ${a.room.name}</h3><div class="mute">Nhân viên: ${a.name} ${MOODS[a.mood].icon}</div><p><b>Việc đang làm:</b> ${esc(NOW[opened](S))}</p>` + PANEL[opened](S)
     + (S.log.length ? '<p class="mute">' + S.log.slice(-3).map(esc).join('<br>') + '</p>' : '');
   if (el._h !== html) el.innerHTML = el._h = html;          // khong ve lai khi khong doi, de nut khong bi mat luc dang bam
   el.style.display = 'block';
 }
-document.getElementById('side').addEventListener('click', async e => {
-  const d = e.target.dataset; if (!d.act || (d.ask && !confirm(d.ask))) return;
-  const reason = d.why ? prompt('Vì sao bỏ? (lần sau Biên kịch sẽ tránh)') : ''; if (reason === null) return;
+for (const id of ['side', 'world', 'body']) document.getElementById(id).addEventListener('click', async e => {
+  const d = e.target.dataset; if (d.open) return openSheet(d.open); if (!d.act || (d.ask && !confirm(d.ask))) return;
+  const reason = d.reason || (d.why === '1' ? prompt('Vì sao bỏ? (lần sau Biên kịch sẽ tránh)') : ''); if (reason === null) return;
   e.target.disabled = true;
   await fetch('/' + d.act, {method:'POST', redirect:'manual', body:new URLSearchParams({token:S.token, ep:d.ep || '', name:d.name || '', reason})});
   setTimeout(poll, 800);
 });
 const bell = document.getElementById('notify');
+for (const [k, text] of [['boss', 'Sếp']]){ const el = document.createElement('button'); el.innerHTML = ico('crown') + `<small>${text}</small>`; el.style.setProperty('--c', WHO_ICON.boss[1]); el.dataset.k = 'boss'; el.onclick = () => focus('boss'); setTimeout(() => document.getElementById('who').appendChild(el)); }
 const bellState = () => bell.style.display = !window.Notification || Notification.permission !== 'default' ? 'none' : '';
 bell.onclick = () => Notification.requestPermission().then(bellState); bellState();
 function notify(prev, s){
-  document.getElementById('alerts').innerHTML = s.alerts.slice(0, 3).map(a => `<div>⚠ ${esc(a)}</div>`).join('');
   if (!prev || !window.Notification || Notification.permission !== 'granted') return;
   const send = t => new Notification('Văn phòng Đường Tăng 4.0', {body:t});
   s.waiting.filter(w => !prev.waiting.includes(w)).forEach(w => send(`${ep(w)} render xong, chờ bạn duyệt.`));
@@ -990,22 +1245,24 @@ function notify(prev, s){
 
 // ---------------------------------------------------------------- camera
 const view = new URLSearchParams(location.search);
-const HOME = {yaw:-.14, pitch:.76, dist:+view.get('dist') || 62, x:+view.get('x') || 2.6, z:+view.get('z') || .9};
+const HOME = {yaw:-.14, pitch:.76, dist:+view.get('dist') || (innerWidth < innerHeight ? 108 : 69), x:+view.get('x') || (innerWidth < innerHeight ? 1 : -3.6), z:+view.get('z') || .9};
 const cam = Object.assign({}, HOME), goal = Object.assign({}, HOME), target = new THREE.Vector3();
-let drag = null, follow = staff[view.get('follow')] || null;
-function focus(key){ follow = staff[key] || null; if (follow) Object.assign(goal, {dist:17, pitch:.5}); else Object.assign(goal, HOME);
+const who = key => key === 'boss' ? boss : staff[key] || null;
+let drag = null, follow = who(view.get('follow'));
+function focus(key){ follow = who(key); if (follow) Object.assign(goal, {dist:17, pitch:.5}); else Object.assign(goal, HOME);
   document.querySelectorAll('#who button').forEach(el => el.classList.toggle('on', el.dataset.k === (key || '')));
   opened = follow ? follow.key : null; drawSide(); }
 for (const [k, text] of [['', 'Toàn cảnh'], ...Object.values(staff).map(a => [a.key, a.name])]){
-  const el = document.createElement('button'); el.textContent = text; el.dataset.k = k; el.onclick = () => focus(k); document.getElementById('who').appendChild(el);
+  const el = document.createElement('button'); el.innerHTML = ico(WHO_ICON[k][0]) + `<small>${text}</small>`; el.style.setProperty('--c', WHO_ICON[k][1]); el.dataset.k = k; el.onclick = () => focus(k); document.getElementById('who').appendChild(el);
 }
 if (follow) focus(follow.key);
+renderer.domElement.addEventListener('pointerdown', () => pop(''));
 renderer.domElement.addEventListener('pointerdown', e => drag = {x:e.clientX, y:e.clientY, b:e.button, moved:0});
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('pointerup', e => {
   if (drag && drag.moved < 5 && e.target === renderer.domElement){          // bam (khong keo): chon nguoi gan con tro nhat
     let best = null, d = 70;
-    for (const a of Object.values(staff)){ const v = a.root.position.clone(); v.y = 1.8; v.project(camera); const q = Math.hypot((v.x+1)/2*innerWidth - e.clientX, (1-v.y)/2*innerHeight - e.clientY); if (q < d) best = a.key, d = q; }
+    for (const a of [...Object.values(staff), boss]){ const v = a.root.position.clone(); v.y = 1.8; v.project(camera); const q = Math.hypot((v.x+1)/2*innerWidth - e.clientX, (1-v.y)/2*innerHeight - e.clientY); if (q < d) best = a.key, d = q; }
     if (best) focus(best);
   }
   drag = null;

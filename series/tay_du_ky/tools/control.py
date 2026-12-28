@@ -7,7 +7,7 @@ import sys, pathlib, os, json, html, re, time, shutil, ctypes, argparse, subproc
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard, weekly, autopub, writer
+import paths, dashboard, weekly, autopub, writer, boss
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; TOOLS = SD/'tools'; PUB = SD/'publish'; WORK = paths.WORK.parent
 PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); JOB = {'name': None}; LOCK = threading.Lock()
@@ -87,11 +87,90 @@ def weekly_loop():
 AUTOPUB = WORK/'autopublish.flag'; HELD = {}; WRITING = threading.Lock(); WTRIED = {'day': None}
 
 
+RERENDER = {}                      # ep -> luc yeu cau: chua render xong lai thi chua tu dang
+def failed_eps():
+    """tap da bi hang doi bo (hong nhieu lan) ma van chua co video"""
+    def read(n): return set((WORK/n).read_text().split()) if (WORK/n).exists() else set()
+    return sorted(e for e in read('render_queue.failed') & read('render_queue.done') if not (SD/'output'/f'{e}_FULL.mp4').exists())
+
+
+def rerender(ep):
+    """xep tap vao lai hang doi; video cu giu nguyen cho toi khi ban moi ghi de"""
+    if ep in queue_left(): return f'{ep} đã nằm trong hàng chờ render.'
+    for n in ('render_queue.done', 'render_queue.failed'):
+        f = WORK/n
+        if f.exists(): f.write_text(''.join(x + '\n' for x in f.read_text().split() if x != ep))
+    f = WORK/'render_queue.txt'; have = f.read_text().split() if f.exists() else []
+    if ep not in have: f.write_text(''.join(x + '\n' for x in have + [ep]))
+    RERENDER[ep] = time.time(); HELD.pop(ep, None)
+    return f'{ep}: đã xếp vào hàng chờ render lại. ' + render_start()
+
+
+def cleanable():
+    """thu muc khung hinh TAM cua tap da co video va khong con trong hang cho render"""
+    man = dashboard.jread(PUB/'manifest.json', {}); busy = set(queue_left())
+    return [d for d in paths.WORK.glob('ep??/scene??/frames') if (ep := d.parent.parent.name) not in busy
+            and (f'output/{ep}_FULL.mp4' in man or (SD/'output'/f'{ep}_FULL.mp4').exists())]
+
+
+def clean_temp():
+    dirs = cleanable()
+    size = sum(f.stat().st_size for d in dirs for f in d.glob('*') if f.is_file())
+    for d in dirs: shutil.rmtree(d, ignore_errors=True)
+    return f'Đã dọn {len(dirs)} thư mục khung tạm, lấy lại {size/1e9:.1f} GB.' if dirs else 'Không có khung tạm nào dọn được.'
+
+
+def publish_now():
+    """bam GitHub Actions chay luot dang ngay (moi ngay van chi mot video, chi hen truoc 2 ngay)"""
+    import publish
+    try:
+        r = publish.gh('POST', f'https://api.github.com/repos/{publish.REPO}/actions/workflows/publish.yml/dispatches', json={'ref': 'master', 'inputs': {'go': 'true'}})
+        return 'Đã yêu cầu GitHub chạy lượt đăng ngay.' if r.status_code == 204 else f'GitHub không nhận yêu cầu ({r.status_code}): {r.text[:150]}'
+    except (Exception, SystemExit) as e:  # noqa
+        return f'Không gọi được GitHub: {e}'
+
+
+AWAKE = {'on': False}; BOSS = {'busy': False, 'error': ''}; BOSS_LOCK = threading.Lock()
+
+
+def boss_start(problem):
+    """chi chay khi nguoi dung bam: ton token"""
+    if not BOSS_LOCK.acquire(blocking=False): return 'Sếp đang xem một việc khác.'
+    BOSS.update(busy=True, error='')
+
+    def work():
+        try: boss.ask(problem, state()); LOG.append('Sếp đã xem xong, mở mục Sếp để đọc.')
+        except Exception as e:  # noqa
+            BOSS['error'] = str(e)[:250]; LOG.append(f'Sếp: {e}')
+        finally:
+            BOSS['busy'] = False; BOSS_LOCK.release()
+    threading.Thread(target=work, daemon=True).start()
+    return 'Đã gửi vấn đề cho Sếp.'
+
+
+def keeper():
+    """giu may thuc khi dang render/dang tai len; o gan day thi tu don khung tam"""
+    while True:
+        try:
+            busy = bool(JOB['name']) or rendering()
+            ctypes.windll.kernel32.SetThreadExecutionState(ctypes.c_uint(0x80000001 if busy else 0x80000000)); AWAKE['on'] = busy
+            if shutil.disk_usage(WORK.drive + '/').free < 10e9 and cleanable(): LOG.append(clean_temp())
+        except Exception as e:  # noqa
+            LOG.append(f'Giữ máy thức lỗi: {e}')
+        time.sleep(60)
+
+
 def autopublish_once():
     """bat tu dang: tap nho nhat dang cho duyet ma qua kiem tra may thi duyet luon; tap loi giu lai cho nguoi xem"""
     if not AUTOPUB.exists() or JOB['name']: return
     for ep in state()['waiting']:
         if ep in HELD or ep in held() or time.time() < auto_at(ep): continue
+        if ep in RERENDER:
+            st = WORK/f'run_{ep}.status.txt'
+            if ep in queue_left() or not st.exists() or st.stat().st_mtime < RERENDER[ep]: continue
+            RERENDER.pop(ep)
+        if any(x < ep and x not in held() and f'output/{x}_FULL.mp4' not in dashboard.jread(PUB/'manifest.json', {}) for x in queue_left() + failed_eps()):
+            continue                      # dang truoc khong theo thu tu se nhay coc truyen
         bad = autopub.problems(ep)
         if bad: HELD[ep] = '; '.join(bad)[:200]; LOG.append(f'{ep}: KHÔNG tự đăng – {HELD[ep]}'); continue
         LOG.append(f'{ep}: qua kiểm tra máy, tự đăng.'); approve_start(ep); return
@@ -276,6 +355,9 @@ def panel(waiting):
     h += (f'<div class="card" style="margin-top:12px"><div class="row"><div><b>Tự đăng đang {"BẬT" if on else "TẮT"}</b><div class="mute">'
           + (f'Tập qua kiểm tra máy được đẩy lên sau khi render xong {WAIT_HOURS} giờ' if on else 'Bạn bấm duyệt thì tập mới được đẩy lên') + '</div></div>'
           + (button('autopub-off', 'Tắt') if on else button('autopub-on', 'Bật', ask='Video qua kiểm tra máy sẽ lên kênh công khai mà bạn chưa xem. Bật?')) + '</div></div>')
+    fix = ''.join(f'<div class="row"><b>Tập {int(ep[2:])} render hỏng nhiều lần</b>{button("rerender", "Render lại", ep)}</div>' for ep in failed_eps())
+    h += ('<div class="card" style="margin-top:12px"><div class="row"><b>Xử lý nhanh</b><div>'
+          + button('publish-now', 'Đăng lại ngay', ask='Cho GitHub chạy lượt đăng ngay bây giờ?') + button('clean', 'Dọn khung tạm') + '</div></div>' + fix + '</div>')
     queued = [ep for ep in dashboard.STATE.get('publish_queue', []) if ep not in waiting]
     if queued:
         h += '<h2>Đã đẩy lên, chờ xếp lịch</h2><div class="grid">' + ''.join(
@@ -307,7 +389,7 @@ def state():
     free = disks()
     alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', []) + [f'{k} bị giữ lại, không tự đăng: {v}' for k, v in HELD.items() if k in d.get('waiting', [])]
     auto = {ep: auto_text(ep) for ep in d.get('waiting', [])}
-    return dict(d, machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    return dict(d, boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -318,11 +400,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.local(): return self.send_error(403)
         path = urllib.parse.urlparse(self.path).path
-        if path == '/':
+        if path == '/dashboard':
             live = dict(render=rendering(), upload=JOB['name'])
             body = dashboard.build(panel=panel, live=live).read_bytes().replace(b'href="../', b'href="/file/').replace(b'src="../', b'src="/file/')
             ctype = 'text/html; charset=utf-8'
-        elif path == '/office3d':
+        elif path in ('/', '/office3d'):
             body = (TOOLS/'office3d.html').read_bytes(); ctype = 'text/html; charset=utf-8'
         elif path == '/api/state':
             body = json.dumps(state(), ensure_ascii=False).encode('utf-8'); ctype = 'application/json; charset=utf-8'
@@ -347,6 +429,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif act == 'autopub-off': AUTOPUB.unlink(missing_ok=True); LOG.append('Đã TẮT tự đăng.')
         elif act == 'auto-on': NOAUTO.unlink(missing_ok=True); LOG.append('Đã bật tự mở lại render.')
         elif act == 'auto-off': NOAUTO.write_text('1'); LOG.append('Đã tắt tự mở lại render.')
+        elif act == 'boss': LOG.append(boss_start(q.get('reason', '').strip()[:300] or 'Kiểm tra toàn hệ thống giúp tôi'))
+        elif act == 'rerender' and ep: LOG.append(rerender(ep))
+        elif act == 'clean': LOG.append(clean_temp())
+        elif act == 'publish-now': LOG.append(publish_now())
         elif act in ('hold', 'unhold') and ep: LOG.append(set_hold(ep, act == 'hold'))
         elif act == 'approve' and ep: LOG.append(approve_start(ep))
         elif act in ('view', 'view-shorts') and ep:
@@ -354,7 +440,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if f.exists(): os.startfile(f if act == 'view' else f.parent)
             else: LOG.append(f'{ep}: không còn file trên máy.')
         SNAP['t'] = 0
-        self.send_response(303); self.send_header('Location', '/'); self.end_headers()
+        back = '/dashboard' if self.headers.get('Referer', '').endswith('/dashboard') else '/'
+        self.send_response(303); self.send_header('Location', back); self.end_headers()
 
 
 if __name__ == '__main__':
@@ -365,6 +452,7 @@ if __name__ == '__main__':
         webbrowser.open(url); sys.exit('Trung tâm đã chạy sẵn.')
     if not a.no_render and not (WORK/'queue.stop').exists(): LOG.append(render_start())
     threading.Thread(target=watchdog, daemon=True).start()
+    threading.Thread(target=keeper, daemon=True).start()
     threading.Thread(target=weekly_loop, daemon=True).start()
     threading.Thread(target=autopublish_loop, daemon=True).start()
     threading.Thread(target=writer_loop, daemon=True).start()

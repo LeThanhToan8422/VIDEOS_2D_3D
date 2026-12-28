@@ -192,6 +192,9 @@ def build(offline=False, panel=None, live=None):
     top = sorted(((v['views'], k, v['video']) for k, v in vids.items() if v['public']), reverse=True)[:5]
     STATE.update(at=at, waiting=list(waiting), views=views_all, days=max(left, 0), errors=errors, late=late, top=top,
                  schedule=sorted(([k, d] for k, d in slot.items() if d and d >= today.isoformat()), key=lambda x: (x[1], x[0])), scripts=sum(r[1] for r in rows), rendered=sum(r[3] for r in rows),
+                 calendar=[[d.isoformat(), t, c, lb] for d, t, c, lb in plan], queued=queued, made=sum(r[3] for r in rows), pushed=sum(r[4] for r in rows),
+                 chart=[[ep, sum(v['views'] for k, v in vids.items() if k == ep+'-full'), sum(v['views'] for k, v in vids.items() if k.startswith(ep+'-s'))]
+                        for ep in sorted({k[:4] for k, v in vids.items() if v['public']})],
                  net=net, publish_queue=sorted({i[:4] for i in loose}),
                  social={p: sum(v.get(p, {}).get('views', 0) for v in soc.values()) for p in ('facebook', 'tiktok')} if soc else None)
     office = '<a class="go" href="/office3d">🏢 Mở văn phòng 3D</a>'
