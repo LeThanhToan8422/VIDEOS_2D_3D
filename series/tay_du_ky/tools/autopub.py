@@ -16,6 +16,15 @@ def probe(f):
     return (int(d[1])*3600 + int(d[2])*60 + float(d[3]) if d else 0), (float(v[1]) if v else -99), r.returncode
 
 
+def picture(f, dur):
+    """man hinh den >= 3s hoac dung hinh >= 8s (bo qua mo dau/ket tap)"""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(f), '-an', '-vf', 'scale=320:-2,blackdetect=d=3:pix_th=0.08,freezedetect=n=-60dB:d=8', '-f', 'null', '-'],
+                       capture_output=True, text=True, errors='replace')
+    bad = [f'đen hình tại {float(a):.0f}s ({float(c):.0f}s)' for a, b, c in re.findall(r'black_start:([\d.]+) black_end:([\d.]+) black_duration:([\d.]+)', r.stderr) if float(a) > 1 and float(b) < dur - 1]
+    bad += [f'đứng hình tại {float(a):.0f}s' for a in re.findall(r'freeze_start: ([\d.]+)', r.stderr) if 1 < float(a) < dur - 10]
+    return [f'{f.name}: {x}' for x in bad[:3]] + (['không quét được hình'] if r.returncode else [])
+
+
 def problems(ep):
     bad = []
     st = paths.WORK.parent/f'run_{ep}.status.txt'
@@ -32,6 +41,7 @@ def problems(ep):
         if code: bad.append(f'{f.name}: file hỏng')
         elif not lo <= dur <= hi: bad.append(f'{f.name}: dài {dur:.0f}s, ngoài khoảng {lo}-{hi}s')
         elif vol < -40: bad.append(f'{f.name}: gần như không có tiếng ({vol} dB)')
+    if not bad: bad += picture(full, probe(full)[0])
     if shorts and abs(total - probe(full)[0]) > 20: bad.append('tổng độ dài Shorts lệch bản full (ghép thiếu cảnh?)')
     return bad
 

@@ -91,7 +91,7 @@ def autopublish_once():
     """bat tu dang: tap nho nhat dang cho duyet ma qua kiem tra may thi duyet luon; tap loi giu lai cho nguoi xem"""
     if not AUTOPUB.exists() or JOB['name']: return
     for ep in state()['waiting']:
-        if ep in HELD: continue
+        if ep in HELD or ep in held() or time.time() < auto_at(ep): continue
         bad = autopub.problems(ep)
         if bad: HELD[ep] = '; '.join(bad)[:200]; LOG.append(f'{ep}: KHÔNG tự đăng – {HELD[ep]}'); continue
         LOG.append(f'{ep}: qua kiểm tra máy, tự đăng.'); approve_start(ep); return
@@ -133,27 +133,60 @@ def run(args, env=None, data=None):
     return r.stdout.strip()
 
 
-def publish_commit(ep, push=True):
-    """Commit manifest/baked/thumbnail cua RIENG tap da duyet thang len origin/master, khong dung toi file dang sua o may."""
+def commit_origin(build, message, push=True):
+    """Commit vai file trong publish/ thang len origin/master bang index tam, khong dung toi file dang sua o may.
+    build(rel, tmp) tra ve {ten file: duong dan}."""
     rel = f'series/{paths.SERIES}/publish'
     run(['git', 'fetch', '-q'])
     with tempfile.TemporaryDirectory() as tmp:
         env = {'GIT_INDEX_FILE': str(pathlib.Path(tmp)/'index')}
         run(['git', 'read-tree', 'origin/master'], env)
+        for name, f in build(rel, pathlib.Path(tmp)).items():
+            sha = run(['git', 'hash-object', '-w', str(f)])
+            run(['git', 'update-index', '--add', '--cacheinfo', f'100644,{sha},{rel}/{name}'], env)
+        tree = run(['git', 'write-tree'], env)
+    sha = run(['git', 'commit-tree', tree, '-p', 'origin/master', '-m', message])
+    if push: run(['git', 'push', '-q', 'origin', f'{sha}:refs/heads/master'])
+    return sha
+
+
+def publish_commit(ep, push=True):
+    """manifest/baked/thumbnail cua RIENG tap da duyet"""
+    def build(rel, tmp):
         files = {}
         for name in ('manifest.json', 'baked.json'):
             merged = json.loads(run(['git', 'show', f'origin/master:{rel}/{name}']))
             loc = json.loads((PUB/name).read_text(encoding='utf-8'))
             merged.update({k: v for k, v in loc.items() if f'/{ep}_' in k})
-            f = pathlib.Path(tmp)/name; f.write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding='utf-8'); files[name] = f
+            f = tmp/name; f.write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding='utf-8'); files[name] = f
         files.update({f'thumbs/{f.name}': f for f in (PUB/'thumbs').glob(f'{ep}-*.jpg')})
-        for name, f in files.items():
-            sha = run(['git', 'hash-object', '-w', str(f)])
-            run(['git', 'update-index', '--add', '--cacheinfo', f'100644,{sha},{rel}/{name}'], env)
-        tree = run(['git', 'write-tree'], env)
-    sha = run(['git', 'commit-tree', tree, '-p', 'origin/master', '-m', f'publish: duyet {ep}'])
-    if push: run(['git', 'push', '-q', 'origin', f'{sha}:refs/heads/master'])
-    return sha
+        return files
+    return commit_origin(build, f'publish: duyet {ep}', push)
+
+
+def held(): return dashboard.jread(PUB/'hold.json', {})
+
+
+def set_hold(ep, on):
+    """Giu lai / bo giu mot tap. Ghi o may va day len GitHub de may dang bai cung bo qua tap do."""
+    h = held()
+    if on: h[ep] = time.strftime('%F %H:%M')
+    else: h.pop(ep, None)
+    (PUB/'hold.json').write_text(json.dumps(h, indent=1), encoding='utf-8'); HELD.pop(ep, None)
+    try:
+        commit_origin(lambda rel, tmp: {'hold.json': PUB/'hold.json'}, f"publish: {'giu lai' if on else 'bo giu'} {ep}")
+        return f"{ep}: {'ĐÃ GIỮ LẠI, sẽ không được đăng' if on else 'đã bỏ giữ'}."
+    except Exception as e:  # noqa
+        return f'{ep}: ghi ở máy xong nhưng CHƯA đẩy lên GitHub – {e}'
+
+
+WAIT_HOURS = 3                      # tu dang chi sau khi render xong chung nay gio, de ban kip xem va giu lai
+
+
+def auto_at(ep):
+    f = WORK/f'run_{ep}.status.txt'
+    if not f.exists(): f = SD/'output'/f'{ep}_FULL.mp4'
+    return (f.stat().st_mtime if f.exists() else time.time()) + WAIT_HOURS*3600
 
 
 def approve(ep):
@@ -172,7 +205,12 @@ def approve(ep):
         JOB['name'] = None
 
 
+def auto_text(ep):
+    t = auto_at(ep); return 'ngay trong vài phút tới' if t <= time.time() else 'sau ' + time.strftime('%H:%M %d/%m', time.localtime(t))
+
+
 def approve_start(ep):
+    if ep in held(): return f'{ep} đang được giữ lại, bỏ giữ trước đã.'
     with LOCK:
         if JOB['name']: return f'Đang đăng {JOB["name"]}, đợi xong đã.'
         JOB['name'] = ep
@@ -201,14 +239,30 @@ def render_card():
     return f'<div class="card"><div class="row"><div><b>{title}</b><div class="mute">{detail}</div></div>{act}</div><div class="bar"><i style="width:{pct}%"></i></div></div>'
 
 
+def hold_button(ep):
+    if ep in held(): return button('unhold', 'Bỏ giữ', ep)
+    return button('hold', 'Giữ lại', ep, f'Giữ {ep}: không đăng cho tới khi bạn bỏ giữ?')
+
+
 def panel(waiting):
+    on = AUTOPUB.exists()
     h = '<h2 id="sanxuat">Sản xuất</h2>' + render_card()
+    h += (f'<div class="card" style="margin-top:12px"><div class="row"><div><b>Tự đăng đang {"BẬT" if on else "TẮT"}</b><div class="mute">'
+          + (f'Tập qua kiểm tra máy được đẩy lên sau khi render xong {WAIT_HOURS} giờ' if on else 'Bạn bấm duyệt thì tập mới được đẩy lên') + '</div></div>'
+          + (button('autopub-off', 'Tắt') if on else button('autopub-on', 'Bật', ask='Video qua kiểm tra máy sẽ lên kênh công khai mà bạn chưa xem. Bật?')) + '</div></div>')
+    queued = [ep for ep in dashboard.STATE.get('publish_queue', []) if ep not in waiting]
+    if queued:
+        h += '<h2>Đã đẩy lên, chờ xếp lịch</h2><div class="grid">' + ''.join(
+            f'<div class="card"><div class="row"><b>Tập {int(ep[2:])}{" · đang giữ" if ep in held() else ""}</b>{hold_button(ep)}</div></div>' for ep in queued) + '</div>'
     if waiting or JOB['name']:
         h += '<h2 id="duyet">Chờ bạn duyệt</h2><div class="grid">'
         for ep in waiting:
             busy = JOB['name'] == ep
             h += f'<div class="card"><b>Tập {int(ep[2:])}</b><p>' + button('view', 'Xem full', ep) + button('view-shorts', 'Xem Shorts', ep) + '</p>'
-            h += ('<span class="pill run">Đang tải lên…</span>' if busy else button('approve', 'Duyệt & đăng', ep, f'Đăng công khai {ep} lên YouTube, Facebook, TikTok theo lịch?', 'primary')) + '</div>'
+            if busy: h += '<span class="pill run">Đang tải lên…</span></div>'; continue
+            note = 'Đang giữ lại' if ep in held() else HELD.get(ep) or (f'Tự đăng {auto_text(ep)}' if on else '')
+            h += (button('approve', 'Duyệt & đăng', ep, f'Đăng công khai {ep} lên YouTube, Facebook, TikTok theo lịch?', 'primary') if ep not in held() else '') + hold_button(ep)
+            h += (f'<div class="mute">{html.escape(note)}</div>' if note else '') + '</div>'
         h += '</div>'
     if LOG: h += '<h2>Nhật ký</h2><pre>' + html.escape('\n'.join(list(LOG)[-8:])) + '</pre>'
     return h
@@ -226,7 +280,8 @@ def state():
         d = dict(SNAP['data'], upload=JOB['name'])
     free = disks()
     alerts = [f'Ổ {k}: chỉ còn {v} GB trống' for k, v in free.items() if v < 8] + [f'Bài {k} đã tới ngày mà chưa công khai trên YouTube' for k in d.get('late', [])] + d.get('errors', []) + [f'{k} bị giữ lại, không tự đăng: {v}' for k, v in HELD.items() if k in d.get('waiting', [])]
-    return dict(d, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    auto = {ep: auto_text(ep) for ep in d.get('waiting', [])}
+    return dict(d, hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -266,6 +321,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif act == 'autopub-off': AUTOPUB.unlink(missing_ok=True); LOG.append('Đã TẮT tự đăng.')
         elif act == 'auto-on': NOAUTO.unlink(missing_ok=True); LOG.append('Đã bật tự mở lại render.')
         elif act == 'auto-off': NOAUTO.write_text('1'); LOG.append('Đã tắt tự mở lại render.')
+        elif act in ('hold', 'unhold') and ep: LOG.append(set_hold(ep, act == 'hold'))
         elif act == 'approve' and ep: LOG.append(approve_start(ep))
         elif act in ('view', 'view-shorts') and ep:
             f = SD/'output'/(f'{ep}_FULL.mp4' if act == 'view' else f'shorts/{ep}_short_1.mp4')

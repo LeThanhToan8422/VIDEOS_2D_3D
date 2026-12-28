@@ -29,6 +29,55 @@ def remote(rel, fetched):
     return out
 
 
+def social(fetched):
+    """so lieu Facebook/TikTok do GitHub Actions ghi: uu tien ban tren origin (ban o may co the cu)"""
+    if fetched:
+        r = subprocess.run(['git', '-C', str(ROOT), 'show', f'origin/master:series/{paths.SERIES}/publish/social.json'], capture_output=True, text=True, encoding='utf-8')
+        if not r.returncode: return json.loads(r.stdout)
+    return jread(PUB/'social.json', {})
+
+
+def item_key(k):
+    m = re.match(r'ep(\d+)-(full|s(\d+))', k); return (int(m[1]), int(m[3] or 0)) if m else (999, 0)
+
+
+def item_name(k):
+    n, i = item_key(k); return f'Tập {n} · ' + (f'short {i}' if i else 'đầy đủ')
+
+
+def calendar(slot, waiting_ids, today, days_ahead=14):
+    """lich 14 ngay: ngay da hen, sau do du kien theo thu tu cac video chua hen; ngay khong co gi = TRONG"""
+    by = {}
+    for k, d in slot.items():
+        if d: by.setdefault(d, []).append((k, False))
+    last = max([dt.date.fromisoformat(d) for d in by] or [today - dt.timedelta(days=1)])
+    for k in sorted(waiting_ids, key=item_key):
+        last = max(last + dt.timedelta(days=1), today); by[last.isoformat()] = [(k, True)]
+    out = []
+    for i in range(days_ahead):
+        d = today + dt.timedelta(days=i); got = sorted(by.get(d.isoformat(), []), key=lambda x: item_key(x[0]))
+        if not got: text, cls, label = '–', 'bad', 'Trống'
+        else:
+            text = item_name(got[0][0]) + (f' + {len(got)-1} short' if len(got) > 1 else '')
+            cls, label = ('', 'Dự kiến') if got[0][1] else ('ok', 'Đã hẹn')
+        out.append((d, text, cls, label))
+    return out
+
+
+def view_chart(vids, soc):
+    """view YouTube theo tap: ban day du so voi tong Short (2 chuoi, mot truc)"""
+    eps = sorted({k[:4] for k, v in vids.items() if v['public']})
+    data = [(ep, sum(v['views'] for k, v in vids.items() if k == ep+'-full'), sum(v['views'] for k, v in vids.items() if k.startswith(ep+'-s'))) for ep in eps]
+    if not data: return ''
+    top = max(max(f, s) for _, f, s in data) or 1
+    bar = lambda ep, name, n, cls: f'<div class="vbar" title="Tập {int(ep[2:])} · {name}: {n} view"><i class="{cls}" style="width:{n/top*85:.1f}%"></i><span>{n}</span></div>'
+    rows = ''.join(f'<div class="vrow"><b>Tập {int(ep[2:])}</b><div>{bar(ep, "bản đầy đủ", f, "s1")}{bar(ep, "các Short", s, "s2")}</div></div>' for ep, f, s in data)
+    total = {p: sum(v.get(p, {}).get('views', 0) for v in soc.values()) for p in ('facebook', 'tiktok')}
+    other = (f'Facebook: {total["facebook"]} lượt hiển thị · TikTok: {total["tiktok"]} lượt xem' if soc else 'Facebook và TikTok: chưa có số, sẽ có sau lượt đăng 08:30 kế tiếp')
+    return (f'<h2>View YouTube theo tập</h2><div class="card"><div class="legend"><span><i class="s1"></i>Bản đầy đủ</span><span><i class="s2"></i>Tổng các Short</span></div>{rows}'
+            f'<p class="mute">{other}</p></div>')
+
+
 def tail(f):
     try: return f.read_text(encoding='utf-8', errors='replace').strip().splitlines()
     except OSError: return []
@@ -50,6 +99,10 @@ pre{background:#11141a;color:#d6dae3;border-radius:12px;padding:14px;white-space
 .bar{height:8px;background:var(--chip);border-radius:9px;overflow:hidden;margin-top:8px} .bar i{display:block;height:100%;background:var(--accent)}
 .tablebox{overflow-x:auto;padding:0} table{width:100%;border-collapse:collapse} th,td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap} th{font-size:12px;color:var(--mute);text-transform:uppercase} tr:last-child td{border:0}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--chip);color:var(--mute)} .pill.ok{background:var(--okbg);color:var(--ok)} .pill.warn{background:var(--warnbg);color:var(--warn)} .pill.run{background:var(--accent);color:#fff}
+.s1{background:#2a78d6} .s2{background:#1baf7a} @media (prefers-color-scheme:dark){.s1{background:#3987e5} .s2{background:#199e70}}
+.legend{display:flex;gap:16px;font-size:13px;margin-bottom:8px} .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.vrow{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;margin:10px 0} .vbar{display:flex;align-items:center;gap:8px;margin:2px 0} .vbar i{display:block;height:9px;min-width:2px;border-radius:0 4px 4px 0} .vbar span{font-size:12px;color:var(--mute)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
 .go{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600}
 """
 
@@ -74,7 +127,8 @@ def build(offline=False, panel=None, live=None):
         status = tail(WORK/f'run_{ep}.status.txt'); pushed = f'output/{ep}_FULL.mp4' in man; video = pushed or f'output/{ep}_FULL.mp4' in local_man or (SD/'output'/f'{ep}_FULL.mp4').exists()
         busy = bool(status) and 'KET THUC' not in status[-1]   # FULL co truoc Shorts: chua KET THUC thi chua cho duyet
         if video and not busy and not pushed and ep not in days: waiting.append(ep)
-        if busy and not pushed: rendering.append((ep, status[-1], time.time()-(WORK/f'run_{ep}.status.txt').stat().st_mtime > 7200))
+        running = live is None or live.get('render')       # trang thai file con do nhung tien trinh da tat = do dang
+        if busy and not pushed: rendering.append((ep, status[-1], not running or time.time()-(WORK/f'run_{ep}.status.txt').stat().st_mtime > 7200))
         if status and not video and 'LOI:' in status[-1]: errors.append(f'{ep}: render lỗi – {status[-1]}')
         posts = {k: v for k, v in st.items() if k.startswith(ep+'-')}
         for k, v in posts.items():
@@ -87,7 +141,10 @@ def build(offline=False, panel=None, live=None):
     # moi ngay 1 video: lich tinh theo tung bai, kho = ngay cuoi da hen + so video da day len ma chua hen
     slot = {k: v.get('day') or days.get(k[:4]) for k, v in st.items() if k != 'days'}
     ids = [re.sub(r'output/(?:shorts/)?(ep\d+)_(?:(FULL)|short_(\d+))\.mp4', lambda m: f'{m[1]}-full' if m[2] else f'{m[1]}-s{m[3]}', f) for f in man]
-    unsched = sum(1 for i in ids if not any(st.get(i, {}).get(p, {}).get('state') in ('uploaded', 'queued') for p in PLATS))
+    hold = jread(PUB/'hold.json', {}); soc = social(fetched)
+    loose = [i for i in ids if not any(st.get(i, {}).get(p, {}).get('state') in ('uploaded', 'queued') for p in PLATS)]
+    unsched = sum(1 for i in loose if i[:4] not in hold)
+    errors += [f'{k} / {p}: {s["bad"]}' for k, v in soc.items() for p, s in v.items() if s.get('bad')]
     last = max([dt.date.fromisoformat(d) for d in list(days.values()) + [d for d in slot.values() if d]] or [today]); stock = max(last, today) + dt.timedelta(days=unsched)
     left = (stock-today).days
     if left <= 5: todo.append(f'Video đã đẩy lên chỉ đủ đăng đến {stock:%d/%m} (còn {left} ngày). Cần render và đẩy thêm.')
@@ -120,6 +177,11 @@ def build(offline=False, panel=None, live=None):
     active = [r for r in rows if r[3]] + [r for r in rows if not r[3]][:2]; rest = [r for r in rows if r not in active]
     box = lambda rs: f'<div class="card tablebox"><table>{head}{"".join(map(line, rs))}</table></div>'
     board = box(active) + (f'<details><summary class="mute">Xem {len(rest)} tập còn lại</summary>{box(rest)}</details>' if rest else '')
+    plan = calendar(slot, [i for i in loose if i[:4] not in hold], today)
+    cal = ('<h2>Lịch đăng 14 ngày tới</h2><div class="card tablebox"><table><tr><th>Ngày</th><th>Video</th><th>Trạng thái</th></tr>'
+           + ''.join(f'<tr><td>{d:%d/%m}</td><td>{e(t)}</td><td>{pill(c, lb)}</td></tr>' for d, t, c, lb in plan) + '</table></div>'
+           + (f'<p class="mute">Chưa tính {", ".join("tập " + str(int(w[2:])) for w in waiting)}: đã render nhưng chưa đẩy lên.</p>' if waiting else ''))
+    chart = view_chart(vids, soc)
     live = live or {}
     at = ''
     if rendering:
@@ -128,14 +190,16 @@ def build(offline=False, panel=None, live=None):
     late = sorted(k for k, v in vids.items() if not v['public'] and slot.get(k) and slot[k] < day)
     top = sorted(((v['views'], k, v['video']) for k, v in vids.items() if v['public']), reverse=True)[:5]
     STATE.update(at=at, waiting=list(waiting), views=views_all, days=max(left, 0), errors=errors, late=late, top=top,
-                 schedule=sorted(([k, d] for k, d in slot.items() if d and d >= today.isoformat()), key=lambda x: (x[1], x[0])), scripts=sum(r[1] for r in rows), rendered=sum(r[3] for r in rows))
+                 schedule=sorted(([k, d] for k, d in slot.items() if d and d >= today.isoformat()), key=lambda x: (x[1], x[0])), scripts=sum(r[1] for r in rows), rendered=sum(r[3] for r in rows),
+                 publish_queue=sorted({i[:4] for i in loose}),
+                 social={p: sum(v.get(p, {}).get('views', 0) for v in soc.values()) for p in ('facebook', 'tiktok')} if soc else None)
     office = '<a class="go" href="/office3d">🏢 Mở văn phòng 3D</a>'
     note = '' if fetched else ' · Không kết nối được GitHub, đang hiện dữ liệu trên máy'
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>Đường Tăng 4.0</title><style>{CSS}</style></head><body><main>'
                    f'<header><h1>Đường Tăng 4.0 · Trung tâm sản xuất</h1><span class="mute">Cập nhật {dt.datetime.now():%H:%M %d/%m}{note}</span></header>'
                    f'{alerts}{office}<h2>Tổng quan</h2><div class="grid">{kpis}</div>{panel(waiting) if panel else ""}'
-                   f'<h2 id="cactap">Các tập</h2>{board}'
+                   f'{cal}{chart}<h2 id="cactap">Các tập</h2>{board}'
                    + (f'<h2>Lỗi</h2>' + ''.join(f'<div class="alert bad">{e(x)}</div>' for x in errors) if errors else '')
                    + '</main></body></html>', encoding='utf-8')
     return OUT

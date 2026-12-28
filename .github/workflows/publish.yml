@@ -42,7 +42,12 @@ jobs:
         run: |
           python series/tay_du_ky/tools/analytics.py collect
           python series/tay_du_ky/tools/analytics.py report
+      - name: Kiểm tra bài Facebook/TikTok đã lên thật
+        if: always()
+        env: { PYTHONUTF8: '1' }
+        run: python series/tay_du_ky/tools/publish.py check
       - name: Lưu trạng thái
+        if: always()        # phải lưu kể cả khi có bài lỗi, nếu không lượt sau đăng trùng
         run: |
           rm -rf secrets
           git config user.name "tdk-bot"; git config user.email "tdk-bot@users.noreply.github.com"

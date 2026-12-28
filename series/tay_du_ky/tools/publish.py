@@ -22,6 +22,7 @@ OUT = paths.SERIES_DIR/'output'
 SCRIPTS = paths.SERIES_DIR/'TAY_DU_KY_MUA_1'
 PUB = paths.SERIES_DIR/'publish'; PUB.mkdir(exist_ok=True)
 STATE = PUB/'state.json'; MANIFEST = PUB/'manifest.json'
+HOLD = PUB/'hold.json'; SOCIAL = PUB/'social.json'      # tập bạn giữ lại; trạng thái thật + lượt xem Facebook/TikTok
 SEC = ROOT/'secrets'
 REPO = 'LeThanhToan8422/VIDEOS_2D_3D'; TAG = 'tdk-media'
 EXPECT_CHANNEL = 'Chuyện Tôi Kể'
@@ -305,7 +306,8 @@ def item_day(st, it):
 
 
 def pending(st, plats):
-    return [it for it in items() if any(st.get(it['id'], {}).get(p, {}).get('state') not in ('uploaded', 'queued') for p in plats)
+    held = jload(HOLD, {})
+    return [it for it in items() if it['ep'] not in held and any(st.get(it['id'], {}).get(p, {}).get('state') not in ('uploaded', 'queued') for p in plats)
             and (local(it['file']).exists() or it['file'] in manifest())]
 
 
@@ -322,7 +324,7 @@ def cmd_run(a):
         print('Không còn gì để đăng (chưa có tập mới render xong / đã đăng hết).')
         if a.go and 'youtube' in plats: yt_sync_playlists(yt_token(), st)
         return
-    tok = None
+    tok = None; failed = []
     if a.go and 'youtube' in plats: tok = yt_token(); yt_check(tok)
     for it in sorted(todo, key=lambda i: (i['n'], i['kind'] != 'long', i.get('k', 0))):
         day, new = item_day(st, it)
@@ -340,15 +342,46 @@ def cmd_run(a):
                 else: s[p] = up_buffer(it, p, due)
                 print('   OK', s[p].get('id'))
             except Exception as e:  # noqa
-                s[p] = {'state': 'error', 'error': str(e)[:300]}; print('   LỖI:', e)
+                s[p] = {'state': 'error', 'error': str(e)[:300]}; print('   LỖI:', e); failed.append(f"{it['id']}/{p}")
             jsave(STATE, st)
     if a.go and tok: yt_sync_playlists(tok, st)
     if not a.go: print('\n(chạy thử, chưa gửi gì; thêm --go để gửi thật)')
+    if failed: sys.exit(f"ĐĂNG LỖI {len(failed)} bài: {', '.join(failed)}")   # để GitHub báo thất bại và gửi thư
+
+
+# ---------------------------------------------------------------- kiểm tra bài Facebook/TikTok đã lên thật chưa
+POST_FIELDS = '{ status sentAt externalLink error { message } metrics { type value } }'
+
+
+def cmd_check(a):
+    st = jload(STATE, {}); soc = jload(SOCIAL, {}); now = dt.datetime.now(dt.timezone.utc); want = []
+    for k, v in st.items():
+        if k == 'days': continue
+        for p in ('facebook', 'tiktok'):
+            e = v.get(p, {})
+            if e.get('state') != 'queued' or not e.get('id'): continue
+            due = dt.datetime.fromisoformat(e['dueAt'].replace('Z', '+00:00'))
+            # hỏi lại: bài chưa xác nhận đã gửi, hoặc còn mới (lượt xem còn đổi)
+            if due <= now and (soc.get(k, {}).get(p, {}).get('status') != 'sent' or (now - due).days <= 14): want.append((k, p, e['id'], due))
+    new_bad = []
+    for i in range(0, len(want), 10):
+        batch = want[i:i+10]
+        q = 'query{' + ' '.join(f'a{n}: post(input: {{id: {json.dumps(x[2])}}}) {POST_FIELDS}' for n, x in enumerate(batch)) + '}'
+        data = gql(q)
+        for n, (k, p, pid, due) in enumerate(batch):
+            r = data.get(f'a{n}') or {}; m = {x['type']: x['value'] for x in r.get('metrics') or []}
+            late = r.get('status') != 'sent' and (now - due).total_seconds() > 6*3600
+            bad = (r.get('error') or {}).get('message') or ('quá giờ hẹn mà chưa gửi' if late else '') or ('lỗi' if r.get('status') == 'error' else '')
+            if bad and not soc.get(k, {}).get(p, {}).get('bad'): new_bad.append(f'{k}/{p}: {bad}')
+            soc.setdefault(k, {})[p] = dict(status=r.get('status'), bad=bad[:200], link=r.get('externalLink'), views=m.get('views') or m.get('impressions') or 0,
+                                            reach=m.get('reach') or 0, reactions=m.get('reactions') or 0)
+    jsave(SOCIAL, soc); print(f'đã kiểm tra {len(want)} bài Facebook/TikTok')
+    if new_bad: sys.exit('BÀI CHƯA LÊN:\n' + '\n'.join(new_bad))
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
-    sp.add_parser('plan'); sp.add_parser('auth'); p = sp.add_parser('push'); p.add_argument('--dry', action='store_true'); p.add_argument('--ep', nargs='*', help='chỉ các tập này, vd ep01')
+    sp.add_parser('plan'); sp.add_parser('auth'); sp.add_parser('check'); p = sp.add_parser('push'); p.add_argument('--dry', action='store_true'); p.add_argument('--ep', nargs='*', help='chỉ các tập này, vd ep01')
     th = sp.add_parser('thumbs'); th.add_argument('--ep', nargs='*')
     r = sp.add_parser('run'); r.add_argument('--one-ep', action='store_true'); r.add_argument('--go', action='store_true'); r.add_argument('--at', help='ép giờ đăng (giờ VN), vd 2026-12-24T16:00, cho mọi bài của lượt chạy này'); r.add_argument('--platforms', nargs='+', default=['youtube', 'facebook', 'tiktok'])
-    a = ap.parse_args(); {'plan': cmd_plan, 'push': cmd_push, 'auth': cmd_auth, 'run': cmd_run, 'thumbs': cmd_thumbs}[a.cmd](a)
+    a = ap.parse_args(); {'plan': cmd_plan, 'push': cmd_push, 'auth': cmd_auth, 'run': cmd_run, 'thumbs': cmd_thumbs, 'check': cmd_check}[a.cmd](a)

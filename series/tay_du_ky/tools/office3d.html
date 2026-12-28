@@ -24,6 +24,12 @@
   #side button.primary{background:#4f46e5;border-color:#4f46e5;color:#fff}
   #alerts{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:3;max-width:44%}
   #alerts div{background:#fee2e2;color:#991b1b;border-radius:10px;padding:6px 14px;font-weight:600;box-shadow:0 4px 14px rgba(30,45,90,.2)}
+  @media (max-width:760px){
+    #hud{left:8px;right:8px;top:8px;min-width:0;padding:8px 12px;font-size:12px} #hud .mute,#log{display:none}
+    #who{left:8px;right:8px;bottom:8px;max-width:none;justify-content:center} #who button{padding:6px 10px;font-size:12px}
+    #side{left:8px;right:8px;top:auto;bottom:92px;width:auto;max-height:46%} #alerts{top:auto;bottom:92px;max-width:92%;width:92%}
+    #side[style*="block"] ~ #who{z-index:4}
+  }
 </style>
 </head>
 <body>
@@ -601,7 +607,9 @@ function clockEvents(){
   if (!slot || slot === lastSlot || pending || !Object.values(staff).every(free)) return;
   lastSlot = slot;
   if (slot === 'trua'){ log('Giờ nghỉ trưa'); Object.values(staff).forEach(a => { if (busy(a)) return; const [x, z, ry] = SEATS[a.key]; go(a, spot(x, z), {face:ry, sit:true}); doing(a, 'coffee', 25); home(a); }); }
-  else Object.values(staff).forEach((a, i) => { a.tasks.push({wait:i*.8}); talk(a, slot === 'sang' ? pick(['Chào buổi sáng!', 'Sáng rồi nha mọi người.', 'Cà phê chưa?']) : pick(['Sắp tan ca rồi.', 'Mai làm tiếp nha.', 'Hôm nay ổn đấy.']), 2.6); });
+  else Object.values(staff).sort(() => Math.random() - .5).slice(0, 3).forEach((a, i) => {          // vai nguoi thoi, cach nhau, khong dong thanh
+    a.tasks.push({wait:i*rand(5, 9)}); talk(a, fresh(() => pick(slot === 'sang' ? ['Chào buổi sáng!', 'Sáng rồi nha mọi người.', 'Cà phê chưa?', 'Hôm nay làm gì trước đây?']
+      : ['Sắp tan ca rồi.', 'Mai làm tiếp nha.', 'Hôm nay ổn đấy.', 'Ai tắt đèn giùm nha.'])), 2.6); });
 }
 
 const HOLD = {fidget:[4,10], type:[5,12], read:[4,8], stretch:[2.2,3.2], phone:[4,7], coffee:[5,8], think:[4,7], write:[5,9], yawn:[2.8,3.5], nap:[8,15], facepalm:[2.5,3.5], scratch:[2.5,4], cheer:[2,3], lean:[5,9], slump:[5,9], music:[6,11], clapsit:[2,3]};
@@ -675,19 +683,33 @@ const PANEL = {
     + (s.render && !s.stopping ? btn('Dừng sau tập này', 'render-stop') : btn('Chạy render', 'render-start', '', 'primary'))
     + (s.auto ? btn('Tự mở lại khi tắt ngang: BẬT', 'auto-off') : btn('Tự mở lại khi tắt ngang: TẮT', 'auto-on')),
   duyet: s => '<p>' + (s.autopub ? '<span class="warn">Tự đăng đang BẬT</span>' : 'Tự đăng đang tắt') + '</p>'
-    + (s.autopub ? btn('Tắt tự đăng', 'autopub-off') : btn('Bật tự đăng', 'autopub-on', '', '', 'Video qua kiểm tra máy sẽ lên kênh công khai mà bạn chưa xem. Bật?')) + (s.waiting.length ? s.waiting.map(w => `<div class="row"><b>${ep(w)}</b></div>` + btn('Xem full', 'view', w) + btn('Xem Shorts', 'view-shorts', w)
-      + (s.upload === w ? ' <b>Đang tải lên…</b>' : btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} lên YouTube, Facebook, TikTok theo lịch?`))).join('') : '<p>Không có tập nào chờ duyệt.</p>') + doc('docs/REVIEW_LOG.md', 'Nhật ký chấm'),
+    + (s.autopub ? btn('Tắt tự đăng', 'autopub-off') : btn('Bật tự đăng', 'autopub-on', '', '', 'Video qua kiểm tra máy sẽ lên kênh công khai mà bạn chưa xem. Bật?'))
+    + (s.waiting.length ? s.waiting.map(w => `<div class="row"><b>${ep(w)}</b><span class="mute">${s.hold[w] ? 'đang giữ lại' : s.held[w] ? esc(s.held[w]) : s.autopub ? 'tự đăng ' + s.autoAt[w] : ''}</span></div>`
+        + btn('Xem full', 'view', w) + btn('Xem Shorts', 'view-shorts', w)
+        + (s.upload === w ? ' <b>Đang tải lên…</b>' : (s.hold[w] ? '' : btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} lên YouTube, Facebook, TikTok theo lịch?`)) + holdBtn(s, w))).join('') : '<p>Không có tập nào chờ duyệt.</p>')
+    + (s.publish_queue.filter(n => !s.waiting.includes(n)).length ? '<p><b>Đã đẩy lên, chờ xếp lịch</b></p>' + s.publish_queue.filter(n => !s.waiting.includes(n)).map(n => `<div class="row"><span>${ep(n)}</span>${holdBtn(s, n)}</div>`).join('') : '')
+    + doc('docs/REVIEW_LOG.md', 'Nhật ký chấm'),
   dangbai: s => (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.slice(0, 12).map(([e, d]) => row(ep(e) + (e.includes('-s') ? ' · short ' + e.split('-s')[1] : e.includes('-') ? ' · đầy đủ' : ''), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
-    + '<p class="mute">Tập đã duyệt được xếp lịch lúc 08:30, mỗi ngày một tập.</p>' + doc('publish/state.json', 'Sổ trạng thái'),
+    + '<p class="mute">Lịch được xếp lúc 08:30, mỗi ngày đúng một video.</p>' + doc('publish/state.json', 'Sổ trạng thái'),
   phantich: s => row('Tổng view', s.views.toLocaleString('vi')) + '<p><b>Xem nhiều nhất</b></p>' + s.top.map(([v, k, id]) => row(`<a href="https://youtu.be/${esc(id)}" target="_blank">${esc(k)}</a>`, v.toLocaleString('vi'))).join('') + doc('publish/reports/latest.md', 'Báo cáo số liệu')
-    + '<p><b>Nhận xét hằng tuần (Claude)</b></p>' + (s.analysis ? doc('publish/analysis/latest.md', 'Đọc bản ngày ' + dm(s.analysis.date)) : '<p class="mute">Chưa có bản nào.</p>')
+    + (s.social ? row('Facebook (lượt hiển thị)', s.social.facebook.toLocaleString('vi')) + row('TikTok (lượt xem)', s.social.tiktok.toLocaleString('vi')) : '<p class="mute">Số Facebook, TikTok sẽ có sau lượt đăng 08:30 kế tiếp.</p>') + '<p><b>Nhận xét hằng tuần (Claude)</b></p>' + (s.analysis ? doc('publish/analysis/latest.md', 'Đọc bản ngày ' + dm(s.analysis.date)) : '<p class="mute">Chưa có bản nào.</p>')
     + (s.analyzing ? '<b>Đang phân tích…</b>' : btn('Phân tích ngay', 'analyze', '', '', 'Gọi Claude sẽ tốn token trong gói của bạn. Chạy?')),
   kho: s => row('Đủ đăng', `${s.days} ngày`) + Object.entries(s.disks).map(([k, v]) => row(`Ổ ${k}: còn trống`, v + ' GB')).join(''),
 };
+// moi nguoi dang lam viec THAT gi (lay tu trang thai he thong, khong phai tro dien)
+const NOW = {
+  bienkich: s => s.writing ? 'Đang viết kịch bản mới' : s.drafts.length ? `Chờ sếp xem nháp ${s.drafts.length} tập` : 'Không có việc viết đang chờ',
+  sanxuat: s => s.render ? `Đang render ${s.at || 'video'}` : s.queue.length ? `Render đang dừng, còn ${s.queue.length} tập trong hàng chờ` : 'Hết hàng chờ render',
+  duyet: s => s.waiting.length ? (s.autopub ? `Chờ tới giờ tự đăng: ${s.waiting.map(ep).join(', ')}` : `Chờ sếp duyệt: ${s.waiting.map(ep).join(', ')}`) : 'Không có tập chờ duyệt',
+  dangbai: s => s.upload ? `Đang tải ${ep(s.upload)} lên` : s.schedule.length ? `Bài kế: ${ep(s.schedule[0][0])} ngày ${dm(s.schedule[0][1])}` : 'Chưa có bài nào trong lịch',
+  phantich: s => s.analyzing ? 'Đang phân tích tuần' : s.analysis ? `Bản phân tích gần nhất: ${dm(s.analysis.date)}` : 'Chưa phân tích lần nào',
+  kho: s => `Đang giữ kho đủ ${s.days} ngày đăng` + (Object.keys(s.hold).length ? `, ${Object.keys(s.hold).length} tập bị giữ lại` : ''),
+};
+const holdBtn = (s, n) => s.hold[n] ? btn('Bỏ giữ', 'unhold', n) : btn('Giữ lại', 'hold', n, '', `Giữ ${ep(n)}: không đăng cho tới khi bạn bỏ giữ?`);
 function drawSide(){
   const el = document.getElementById('side');
   if (!opened || !S){ el.style.display = 'none'; return; }
-  const a = staff[opened], html = `<h3>${a.room.icon} ${a.room.name}</h3><div class="mute">Nhân viên: ${a.name}</div>` + PANEL[opened](S)
+  const a = staff[opened], html = `<h3>${a.room.icon} ${a.room.name}</h3><div class="mute">Nhân viên: ${a.name} ${MOODS[a.mood].icon}</div><p><b>Việc đang làm:</b> ${esc(NOW[opened](S))}</p>` + PANEL[opened](S)
     + (S.log.length ? '<p class="mute">' + S.log.slice(-3).map(esc).join('<br>') + '</p>' : '');
   if (el._h !== html) el.innerHTML = el._h = html;          // khong ve lai khi khong doi, de nut khong bi mat luc dang bam
   el.style.display = 'block';
