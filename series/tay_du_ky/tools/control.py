@@ -259,10 +259,10 @@ def run(args, env=None, data=None):
     return r.stdout.strip()
 
 
-def commit_origin(build, message, push=True):
+def commit_origin(build, message, push=True, rel=None):
     """Commit vai file trong publish/ thang len origin/master bang index tam, khong dung toi file dang sua o may.
     build(rel, tmp) tra ve {ten file: duong dan}."""
-    rel = f'series/{paths.SERIES}/publish'
+    rel = rel or f'series/{paths.SERIES}/publish'
     run(['git', 'fetch', '-q'])
     with tempfile.TemporaryDirectory() as tmp:
         env = {'GIT_INDEX_FILE': str(pathlib.Path(tmp)/'index')}
@@ -288,6 +288,17 @@ def publish_commit(ep, push=True):
         files.update({f'thumbs/{f.name}': f for f in (PUB/'thumbs').glob(f'{ep}-*.jpg')})
         return files
     return commit_origin(build, f'publish: duyet {ep}', push)
+
+
+def set_week(day, sid):
+    """doi lich theo thu: ghi o may va day len GitHub, neu khong may dang bai van theo lich cu"""
+    msg = catalog.set_day(day, sid)
+    if msg.startswith('Lịch không'): return msg
+    try:
+        commit_origin(lambda rel, tmp: {'lich_dang.json': catalog.PLAN_FILE}, 'publish: doi lich thu', rel='series')
+        return msg + ' Máy đăng bài sẽ theo lịch mới cho các ngày chưa hẹn.'
+    except Exception as e:  # noqa
+        return f'{msg} CHƯA báo được cho GitHub, máy đăng vẫn theo lịch cũ: {e}'
 
 
 def held(): return dashboard.jread(PUB/'hold.json', {})
@@ -427,7 +438,7 @@ def state():
     auto = {ep: auto_text(ep) for ep in d.get('waiting', [])}
     now = renderq.current()
     if d.get('render') and now and renderq.split(now)[0] != renderq.TDK: d['at'] = job_name(now)
-    out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), schedule=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), week=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
     out['rules'] = rules.board(out)
     return out
 
@@ -471,7 +482,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         elif act == 'auto-off': NOAUTO.write_text('1'); LOG.append('Đã tắt tự mở lại render.')
         elif act == 'boss': LOG.append(boss_start(q.get('reason', '').strip()[:300] or 'Kiểm tra toàn hệ thống giúp tôi'))
         elif act == 'rerender' and ep: LOG.append(rerender(ep))
-        elif act == 'schedule' and q.get('name', '') in '0123456' and q.get('name'): LOG.append(catalog.set_day(int(q['name']), q.get('reason', '')))
+        elif act == 'schedule' and q.get('name', '') in '0123456' and q.get('name'): LOG.append(set_week(int(q['name']), q.get('reason', '')))
         elif act == 'job' and re.fullmatch(r'([a-z0-9_]+:)?ep\d\d', q.get('name', '')) and q.get('reason') in ('add', 'top', 'remove'): LOG.append(job(q['name'], q['reason']))
         elif act == 'clean': LOG.append(clean_temp())
         elif act == 'publish-now': LOG.append(publish_now())

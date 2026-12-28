@@ -6,5 +6,19 @@
   "channel": "chung",
   "publish": "tu_dong",
   "render": "tools/run_ep.py",
-  "note": "Render trên máy, đăng tự động."
+  "note": "Render trên máy, đăng tự động.",
+  "dang": {
+    "tags": [
+      "tây du ký",
+      "đường tăng 4.0",
+      "hài",
+      "phim hoạt hình",
+      "xuyên không",
+      "isekai",
+      "chibi"
+    ],
+    "desc": "{title}\n{genre}.\n\nHài 2D chibi: Lê Minh - kỹ sư phần mềm - xuyên không vào thân xác Đường Tăng, kèm hệ thống WESTWARD \"bựa\" và một đội thỉnh kinh không ai bình thường.\n\n#tâydukỳ #đườngtăng40 #hài #hoạthình",
+    "caption": "{title}\n\nTây Du Ký: Đường Tăng 4.0 - hài 2D chibi, xuyên không vào thân xác Đường Tăng.\n#tâydukỳ #hài #hoạthình #xuyênkhông #fyp",
+    "playlist_desc": "Series hài 2D: Tây Du Ký phiên bản Đường Tăng 4.0."
+  }
 }

@@ -1,4 +1,6 @@
-"""Đăng "Tây Du Ký: Đường Tăng 4.0" lên YouTube + Facebook + TikTok (kênh "Chuyện Tôi Kể"). Mỗi ngày đúng 1 video: bản đầy đủ rồi lần lượt từng Short.
+"""Đăng các series lên YouTube + Facebook + TikTok (chung kênh "Chuyện Tôi Kể"). Mỗi ngày đúng 1 video: bản đầy đủ rồi lần lượt từng Short.
+Series của ngày đó lấy theo series/lich_dang.json (thứ 2..chủ nhật). Chỉ series có "publish": "tu_dong" trong series.json mới được đăng;
+series theo lịch hết bài hoặc chưa duyệt thì series khác bù vào. Tiêu đề, mô tả, nhãn... của từng series nằm ở khối "dang" trong series.json.
 
 Luồng: máy bạn `push` (video -> GitHub Release tag tdk-media, ghi publish/manifest.json) -> GitHub Actions chạy `run --one-ep --go` mỗi ngày:
   YouTube : upload resumable, private + publishAt (hẹn giờ công khai)
@@ -14,13 +16,11 @@ secrets/github.json {token}. Trên Actions các file này được ghi từ GitH
 import sys, pathlib, json, os, re, time, argparse, datetime as dt
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths
+import paths, lich
 import requests
 
 ROOT = paths.SERIES_DIR.parent.parent
-OUT = paths.SERIES_DIR/'output'
-SCRIPTS = paths.SERIES_DIR/'TAY_DU_KY_MUA_1'
-PUB = paths.SERIES_DIR/'publish'; PUB.mkdir(exist_ok=True)
+PUB = paths.SERIES_DIR/'publish'; PUB.mkdir(exist_ok=True)      # các tên PUB/STATE/MANIFEST là của series mặc định
 STATE = PUB/'state.json'; MANIFEST = PUB/'manifest.json'
 HOLD = PUB/'hold.json'; SOCIAL = PUB/'social.json'      # tập bạn giữ lại; trạng thái thật + lượt xem Facebook/TikTok
 SEC = ROOT/'secrets'
@@ -29,8 +29,8 @@ EXPECT_CHANNEL = 'Chuyện Tôi Kể'
 VN = dt.timezone(dt.timedelta(hours=7))
 START_DAY = dt.date(2026, 12, 25)            # ngày đăng tập 1
 FULL_AT = (12, 0); SHORT_FIRST = (12, 0); SHORT_STEP = 0  # full và Shorts cùng 12:00; muốn lệch nhau thì đặt SHORT_STEP (phút)
-SERIES = 'Tây Du Ký: Đường Tăng 4.0'
-TAGS = ['tây du ký', 'đường tăng 4.0', 'hài', 'phim hoạt hình', 'xuyên không', 'isekai', 'chibi']
+SERIES_ALL = ROOT/'series'; PLAN_FILE = SERIES_ALL/'lich_dang.json'
+MAIN = paths.SERIES_DIR.name               # Tây Du Ký: mã bài và tên file trên Release giữ như cũ, không có tiền tố
 
 
 def jload(p, d=None): return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else d
@@ -38,40 +38,68 @@ def jsave(p, d): json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False
 def secret(n): return jload(SEC/f'{n}.json') or sys.exit(f'Chưa có secrets/{n}.json')
 
 
+# ---------------------------------------------------------------- series
+class Series:
+    def __init__(self, sid):
+        self.id = sid; self.dir = SERIES_ALL/sid; self.pub = self.dir/'publish'
+        cfg = jload(self.dir/'series.json', {}); d = cfg.get('dang', {})
+        self.ok = cfg.get('publish') == 'tu_dong'
+        self.name = cfg.get('name', sid)
+        self.tags = d.get('tags', [self.name.lower()])
+        self.desc = d.get('desc', '{title}')
+        self.caption = d.get('caption', '{title}')
+        self.pl_full = d.get('playlist_full', f'{self.name} – Full tập')
+        self.pl_short = d.get('playlist_short', f'{self.name} – Shorts')
+        self.pl_desc = d.get('playlist_desc', self.name)
+
+    def state(self): return jload(self.pub/'state.json', {})
+
+    def save(self, name, data): self.pub.mkdir(exist_ok=True); jsave(self.pub/name, data)
+
+
+def series_of(sid=None): return Series(sid or MAIN)
+def all_series(): return [Series(f.parent.name) for f in sorted(SERIES_ALL.glob('*/series.json'))]
+def week(): return jload(PLAN_FILE, {}).get('days') or [MAIN]*7
+
+
 # ---------------------------------------------------------------- metadata
-def ep_meta(n):
-    f = next(iter(sorted(SCRIPTS.glob(f'TAP_{n:02d}_*.md'))), None)
-    META = PUB/'meta.json'
-    if not f:
-        m = json.loads(META.read_text(encoding='utf-8')) if META.exists() else {}
-        x = m.get(str(n)) or {}
+def ep_meta(n, se=None):
+    """tên + thể loại của tập: từ kịch bản; không có kịch bản trên máy này (vd GitHub) thì lấy bản đã lưu ở publish/meta.json"""
+    se = se or series_of()
+    META = se.pub/'meta.json'; name = genre = None
+    ep = se.dir/'scripts'/f'ep{n:02d}.ep'
+    md = next(iter(sorted(se.dir.glob(f'*MUA*/TAP_{n:02d}_*.md'))), None)
+    if ep.exists():
+        m = re.search(r'^TITLE\s+(.+)', ep.read_text(encoding='utf-8'), re.M); name = m.group(1).strip().capitalize() if m else ''; genre = ''
+    elif md:
+        txt = md.read_text(encoding='utf-8')
+        m = re.search(r'TẬP\s*\d+\s*[:–—-]\s*(.+)', txt); name = (m.group(1).strip() if m else '').title()
+        g = re.search(r'THỂ LOẠI:\s*(.+)', txt); genre = g.group(1).strip().capitalize() if g else ''
+    if name is None:
+        x = jload(META, {}).get(str(n)) or {}
         return x.get('name') or f'Tập {n}', x.get('genre', '')
-    txt = f.read_text(encoding='utf-8')
-    m = re.search(r'TẬP\s*\d+\s*[:–—-]\s*(.+)', txt); name = (m.group(1).strip() if m else '').title()
-    g = re.search(r'THỂ LOẠI:\s*(.+)', txt); genre = g.group(1).strip().capitalize() if g else ''
     try:
-        m = json.loads(META.read_text(encoding='utf-8')) if META.exists() else {}
-        m[str(n)] = {'name': name, 'genre': genre}; PUB.mkdir(exist_ok=True); META.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding='utf-8')
+        m = jload(META, {})
+        if se.ok and m.get(str(n)) != {'name': name, 'genre': genre}:
+            m[str(n)] = {'name': name, 'genre': genre}; se.save('meta.json', m)
     except OSError: pass
     return name, genre
 
 
-def items():
-    """danh sách bài đã render, theo thứ tự đăng: mỗi tập = full + các short"""
-    out = []
-    for n in range(1, 21):
-        ep = f'ep{n:02d}'; name, genre = ep_meta(n); full = OUT/f'{ep}_FULL.mp4'
-        shorts = sorted((OUT/'shorts').glob(f'{ep}_short_*.mp4'))
-        if not full.exists() and f'output/{ep}_FULL.mp4' not in manifest(): continue
-        if not shorts: shorts = [pathlib.Path(k) for k in sorted(manifest()) if f'/shorts/{ep}_short_' in k]
-        base = f'{SERIES} - Tập {n}: {name}'
-        desc = (f'{SERIES} - Tập {n}: {name}\n{genre}.\n\nHài 2D chibi: Lê Minh - kỹ sư phần mềm - xuyên không vào thân xác Đường Tăng, '
-                f'kèm hệ thống WESTWARD "bựa" và một đội thỉnh kinh không ai bình thường.\n\n#tâydukỳ #đườngtăng40 #hài #hoạthình')
-        out.append(dict(id=f'{ep}-full', ep=ep, n=n, kind='long', file=f'output/{ep}_FULL.mp4', title=base[:100], description=desc, tags=TAGS))
-        for k, s in enumerate(shorts, 1):
-            rel = s.as_posix().split('series/tay_du_ky/')[-1] if 'series/tay_du_ky/' in s.as_posix() else s.as_posix()
-            out.append(dict(id=f'{ep}-s{k}', ep=ep, n=n, kind='short', k=k, file=rel, title=f'{SERIES} T{n}: {name} (phần {k}) #Shorts'[:100],
-                            description=f'{desc}\n\n#Shorts', tags=TAGS+['shorts']))
+def items(se=None):
+    """danh sách bài đã render của một series, theo thứ tự đăng: mỗi tập = full + các short"""
+    se = se or series_of(); man = manifest(se); out = []
+    eps = {f.name[:4] for f in (se.dir/'output').glob('ep??_FULL.mp4')} | {m[1] for k in man if (m := re.match(r'output/(ep\d\d)_FULL\.mp4$', k))}
+    for ep in sorted(eps):
+        n = int(ep[2:]); name, genre = ep_meta(n, se)
+        shorts = [f.relative_to(se.dir).as_posix() for f in sorted((se.dir/'output'/'shorts').glob(f'{ep}_short_*.mp4'))]
+        if not shorts: shorts = [k for k in sorted(man) if f'/shorts/{ep}_short_' in k]
+        base = f'{se.name} - Tập {n}: {name}'
+        desc = se.desc.format(title=base, genre=genre)
+        out.append(dict(id=f'{ep}-full', series=se.id, ep=ep, n=n, kind='long', file=f'output/{ep}_FULL.mp4', title=base[:100], description=desc, tags=se.tags))
+        for k, rel in enumerate(shorts, 1):
+            out.append(dict(id=f'{ep}-s{k}', series=se.id, ep=ep, n=n, kind='short', k=k, file=rel, title=f'{se.name} T{n}: {name} (phần {k}) #Shorts'[:100],
+                            description=f'{desc}\n\n#Shorts', tags=se.tags+['shorts']))
     return out
 
 
@@ -81,10 +109,17 @@ def when(it, day):
 
 
 # ---------------------------------------------------------------- media (GitHub Release)
-def manifest(): return jload(MANIFEST, {})
-def asset_name(rel): return rel.replace('\\', '/').replace('/', '__')
-def asset_url(rel): return f'https://github.com/{REPO}/releases/download/{TAG}/{asset_name(rel)}'
-def local(rel): return paths.SERIES_DIR/rel
+def manifest(se=None): return jload((se or series_of()).pub/'manifest.json', {})
+
+
+def asset_name(rel, se=None):
+    """mọi series dùng chung một Release: series khác Tây Du Ký thêm tiền tố để ep01 không đè nhau"""
+    sid = se.id if se else MAIN
+    return ('' if sid == MAIN else sid + '__') + rel.replace('\\', '/').replace('/', '__')
+
+
+def asset_url(rel, se=None): return f'https://github.com/{REPO}/releases/download/{TAG}/{asset_name(rel, se)}'
+def local(rel, se=None): return (se or series_of()).dir/rel
 
 
 def gh(method, url, **kw):
@@ -100,32 +135,36 @@ def release():
 
 
 def cmd_push(a):
-    man = manifest(); rid, up = release(); have = {}; pg = 1
+    se = series_of(a.series)
+    if not se.ok: sys.exit(f'Series "{se.name}" chưa được duyệt để đăng (series.json: "publish" chưa là "tu_dong"). Không tải video lên Release công khai.')
+    man = manifest(se); rid, up = release(); have = {}; pg = 1
     while True:
         page = gh('GET', f'https://api.github.com/repos/{REPO}/releases/{rid}/assets?per_page=100&page={pg}').json()
         if not page: break
         have.update({x['name']: x for x in page}); pg += 1
-    for it in items():
+    for it in items(se):
         if a.ep and it['ep'] not in a.ep: continue
-        f = local(it['file'])
+        f = local(it['file'], se)
         if not f.exists(): continue
-        name = asset_name(it['file']); size = f.stat().st_size; x = have.get(name)
+        name = asset_name(it['file'], se); size = f.stat().st_size; x = have.get(name)
         if x and x['size'] == size: man[it['file']] = size; continue
-        if x: gh('DELETE', f"https://api.github.com/repos/{REPO}/releases/assets/{x['id']}")
         print(f'tải lên {it["file"]} ({size/1e6:.0f} MB)')
         if a.dry: continue
+        if x: gh('DELETE', f"https://api.github.com/repos/{REPO}/releases/assets/{x['id']}")
         with open(f, 'rb') as fh:
             r = gh('POST', f'{up}?name={name}', data=fh, headers={'Content-Type': 'video/mp4'}, timeout=3600)
-        r.raise_for_status(); man[it['file']] = size; jsave(MANIFEST, man)
-    jsave(MANIFEST, man); print('xong; manifest:', len(man), 'file')
+        r.raise_for_status(); man[it['file']] = size; se.save('manifest.json', man)
+    if a.dry: print('(chạy thử, không ghi gì)'); return
+    se.save('manifest.json', man); print('xong; manifest:', len(man), 'file')
+    if se.id != MAIN: print(f'Nhớ commit series/{se.id}/publish lên GitHub thì máy đăng mới thấy.')
 
 
-def ensure(rel):
-    f = local(rel)
+def ensure(rel, se=None):
+    f = local(rel, se)
     if f.exists(): return f
-    if rel not in manifest(): return None
+    if rel not in manifest(se): return None
     f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix('.part')
-    with requests.get(asset_url(rel), stream=True, timeout=120) as r:
+    with requests.get(asset_url(rel, se), stream=True, timeout=120) as r:
         r.raise_for_status()
         with open(tmp, 'wb') as fh:
             for ch in r.iter_content(1 << 20): fh.write(ch)
@@ -147,12 +186,8 @@ def yt_check(tok):
     print('Kênh YouTube:', name)
 
 
-PL_FULL = 'Tây Du Ký: Đường Tăng 4.0 – Full tập'
-PL_SHORTS = 'Tây Du Ký: Đường Tăng 4.0 – Shorts'
-
-
-def yt_sync_playlists(tok, st):
-    """Tạo (nếu chưa có) 2 danh sách phát và thêm mọi video đã đăng chưa có trong danh sách (full / Shorts). Chạy lại nhiều lần vẫn an toàn."""
+def yt_sync_playlists(tok, st, se):
+    """Tạo (nếu chưa có) 2 danh sách phát của series và thêm mọi video đã đăng chưa có trong danh sách (full / Shorts). Chạy lại nhiều lần vẫn an toàn."""
     H = {'Authorization': 'Bearer ' + tok}; API = 'https://www.googleapis.com/youtube/v3/'
     mine = {}; pt = ''
     while True:
@@ -160,11 +195,11 @@ def yt_sync_playlists(tok, st):
         for x in r.get('items', []): mine[x['snippet']['title']] = x['id']
         if not r.get('nextPageToken'): break
         pt = '&pageToken=' + r['nextPageToken']
-    for title, want_short in ((PL_FULL, False), (PL_SHORTS, True)):
+    for title, want_short in ((se.pl_full, False), (se.pl_short, True)):
         pl = mine.get(title)
         if not pl:
             r = requests.post(API + 'playlists?part=snippet,status', headers=H, timeout=60, json={'snippet': {'title': title, 'defaultLanguage': 'vi',
-                              'description': 'Series hài 2D: Tây Du Ký phiên bản Đường Tăng 4.0.'}, 'status': {'privacyStatus': 'public'}})
+                              'description': se.pl_desc}, 'status': {'privacyStatus': 'public'}})
             r.raise_for_status(); pl = r.json()['id']; print('Tạo danh sách:', pl)
         have = set(); pt = ''
         while True:
@@ -206,12 +241,12 @@ def up_youtube(it, due, f, tok):
     with open(f, 'rb') as fh:
         r = requests.put(r.headers['Location'], data=fh, headers={'Content-Type': 'video/mp4', 'Content-Length': str(size)}, timeout=3600)
     r.raise_for_status(); vid = r.json()['id']
-    return {'state': 'uploaded', 'id': vid, 'thumb': yt_thumb(tok, vid, it['id'])}
+    return {'state': 'uploaded', 'id': vid, 'thumb': yt_thumb(tok, vid, it['id'], series_of(it['series']))}
 
 
-def yt_thumb(tok, vid, item_id):
+def yt_thumb(tok, vid, item_id, se=None):
     """đặt thumbnail riêng (publish/thumbs/<id>.jpg, tạo bằng thumbs.py); lỗi thì bỏ qua, video vẫn đăng bình thường"""
-    f = PUB/'thumbs'/f'{item_id}.jpg'
+    f = (se or series_of()).pub/'thumbs'/f'{item_id}.jpg'
     if not f.exists(): return 'không có ảnh'
     try:
         r = requests.post(f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}', data=f.read_bytes(),
@@ -222,12 +257,12 @@ def yt_thumb(tok, vid, item_id):
 
 def cmd_thumbs(a):
     """đặt thumbnail cho các video đã tải lên YouTube (vd ep01 chạy trước khi có tính năng này)"""
-    st = jload(STATE, {}); tok = yt_token()
-    for it in items():
+    se = series_of(a.series); st = se.state(); tok = yt_token()
+    for it in items(se):
         y = st.get(it['id'], {}).get('youtube', {})
         if y.get('id') and (not a.ep or it['ep'] in a.ep):
-            y['thumb'] = yt_thumb(tok, y['id'], it['id']); print(it['id'], y['thumb'])
-    jsave(STATE, st)
+            y['thumb'] = yt_thumb(tok, y['id'], it['id'], se); print(it['id'], y['thumb'])
+    se.save('state.json', st)
 
 
 def cmd_auth(a):
@@ -264,13 +299,12 @@ def gql(q, v=None):
 
 
 def caption(it):
-    base = it['title'].replace(' #Shorts', '')
-    return f"{base}\n\n{SERIES} - hài 2D chibi, xuyên không vào thân xác Đường Tăng.\n#tâydukỳ #hài #hoạthình #xuyênkhông #fyp"
+    return series_of(it['series']).caption.format(title=it['title'].replace(' #Shorts', ''))
 
 
 def up_buffer(it, plat, due):
-    ch = secret('buffer')['channels'][plat]['id']
-    v = {'channelId': ch, 'text': caption(it), 'assets': [{'video': {'url': asset_url(it['file']) + '?v=' + str(manifest().get(it['file'], 0)), 'metadata': {'thumbnailOffset': 100}}}], 'mode': 'customScheduled',
+    ch = secret('buffer')['channels'][plat]['id']; se = series_of(it['series'])
+    v = {'channelId': ch, 'text': caption(it), 'assets': [{'video': {'url': asset_url(it['file'], se) + '?v=' + str(manifest(se).get(it['file'], 0)), 'metadata': {'thumbnailOffset': 100}}}], 'mode': 'customScheduled',
          'dueAt': due.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'schedulingType': 'automatic', 'needsApproval': False, 'aiAssisted': True,
          'metadata': ({'tiktok': {'title': it['title'].replace(' #Shorts', '')[:90], 'isAiGenerated': True}} if plat == 'tiktok'
                       else {'facebook': {'type': 'post' if it['kind'] == 'long' else 'reel'}})}
@@ -296,39 +330,64 @@ def first_free(it):
     return d if when(it, d) >= soon else d + dt.timedelta(days=1)
 
 
-def item_day(st, it):
-    """ngày dành cho bài: bài đã có ngày (đang đăng lại vì lỗi) giữ ngày cũ nếu còn kịp; bài mới lấy ngày trống kế tiếp"""
-    s = st.get(it['id'], {}); floor = first_free(it)
-    old = s.get('day') or (st.get('days', {}).get(it['ep']) if s else None)
-    if old: return max(dt.date.fromisoformat(old), floor), False
-    last = last_day(st)
-    return (max(last + dt.timedelta(days=1), floor) if last else floor), True
+def booked_day(st, it):
+    """ngày đã hẹn cho bài này (bài đang đăng lại vì lỗi), bài mới thì None"""
+    s = st.get(it['id'], {})
+    return s.get('day') or (st.get('days', {}).get(it['ep']) if s else None)
 
 
-def pending(st, plats):
-    held = jload(HOLD, {})
-    return [it for it in items() if it['ep'] not in held and any(st.get(it['id'], {}).get(p, {}).get('state') not in ('uploaded', 'queued') for p in plats)
-            and (local(it['file']).exists() or it['file'] in manifest())]
+def pending(st, plats, se):
+    held = jload(se.pub/'hold.json', {}); man = manifest(se)
+    todo = [it for it in items(se) if it['ep'] not in held and any(st.get(it['id'], {}).get(p, {}).get('state') not in ('uploaded', 'queued') for p in plats)
+            and (local(it['file'], se).exists() or it['file'] in man)]
+    return sorted(todo, key=order)
+
+
+def order(it): return (it['n'], it['kind'] != 'long', it.get('k', 0))
 
 
 def cmd_plan(a):
-    st = jload(STATE, {})
-    for it in items():
-        s = st.get(it['id'], {}); ok = local(it['file']).exists(); inm = it['file'] in manifest()
-        print(f"{it['id']:10} {it['kind']:5} file={'có' if ok else '-'} release={'có' if inm else '-'}  " + ' '.join(f"{p}={s.get(p, {}).get('state', '-')}" for p in ('youtube', 'facebook', 'tiktok')) + f"  {it['title'][:60]}")
+    for se in all_series():
+        st = se.state(); man = manifest(se); its = items(se)
+        print(f"== {se.name} ({'được tự đăng' if se.ok else 'CHƯA duyệt, không đăng'}), {len(its)} bài")
+        for it in its:
+            s = st.get(it['id'], {}); ok = local(it['file'], se).exists(); inm = it['file'] in man
+            print(f"{it['id']:10} {it['kind']:5} file={'có' if ok else '-'} release={'có' if inm else '-'}  " + ' '.join(f"{p}={s.get(p, {}).get('state', '-')}" for p in ('youtube', 'facebook', 'tiktok')) + f"  {it['title'][:60]}")
+
+
+def schedule(states, queues, ok, plats, one_day_ahead):
+    """sinh ra (bài, ngày). Bài đăng lại giữ ngày cũ (nếu còn kịp); bài mới lấy lần lượt từng ngày trống, series chọn theo thứ."""
+    days = []
+    for sid, q in queues.items():
+        for it in [i for i in q if booked_day(states[sid], i)]:
+            q.remove(it); days.append((it, max(dt.date.fromisoformat(booked_day(states[sid], it)), first_free(it))))
+    for it, day in sorted(days, key=lambda x: (x[1], order(x[0]))): yield it, day
+    booked = [d for d in [last_day(st) for st in states.values()] + [d for _, d in days] if d]
+    last = max(booked, default=None); limit = dt.datetime.now(VN).date() + dt.timedelta(days=AHEAD); w = week()
+    while any(queues.values()):
+        floor = first_free({'kind': 'long'}); day = max(last + dt.timedelta(days=1), floor) if last else floor
+        sid = lich.choose(w, day.weekday(), queues, ok)
+        day = max(day, first_free(queues[sid][0]))
+        if one_day_ahead and day > limit: return                 # đủ lịch rồi, để lượt sau
+        last = day; yield queues[sid].pop(0), day
 
 
 def cmd_run(a):
-    plats = a.platforms; st = jload(STATE, {}); todo = pending(st, plats)
-    if not todo:
+    plats = a.platforms; every = {s.id: s for s in all_series()}
+    states = {sid: se.state() for sid, se in every.items()}
+    ok = [sid for sid, se in every.items() if se.ok]
+    queues = {sid: pending(states[sid], plats, every[sid]) for sid in ok}
+    def sync(tok):
+        for sid, se in every.items():
+            if any(k != 'days' for k in states[sid]): yt_sync_playlists(tok, states[sid], se)
+    if not any(queues.values()):
         print('Không còn gì để đăng (chưa có tập mới render xong / đã đăng hết).')
-        if a.go and 'youtube' in plats: yt_sync_playlists(yt_token(), st)
+        if a.go and 'youtube' in plats: sync(yt_token())
         return
     tok = None; failed = []
     if a.go and 'youtube' in plats: tok = yt_token(); yt_check(tok)
-    for it in sorted(todo, key=lambda i: (i['n'], i['kind'] != 'long', i.get('k', 0))):
-        day, new = item_day(st, it)
-        if a.one_ep and new and day > dt.datetime.now(VN).date() + dt.timedelta(days=AHEAD): continue   # đủ lịch rồi, để lượt sau
+    for it, day in schedule(states, queues, ok, plats, a.one_ep):
+        se = every[it['series']]; st = states[se.id]
         due = dt.datetime.fromisoformat(a.at).replace(tzinfo=VN) if a.at else when(it, day)
         s = st.setdefault(it['id'], {}); s['day'] = day.isoformat()
         st.setdefault('days', {}).setdefault(it['ep'], day.isoformat())
@@ -338,13 +397,13 @@ def cmd_run(a):
             if not a.go: continue
             try:
                 if p == 'youtube':
-                    f = ensure(it['file']); s[p] = up_youtube(it, due, f, tok)
+                    f = ensure(it['file'], se); s[p] = up_youtube(it, due, f, tok)
                 else: s[p] = up_buffer(it, p, due)
                 print('   OK', s[p].get('id'))
             except Exception as e:  # noqa
-                s[p] = {'state': 'error', 'error': str(e)[:300]}; print('   LỖI:', e); failed.append(f"{it['id']}/{p}")
-            jsave(STATE, st)
-    if a.go and tok: yt_sync_playlists(tok, st)
+                s[p] = {'state': 'error', 'error': str(e)[:300]}; print('   LỖI:', e); failed.append(f"{se.id}/{it['id']}/{p}")
+            se.save('state.json', st)
+    if a.go and tok: sync(tok)
     if not a.go: print('\n(chạy thử, chưa gửi gì; thêm --go để gửi thật)')
     if failed: sys.exit(f"ĐĂNG LỖI {len(failed)} bài: {', '.join(failed)}")   # để GitHub báo thất bại và gửi thư
 
@@ -354,7 +413,14 @@ POST_FIELDS = '{ status sentAt externalLink error { message } metrics { type val
 
 
 def cmd_check(a):
-    st = jload(STATE, {}); soc = jload(SOCIAL, {}); now = dt.datetime.now(dt.timezone.utc); want = []
+    bad = []
+    for se in all_series():
+        if se.state(): bad += check_one(se)
+    if bad: sys.exit('BÀI CHƯA LÊN:\n' + '\n'.join(bad))
+
+
+def check_one(se):
+    st = se.state(); soc = jload(se.pub/'social.json', {}); now = dt.datetime.now(dt.timezone.utc); want = []
     for k, v in st.items():
         if k == 'days': continue
         for p in ('facebook', 'tiktok'):
@@ -372,16 +438,15 @@ def cmd_check(a):
             r = data.get(f'a{n}') or {}; m = {x['type']: x['value'] for x in r.get('metrics') or []}
             late = r.get('status') != 'sent' and (now - due).total_seconds() > 6*3600
             bad = (r.get('error') or {}).get('message') or ('quá giờ hẹn mà chưa gửi' if late else '') or ('lỗi' if r.get('status') == 'error' else '')
-            if bad and not soc.get(k, {}).get(p, {}).get('bad'): new_bad.append(f'{k}/{p}: {bad}')
+            if bad and not soc.get(k, {}).get(p, {}).get('bad'): new_bad.append(f'{se.id}/{k}/{p}: {bad}')
             soc.setdefault(k, {})[p] = dict(status=r.get('status'), bad=bad[:200], link=r.get('externalLink'), views=m.get('views') or m.get('impressions') or 0,
                                             reach=m.get('reach') or 0, reactions=m.get('reactions') or 0)
-    jsave(SOCIAL, soc); print(f'đã kiểm tra {len(want)} bài Facebook/TikTok')
-    if new_bad: sys.exit('BÀI CHƯA LÊN:\n' + '\n'.join(new_bad))
+    se.save('social.json', soc); print(f'{se.name}: đã kiểm tra {len(want)} bài Facebook/TikTok'); return new_bad
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
-    sp.add_parser('plan'); sp.add_parser('auth'); sp.add_parser('check'); p = sp.add_parser('push'); p.add_argument('--dry', action='store_true'); p.add_argument('--ep', nargs='*', help='chỉ các tập này, vd ep01')
-    th = sp.add_parser('thumbs'); th.add_argument('--ep', nargs='*')
+    sp.add_parser('plan'); sp.add_parser('auth'); sp.add_parser('check'); p = sp.add_parser('push'); p.add_argument('--dry', action='store_true'); p.add_argument('--ep', nargs='*', help='chỉ các tập này, vd ep01'); p.add_argument('--series', help='mã series, mặc định tay_du_ky')
+    th = sp.add_parser('thumbs'); th.add_argument('--ep', nargs='*'); th.add_argument('--series')
     r = sp.add_parser('run'); r.add_argument('--one-ep', action='store_true'); r.add_argument('--go', action='store_true'); r.add_argument('--at', help='ép giờ đăng (giờ VN), vd 2026-12-24T16:00, cho mọi bài của lượt chạy này'); r.add_argument('--platforms', nargs='+', default=['youtube', 'facebook', 'tiktok'])
     a = ap.parse_args(); {'plan': cmd_plan, 'push': cmd_push, 'auth': cmd_auth, 'run': cmd_run, 'thumbs': cmd_thumbs, 'check': cmd_check}[a.cmd](a)

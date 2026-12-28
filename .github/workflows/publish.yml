@@ -51,5 +51,5 @@ jobs:
         run: |
           rm -rf secrets
           git config user.name "tdk-bot"; git config user.email "tdk-bot@users.noreply.github.com"
-          git add series/tay_du_ky/publish
+          git add series/*/publish
           git diff --cached --quiet || (git commit -m "publish: state" && git pull --rebase && git push)

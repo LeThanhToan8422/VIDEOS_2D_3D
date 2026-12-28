@@ -1171,8 +1171,8 @@ function seriesSheet(s){
   const cards = show.map(x => { const [c, t] = STATUS[x.publish] || ['', x.publish || '']; return card(`${x.icon} ${esc(x.name)}`,
     `<p><span class="chip ${c}">${t}</span> <span class="chip">kênh ${esc(x.channel || '')}</span></p>`
     + row('Kịch bản', x.scripts) + row('Tập đã ra video', x.episodes) + row('Video đã xếp lịch', x.posted) + row('Video còn chờ', x.left.length) + `<p class="mute">${esc(x.note || '')}</p>`); }).join('');
-  const week = card('Lịch đăng theo thứ', `<p class="mute">Mỗi ngày một video lúc ${s.schedule.time}. Đây là kế hoạch, <b>chưa áp vào việc đăng thật</b>: Tây Du Ký hiện vẫn đăng mỗi ngày.</p>`
-    + s.schedule.days.map((id, i) => `<div class="row"><span>${WEEK[i]}</span><select data-day="${i}">${s.series.map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${x.icon} ${esc(x.short)}</option>`).join('')}</select></div>`).join(''));
+  const week = card('Lịch đăng theo thứ', `<p class="mute">Mỗi ngày một video lúc ${s.week.time}, series chọn theo thứ. Series chưa duyệt hoặc hết bài thì series khác bù. Đổi lịch chỉ áp cho các ngày chưa hẹn.</p>`
+    + s.week.days.map((id, i) => `<div class="row"><span>${WEEK[i]}</span><select data-day="${i}">${s.series.map(x => `<option value="${x.id}"${x.id === id ? ' selected' : ''}>${x.icon} ${esc(x.short)}</option>`).join('')}</select></div>`).join(''));
   const soon = card('14 ngày kế tiếp, sau các bài đã hẹn', '<table>' + s.plan.filter(p => !picked || p[1] === picked || p[2] === picked).map(([d, want, use, id]) => `<tr><td>${dm(d)}</td><td>${tag(by[use])}</td><td>${vname(id) || '<span class="chip bad">hết video</span>'}${use && use !== want ? ` <span class="chip">bù cho ${esc(by[want].short)}</span>` : ''}</td></tr>`).join('') + '</table>');
   const jb = (e, what, text, ask) => `<button data-act="job" data-name="${e}" data-reason="${what}" data-ask="${ask || ''}">${text}</button>`;
   const inQueue = new Set((s.jobs || []).map(j => j.e)), more = (s.renderable || []).filter(r => !inQueue.has(r.e));

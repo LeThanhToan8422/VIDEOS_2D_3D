@@ -1,7 +1,7 @@
 """Ho so cac series (series/<ten>/series.json) va lich dang theo thu (series/lich_dang.json).
-Chi DOC file series; thu duy nhat duoc ghi la lich. Lich nay la ke hoach: publish.py chua dung toi."""
+Chi DOC file series; thu duy nhat duoc ghi la lich. publish.py dang theo lich nay (cung quy tac chon o lich.py)."""
 import datetime as dt, importlib.util, json, re, subprocess, time
-import paths
+import paths, lich
 
 ALL = paths.ROOT/'series'; PLAN_FILE = ALL/'lich_dang.json'
 
@@ -98,11 +98,12 @@ def set_day(day, sid):
 
 def plan(n=14, today=None):
     """[[ngay, series theo lich, series thuc dang, ma video]] - series het video thi series khac bu vao."""
-    series = load(); days = schedule()['days']; queue = {s['id']: list(s['left']) for s in series}
+    series = load(); days = schedule()['days']
+    queue = {s['id']: [i for i in s['left'] if i[:4] not in jread(ALL/s['id']/'publish'/'hold.json', {})] for s in series}
     ok = [s['id'] for s in series if s.get('publish') == 'tu_dong']           # series chua duyet thi khong xep
     today = today or dt.date.today(); today = max(today, booked() or today); out = []
     for k in range(1, n+1):
         d = today + dt.timedelta(days=k); want = days[d.weekday()]
-        use = want if want in ok and queue.get(want) else next((i for i in ok if queue[i]), '')
+        use = lich.choose(days, d.weekday(), queue, ok)
         out.append([d.isoformat(), want, use, queue[use].pop(0) if use else ''])
     return out
