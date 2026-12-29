@@ -3,7 +3,7 @@ Lenh render cua tung series khai trong series/<ten>/series.json ("render"). Dung
 import os, pathlib, shutil, subprocess, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]/'engine'))
 import paths, renderq, rules, guard
-from core import queue, render, worker
+from core import pipeline, queue, render, worker
 
 W = renderq.W
 
@@ -32,7 +32,18 @@ def step(runner, me, log=print):
         log(time.strftime('%H:%M:%S'), 'render', renderq.entry(payload['series'], payload['ep']), flush=True)
         runner(payload, task)
 
-    tid = worker.run_one(path, me, [render.LANE], {'render': handler})
+    def rendered(payload, task):
+        handler(payload, task)
+        full = runner.files(payload['series'], payload['ep'])[0]
+        if full.exists():                                            # xếp việc kiểm kỹ thuật cho bản vừa render
+            con = renderq.db.connect(path)
+            try: pipeline.queue_qa(con, payload['series'], payload['ep'], int(full.stat().st_mtime))
+            finally: con.close()
+
+    checks = {'qa': pipeline.handle_qa(path, runner.series.parent)}
+    with renderq.session() as con: waiting = pipeline.waiting(con)
+    if waiting and worker.run_one(path, me, [pipeline.LANE], checks): return step(runner, me, log)     # kiểm xong rồi mới render tiếp
+    tid = worker.run_one(path, me, [render.LANE], {'render': rendered})
     if not tid: return None
     with renderq.session() as con: row = queue.get(con, tid)
     name = renderq.names(render.jobs_of(row))[0]
@@ -44,7 +55,8 @@ def main():
     me = f'render:{os.getpid()}'
     runner = render.Runner(paths.ROOT, W, lambda sid, ep: renderq.published(renderq.entry(sid, ep)))
     while not (W/'queue.stop').exists():
-        if renderq.pending():
+        with renderq.session() as con: checks = pipeline.waiting(con)
+        if renderq.pending() or checks:
             if not room(): print(time.strftime('%H:%M:%S'), 'o dia sap day, cho', flush=True)
             elif g.state == guard.CHAY and not busy():
                 done = step(runner, me)

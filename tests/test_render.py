@@ -4,7 +4,7 @@ from unittest import mock
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'engine'), str(ROOT/'series'/'tay_du_ky'/'tools')]
 import renderq, render_queue
-from core import db, queue, render
+from core import db, pipeline, queue, render
 
 # lệnh render giả: ghi nhật ký thứ tự, tạo video full; tập có file <ep>.hong thì thoát lỗi
 FAKE = '''import sys, pathlib
@@ -26,6 +26,7 @@ class RenderQueue(unittest.TestCase):
         self.posted = set()
         self.patches = [mock.patch.object(renderq, 'W', self.work), mock.patch.object(renderq, 'ALL', self.series),
                         mock.patch.object(renderq, '_posted', lambda sid: {e for s, e in self.posted if s == sid}), mock.patch.dict(os.environ, {'CHILL_DB': ''})]
+        self.patches.append(mock.patch.object(pipeline, 'handle_qa', lambda *a, **k: (lambda payload, task: None)))
         for p in self.patches: p.start()
         self.runner = render.Runner(d, self.work, lambda sid, ep: (sid, ep) in self.posted)
 
@@ -65,6 +66,10 @@ class RenderQueue(unittest.TestCase):
         with renderq.session() as con: queue.claim(con, f'render:{os.getpid()}', ['render'])
         self.assertEqual(renderq.current(), 'ep10'); self.assertFalse(renderq.remove('ep10'))
         self.assertTrue(renderq.remove('ep11')); self.assertEqual(renderq.pending(), ['ep10'])
+
+    def test_render_queues_a_technical_check(self):
+        renderq.add('ep10'); self.step()
+        with renderq.session() as con: self.assertEqual(con.execute("SELECT count(*) FROM tasks WHERE type='qa' AND status='QUEUED'").fetchone()[0], 1)
 
     def test_published_is_never_rendered(self):
         renderq.add('ep10'); self.posted.add(('tay_du_ky', 'ep10'))

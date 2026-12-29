@@ -10,6 +10,10 @@ Duyệt (`APPROVED`) cần: báo cáo mới nhất của mỗi người kiểm �
 So SHA-256 file trên máy với digest của GitHub Release. Lệch hoặc mất thì mở sự cố.
 Lượt chạy ngày 2026-12-29: 12 khớp, 0 lệch, 0 mất, 27 chỉ còn trên Release, 23 (What If) chỉ có một bản trên máy.
 
+## Tự chạy (`core/pipeline.py`)
+- Render xong một tập: hàng đợi render xếp việc `qa` (lane `cpu`) và chạy trước tập kế. Không đạt thì mở sự cố.
+- `publish.py push`: chỉ đẩy tập có báo cáo đạt và đúng checksum bản đang có; video đã đổi thì kiểm lại.
+
 ## Lệnh
 ```
 python -m core.cli import
@@ -18,6 +22,6 @@ python -m core.cli verify-assets
 ```
 
 ## Chưa có
-- Hệ thống cũ chưa gọi hai bước này trước khi đăng.
+- Đối chiếu asset chưa tự chạy định kỳ.
 - Chưa kiểm phụ đề, nội dung theo kịch bản, đồng bộ tiếng–hình.
 - Chưa có nơi sao lưu master.

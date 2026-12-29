@@ -39,7 +39,17 @@ def cmd_plan(a):
             print(f"{it['id']:10} {it['kind']:5} file={'có' if ok else '-'} release={'có' if inm else '-'}  " + ' '.join(f"{p}={s.get(p, {}).get('state', '-')}" for p in ('youtube', 'facebook', 'tiktok')) + f"  {it['title'][:60]}")
 
 
-def cmd_push(a): _media.push(series_of(a.series), a.ep, a.dry)
+def cmd_push(a):
+    """chỉ đẩy tập đã qua hard gate kỹ thuật; không chỉ rõ tập thì mọi tập còn file đều được kiểm"""
+    from core import db, pipeline
+    se = series_of(a.series); eps = a.ep or sorted({f.name[:4] for f in (se.dir/'output').glob('ep??_FULL.mp4')})
+    con = db.connect()
+    try: results = {ep: pipeline.gate(con, se.id, ep) for ep in eps}
+    finally: con.close()
+    good = [ep for ep, bad in results.items() if not bad]
+    if good: _media.push(se, good, a.dry)
+    failed = [x for bad in results.values() for x in bad]
+    if failed: sys.exit('KHÔNG đẩy (chưa qua kiểm tra kỹ thuật):\n' + '\n'.join(failed))
 
 
 def cmd_run(a): _engine.run(a.platforms, go=a.go, one_day_ahead=a.one_ep, at=a.at, local_ok=a.local)
