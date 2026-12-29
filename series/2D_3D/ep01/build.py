@@ -54,7 +54,7 @@ def actors_layer(cr, t, eye, tgt, fov):
         wet = a.get('wet')
         if a.get('wet') is None: wet = False
         if a['act'] not in ('sit',) and not wet and a['pos'][2] > P.RIVER+1:     # bóng đổ
-            cr.save(); cr.translate(x, y); cr.scale(k, k*.22); cr.new_path(); cr.arc(0, 0, 22, 0, 2*math.pi); cr.set_source_rgba(.1, .05, .02, .4); cr.fill(); cr.restore()
+            cr.save(); cr.translate(x, y); cr.scale(k, k*.22); cr.new_path(); cr.arc(0, 0, 26, 0, 2*math.pi); cr.set_source_rgba(.08, .02, .05, .58); cr.fill(); cr.restore()
         sink = (36+3*math.sin(t*5+a['phase']*9))*k if wet else 0
         cr.save(); cr.translate(x, y+sink); cr.translate(0, -50*k); cr.rotate(a['lean']); cr.translate(0, 50*k); cr.scale(k*(-1 if a['flip'] else 1), k)
         if wet: cr.rectangle(-90, -200, 180, 200-sink/k); cr.clip()
@@ -65,11 +65,26 @@ def actors_layer(cr, t, eye, tgt, fov):
             if a['act'] in ('march', 'walk', 'drum', 'baton'):
                 q = P.project(P.add(a['pos'], (1.0, 0, 0)), eye, tgt, fov)
                 if q: turn = max(-1.0, min(1.0, (q[0]-x)/(a['h']*ppm*.25)))
-        chars.draw(cr, a['who'], t, a['act'], a['expr'], a['phase'], mouth_of(t) if a['talk'] else 'flat', turn)
+        falling = a['act'] == 'fall'
+        chars.draw(cr, a['who'], t, a['act'], a['expr'], a['phase'], a['mouth'] or (mouth_of(t) if a['talk'] else 'flat'), turn, nohat=falling)
         body = cr.pop_group()
         cr.save(); cr.translate(3.2, 2.0); cr.set_source_rgba(.12, .02, .2, .34); cr.mask(body); cr.restore()
         cr.set_source(body); cr.paint()
+        g = cairo.LinearGradient(0, 4, 0, -62); g.add_color_stop_rgba(0, .22, .05, .1, .5); g.add_color_stop_rgba(1, .22, .05, .1, 0)
+        cr.save(); cr.set_source(g); cr.mask(body); cr.restore()                   # tối dần về chân
+        bb, gg, rr = mood(t)
+        cr.save(); cr.set_source_rgba(min(1, rr*.9), gg*.55, bb*.45, .11); cr.mask(body); cr.restore()   # ám theo trời cảnh đó
+        cr.save(); cr.set_operator(cairo.OPERATOR_OVER); cr.push_group()           # viền nắng mép trên-trái
+        cr.set_source_rgba(1, .9, .6, .85); cr.mask(body)
+        cr.set_operator(cairo.OPERATOR_DEST_OUT); cr.translate(.6, .6); cr.set_source_rgba(0, 0, 0, 1); cr.mask(body)
+        cr.pop_group_to_source(); cr.paint_with_alpha(.45); cr.restore()
         cr.restore()
+        if falling:                                                             # mũ tuột bay phía trên, vệt rơi
+            chars_up = y-(128+22*abs(math.sin(a['phase']*7)))*k
+            cr.save(); cr.translate(x+26*k*math.sin(a['phase']*9+1), chars_up); cr.scale(k, k); chars.lost_hat(cr, a['who'], 0, 0, t*5+a['phase']*4); cr.restore()
+            for dx in (-30, 0, 30):
+                cr.new_path(); cr.move_to(x+dx*k, y-120*k); cr.line_to(x+dx*k, y-(168+dx)*k)
+                cr.set_source_rgba(1, 1, 1, .7); cr.set_line_width(max(3, 2.6*k)); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
         if wet:                                                                  # gợn nước quanh người
             for j in range(3):
                 u = (t*.9+j/3) % 1
@@ -139,7 +154,7 @@ def fx_layer(cr, t, eye, tgt, fov):
             if ph < .45:
                 u = ph/.45
                 for s in (-1, 1):
-                    cr.new_path(); cr.arc(x+s*ppm*(.35+.55*u), y-ppm*.08*u, ppm*(.10+.12*u), 0, 2*math.pi); cr.set_source_rgba(1, .9, .7, .5*(1-u)); cr.fill()
+                    cr.new_path(); cr.arc(x+s*ppm*(.35+.55*u), y-ppm*.08*u, ppm*(.10+.12*u), 0, 2*math.pi); cr.set_source_rgba(1, .9, .7, .26*(1-u)); cr.fill()
     # cầu đu ngày càng mạnh: đo ngay trên hình
     if i == 5:
         lead = next(a['pos'] for a in P.actors(t) if a['who'] == 'hung')
@@ -149,12 +164,6 @@ def fx_layer(cr, t, eye, tgt, fov):
         for j, a in enumerate(x for x in P.actors(t) if x['who'].startswith(('binh', 'blue'))):
             p = pr((a['pos'][0], a['pos'][1], a['pos'][2]+a['h']*1.18))
             if p: mark(cr, '?!' if j % 2 else '!', p[0], p[1]+10*math.sin(t*14+j), p[3]*.62, '#ffd23f')
-    # ly nước trên ván: nhịp chân trùng nhịp cầu thì nước sóng mạnh dần rồi đổ
-    if i in (6, 8):
-        grow = P.ease(k*1.4) if i == 6 else 1.0
-        tip = P.ease((k-.26)/.12) if i == 8 else 0.0
-        p = pr(P.cup_pos(t))
-        if p and (i == 6 or k < .6): cup(cr, p[0], p[1], p[3]*.0105, t, grow, tip)
     # xích đu: đánh dấu độ cao từng lượt đẩy, lượt sau cao hơn lượt trước
     if i == 7:
         t0 = P.at(7, 0); n = 0
@@ -177,6 +186,13 @@ def fx_layer(cr, t, eye, tgt, fov):
         if 0 <= t-c < .45:
             p = pr(pos)
             if p: burst(cr, p[0], p[1], max(90, p[3]*1.3)*(.5+1.6*(t-c)), '#fff1b8', 13, 1-(t-c)/.45)
+    if 0 <= t-P.CRACK < 1.6:                                     # mảng bụi gỗ lăn dọc chỗ gãy
+        u = (t-P.CRACK)/1.6; r = random.Random(5)
+        for j in range(22):
+            x = P.HALF-r.uniform(.3, 26); p = pr((x+r.uniform(-1, 1), r.uniform(-2, 2), P.deck(x, t)+r.uniform(-.5, 2.5)*u))
+            if p:
+                cr.new_path(); cr.arc(p[0], p[1], max(6, p[3]*r.uniform(.35, .9)*(.4+u)), 0, 2*math.pi)
+                cr.set_source_rgba(.93, .78, .58, .55*(1-u)); cr.fill()
     # căng dần ở con chốt trước khi gãy
     if (i == 11 and t < P.CRACK) or (i == 8 and k > .72):
         p = pr((P.HALF-.735, -1.72, .36))            # đúng chỗ vết nứt
@@ -286,7 +302,7 @@ def depth(bg, t):
     w = np.clip((1250-np.arange(H, dtype=np.float32))/450, 0, 1)[:, None, None]
     return (bg*(1-w)+soft*w).astype(np.uint8)
 
-def frame(f, bgdir=BG):
+def frame(f, bgdir=BG, chu=True):
     global VIG
     t = f/FPS
     bg = cv2.imread(str(bgdir/f'{f:05d}.jpg'))
@@ -302,8 +318,11 @@ def frame(f, bgdir=BG):
     actors_layer(cr, t, eye, tgt, fov); fx_layer(cr, t, eye, tgt, fov); surf.flush()
     rgb = np.ascontiguousarray(buf[..., 2::-1])
     rgb = motion_blur(rgb, t)
+    for c in (P.CRACK, P.CRACK2):                               # loé sáng đúng lúc gãy
+        if 0 <= t-c < .16: rgb = (rgb+(255.0-rgb)*.7*(1-(t-c)/.16)).astype(np.uint8)
     rgb = (rgb.astype(np.float32)*VIG).astype(np.uint8)
-    img = Image.fromarray(rgb); titles(img, t)
+    img = Image.fromarray(rgb)
+    if chu: titles(img, t)
     return img
 
 # ---------------------------------------------------------------- tiếng
@@ -340,9 +359,18 @@ def soundtrack():
         if j % 4 == 0: tt2, e2 = env(.4, 9); add(j*beat/2, .06*np.sin(2*np.pi*f/2*tt2)*e2)
     return np.clip(out[:int(P.TOTAL*SR)], -1, 1)
 
+def thumbnail(t=0.45):
+    """ảnh bìa: khung đắt nhất, hai dòng chữ rất to – python build.py bia [giây]"""
+    f = int(t*FPS); test = P.WORK/'bia'; shutil.rmtree(test, ignore_errors=True)
+    subprocess.run([BLENDER, '-b', '-P', str(HERE/'scene3d.py'), '--', str(test), '100', str(f)], check=True, stdout=subprocess.DEVNULL)
+    img = frame(f, test, chu=False); d = ImageDraw.Draw(img)
+    text(d, 'CẤM', 80, 215, (255, 255, 255), 26); text(d, 'ĐI ĐỀU!', 305, 215, (255, 214, 40), 26)
+    out = OUT.with_name('ep01_bia.jpg'); img.save(out, quality=93); print(out)
+
 def main():
     args = sys.argv[1:]
     n = int(P.TOTAL*FPS)
+    if args and args[0] == 'bia': thumbnail(*map(float, args[1:2])); return
     if args and args[0] == 'xem':
         marks = [int(float(a)*FPS) for a in args[1:]]; test = P.WORK/'xem'
         shutil.rmtree(test, ignore_errors=True)          # khung xem thử cũ sẽ bị Blender bỏ qua, phải dựng lại

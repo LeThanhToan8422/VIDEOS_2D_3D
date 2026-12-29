@@ -88,6 +88,13 @@ def cup_pos(t):
     x = 9.0
     return (x, -1.0, deck(x, t))
 
+def cup_state(t):
+    """(hiện?, độ sóng 0..1, độ đổ 0..1) của ly nước tại giây t"""
+    i, k = seg(t)
+    if i == 6: return True, ease(k*1.4), 0.0
+    if i == 8 and k < .6: return True, 1.0, ease((k-.26)/.12)
+    return False, 0.0, 0.0
+
 # ---------------------------------------------------------------- nhân vật: (vai, kiểu, cao m)
 HERO = [('binh', 2.5)]+[(f'blue{i}', 1.95) for i in range(3)]
 RIVAL = [('hung', 2.6)]+[(f'green{i}', 2.0) for i in range(3)]
@@ -97,8 +104,8 @@ def on_bridge(x, y, t): return (x, y, deck(x, t))
 def actors(t):
     """[dict(who, pos=(x,y,z chân), h, act, expr, flip, phase, talk)] tại giây t"""
     i, k = seg(t); out = []
-    def put(who, x, y, z, h, act='idle', expr='flat', flip=False, phase=0.0, lean=0.0, talk=False, turn=None):
-        out.append(dict(who=who, pos=(x, y, z), h=h, act=act, expr=expr, flip=flip, phase=phase, lean=lean, talk=talk, turn=turn, wet=False, splash=-1.0))
+    def put(who, x, y, z, h, act='idle', expr='flat', flip=False, phase=0.0, lean=0.0, talk=False, turn=None, mouth=None):
+        out.append(dict(who=who, pos=(x, y, z), h=h, act=act, expr=expr, flip=flip, phase=phase, lean=lean, talk=talk, turn=turn, mouth=mouth, wet=False, splash=-1.0))
 
     # ---- đội xanh (đội Bình): bờ tây -> qua cầu -> bờ đông
     if i <= 1:
@@ -113,13 +120,24 @@ def actors(t):
         for j, (who, h) in enumerate(HERO):
             x = lead-2.3*j
             act = 'idle' if arrived else 'walk'
-            expr = 'smug' if j == 0 else ('flat', 'happy', 'worry')[j % 3]
+            expr = 'smug' if j == 0 else ('doubt', 'joy', 'worry')[j-1]
+            if i == 10 and j == 0: expr = 'doubt'
+            if i == 11 and j == 0: expr = 'joy'
             if i == 3 and j: act, expr = ('hop', 'drag', 'eat')[j-1], ('happy', 'worry', 'happy')[j-1]     # mỗi người một kiểu
             if i == 4 and j == 0: act = 'cross'
-            if t > CRACK: act, expr = ('idle' if j % 2 == 0 else 'jump'), 'shock'
+            face = None
+            if i == 10 and j == 1: act, expr, face = 'point', 'happy', -.9      # nhắc nhau đi lệch chân
+            if i == 10 and j >= 2: face = .9
+            if t > CRACK: face = -1.0                                           # quay phắt lại nhìn cầu
+            if i == 10 and j == 2: act, expr = 'recoil', 'worry'
+            if i == 10 and j == 3: act = 'jump'
+            if i == 11 and arrived and j: act = ('jump', 'flag', 'eat')[j-1]
+            if i == 3 and j == 0: act, expr = 'recoil', 'worry'                       # đội trưởng ngán cảnh lộn xộn
+            if t > CRACK: act, expr = ('point', 'recoil', 'jump', 'recoil')[j], 'shock'
             y = -.6+.2*(j % 2)
             if i == 3 and j: x, y = lead-(1.1, 2.1, 3.3)[j-1], (-2.3, .5, -1.3)[j-1]     # xúm lại, so le
-            put(who, x, y, deck(x, t), h, act, expr, phase=j*.37)
+            if i == 3: face = (-.8, .8, -.7, .9)[j]
+            put(who, x, y, deck(x, t), h, act, expr, phase=j*.37, turn=face, lean=.16 if (i == 10 and j == 1) else 0.0)
 
     # ---- đội lục (đội Hùng): đi đều, ra giữa cầu rồi rơi
     if i <= 1:
@@ -131,19 +149,28 @@ def actors(t):
             x = lead-2.4*j; lean = 0.0
             if i >= 10: x = -2.0-2.4*j
             z = deck(x, t); y = .65
-            expr, act = ('smug' if j == 0 else ('flat', 'angry', 'happy')[j % 3] if i < 6 else 'happy'), ('baton' if j == 0 else 'drum' if j == 1 else 'march')
+            expr, act = ('smug' if j == 0 else ('flat', 'strain', 'joy')[j % 3] if i < 6 else ('joy', 'strain', 'flat', 'joy')[j]), ('baton' if j == 0 else 'drum' if j == 1 else 'march')
             if i == 4 and j == 0: act = 'laugh'
+            if i == 2 and j == 0: act = 'march'
+            if i == 6 and j == 0: act = 'point'
             if i == 5 and j >= 2: act = 'jump'
-            talk = (j == 0 and i in (4, 12))
+            mouth = None
+            if t <= CRACK:
+                if i == 2 and j == 0 and k > .3: mouth = 'open'                       # hô nhịp
+                if i == 4 and j == 0: expr, mouth = 'happy', 'open'
+                if i == 5 and (j == 0 and k > .25 or j >= 2): act, expr, mouth = 'rally', ('joy', 'joy', 'strain', 'joy')[j], 'open'
+                if i == 6: expr = ('smug', 'strain', 'joy', 'doubt')[j]
+                if i == 8 and j == 0: act, expr, mouth = 'rally', 'angry', 'open'
+            talk = (j == 0 and (i in (4, 12) or (i == 2 and k > .2)))
             if i == 5: expr = 'happy'
             if t > CRACK:
                 f = t-CRACK
                 z = max(RIVER+(.12*math.sin(t*3+j)), deck(x, CRACK) - 11.0*max(0.0, f-.12-.08*j)**2)
                 wet = z < RIVER+.3
                 expr = 'shock' if not wet else ('happy' if j == 0 else 'worry')
-                act = 'swim' if wet else 'jump'
+                act = 'swim' if wet else 'fall'
                 lean = 0.0 if wet else (f-.3)*(2.5+j)
-            put(who, x, y, z, h, act, expr, flip=False, phase=j*.37 if t > CRACK else 0, talk=talk, lean=max(0.0, lean))
+            put(who, x, y, z, h, act, expr, flip=False, phase=j*.37 if t > CRACK else 0, talk=talk, lean=max(0.0, lean), mouth=mouth)
             if t > CRACK:
                 hit = .12+.08*j+math.sqrt(max(0.0, deck(x, CRACK)-RIVER)/11.0)          # giây sau khi gãy thì chạm nước
                 out[-1]['wet'] = z < RIVER+.3; out[-1]['splash'] = t-CRACK-hit
@@ -183,12 +210,12 @@ def _shot(i, k, t):
         eye = vlerp(near, _orbit(p, 6.4, -112, -66, 1.7, 2.3, e), q)
         return eye, (p[0]+lerp(.3, -.3, q), p[1], lerp(2.0, 1.55, q)), lerp(40, 50, q)
     if i == 1:      # nâng máy lộ cả hẻm núi và cây cầu
-        eye = vlerp((-27.0, -11.0, 3.0), (-44.0, -25.0, 20.0), e)
-        return eye, vlerp((-23.0, -.5, 1.2), (-13.0, 1.0, -3.0), e), lerp(50, 62, e)
+        eye = vlerp((-27.0, -11.0, 3.0), (-9.0, -66.0, -2.0), e)
+        return eye, vlerp((-23.0, -.5, 1.2), (-9.0, 0.0, -9.0), e), lerp(50, 60, e)
     if i == 2:      # bám ngang đội đi đều, máy thấp
         p = lead('hung')
-        eye = (p[0]+3.8-2.2*e, p[1]-7.6+1.2*e, p[2]+.9+.5*e)
-        return eye, (p[0]-2.1, p[1], p[2]+1.45), 50
+        eye = vlerp((p[0]+2.4, p[1]-7.0, p[2]+1.0), (p[0]+1.6, p[1]-4.2, p[2]+11.0), ease((k-.45)/.35))
+        return eye, vlerp((p[0]-2.1, p[1], p[2]+1.45), (p[0]-2.4, p[1], p[2]+1.2), ease((k-.45)/.35)), 50
     if i == 3:      # xoay quanh đội lộn xộn
         p = lead('binh'); c = (p[0]-1.5, -1.1, p[2])
         return _orbit(c, 8.6, -66, -102, c[2]+2.3, c[2]+1.5, e), (c[0], c[1], c[2]+1.1), 50
@@ -200,8 +227,10 @@ def _shot(i, k, t):
         p = lead('hung'); x = p[0]-2.5
         wide = vlerp((x+3.0, -6.4, -1.0), (x+7.5, -13.0, .6), e), (x, 0.0, lerp(.1, -1.2, e)), lerp(46, 54, e)
         q = ease((k-.62)/.14)
-        foot = (p[0], p[1], p[2]+.4)
-        return vlerp(wide[0], add(foot, (2.5, -1.7, .45)), q), vlerp(wide[1], foot, q), lerp(wide[2], 40, q)
+        foot = (p[0], p[1], p[2]+1.15)
+        under = (x+5.0, -8.0, -7.5)
+        wide = (vlerp(under, wide[0], ease(k/.3)), wide[1], wide[2])
+        return vlerp(wide[0], (p[0]+2.6, p[1]-1.9, p[2]+.22), q), vlerp(wide[1], foot, q), lerp(wide[2], 66, q)
     if i == 6:      # sát ly nước, đoàn người dậm bước phía sau
         c = cup_pos(t)
         return add(c, vlerp((4.4, -2.0, 2.7), (3.1, -1.4, 2.0), e)), add(c, (-1.9, .6, .7)), lerp(50, 44, e)
@@ -211,9 +240,9 @@ def _shot(i, k, t):
     if i == 8:      # thấy đội dậm chân, rồi lao xuống soi con chốt rỉ
         q = ease((k-.52)/.22)
         c = cup_pos(t)
-        eye = vlerp(add(c, (4.6, -2.2, 2.5)), (18.9, -3.5, 1.2), q)
+        eye = vlerp(add(c, (2.3, -1.2, .75)), (18.9, -3.5, 1.2), q)
         eye = add(eye, (0, 0, 3.0*math.sin(math.pi*q)))                  # vượt qua lan can, không chui qua ván
-        return eye, vlerp(add(c, (-1.8, .6, .7)), (21.45, -1.72, .4), q), lerp(48, 30, q)
+        return eye, vlerp(add(c, (-2.2, .7, .95)), (21.45, -1.72, .4), q), lerp(54, 30, q)
     if i == 9:      # 1831: lướt dọc theo toán lính, lùi ra khi sập
         q = ease((t-CRACK2+.3)/1.2)
         eye = vlerp(vlerp((-13.0, OY-6.0, 2.8), (-4.0, OY-9.0, 2.4), ease(k*1.6)), (4.0, OY-22.0, 4.5), q)
@@ -221,7 +250,8 @@ def _shot(i, k, t):
     if i == 10:     # sát chân rồi ngẩng lên
         p = lead('binh'); x = p[0]-2.0
         eye = (x+lerp(5.0, 6.4, e), -lerp(4.2, 6.8, e), p[2]+lerp(.45, 2.0, e))
-        return eye, (x, 0.0, p[2]+lerp(.6, 1.4, e)), 50
+        q = ease((k-.42)/.3)
+        return vlerp((p[0]+3.4-.8*k, -3.1, p[2]+.75), eye, q), vlerp((p[0]-1.6, -.5, p[2]+.75), (x, 0.0, p[2]+lerp(.6, 1.4, e)), q), lerp(50, 50, q)
     if i == 11:     # bờ đông: nhìn lại cầu, đẩy vào chốt gãy
         q = ease((t-CRACK+.15)/.55)
         rivals = [a['pos'] for a in actors(t) if a['who'] == 'hung' or a['who'].startswith('green')]     # bám theo người đang rơi

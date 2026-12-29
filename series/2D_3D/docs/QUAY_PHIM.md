@@ -3,8 +3,8 @@
 Series giải thích "vì sao" bằng một câu chuyện ngắn, khung dọc 1080x1920, một giọng kể (VieNeu "Thiện Minh", tempo 1.12).
 Học nghề quay của @RicksClips3000 (xem `docs/nghien_cuu/RicksClips3000.md`); nhân vật, câu chuyện, giọng là của riêng ta.
 
-## Mức đạt (chủ kênh chốt 2026-12-30)
-Video series này **luôn lấy @RicksClips3000 làm gốc đối chiếu** và phải được **từ 9/10** trở lên mới gọi là đạt.
+## Mức đạt (chủ kênh chốt 2026-12-30, hạ từ 9 xuống 8 rồi 7,5 cùng ngày; chấm bằng hai người trở lên, lấy trung bình)
+Video series này **luôn lấy @RicksClips3000 làm gốc đối chiếu** và phải được **từ 7,5/10** trở lên mới gọi là đạt.
 Chấm bằng cách đặt khung thật của mình cạnh khung video mẫu, cho điểm từng mục: thiết kế nhân vật, diễn xuất, bối cảnh và đạo cụ,
 máy quay, ánh sáng và màu, kể chuyện bằng hình, phụ đề. Máy đọc mức này ở `series.json`, khối `review`.
 

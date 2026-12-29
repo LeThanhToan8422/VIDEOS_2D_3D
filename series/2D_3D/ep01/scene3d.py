@@ -49,7 +49,7 @@ def mat(col, rough=.85, metal=0.0, emit=0.0):
         b = m.node_tree.nodes['Principled BSDF']
         b.inputs['Base Color'].default_value = lin(col); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
         if emit: b.inputs['Emission Color'].default_value = lin(col); b.inputs['Emission Strength'].default_value = emit
-        elif col in WOOD: grain(m, (1.5, 14, 14), .55, .5)                  # vân gỗ kéo dọc
+        elif col in WOOD: grain(m, (.9, 6, 6), .26, .25)                   # vân gỗ thưa, mép ván rõ
         elif metal: grain(m, (9, 9, 9), .4, .3)
         elif col not in ('#1d74c9', '#2a9be0'): grain(m, (2.2, 2.2, 2.2), .28, .25)
         MATS[key] = m
@@ -226,7 +226,7 @@ def pebble(x, y, z, s):
 for _ in range(420):
     side = rnd.choice((-1, 1)); x = side*(P.HALF+rnd.uniform(.1, 13)**1.0); y = rnd.gauss(0, 3.4)
     pebble(x, y, .02, rnd.uniform(.08, .24))
-for _ in range(110):
+for _ in range(0):
     side = rnd.choice((-1, 1)); x = side*(P.HALF+rnd.uniform(.6, 30)); y = rnd.uniform(-28, 34)
     if abs(y) < 3: continue
     beam((x, y, 0), (x, y, .24), .012, '#3f9a1f')
@@ -292,8 +292,8 @@ HX = [-P.HALF+i*(2*P.HALF/16) for i in range(17)]
 def post_z(x, t): return P.deck(x, t)
 rails, hangers, unders = [], [], []
 for side in (-1.55, 1.55):
-    rl = [beam((HX[i], side, 1.25), (HX[i+1], side, 1.25), .065, '#d9b277') for i in range(16)]
-    ul = [beam((HX[i], side, -.1), (HX[i+1], side, -.1), .09, '#6b4426') for i in range(16)]
+    rl = [beam((HX[i], side, 1.25), (HX[i+1], side, 1.25), .11, '#d9b277') for i in range(16)]
+    ul = [beam((HX[i], side, -.1), (HX[i+1], side, -.1), .16, '#6b4426') for i in range(16)]
     hg = [beam((x, side, 0), (x, side, 1.25), .04, '#8a6238') for x in HX]
     rails.append((side, rl)); unders.append((side, ul)); hangers.append((side, hg))
 for sx in (-1, 1):
@@ -310,7 +310,16 @@ for sx in (-1, 1):
 prim('box', (P.HALF+.1, -1.7, .28), (.8, .5, .56), '#5d6673', metal=.7, rough=.45)
 boltA = beam((P.HALF-.55, -2.02, .35), (P.HALF-.55, -1.38, .35), .17, '#8a4a22', metal=.8, rough=.5)
 boltB = prim('cyl', (P.HALF-.55, -2.08, .35), (.55, .55, .14), '#b0602a', rot=(math.pi/2, 0, 0), metal=.8, rough=.45)
-crackm = [prim('box', (P.HALF-.735, -1.72+dy, .35+dz), (.03, .06, .24), '#0b0603', rot=(ang, 0, 0)) for dy, dz, ang in ((-.13, .05, .9), (0, -.03, -.8), (.13, .05, .9))]
+def splinters(dy, dz, ang):
+    """một đoạn nứt: khe đen và dăm gỗ sáng tước ra"""
+    at = Vector((P.HALF-.735, -1.72+dy, .35+dz)); parts = [prim('box', at, (.03, .07, .27), '#0b0603', rot=(ang, 0, 0))]
+    for _ in range(5):
+        d = Vector((-1.0, rnd.uniform(-.8, .8), rnd.uniform(-.8, 1.0))).normalized()
+        p0 = at+Vector((0, rnd.uniform(-.06, .06), rnd.uniform(-.09, .09)))
+        o = prim('cone', p0+d*.09, (.055, .055, rnd.uniform(.16, .3)), rnd.choice(['#ffe2ac', '#f2c27a']), emit=.35)
+        o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('Z', 'Y'); parts.append(o)
+    return parts
+crackm = [splinters(*a) for a in ((-.13, .05, .9), (0, -.03, -.8), (.13, .05, .9))]
 debris = [prim('box', (0, 0, -500), (rnd.uniform(.15, .6), rnd.uniform(.1, .3), rnd.uniform(.06, .12)), '#b9793f') for _ in range(36)]
 DV = [(rnd.uniform(-22, 20), rnd.uniform(-2.5, 2.5), rnd.uniform(-1, 5), rnd.uniform(-3, 3), rnd.uniform(-9, 9), rnd.uniform(0, .5)) for _ in debris]
 
@@ -326,7 +335,8 @@ def update_bridge(t):
             place_beam(ul[i], (HX[i], side, zs[i]-.1), (HX[i+1], side, zs[i+1]-.1))
         for i, x in enumerate(HX): place_beam(hg[i], (x, side, zs[i]-.1), (x, side, zs[i]+1.25))
     strain = .5*P.ease((t-P.at(8, .6))/(P.at(8, .95)-P.at(8, .6)))+.5*P.ease((t-P.at(11, 0))/(P.CRACK-P.at(11, 0)))
-    for k, o in enumerate(crackm): o.hide_render = strain < (k+1)*.22
+    for k, group in enumerate(crackm):
+        for o in group: o.hide_render = strain < (k+1)*.22
     boltB.location.y = -2.08; boltB.location.x = P.HALF-.55; boltB.location.z = .35
     if t > P.CRACK:
         f = t-P.CRACK
@@ -335,6 +345,36 @@ def update_bridge(t):
         f = t-P.CRACK-delay
         if f <= 0: o.location = (0, 0, -500); continue
         o.location = (x+vx*f, y, P.deck(x, P.CRACK)+vz*f-9*f*f); o.rotation_euler = (spin*f, spin*f*.7, 0)
+
+# ---------------------------------------------------------------- ly nước thuỷ tinh trên ván
+def clear(name, col, alpha, rough):
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = lin(col); b.inputs['Alpha'].default_value = alpha; b.inputs['Roughness'].default_value = rough
+    b.inputs['Emission Color'].default_value = lin(col); b.inputs['Emission Strength'].default_value = .18
+    m.surface_render_method = 'BLENDED'; return m
+def tube(name, r0, r1, z0, z1, m, cap_top=False):
+    n = 40; v = [(r*math.cos(i/n*6.2832), r*math.sin(i/n*6.2832), z) for r, z in ((r0, z0), (r1, z1)) for i in range(n)]
+    f = [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)]+[tuple(range(n))[::-1]]
+    if cap_top: f.append(tuple(range(n, 2*n)))
+    return obj(name, v, f, m, smooth=False)
+cup_root = bpy.data.objects.new('ly', None); SC.collection.objects.link(cup_root)
+glass_o = tube('thuytinh', .26, .36, 0, 1.0, clear('tt', '#dff4ff', .22, .05))
+water_o = tube('nuoc', .24, .30, .03, .56, clear('nc', '#1e9bff', .82, .15), cap_top=True)
+rim_o = [beam((.36*math.cos(i/28*6.2832), .36*math.sin(i/28*6.2832), 1.0), (.36*math.cos((i+1)/28*6.2832), .36*math.sin((i+1)/28*6.2832), 1.0), .02, '#ffffff', emit=.6) for i in range(28)]
+for o in [glass_o, water_o, *rim_o]: o.parent = cup_root
+puddle = prim('cyl', (0, 0, -500), (1.3, 1.1, .02), '#1e9bff', emit=.25)
+drops = [prim('ball', (0, 0, -500), (.09, .09, .09), '#8fd4ff', emit=.4) for _ in range(9)]
+def update_cup(t):
+    seen, grow, tip = P.cup_state(t); c = Vector(P.cup_pos(t))
+    for o in [glass_o, water_o, *rim_o]: o.hide_render = not seen
+    wave = math.sin(2*math.pi*P.RUNG*t)
+    cup_root.location = c; cup_root.rotation_euler = (-1.5*tip, 0, 0)          # đổ về phía máy quay
+    water_o.rotation_euler = (.2*grow*wave*(1-tip), .1*grow*wave, 0)
+    water_o.scale = (1, 1, 1-.75*tip)
+    puddle.location = c+Vector((0, -.9, .02)) if seen and tip > .35 else (0, 0, -500); puddle.scale = (1.3*tip, 1.1*tip, .02)
+    for j, o in enumerate(drops):
+        u = (t*2.3+j/9) % 1; a = j*2.4
+        o.location = c+Vector((.5*u*math.cos(a), .5*u*math.sin(a), 1.0+1.5*u-1.9*u*u)) if seen and grow > .55 and tip < .5 else (0, 0, -500)
 
 # ---------------------------------------------------------------- xích đu
 sx_, sy_ = P.SWING
@@ -427,6 +467,21 @@ SC.view_settings.view_transform = 'Standard'
 ee = SC.eevee; ee.taa_render_samples = 16; ee.use_shadows = True
 if hasattr(ee, 'use_raytracing'): ee.use_raytracing = True                 # bóng kẽ (AO) và ánh hắt
 
+def haze():
+    """càng xa càng ngả sương xanh: tách lớp gần - xa"""
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        nt = m.node_tree; out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
+        if not out or not out.inputs['Surface'].is_linked: continue
+        cd = nt.nodes.new('ShaderNodeCameraData')
+        mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 28; mr.inputs['From Max'].default_value = 300; mr.inputs['To Max'].default_value = .6
+        nt.links.new(cd.outputs['View Distance'], mr.inputs['Value'])
+        em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = lin('#8fb8e8')
+        mix = nt.nodes.new('ShaderNodeMixShader')
+        nt.links.new(mr.outputs['Result'], mix.inputs['Fac']); nt.links.new(out.inputs['Surface'].links[0].from_socket, mix.inputs[1])
+        nt.links.new(em.outputs['Emission'], mix.inputs[2]); nt.links.new(mix.outputs['Shader'], out.inputs['Surface'])
+haze()
+
 def frames():
     n = int(P.TOTAL*P.FPS)
     if len(ARGS) <= 2: return range(n)
@@ -439,7 +494,7 @@ for f in frames():
     path = OUT/f'{f:05d}.jpg'
     if path.exists(): continue
     t = f/P.FPS
-    update_bridge(t); update_swing(t); update_bridge2(t)
+    update_bridge(t); update_swing(t); update_bridge2(t); update_cup(t)
     eye, tgt, fov = P.camera(t)
     co.location = eye; co.rotation_euler = (Vector(tgt)-Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
     cam.angle = math.radians(fov)
