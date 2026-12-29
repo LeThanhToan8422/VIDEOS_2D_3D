@@ -7,8 +7,8 @@ REPO = ch.CFG['repo']; TAG = ch.CFG['release_tag']
 
 
 def asset_name(rel, se):
-    """mọi series dùng chung một Release: series mặc định giữ tên cũ, series khác thêm tiền tố để ep01 không đè nhau"""
-    return ('' if se.id == ch.MAIN else se.id + '__') + rel.replace('\\', '/').replace('/', '__')
+    """mọi series dùng chung một Release: thêm mã series để ep01 không đè nhau"""
+    return se.id + '__' + rel.replace('\\', '/').replace('/', '__')
 
 
 def asset_url(rel, se): return f'https://github.com/{REPO}/releases/download/{TAG}/{asset_name(rel, se)}'
@@ -22,7 +22,7 @@ def gh(method, url, **kw):
 def release():
     r = gh('GET', f'https://api.github.com/repos/{REPO}/releases/tags/{TAG}')
     if r.status_code == 404:
-        r = gh('POST', f'https://api.github.com/repos/{REPO}/releases', json={'tag_name': TAG, 'name': 'TDK media', 'prerelease': True, 'body': 'Video cho GitHub Actions đăng bài.'})
+        r = gh('POST', f'https://api.github.com/repos/{REPO}/releases', json={'tag_name': TAG, 'name': 'Video', 'prerelease': True, 'body': 'Video cho GitHub Actions đăng bài.'})
     r.raise_for_status()
     j = r.json(); return j['id'], j['upload_url'].split('{')[0]
 

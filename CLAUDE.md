@@ -10,7 +10,9 @@ Xem `README.md` để biết cấu trúc repo và cách chạy. Engine dùng chu
 
 Mục tiêu người dùng đặt: 100.000 đến hơn 1.000.000 view mỗi video.
 
-Mọi series cũ và mã sản xuất của chúng đã xoá theo yêu cầu (2026-12-29). Không khôi phục, không đăng lại. Video đã đăng trên YouTube/Facebook/TikTok giữ nguyên. Workflow `publish-tdk` đang tắt; bật lại phải push mã mới trước và đặt `"publish": "tu_dong"` cho series được đăng.
+Mọi series cũ và mã sản xuất của chúng đã xoá theo yêu cầu (2026-12-29). Không khôi phục, không đăng lại. Video đã đăng trên YouTube/Facebook/TikTok giữ nguyên. Workflow `publish` (`.github/workflows/publish.yml`) đang tắt; bật lại phải push mã mới trước và đặt `"publish": "tu_dong"` cho series được đăng.
+
+**Quy ước một tập:** kịch bản ở `series/<mã>/epNN/lines.py` (`TITLE`, `LINES`); lệnh render khai ở `series.json`, in `TIEN_DO <phần trăm> <việc>`, chỉ tạo `output/epNN_FULL.mp4` khi đã hoàn chỉnh.
 
 **Mã dùng chung (`core/`, `studio/`, `engine/`) không được ghi tên series nào** và không chứa nội dung của series (`tests/test_series_independent.py` chặn). Hệ thống làm cho mọi series.
 

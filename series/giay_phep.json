@@ -1,6 +1,6 @@
 {
  "nguon": [
-  {"ten": "Ảnh do mã của repo tự vẽ (nhân vật, nền, ảnh bìa)", "giay_phep": "tự tạo", "file": ["series/*/assets/*.png", "series/*/assets/*.jpg", "series/*/backgrounds/*", "series/*/publish/thumbs/*", "series/*/publish/office/*.png", "series/*/publish/office/*.jpg"]},
-  {"ten": "Giọng đọc VieNeu chạy trên máy", "giay_phep": "tạo bằng công cụ TTS đang dùng", "file": ["series/*/episodes/*.wav", "series/*/episodes/*.mp3", "series/*/assets/voices_preview/*"]}
+  {"ten": "Ảnh do mã của repo tự vẽ (nhân vật, nền, ảnh bìa)", "giay_phep": "tự tạo", "file": ["series/*/ep??/*.png", "series/*/ep??/*.jpg", "series/*/publish/thumbs/*"]},
+  {"ten": "Giọng đọc VieNeu chạy trên máy", "giay_phep": "tạo bằng công cụ TTS đang dùng", "file": ["series/*/ep??/*.wav", "series/*/ep??/*.mp3"]}
  ]
 }

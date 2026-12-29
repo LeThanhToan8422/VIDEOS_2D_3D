@@ -2,7 +2,7 @@
 
 | File | Việc |
 |---|---|
-| `core/budget.py` | Đếm mỗi lượt gọi Claude; trần `budget.daily_calls` (chỉ chủ sở hữu đặt) chặn qua `quota.guard` |
+| `core/budget.py` | Đếm mỗi lượt gọi Claude; trần `budget.daily_calls` (chỉ chủ sở hữu đặt) |
 | `core/decisions.py`, `core/ceo.py` | Sổ quyết định; Sếp quyết theo luật (không tốn token); họp ngày, xem lại tuần thứ Hai |
 | `core/contract.py` | Khuôn kết quả Agent (§5.1) |
 | `core/analytics.py` | Số liệu theo ngày và nguồn (thiếu khác 0), xem lại tuần, thí nghiệm tăng trưởng |
@@ -22,7 +22,7 @@ Lệnh: `python -m core.cli routines | ceo | meeting | weekly | cost | credentia
 - `backup.master_dir` chưa đặt: video gốc chưa có bản sao thứ hai.
 - Sếp quyết theo luật, chưa dùng Claude để lập chiến lược. Chưa tự tạo thí nghiệm.
 - Bình luận và giữ chân người xem: có mã, chờ đăng nhập lại YouTube (`publish.py auth`) để cấp quyền; sau đó cập nhật secret `YOUTUBE_JSON` trên GitHub và bật YouTube Analytics API.
-- Benchmark mới có bộ cho người kiểm hình (`tools/bench_qa.py`, tốn 4 lượt Claude), chưa chạy lần nào. Chưa có bộ cho biên kịch, nghiên cứu, engineer.
+- Benchmark chưa có bộ cho biên kịch, nghiên cứu, engineer.
 - Phase 6 mới có báo cáo tối ưu (`core.cli optimize`); chưa thử nhà cung cấp hay model khác.
 
 ## Khán giả, benchmark, tối ưu
@@ -31,4 +31,3 @@ Lệnh: `python -m core.cli routines | ceo | meeting | weekly | cost | credentia
 | `core/community.py` | Đọc và phân loại bình luận (không lưu tên, không trả lời) |
 | `core/bench.py` | Chấm Agent bằng bộ việc đã biết đáp án; kém mốc thì `WORSE` |
 | `core/optimize.py` | Thời gian render, dung lượng, lượt gọi Claude, Short so với full |
-- Công cụ hệ thống cũ (họp, Sếp, biên kịch) vẫn chạy song song khi mở `control.py`.

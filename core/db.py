@@ -5,7 +5,7 @@ MIGRATIONS = pathlib.Path(__file__).parent/'migrations'
 
 
 def default_path():
-    return pathlib.Path(os.environ.get('CHILL_DB') or pathlib.Path(os.environ.get('TDK_WORK') or pathlib.Path.home()/'tdk_work')/'chill.db')
+    return pathlib.Path(os.environ.get('CHILL_DB') or pathlib.Path(os.environ.get('STUDIO_WORK') or pathlib.Path.home()/'tdk_work')/'chill.db')
 
 
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')

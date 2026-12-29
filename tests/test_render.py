@@ -78,7 +78,7 @@ class RenderQueue(unittest.TestCase):
 
     def test_finished_episode_is_not_rendered_again(self):
         out = self.series/'chinh'/'output'; out.mkdir(); (out/'ep10_FULL.mp4').write_bytes(b'x')
-        (self.work/'run_ep10.status.txt').write_text('10:00:00 KET THUC - khong loi\n'); renderq.add('ep10')
+        renderq.add('ep10')
         self.assertEqual(self.step(), ('ep10', True)); self.assertFalse((self.series/'chinh'/'order.txt').exists())
 
 

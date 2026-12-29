@@ -28,7 +28,7 @@ class Commands(Base):
 
     def test_never_redo_finished_or_posted_episode(self):
         sd = self.root/'series'/'s'
-        for ep in ('ep01', 'ep02', 'ep03'): (sd/'episodes'/ep).mkdir(parents=True)
+        for ep in ('ep01', 'ep02', 'ep03'): (sd/ep).mkdir(parents=True)
         (sd/'output').mkdir(); (sd/'output'/'ep01_FULL.mp4').write_bytes(b'x')
         (sd/'publish').mkdir(); (sd/'publish'/'state.json').write_text(json.dumps({'ep02-full': {'youtube': {'state': 'uploaded'}}}), 'utf-8')
         self.assertIn('FULL', self.do(lenh='render', tap='s:ep01'))

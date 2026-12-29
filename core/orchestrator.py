@@ -113,7 +113,7 @@ def assign_fix(con, root, se, row, target, note):
     mark, bad = faults(con, root, se, row, target)
     if con.execute('SELECT count(*) FROM actions WHERE key LIKE ? AND key!=?', (head + '%', head + mark)).fetchone()[0] >= FIXES: return
     if mark == 'full': what = f'[P1] {se.id} {ep} {note}. KHÔNG dựng/render lại {ep} (đã có video full): sửa engine/ hoặc lời dặn để các tập SAU không bị.'
-    else: what = f'[P1] {se.id} {ep} {note}. Sửa cảnh ở series/{se.id}/episodes/{ep}/ hoặc engine/ (chưa có video full).'
+    else: what = f'[P1] {se.id} {ep} {note}. Sửa cảnh ở series/{se.id}/{ep}/ hoặc engine/ (chưa có video full).'
     actions.add(con, head + mark, (what + (' Lỗi: ' + '; '.join(bad) if bad else ''))[:600], 'engineer', days=2)
 
 

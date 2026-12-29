@@ -1,5 +1,5 @@
-"""Nạp trạng thái file JSON cũ vào database. CHỈ ĐỌC file cũ; chạy lại nhiều lần không nhân đôi.
-Trong Phase 1 file cũ vẫn là nguồn sự thật: database là bản soi để so khớp, nên nạp lại sẽ ghi đè trạng thái theo file."""
+"""Nạp trạng thái các file của series vào database. CHỈ ĐỌC file; chạy lại nhiều lần không nhân đôi.
+File vẫn là nguồn sự thật: database là bản soi để so khớp, nên nạp lại sẽ ghi đè trạng thái theo file."""
 import hashlib, json, pathlib, re, subprocess
 from core import db
 
@@ -42,9 +42,6 @@ def checksum_of(con, eid, uri, f, size, force):
 def numbers(series_dir):
     """{số tập: trạng thái suy từ file}"""
     out = {}
-    for f in series_dir.glob('*MUA*/TAP_*.md'):
-        if m := re.match(r'TAP_(\d+)', f.name): out[int(m[1])] = 'SCRIPT_APPROVED'
-    for f in series_dir.glob('scripts/ep*.ep'): out[int(f.stem[2:])] = 'SCRIPT_APPROVED'
     for f in series_dir.glob('ep??/lines.py'): out[int(f.parent.name[2:])] = 'SCRIPT_APPROVED'
     for f in (series_dir/'output').glob('ep*_FULL.mp4'): out[int(f.name[2:4])] = 'QUALITY_REVIEW'
     return out

@@ -9,7 +9,7 @@ def build(con, folder, sid, ep, root=importer.ROOT):
     def jread(f):
         try: return json.loads(f.read_text('utf-8'))
         except (OSError, ValueError): return {}
-    files = [f for f in [*sd.glob(f'*MUA*/TAP_{n:02d}*.md'), *sd.glob(f'publish/thumbs/{ep}-*.jpg'), sd/'episodes'/ep/'spec.txt'] if f.is_file()]
+    files = [f for f in [*sorted((sd/ep).glob('*.py')), *sd.glob(f'publish/thumbs/{ep}-*.jpg')] if f.is_file()]
     out = dict(episode_id=eid, built_at=db.now(), title=jread(sd/'publish'/'titles.json').get(ep), meta=jread(sd/'publish'/'meta.json').get(str(n)),
                assets=q('SELECT type, part, version, storage_uri, checksum, size, local FROM assets WHERE episode_id=? ORDER BY type, part, version'),
                files=[{'path': f.relative_to(root).as_posix(), 'sha256': importer.sha256(f), 'size': f.stat().st_size} for f in files],

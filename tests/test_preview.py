@@ -1,16 +1,16 @@
 import json, os, pathlib, tempfile, unittest
 from core import db, orchestrator, preview, queue, render, state, worker
 
-PIPE = {'built': 'episodes/{ep}/scene.py', 'build': 'b.py', 'preview': 'v.py', 'preview_inputs': ['engine/*.py', 'series/s/episodes/{ep}/*.py'], 'review': 'r.py', 'package': 'p.py'}
+PIPE = {'built': '{ep}/scene.py', 'build': 'b.py', 'preview': 'v.py', 'preview_inputs': ['engine/*.py', 'series/s/{ep}/*.py'], 'review': 'r.py', 'package': 'p.py'}
 
 
 class Preview(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True); self.root = pathlib.Path(self.tmp.name)
-        self.sd = self.root/'series'/'s'; (self.sd/'episodes'/'ep01').mkdir(parents=True); (self.sd/'scripts').mkdir(); (self.sd/'publish').mkdir(); (self.root/'engine').mkdir()
+        self.sd = self.root/'series'/'s'; (self.sd/'ep01').mkdir(parents=True); (self.sd/'publish').mkdir(); (self.root/'engine').mkdir()
         (self.sd/'series.json').write_text(json.dumps({'render': 'render.py', 'pipeline': PIPE}), 'utf-8')
         (self.root/'series'/'kenh.json').write_text('{"default_series": "x"}', 'utf-8')
-        (self.sd/'scripts'/'ep01.ep').write_text('x'); (self.sd/'episodes'/'ep01'/'scene.py').write_text('1'); (self.root/'engine'/'draw.py').write_text('v1')
+        (self.sd/'ep01'/'lines.py').write_text('x'); (self.sd/'ep01'/'scene.py').write_text('1'); (self.root/'engine'/'draw.py').write_text('v1')
         self.path = self.root/'t.db'; self.con = db.connect(self.path)
 
     def tearDown(self): self.con.close(); self.tmp.cleanup()

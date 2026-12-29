@@ -18,7 +18,7 @@ def git_checkpoint(root=None):
     """trên GitHub Actions máy bị huỷ sau mỗi lượt, nên sổ phải nằm trên repo trước khi gửi"""
     root = root or ch.ROOT
     def git(*args):
-        r = subprocess.run(['git', '-C', str(root), '-c', 'user.name=tdk-bot', '-c', 'user.email=tdk-bot@users.noreply.github.com', *args],
+        r = subprocess.run(['git', '-C', str(root), '-c', 'user.name=studio-bot', '-c', 'user.email=studio-bot@users.noreply.github.com', *args],
                            capture_output=True, text=True, encoding='utf-8', timeout=120)
         if r.returncode:
             if args[0] == 'pull': subprocess.run(['git', '-C', str(root), 'rebase', '--abort'], capture_output=True)

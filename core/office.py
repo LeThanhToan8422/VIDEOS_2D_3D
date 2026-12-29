@@ -1,14 +1,9 @@
 """Số liệu MIN CHILL 2.0 cho văn phòng 3D: tiến độ render, sự cố đang mở, kết quả kiểm tra sau đăng.
 CHỈ ĐỌC: mở database ở chế độ chỉ đọc (không chạy migration, không khoá ghi của tiến trình đang chạy)."""
 import contextlib, json, os, pathlib, re, sqlite3
-from core import actions, budget, db, decisions, importer
+from core import actions, budget, db, decisions, importer, render
 
-SCENES = 8
 LEVEL = {1: 'KHẨN', 2: 'KHẨN', 3: 'Cảnh báo', 4: 'Nhắc'}
-
-
-def default_series():
-    return json.loads((importer.ROOT/'series'/'kenh.json').read_text('utf-8'))['default_series']
 
 
 def connect(path):
@@ -17,26 +12,20 @@ def connect(path):
 
 
 def progress(work, sid, ep):
-    """tiến độ của tập đang render, đọc từ file trạng thái và thư mục khung; chưa có gì thì None"""
-    work = pathlib.Path(work); name = ep if sid == default_series() else f'{sid}_{ep}'
-    try: lines = (work/f'run_{name}.status.txt').read_text('utf-8', 'replace').splitlines()
+    """tiến độ của tập đang render, đọc từ lượt cuối trong nhật ký; chưa có gì thì None"""
+    try: lines = (pathlib.Path(work)/render.log_name(sid, ep)).read_text('utf-8', 'replace').splitlines()
     except OSError: return None
-    done = sum(' XONG ' in x and x.split()[1].startswith('scene') or 'da xong, bo qua' in x for x in lines)
-    out = dict(ep=ep, scene=None, frames=0, total=0, scenes_done=done, percent=int(done/SCENES*100), failed=any('FAILED' in x for x in lines),
-               finishing=done >= SCENES, started=lines[0][:5] if lines else '')
-    for line in reversed(lines):
-        if m := re.search(r'(scene(\d\d)): render lan \d+, da co \d+/(\d+)', line):
-            if out['finishing'] or any(f' {m[1]}: XONG' in x for x in lines): break
-            frames = sum(1 for _ in (work/sid/ep/m[1]/'frames').glob('*.png'))
-            out.update(scene=int(m[2]), frames=frames, total=int(m[3]), percent=int((done + min(1, frames/int(m[3])))/SCENES*100)); break
+    start = next((i for i in reversed(range(len(lines))) if lines[i].startswith(render.BEGIN)), None)
+    if start is None: return None
+    out = dict(ep=ep, percent=0, step='', started=lines[start][len(render.BEGIN):][11:16])
+    for line in lines[start + 1:]:
+        if m := re.match(r'TIEN_DO (\d+) ?(.*)', line): out.update(percent=min(100, int(m[1])), step=m[2].strip())
     return out
 
 
 def label(p):
     ep = f"Tập {int(p['ep'][2:])}"
-    if p['finishing']: return f'{ep} · đang ghép bản full'
-    if p['scene']: return f"{ep} · cảnh {p['scene']}/{SCENES} · khung {p['frames']}/{p['total']} · cả tập {p['percent']}%"
-    return f"{ep} · đã xong {p['scenes_done']}/{SCENES} cảnh"
+    return f"{ep} · {p['step']} · {p['percent']}%" if p['step'] else f'{ep} · đang render'
 
 
 def read_watch(root=None):

@@ -11,7 +11,7 @@ class Base(unittest.TestCase):
 
 class Audience(Base):
     def test_classify(self):
-        for text, kind in (('Hay quá 😂', 'praise'), ('Khi nào ra tập tiếp vậy', 'request'), ('Ngộ Không đâu rồi?', 'question'), ('nhỏ tiếng quá', 'complaint'), ('ok', 'other')):
+        for text, kind in (('Hay quá 😂', 'praise'), ('Khi nào ra tập tiếp vậy', 'request'), ('Con mèo đâu rồi?', 'question'), ('nhỏ tiếng quá', 'complaint'), ('ok', 'other')):
             self.assertEqual(community.classify(text), kind, text)
 
     def test_ingest_once_and_missing_permission(self):
@@ -38,9 +38,9 @@ class Improve(Base):
         r = bench.run(self.con, 'qa', 'v3', self.CASES, boom); self.assertEqual((r['errors'], r['verdict'], r['baseline']), (2, 'WORSE', 1.0))
 
     def test_render_hours(self):
-        (self.root/'run_ep01.status.txt').write_text('23:00:00 BAT DAU\n01:30:00 KET THUC - khong loi', 'utf-8')
-        (self.root/'run_ep02.status.txt').write_text('09:00:00 BAT DAU', 'utf-8')
-        self.assertEqual(optimize.render_hours(self.root), {'ep01': 2.5})
+        (self.root/'run_s_ep01.log').write_text('== BAT DAU 2026-01-01T23:00:00 ==\nTIEN_DO 5 x\n== XONG 2026-01-02T01:30:00 ==\n', 'utf-8')
+        (self.root/'run_s_ep02.log').write_text('== BAT DAU 2026-01-01T09:00:00 ==\n', 'utf-8')
+        self.assertEqual(optimize.render_hours(self.root), {'s_ep01': 2.5})
 
 
 if __name__ == '__main__':

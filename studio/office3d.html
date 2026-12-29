@@ -229,7 +229,7 @@ function glow(x, z, w, d, color, op){ const k = color + ':' + (op || .3);
   const p = mesh(new THREE.PlaneGeometry(w, d), m, null, x, -.14, z); p.rotation.x = -Math.PI/2; p.castShadow = p.receiveShadow = false; return p; }
 const neon = (w, h, d, c, x, y, z, parent) => { const m = mesh(new THREE.BoxGeometry(w, h, d), lit(c), parent, x, y, z); m.castShadow = m.receiveShadow = false; return m; };
 
-// ---------------------------------------------------------------- mo hinh KayKit (CC0), xem tools/kit.py
+// ---------------------------------------------------------------- mo hinh KayKit (CC0), xem office/kit.js
 const kitMat = {}, kitGeo = {};
 for (const [name, url] of Object.entries(KIT.tex)){ const t = new THREE.TextureLoader().load(url); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; kitMat[name] = new THREE.MeshLambertMaterial({map:t}); }
 const bytes = b64 => { const raw = atob(b64), a = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); return a.buffer; };

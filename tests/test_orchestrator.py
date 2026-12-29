@@ -2,15 +2,15 @@ import json, pathlib, tempfile, unittest
 from unittest import mock
 from core import config, db, importer, orchestrator, pipeline, queue, render, worker
 
-PIPE = {'script': 'S_MUA_2/TAP_{n:02d}*.md', 'built': 'episodes/{ep}/done.txt', 'build': 'b.py', 'review': 'r.py', 'package': 'p.py'}
+PIPE = {'script': '{ep}/lines.py', 'built': '{ep}/done.txt', 'build': 'b.py', 'review': 'r.py', 'package': 'p.py'}
 
 
 class Flow(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True); self.root = pathlib.Path(self.tmp.name)
-        self.sd = self.root/'series'/'s'; (self.sd/'S_MUA_2').mkdir(parents=True); (self.sd/'publish').mkdir()
+        self.sd = self.root/'series'/'s'; (self.sd/'publish').mkdir(parents=True)
         (self.sd/'series.json').write_text(json.dumps({'name': 'S', 'pipeline': PIPE}), 'utf-8')
-        for n in (1, 2): (self.sd/'S_MUA_2'/f'TAP_{n:02d}.md').write_text('x', 'utf-8')
+        for n in (1, 2): (self.sd/f'ep{n:02d}').mkdir(); (self.sd/f'ep{n:02d}'/'lines.py').write_text('x', 'utf-8')
         self.path = self.root/'t.db'; self.con = db.connect(self.path)
 
     def tearDown(self): self.con.close(); self.tmp.cleanup()
@@ -53,7 +53,7 @@ class Flow(unittest.TestCase):
         """dựng và render xong tập 1"""
         self.assertEqual(self.tick(), [('s:ep01', 'build')])                        # mỗi lúc chỉ dựng một tập
         self.assertEqual(self.tick(), [])
-        def built(p): (self.sd/'episodes'/'ep01').mkdir(parents=True); (self.sd/'episodes'/'ep01'/'done.txt').write_text('')
+        def built(p): (self.sd/'ep01').mkdir(parents=True, exist_ok=True); (self.sd/'ep01'/'done.txt').write_text('')
         self.take('ai', built)
         self.assertIn(('s:ep01', 'render'), self.tick())
         task = queue.claim(self.con, 'r', ['render'])

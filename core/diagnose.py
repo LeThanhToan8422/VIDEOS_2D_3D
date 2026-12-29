@@ -101,7 +101,7 @@ def retention_end(con, root, work, since, after_ep=0):
 
 def render_hours(con, root, work, since, after_ep=0):
     got = [h for ep, h in optimize.render_hours(work).items()
-           if dt.date.fromtimestamp((work/f'run_{ep}.status.txt').stat().st_mtime).isoformat() >= since]
+           if dt.date.fromtimestamp((work/f'run_{ep}.log').stat().st_mtime).isoformat() >= since]
     return (statistics.median(got) if got else None), len(got)
 
 

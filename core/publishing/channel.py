@@ -70,14 +70,11 @@ def choose(week_days, weekday, queues, ok):
 def ep_meta(n, se):
     """tên + thể loại của tập: từ kịch bản; không có kịch bản trên máy này (vd GitHub) thì lấy bản đã lưu ở publish/meta.json"""
     META = se.pub/'meta.json'; name = genre = None
-    ep = se.dir/'scripts'/f'ep{n:02d}.ep'
-    md = next(iter(sorted(se.dir.glob(f'*MUA*/TAP_{n:02d}*.md'))), None)
-    if ep.exists():
-        m = re.search(r'^TITLE\s+(.+)', ep.read_text(encoding='utf-8'), re.M); name = m.group(1).strip().capitalize() if m else ''; genre = ''
-    elif md:
-        txt = md.read_text(encoding='utf-8')
-        m = re.search(r'TẬP\s*\d+\s*[:–—-]\s*(.+)', txt); name = (m.group(1).strip() if m else '').title()
-        g = re.search(r'THỂ LOẠI:\s*(.+)', txt); genre = g.group(1).strip().capitalize() if g else ''
+    script = se.dir/f'ep{n:02d}'/'lines.py'
+    if script.exists():
+        txt = script.read_text(encoding='utf-8')
+        value = lambda key: m[2].strip() if (m := re.search(rf'^{key}\s*=\s*([\'"])(.+)\1\s*$', txt, re.M)) else ''
+        name = value('TITLE') or None; genre = value('GENRE')
     if name is None:
         x = jload(META, {}).get(str(n)) or {}
         return x.get('name') or f'Tập {n}', x.get('genre', '')

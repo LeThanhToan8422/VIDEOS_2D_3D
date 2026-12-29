@@ -243,19 +243,28 @@ def main():
         for j, c in enumerate(cells): sheet.paste(c, ((j % cols)*270, (j//cols)*480))
         sheet.save(P.WORK/'xem.jpg', quality=92); print(P.WORK/'xem.jpg'); return
     print('dài', round(P.TOTAL, 1), 'giây,', n, 'khung')
-    r = subprocess.run([BLENDER, '-b', '-P', str(HERE/'scene3d.py'), '--', str(BG), '100'], stdout=subprocess.PIPE, text=True, errors='replace')
-    if 'XONG' not in r.stdout: raise SystemExit('Blender lỗi:\n'+r.stdout[-3000:])
+    blog = P.WORK/'blender.log'
+    with open(blog, 'w', encoding='utf-8', errors='replace') as out:
+        r = subprocess.Popen([BLENDER, '-b', '-P', str(HERE/'scene3d.py'), '--', str(BG), '100'], stdout=out, stderr=subprocess.STDOUT)
+        while r.poll() is None:
+            print('TIEN_DO', 85*sum(1 for _ in BG.glob('*.jpg'))//n, 'dựng nền 3D', flush=True)
+            try: r.wait(60)
+            except subprocess.TimeoutExpired: pass
+    said = blog.read_text('utf-8', 'replace')
+    if 'XONG' not in said: raise SystemExit('Blender lỗi:\n'+said[-3000:])
     print('nền xong', flush=True)
     wav = P.WORK/'mix.wav'; w = wave.open(str(wav), 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((soundtrack()*32767).astype(np.int16).tobytes()); w.close()
+    part = OUT.with_name(OUT.stem+'.part.mp4')       # chỉ thành video full khi ghép xong
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(wav),
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000',
-                          '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(OUT)], stdin=subprocess.PIPE)
+                          '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(part)], stdin=subprocess.PIPE)
     for f in range(n):
         p.stdin.write(frame(f).tobytes())
-        if f % 200 == 0: print('ghép', f, flush=True)
+        if f % 200 == 0: print('TIEN_DO', 85+15*f//n, 'ghép khung', flush=True)
     p.stdin.close()
     if p.wait(): raise SystemExit('ffmpeg lỗi')
+    part.replace(OUT)
     print(OUT)
 
 if __name__ == '__main__': main()

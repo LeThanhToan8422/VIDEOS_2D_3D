@@ -8,7 +8,6 @@ Duyệt (`APPROVED`) cần: báo cáo mới nhất của mỗi người kiểm �
 
 ## Đối chiếu asset (`core/assets.py`)
 So SHA-256 file trên máy với digest của GitHub Release. Lệch hoặc mất thì mở sự cố.
-Lượt chạy ngày 2026-12-29: 12 khớp, 0 lệch, 0 mất, 27 chỉ còn trên Release, 23 (What If) chỉ có một bản trên máy.
 
 ## Tự chạy (`core/pipeline.py`)
 - Render xong một tập: hàng đợi render xếp việc `qa` (lane `cpu`) và chạy trước tập kế. Không đạt thì mở sự cố.

@@ -1,4 +1,5 @@
 # Lời kể tập 1 "Cầu sập vì đi đều". Mỗi phần tử = một đoạn máy quay.
+TITLE = 'Cầu sập vì đi đều'
 LINES = [
     'Ông đội trưởng này cấm cả đội đi đều qua cầu.',
     'Hai đội đua nhau sang sông, mà chỉ có đúng một cây cầu treo.',

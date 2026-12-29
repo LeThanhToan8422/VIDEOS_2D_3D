@@ -28,7 +28,7 @@ def step(runner, me, log=print):
 
     def rendered(payload, task):
         handler(payload, task)
-        full = runner.files(payload['series'], payload['ep'])[0]
+        full = runner.full(payload['series'], payload['ep'])
         if full.exists():                                            # xếp việc kiểm kỹ thuật cho bản vừa render
             con = renderq.db.connect(path)
             try: pipeline.queue_qa(con, payload['series'], payload['ep'], int(full.stat().st_mtime))

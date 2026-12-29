@@ -1,6 +1,6 @@
-name: publish-tdk
+name: publish
 # Mỗi ngày đăng đúng 1 video (full, rồi từng short) lên YouTube / Facebook / TikTok.
-# Video nằm ở GitHub Release 'tdk-media' (chạy `publish.py push` ở máy local sau khi render).
+# Video nằm ở GitHub Release 'media' (chạy `publish.py push` ở máy local sau khi render).
 on:
   schedule:
     - cron: '30 1 * * *'   # 08:30 giờ VN
@@ -9,7 +9,7 @@ on:
       go:
         description: 'Đăng thật (false = chạy thử)'
         default: 'false'
-concurrency: publish-tdk
+concurrency: publish
 permissions:
   contents: write
   issues: write
@@ -58,7 +58,7 @@ jobs:
         if: always()        # phải lưu kể cả khi có bài lỗi, nếu không lượt sau đăng trùng
         run: |
           rm -rf secrets
-          git config user.name "tdk-bot"; git config user.email "tdk-bot@users.noreply.github.com"
+          git config user.name "studio-bot"; git config user.email "studio-bot@users.noreply.github.com"
           git add series/*/publish
           git diff --cached --quiet || git commit -m "publish: state"
           git pull --rebase --autostash && git push

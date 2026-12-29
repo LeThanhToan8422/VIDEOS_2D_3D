@@ -82,7 +82,7 @@ def perform(con, item, root=ROOT, run=cli):
         if not m: return 'cần "tap" dạng series:epNN'
         sid, ep = m[1], m[2]
         if name == 'unrender': return 'đã bỏ khỏi hàng đợi' if render.remove(con, sid, ep, actor='ceo', reason='chủ kênh yêu cầu qua chat') else 'đang render, không bỏ giữa chừng'
-        if not (root/'series'/sid/'episodes'/ep).is_dir(): return f'{sid} {ep} chưa dựng cảnh'
+        if not (root/'series'/sid/ep).is_dir(): return f'{sid} {ep} chưa có thư mục tập'
         if (root/'series'/sid/'output'/f'{ep}_FULL.mp4').exists(): return f'{ep} đã có bản FULL, không render lại'
         state = root/'series'/sid/'publish'/'state.json'
         if state.exists() and any(k.startswith(f'{ep}-') and isinstance(v, dict) and any(isinstance(p, dict) for p in v.values()) for k, v in json.loads(state.read_text('utf-8')).items()):
@@ -157,7 +157,7 @@ class Chat:
     def snapshot(self, con):
         from core import followup                   # followup dùng lại chat, nên nạp muộn để không nạp vòng
         s = ceo.snapshot(con)
-        logs = sorted(self.db_path.parent.glob('run_ep*.status.txt'), key=lambda f: f.stat().st_mtime)
+        logs = sorted(self.db_path.parent.glob('run_*.log'), key=lambda f: f.stat().st_mtime)
         render_log = logs[-1].read_text('utf-8', 'replace').splitlines()[-4:] if logs else []
         return redact(json.dumps(dict(bay_gio=dt.datetime.now(budget.VN).strftime('%H:%M %d/%m/%Y'), tap=s['episodes'], kho=s['stock'], su_co=s['incidents'][:10],
                                       viec_hong=s['dead'][:5], luot_claude_hom_nay=s['calls_today'], che_do=config.get(con, 'queue.mode'), nhat_ky_render=render_log, viec_hop_giao=followup.report(con)[:15]), ensure_ascii=False))

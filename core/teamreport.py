@@ -29,7 +29,7 @@ def build(con, root, sid, today=None):
     """{vai: [dòng]} – vai trùng mã với ROLES của cuộc họp"""
     today = today or actions.today().isoformat(); pub = root/'series'/sid/'publish'
     q = lambda sql, *a: con.execute(sql, a).fetchall()
-    drafts = lambda d: sorted((pub/'drafts'/d if d else pub/'drafts').glob('TAP_*.md'))
+    waiting = [f for f in (root/'series'/sid).glob('ep??/lines.py') if not (root/'series'/sid/'output'/f'{f.parent.name}_FULL.mp4').exists()]
     stages = ', '.join(f'{r[0]} {r[1]}' for r in q('SELECT status, count(*) FROM episodes WHERE series_id=? GROUP BY status', sid))
     tasks = lambda owner: [f"Việc họp giao đang chờ: {t['title']}" for t in content.pending(con, sid, owner)]
     renders = ', '.join(f'{r[0]} {r[1]}' for r in q("SELECT status, count(*) FROM tasks WHERE type='render' GROUP BY status"))
@@ -42,7 +42,7 @@ def build(con, root, sid, today=None):
     running = q("SELECT count(*) FROM experiments WHERE status='RUNNING'")[0][0]
     out = dict(
         kho=[f'Tập theo trạng thái: {stages or "chưa có"}'],
-        bienkich=[f'Bản nháp chờ duyệt: {len(drafts(""))}, đã bị loại: {len(drafts("rejected"))}', *tasks('writer'), *[f'Khán giả xin / chê (dữ liệu): {x}' for x in replies.requests_lines(con)]],
+        bienkich=[f'Kịch bản chưa dựng: {len(waiting)}', *tasks('writer'), *[f'Khán giả xin / chê (dữ liệu): {x}' for x in replies.requests_lines(con)]],
         sanxuat=[f'Việc render: {renders or "không có"}'],
         duyet=checks + [f"Lỗi hay lặp: {x['category']} {x['times']} lần" for x in knowledge.lessons(con, sid)[:3]] or ['chưa có báo cáo kiểm'],
         dangbai=[f'Ngày còn hẹn đăng từ hôm nay: {len(booked)}' + (f' (tới {booked[-1]})' if booked else ''),

@@ -4,8 +4,8 @@ import pathlib, tempfile, unittest
 from core import analytics, content, db, followup, meetings, memory, preview, teamreport
 from tests.test_orchestrator import Flow as Base
 
-PIPE_PREVIEW = {'script': 'S_MUA_2/TAP_{n:02d}*.md', 'built': 'episodes/{ep}/done.txt', 'build': 'b.py', 'review': 'r.py',
-                'package': 'p.py', 'preview': 'v.py', 'preview_inputs': ['series/s/episodes/{ep}/*.txt']}
+PIPE_PREVIEW = {'script': '{ep}/lines.py', 'built': '{ep}/done.txt', 'build': 'b.py', 'review': 'r.py',
+                'package': 'p.py', 'preview': 'v.py', 'preview_inputs': ['series/s/{ep}/*.txt']}
 
 
 def fresh(case):
@@ -32,11 +32,11 @@ class Broken(Base):
 
     def test_failed_preview_is_repaired_then_closed(self):
         (self.sd/'series.json').write_text(__import__('json').dumps({'name': 'S', 'pipeline': PIPE_PREVIEW}), 'utf-8')
-        d = self.sd/'episodes'/'ep01'; d.mkdir(parents=True); (d/'done.txt').write_text('1')
+        d = self.sd/'ep01'; d.mkdir(parents=True, exist_ok=True); (d/'done.txt').write_text('1')
         def seen(ok):
             preview.record(self.con, 's:ep01', preview.stamp(self.root, PIPE_PREVIEW['preview_inputs'], 'ep01'), ok, 8 if ok else 5, [] if ok else [{'khung': 'k1', 'mo_ta': 'che mặt'}], 'm')
         self.tick(); seen(False); self.tick()
-        rows = self.fixes(); self.assertIn('che mặt', rows[0]['title']); self.assertIn('episodes/ep01', rows[0]['title'])
+        rows = self.fixes(); self.assertIn('che mặt', rows[0]['title']); self.assertIn('s/ep01', rows[0]['title'])
         for n in range(2, 6):                                  # sửa mãi không đạt: thôi giao thêm sau 3 lần
             (d/'done.txt').write_text(str(n)); seen(False); self.tick()
         self.assertEqual(len(self.fixes()), 3)

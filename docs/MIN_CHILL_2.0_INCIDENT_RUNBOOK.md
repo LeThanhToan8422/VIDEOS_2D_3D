@@ -12,7 +12,7 @@ Sự cố hiện ở chuông trên văn phòng, mức KHẨN (1–2), Cảnh bá
 | Khoá hết hạn | mở sự cố | đăng nhập lại |
 | Ổ gần đầy | mở sự cố | dọn khung tạm của tập đã có video |
 | Nơi sao lưu hết chỗ | mở sự cố, không xoá gì | thêm dung lượng |
-| GitHub: hết bài đã hẹn | `watch.yml` ghi `series/watch.json` | kiểm workflow `publish-tdk` |
+| GitHub: hết bài đã hẹn | `watch.yml` ghi `series/watch.json` | kiểm workflow `publish` |
 | Database hỏng | mở sự cố KHẨN | tắt vòng, chép bản mới nhất trong `tdk_work/db_backup` đè lên `chill.db` |
 | Bản sửa mã gây lỗi | — | `rollback <mốc>` |
 | Nghi lộ khoá | — | làm theo [MIN_CHILL_2.0_SECURITY.md](MIN_CHILL_2.0_SECURITY.md) |

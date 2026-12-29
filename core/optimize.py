@@ -1,16 +1,16 @@
 """Tối ưu (đặc tả §30, Phase 6): đo thời gian render, dung lượng, lượt gọi Claude, hiệu quả từng dạng bài; đề xuất. Chỉ đọc, không xoá gì."""
-import datetime as dt, pathlib, re, statistics
-from core import analytics, budget, importer
+import datetime as dt, pathlib, statistics
+from core import analytics, budget, importer, render
 
 
 def render_hours(work):
-    """{tập: giờ} từ các lượt render đã KẾT THÚC"""
+    """{'series_epNN': giờ} từ các lượt render chạy một mạch và xong"""
     out = {}
-    for f in sorted(pathlib.Path(work).glob('run_*.status.txt')):
+    for f in sorted(pathlib.Path(work).glob('run_*.log')):
         lines = f.read_text('utf-8', 'replace').splitlines()
-        if not lines or 'KET THUC - khong loi' not in lines[-1] or any('bo qua' in x for x in lines): continue      # lượt chạy tiếp không phản ánh cả tập
-        t = [dt.datetime.strptime(x[:8], '%H:%M:%S') for x in (lines[0], lines[-1]) if re.match(r'\d\d:\d\d:\d\d', x)]
-        if len(t) == 2: out[f.name[4:-11]] = round(((t[1] - t[0]).total_seconds() % 86400)/3600, 2)
+        marks = lambda tag: [dt.datetime.fromisoformat(x[len(tag):-3]) for x in lines if x.startswith(tag)]
+        began, ended = marks(render.BEGIN), marks(render.END)
+        if len(began) == 1 and ended: out[f.stem[4:]] = round((ended[-1] - began[0]).total_seconds()/3600, 2)      # chạy tiếp không phản ánh cả tập
     return out
 
 

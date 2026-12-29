@@ -154,8 +154,8 @@ class Migration(Base):
 class Import(Base):
     def test_legacy_import_is_idempotent_and_read_only(self):
         root = pathlib.Path(self.tmp.name)/'repo'; s = root/'series'/'demo'
-        for d in ('publish', 'output', 'S_MUA_1'): (s/d).mkdir(parents=True)
-        (s/'series.json').write_text('{"name": "Demo"}', 'utf-8'); (s/'S_MUA_1'/'TAP_03_x.md').write_text('x', 'utf-8')
+        for d in ('publish', 'output', 'ep03'): (s/d).mkdir(parents=True)
+        (s/'series.json').write_text('{"name": "Demo"}', 'utf-8'); (s/'ep03'/'lines.py').write_text('x', 'utf-8')
         (s/'output'/'ep01_FULL.mp4').write_bytes(b'abc')
         (s/'publish'/'state.json').write_text(json.dumps({'days': {'ep01': '2026-01-01'}, 'ep01-full': {'day': '2026-01-01', 'youtube': {'state': 'uploaded', 'id': 'Y1'}, 'tiktok': {'state': 'error'}}}), 'utf-8')
         before = {p: p.read_bytes() for p in s.rglob('*') if p.is_file()}

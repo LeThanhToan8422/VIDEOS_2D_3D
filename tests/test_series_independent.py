@@ -2,7 +2,6 @@
 import pathlib, re, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-NAMES = ('tai_sao', 'tay_du_ky', 'what_if')                # series đã bỏ; series hiện có đọc từ series/
 
 
 class SeriesIndependent(unittest.TestCase):
@@ -11,7 +10,7 @@ class SeriesIndependent(unittest.TestCase):
             yield from (f for f in (ROOT/folder).rglob('*') if f.suffix in ('.py', '.yml', '.html'))
 
     def test_no_series_name_in_shared_code(self):
-        names = set(NAMES) | {f.parent.name for f in (ROOT/'series').glob('*/series.json')}
+        names = {f.parent.name for f in (ROOT/'series').glob('*/series.json')}
         bad = [f'{f.relative_to(ROOT)}: {n}' for f in self.shared() for n in names if re.search(rf'(?<![A-Za-z0-9_]){n}(?![A-Za-z0-9_])', f.read_text('utf-8'))]        # không tính tên repo VIDEOS_2D_3D
         self.assertEqual(bad, [])
 

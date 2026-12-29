@@ -39,7 +39,7 @@ class SingleInstance(unittest.TestCase):
         self.assertEqual(second.returncode, 0, second.stderr)
         self.assertIn('đã có một bản', second.stdout)
         self.assertNotIn('READY', second.stdout)
-        only = self.run_once('--only', 'tay_du_ky:ep10')                 # chế độ một tập không bị chặn
+        only = self.run_once('--only', 'demo:ep10')                 # chế độ một tập không bị chặn
         self.assertEqual(only.returncode, 0, only.stderr)
         self.assertIn('dừng:', only.stdout)
         first.kill(); first.wait()                                       # chết đột ngột, không kịp dọn gì

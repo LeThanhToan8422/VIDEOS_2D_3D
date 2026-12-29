@@ -2,25 +2,18 @@
 
 ## Cấu trúc
 - `core/render.py`: hàng đợi render chung mọi series (lane `render`, mỗi lúc một tập) và cách chạy lệnh render của series.
-- `series/tay_du_ky/tools/renderq.py`: giữ tên hàm cũ (`add`, `remove`, `pending`, `failed`, `current`), nên điều khiển, bảng tiến độ, tự dựng tập không phải sửa.
+- `studio/renderq.py`: gọi tập bằng `series:epNN` (`add`, `remove`, `pending`, `failed`, `current`).
 - `render_queue.py`: vòng chạy (nhường máy, chờ đĩa trống, nhận việc).
 - Dữ liệu: bảng `tasks` trong `C:\Users\as\tdk_work\chill.db`, mỗi lần đổi trạng thái ghi vào `audit_events`.
 
-## Khác trước
+## Hành vi
 - Máy tắt hoặc đóng cửa sổ giữa chừng: việc trở lại hàng đợi, không tính là một lần hỏng.
 - Hỏng 3 lần: vào dead-letter và mở một sự cố; thêm lại vào hàng đợi thì sự cố đóng.
-- `run_ep.py` thoát mã 1 khi lỗi (trước đây luôn thoát 0).
-- Tập đã đăng bị bỏ khỏi hàng đợi.
+- Tập đã đăng bị bỏ khỏi hàng đợi. Đã có video full thì không render lại.
 
-## Chuyển dữ liệu
-Lần chạy đầu, `render_queue.txt/.done/.failed` được nạp vào database rồi đổi tên thành `*.cu` (không xoá).
+## Lệnh render của series
+Khai ở `series.json` ("render"), nhận `epNN`, thoát mã khác 0 khi lỗi. Nhật ký: `tdk_work/run_<series>_<ep>.log`.
+In `TIEN_DO <phần trăm> <việc đang làm>` để văn phòng hiện tiến độ. Chỉ tạo `output/epNN_FULL.mp4` khi video đã hoàn chỉnh.
 
-## Đã kiểm tra
-- `python -m unittest tests.test_render tests.test_publishing tests.test_core`: 34 test qua (render dùng lệnh giả).
-- Nạp bản sao hàng đợi thật: 11 tập ep10–ep20, đúng thứ tự.
-
-## Chưa kiểm chứng
-Chưa render thật tập nào qua hàng đợi mới, chưa bật lại hệ thống.
-
-## Quay lại bản cũ
-Revert commit này rồi đổi tên các file `*.cu` về tên cũ.
+## Kiểm tra
+`python -m unittest tests.test_render tests.test_office` (render dùng lệnh giả).

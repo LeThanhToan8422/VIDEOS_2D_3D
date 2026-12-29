@@ -15,7 +15,7 @@ def scan(text): return [name for name, pat in PATTERNS.items() if re.search(pat,
 def episode(root, sid, number):
     """lỗi của một tập; không in ra chính dữ liệu bị bắt"""
     sd = pathlib.Path(root)/'series'/sid; bad = []
-    files = [*sd.glob(f'*MUA*/TAP_{number:02d}*.md'), *sd.glob(f'scripts/ep{number:02d}.ep')]
+    files = sorted((sd/f'ep{number:02d}').glob('lines.py'))
     for f in files:
         bad += [f'{f.name}: có {x}' for x in scan(f.read_text('utf-8', 'replace'))]
     try: meta = json.loads((sd/'publish'/'meta.json').read_text('utf-8')).get(str(number)) or {}

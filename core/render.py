@@ -1,10 +1,16 @@
 """Hàng đợi render chung cho mọi series, chạy trên core.queue (lane 'render', mỗi lúc một tập).
 Tập được gọi bằng (series, ep). Một tập chỉ có một việc: idempotency key 'render:<series>:<ep>'."""
-import json, os, pathlib, subprocess, sys
+import datetime as dt, json, os, pathlib, subprocess, sys
 from core import db, queue
 
 LANE = 'render'
 LIVE = ('QUEUED', 'RETRY_WAIT', 'RUNNING')
+# mốc trong nhật ký run_<series>_<ep>.log. Lệnh render của series in "TIEN_DO <phần trăm> <việc đang làm>" để văn phòng hiện tiến độ,
+# và chỉ được tạo output/<ep>_FULL.mp4 khi video đã hoàn chỉnh (ghi ra file khác rồi đổi tên)
+BEGIN, END = '== BAT DAU ', '== XONG '
+
+
+def log_name(sid, ep): return f'run_{sid}_{ep}.log'
 
 
 def key(sid, ep): return f'render:{sid}:{ep}'
@@ -72,28 +78,23 @@ class Runner:
         """ready: khung mẫu đã duyệt chưa; chưa thì việc nằm chờ, không tính là hỏng"""
         self.series = pathlib.Path(root)/'series'; self.work = pathlib.Path(work); self.published = published; self.ready = ready
 
-    def files(self, sid, ep):
-        """(video full, tên dùng cho file trạng thái/nhật ký)"""
-        default = json.loads((self.series/'kenh.json').read_text('utf-8'))['default_series']
-        return self.series/sid/'output'/f'{ep}_FULL.mp4', ep if sid == default else f'{sid}_{ep}', sid == default
+    def full(self, sid, ep): return self.series/sid/'output'/f'{ep}_FULL.mp4'
 
     def finished(self, sid, ep):
-        """đã có full và lượt trước kết thúc sạch thì không render lại"""
-        full, name, default = self.files(sid, ep)
-        status = self.work/f'run_{name}.status.txt'
-        if not full.exists() or not status.exists(): return False
-        lines = status.read_text('utf-8', 'replace').strip().splitlines()
-        return bool(lines) and 'KET THUC - khong loi' in lines[-1]
+        """đã có video full thì không render lại"""
+        return self.full(sid, ep).exists()
 
     def __call__(self, payload, task):
-        sid, ep = payload['series'], payload['ep']; full, name, default = self.files(sid, ep)
+        sid, ep = payload['series'], payload['ep']; full = self.full(sid, ep)
         if self.published(sid, ep) or self.finished(sid, ep): return
         if not self.ready(sid, ep): raise queue.Later(600, 'chờ duyệt khung mẫu')
         try: script = self.series/sid/json.loads((self.series/sid/'series.json').read_text('utf-8'))['render']
         except (OSError, ValueError, KeyError): script = None
         if not script or not script.exists(): raise RuntimeError(f'{sid}: series.json không có lệnh render')
-        env = dict(os.environ) if default else dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
-        with open(self.work/f'run_{name}.log', 'a', encoding='utf-8') as log:
-            code = subprocess.run([sys.executable, '-X', 'utf8', str(script), ep], stdout=log, stderr=subprocess.STDOUT, env=env).returncode
-        if code: raise RuntimeError(f'lệnh render thoát mã {code}, xem run_{name}.log')
+        name = log_name(sid, ep); stamp = lambda mark: f'{mark}{dt.datetime.now().isoformat(timespec="seconds")} ==\n'
+        with open(self.work/name, 'a', encoding='utf-8') as log:
+            log.write(stamp(BEGIN)); log.flush()
+            code = subprocess.run([sys.executable, '-X', 'utf8', str(script), ep], stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, PYTHONUNBUFFERED='1')).returncode
+            if not code and full.exists(): log.write(stamp(END))
+        if code: raise RuntimeError(f'lệnh render thoát mã {code}, xem {name}')
         if not full.exists(): raise RuntimeError('render xong nhưng không có video full')
