@@ -70,8 +70,7 @@ def fetch_views(platform, ids):
         batch = ids[i:i+10]
         data = buffer.gql('query{' + ' '.join(f'a{n}: post(input: {{id: {json.dumps(x)}}}) {buffer.POST_FIELDS}' for n, x in enumerate(batch)) + '}')
         for n, pid in enumerate(batch):
-            r = data.get(f'a{n}') or {}; m = {x['type']: x['value'] for x in r.get('metrics') or []}
-            views = m['views'] if 'views' in m else m.get('impressions')
+            r = data.get(f'a{n}') or {}; views = buffer.numbers(r.get('metrics'))[0]
             if r.get('status') == 'sent' and views is not None: out[pid] = int(views)
     return out
 
