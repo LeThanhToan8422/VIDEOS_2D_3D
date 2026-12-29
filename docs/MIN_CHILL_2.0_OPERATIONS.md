@@ -49,3 +49,6 @@ Mở http://127.0.0.1:8791 và bấm "Nhắn Sếp" (hoặc thêm `#chat` vào �
 - **Báo cáo trước họp** (`core/teamreport.py`): số của từng vai tính từ dữ liệu, đưa vào đề bài họp và biên bản. Lượt họp vẫn là một lượt Claude.
 - **Mục tiêu bản full** (`goal.full_views_7d`, mặc định 50, chỉ chủ kênh đổi): Linh, Minh. Chưa đạt thì họp nghiên cứu bắt buộc đề một thay đổi. Trả lời bình luận chưa tự làm.
 - **Kết luận thử nghiệm**: ghi vào bộ nhớ (90 ngày) và vào lời dặn biên kịch.
+
+## Lệnh MIN CHILL 2.1
+`golive` (điều kiện bật toàn bộ), `restore-drill`, `dead` / `retry-dead <mã> --note`, `review-week`, `review-month`, `scorecard [YYYY-MM]`, `cost`, `manifest series:epNN`, `bench media`, `comments`. Định nghĩa: `MIN_CHILL_2.1_POLICY.md`; thực trạng: `MIN_CHILL_2.1_AUDIT.md`.

@@ -1,0 +1,22 @@
+name: tests
+# CI độc lập với máy render: mọi lần đẩy mã đều chạy test và kiểm kiểu trên máy sạch
+on:
+  push:
+    paths: ['core/**', 'engine/**', 'tests/**', 'series/**/*.py', '.github/workflows/tests.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install requests pillow numpy pycairo opencv-python-headless psutil pyflakes mypy
+      - run: choco install ffmpeg -y --no-progress
+      - run: python -X utf8 -m unittest discover -s tests -t .
+        env: { PYTHONUTF8: '1' }
+      - run: python -X utf8 -m mypy core --ignore-missing-imports

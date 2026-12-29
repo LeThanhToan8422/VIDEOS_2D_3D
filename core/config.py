@@ -16,6 +16,8 @@ SPEC = {
     'followup.auto_release': (False, lambda v: type(v) is bool, True),      # việc họp giao: bản sửa đạt test + review thì tự gộp
     'meeting.research_per_day': (3, integer(0, 6), False),        # trong đó được kèm nghiên cứu (tốn lượt Claude)
     'goal.full_views_7d': (50, integer(1, 10_000_000), True),     # mục tiêu người xem: trung vị view YouTube bản full sau 7 ngày
+    'community.auto_reply': (False, lambda v: type(v) is bool, True),     # đăng trả lời công khai thay chủ kênh: mặc định tắt
+    'community.max_replies_per_day': (10, integer(0, 100), True),
     'publish.time': ('12:00', clock, True),
     'publish.ahead_days': (2, integer(0, 7), False),
     'publish.verify_grace_hours': (6, num(1, 72), False),

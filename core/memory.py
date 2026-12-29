@@ -1,6 +1,6 @@
 """Bộ nhớ công ty (đặc tả §20): mỗi ghi chú có nhóm, loại (sự thật / quan sát / giả thuyết / khuyến nghị), nguồn, độ tin cậy,
 ngày cần xem lại và version. Sửa là thay bằng bản mới, bản cũ giữ nguyên."""
-import datetime as dt
+import datetime as dt, re
 from core import db
 
 GROUPS = ('brand', 'series', 'audience', 'winning', 'failed', 'production', 'incident', 'strategy', 'policy', 'cost')
@@ -35,6 +35,14 @@ def current(con, grp=None, today=None):
                                          (today or dt.date.today().isoformat(), grp, grp))]
 
 
+def retire(con, note_id, actor, reason):
+    """đánh dấu lỗi thời: không dùng nữa nhưng giữ để truy lại"""
+    if not reason.strip(): raise ValueError('phải ghi lý do')
+    with db.tx(con):
+        if not con.execute("UPDATE memory_notes SET superseded_by=? WHERE note_id=? AND superseded_by IS NULL", (f'lỗi thời: {reason}'[:200], note_id)).rowcount: raise ValueError('không có ghi chú này')
+        db.audit(con, actor, 'memory.retire', note_id, reason=reason)
+
+
 def brief(con, limit=5):
     """lời dặn cho người viết / người dựng: khuyến nghị tin cậy từ 'vừa' trở lên, và kết quả các thử nghiệm đã xong"""
     notes = current(con); out = []
@@ -42,4 +50,17 @@ def brief(con, limit=5):
     if good: out.append('=== GỢI Ý TỪ SỐ LIỆU ===\n' + '\n'.join(f"- {n['content']} (nguồn: {n['source']}, tin cậy {n['confidence']})" for n in good))
     tried = [n for n in notes if n['source'].startswith('experiment:')][:limit]
     if tried: out.append('=== KẾT QUẢ THỬ NGHIỆM ĐÃ XONG (tin cậy thấp: cùng lúc còn nhiều thứ đổi) ===\n' + '\n'.join(f"- {n['content']}" for n in tried))
+    used = [n['note_id'] for n in [*good, *tried]]                  # truy được việc nào đã dùng bài học nào
+    if used:
+        with db.tx(con): db.audit(con, 'knowledge', 'memory.used', ','.join(used))
     return '\n'.join(out)
+
+
+def from_research(con, text, source_day):
+    """giữ lại nhận định nghiên cứu có kèm nguồn: ghi là giả thuyết, kèm link và ngày. Dòng không có nguồn thì bỏ"""
+    n = 0
+    for line in text.splitlines():
+        link = re.search(r'https?://[^\s)\]]+', line)
+        claim = re.sub(r'\[[^\]]*\]\([^)]*\)|\([^()]*https?://[^()]*\)|https?://\S+', '', line).strip(' -*•:')
+        if link and len(claim) > 30 and n < 6: add(con, 'audience', 'hypothesis', claim[:250], f'{link[0]} (xem ngày {source_day})', 'thấp', days=45); n += 1
+    return n

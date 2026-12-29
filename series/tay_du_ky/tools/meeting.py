@@ -258,10 +258,11 @@ Trả về DUY NHẤT một JSON tiếng Việt:
     if full.get('viec') and full.get('vai') == 'kythuat': items = [{'viec': f"Bản full: {full['viec']}", 'uu_tien': 1}, *items]
     handoff = [x for x in [full, *(j.get('viec_noi_dung') or [])] if isinstance(x, dict) and x.get('viec') and x.get('vai') in content.OWNERS][:3]
     todo = [f"[P{x.get('uu_tien') if str(x.get('uu_tien')) in ('1', '2', '3') else 2}] {str(x.get('viec', ''))[:250]}" for x in items if x.get('viec')][:3]
-    from core import db, outcomes
+    from core import db, memory, outcomes
     done_eps = [int(f.name[2:4]) for f in (SD/'output').glob('ep??_FULL.mp4')]
     con = db.connect()
     try:
+        memory.from_research(con, web, today)
         outcomes.register(con, SD.name, j.get('thu_nghiem') if isinstance(j.get('thu_nghiem'), dict) else {}, max(done_eps, default=0) + 1)
         given = [f"{ROLES[x['vai']]}: {str(x['viec'])[:250]}" for x in handoff if content.add(con, SD.name, x['vai'], x['viec'])]
     finally: con.close()

@@ -1,7 +1,7 @@
 """Hard gate kỹ thuật (đặc tả §12.1): lỗi là chặn đăng, điểm cao cũng không qua. Đo bằng ffprobe/ffmpeg, không dùng AI.
 Một báo cáo cho một tập, gồm mọi file của tập đó kèm checksum, nên biết báo cáo ứng với đúng bản video nào."""
 import json, re, subprocess
-from core import config, db, importer, privacy
+from core import config, db, importer, policy, privacy
 
 REVIEWER = 'qa.technical'
 
@@ -51,6 +51,8 @@ def judge(m, kind, limits):
     bad += [f'lỗi giải mã: {e}' for e in m['errors']]
     inside = lambda s, e: s > 1 and e < m['duration'] - 1                      # mờ từ/đến đen ở đầu cuối là bình thường
     bad += [f'đen hình {e-s:.1f}s ở {s:.0f}s' for s, e in m['black'] if e - s >= limits['black_seconds'] and inside(s, e)]
+    dark = sum(e - s for s, e in m['black'])
+    if dark >= .5*m['duration']: bad.append(f'đen hình {dark:.0f}s trên {m["duration"]:.0f}s')       # đen từ giây 0 không phải "mờ từ đen"
     for s, e in m['silence']:
         if e - s >= limits['silence_block']: bad.append(f'im lặng {e-s:.1f}s ở {s:.0f}s')
         elif e - s >= limits['silence_warn'] and inside(s, e): warn.append(f'im lặng {e-s:.1f}s ở {s:.0f}s')
@@ -75,6 +77,10 @@ def episode(con, episode_id, root=importer.ROOT, measure=measure, log=print):
     sid, ep = episode_id.split(':')
     for note in privacy.episode(root, sid, int(ep[2:])):
         for x in files.values(): x['fail'].append(note)
+    if (root/'.git').exists() and (root/'series'/'giay_phep.json').exists():       # tài sản không rõ quyền dùng: chặn, điểm cao cũng không bù
+        loose = [f for f in policy.unlicensed(root) if f.startswith((f'series/{sid}/', 'engine/', 'assets/'))]
+        for x in files.values():
+            if loose: x['fail'].append(f'tài sản chưa khai nguồn: {", ".join(loose[:3])}')
     passed = not any(x['fail'] for x in files.values())
     version = run(['ffmpeg', '-version']).stdout.split('\n')[0][:80]
     with db.tx(con):
