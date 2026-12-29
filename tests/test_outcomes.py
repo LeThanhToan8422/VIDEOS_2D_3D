@@ -1,4 +1,5 @@
 """đo kết quả sau khi làm, thử nghiệm của họp, ưu tiên và lọc trùng"""
+from unittest import mock
 import datetime as dt, pathlib, tempfile, unittest
 from core import actions, analytics, chat, db, followup, outcomes, routines
 
@@ -65,4 +66,4 @@ class Office(Base):
         (self.root/'meetings').mkdir(); (self.root/'meetings'/'2026-03-01.md').write_text('# Họp\ntoken=abc123456789', 'utf-8')
         got = chat.Chat(self.root/'x.db', self.root, self.root).meetings()
         self.assertEqual(got['minutes'][0]['name'], '2026-03-01'); self.assertNotIn('abc123456789', got['minutes'][0]['text'])
-        self.assertIn('--add-dir', chat.command_line(None))
+        with mock.patch.object(chat, 'exe', return_value='claude'): self.assertIn('--add-dir', chat.command_line(None))

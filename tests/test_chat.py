@@ -1,4 +1,5 @@
 """chat với Sếp: chỉ lệnh trong danh sách được chạy, khóa bí mật bị che, trang khác không gửi được lệnh"""
+from unittest import mock
 import http.server, json, pathlib, sys, tempfile, threading, unittest, urllib.error, urllib.request
 from core import chat, db
 
@@ -57,7 +58,7 @@ class Talk(Base):
         self.assertEqual(len(self.prompts), chat.ROUNDS)
 
     def test_cli_is_read_only(self):
-        line = chat.command_line('abc')
+        with mock.patch.object(chat, 'exe', return_value='claude'): line = chat.command_line('abc')     # máy kiểm tự động không cài Claude Code
         self.assertIn('--restricted', line)
         self.assertEqual(line[line.index('--tools') + 1], 'Read,Glob,Grep')
 
