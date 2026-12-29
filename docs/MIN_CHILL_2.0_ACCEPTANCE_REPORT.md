@@ -44,7 +44,7 @@ Cảnh báo chỉ hiện trên văn phòng (chủ kênh chọn, không dùng Tel
 
 ## Ngoài §40
 - §16.1 circuit breaker: chỉ có tạm nghỉ khi Claude hết hạn mức; chưa có cho nhà cung cấp khác.
-- §34 phân loại video What If chưa đạt: chưa làm. Không xoá, không tự đăng.
+- §34 phân loại video What If: đã làm ([REVIEW_BACKLOG](../series/what_if/docs/REVIEW_BACKLOG.md)), xem qua khung hình, chưa nghe tiếng. Không xoá, không đăng.
 - §35 đưa bài học vào cấu hình hình / Shorts: chưa làm.
 - §49 tài liệu: còn thiếu ARCHITECTURE, OPERATIONS, SECURITY, AGENT_ROLES, INCIDENT_RUNBOOK, ROADMAP.
 
