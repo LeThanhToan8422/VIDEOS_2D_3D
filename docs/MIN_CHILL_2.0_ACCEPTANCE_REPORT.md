@@ -45,6 +45,7 @@ Cảnh báo chỉ hiện trên văn phòng (chủ kênh chọn, không dùng Tel
 ## Ngoài §40
 - §16.1 circuit breaker: có cho đường gọi Claude của điều phối (`core/breaker.py`); đăng bài và GitHub chưa dùng.
 - §25 chấm Agent: engineer 4 ca, người kiểm kịch bản 5, biên kịch 2, nghiên cứu 2, đã chạy thật ngày 2026-12-29, đều đúng (bộ nghiên cứu phải sửa cách chấm: bản đầu coi link trang chủ là bịa nguồn). Bộ nhỏ, chỉ bắt được tụt dốc rõ.
+- §24 tự sửa lỗi: đã chạy thật trên repo này một lần (lỗi mở hai bản `run`): engineer sửa trong nhánh riêng, test và review đạt, gộp bằng `release`. Lỗi và lệnh chạy do người vận hành đưa vào; đường tự nhận lỗi từ việc hỏng (`repair.auto`) mới có test giả lập.
 - §34 phân loại video What If: đã làm ([REVIEW_BACKLOG](../series/what_if/docs/REVIEW_BACKLOG.md)), xem qua khung hình, chưa nghe tiếng. Không xoá, không đăng.
 - §35 đưa bài học vào cấu hình hình / Shorts: ảnh bìa đổi kiểu theo A/B; Short từ ep11 bỏ 0,7 s im ở đầu (luật cố định chọn theo số liệu giữ chân, chưa tự điều chỉnh).
 - §49 tài liệu: đã có ARCHITECTURE, OPERATIONS, SECURITY, AGENT_ROLES, INCIDENT_RUNBOOK, ROADMAP.
