@@ -30,7 +30,7 @@ def stage(S, t, TL, u):
     heat(S, t, .12)
     S['shake'] = 3
     dead = t >= SC['l17'][0]+.5
-    S['items'].append((lambda cr, xx, yy, s, t=t, dead=dead: guardarm(cr, xx, yy, s, t, 0.0 if dead else 1.0, 1.0 if not dead else .75), 1850, 640, 1.0))
+    S['items'].append((lambda cr, xx, yy, s, t=t, dead=dead: guardarm(cr, xx, yy, s, t, 0.0 if dead else 1.0, 1.0 if not dead else .75), 1850, 400, 1.0))
     if SC['l16'][0] <= t < SC['l17'][0]+.5: S.setdefault('ckw', {})['honghai'] = dict(fire=.5, tm=t)
     if dead: S['shake'] = 0
     if lid == 'l1': S['base']['minh'] = dict(pose='tantrum', eyes='open', mouth='vO')

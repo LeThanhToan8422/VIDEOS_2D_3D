@@ -122,10 +122,10 @@ def cam(S, TL, t, cast_x, z0=1.5, z1=1.68, wide=(1.25, 1.4), fy=700):
                 (pfx, pfy, pz, pr), _ = _shot(TL, pl, 1.0, pb-pa, xs, f, wide0, fy, idx-1)
                 k = _ease(tsec/.18); fx = _lerp(pfx, fx, k); fyy = _lerp(pfy, fyy, k); z = _lerp(pz, z, k); roll = _lerp(pr, roll, k)
         S['focus'] = (fx+sw[0], fyy+sw[1]); S['zoom'] = max(1.0, z)*(1+.005*math.sin(t*.9)); S['roll'] = roll
-        life(S, TL, t, xs, lid, tsec, who); crowd(S, TL, t, xs, lid, tsec, who); resize(S, xs, shrink); fit(S, TL)
+        life(S, TL, t, xs, lid, tsec, who); crowd(S, TL, t, xs, lid, tsec, who); resize(S, xs, shrink); fit(S, TL); headroom(S, TL)
     elif xs:
         avg = sum(xs.values())/len(xs); S['focus'] = (avg+sw[0], fy-30+sw[1]); S['zoom'] = max(1.0, _lerp(wide[0], wide[1], .5))
-        life(S, TL, t, xs, None, 0, None); crowd(S, TL, t, xs, None, 0, None); resize(S, xs, shrink); fit(S, TL)
+        life(S, TL, t, xs, None, 0, None); crowd(S, TL, t, xs, None, 0, None); resize(S, xs, shrink); fit(S, TL); headroom(S, TL)
 
 
 def resize(S, xs, c):
@@ -152,6 +152,21 @@ def fit(S, TL=None, margin=200):
     fx, fy_ = S.get('focus', (960, 650))
     a, b = hi+margin-half, lo-margin+half
     S['focus'] = ((lo+hi)/2 if a > b else max(a, min(b, fx)), fy_)
+
+
+def headroom(S, TL, gap=24.0):
+    """nâng máy để đỉnh mũ / sừng của người đang ở giữa khung không bị mép trên cắt. Chỉ nâng, không hạ."""
+    feet = getattr(TL, 'FEET', None)
+    if not feet or S.get('no_fit'): return
+    import groupshot
+    z = max(1.0, S.get('zoom', 1.0)); fx, fy = S.get('focus', (960, 650)); X = S.get('x', {})
+    tops = []
+    for w in S['show']:
+        c = TL.CAST.get(w)
+        if not c or c.get('orb') or w not in X or abs(X[w]-fx) > 960.0/z*.7: continue
+        h = min(groupshot._top(TL, w), 5.2*c['R'])*S.get('rs', {}).get(w, 1.0)          # không tính hào quang / mây
+        tops.append(feet+c.get('dy', 0)+S['dy'].get(w, 0)-h)
+    if tops: S['focus'] = (fx, max(540.0/z, min(fy, min(tops)-gap+540.0/z)))
 
 
 # ------------------------------------------------------------------ CANH DONG NGUOI (muc 2): xep tang chieu sau, khong dung thanh mot hang ngang

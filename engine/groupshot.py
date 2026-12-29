@@ -70,7 +70,7 @@ def solo(S, TL, t, xs, lid, who):
     """nguoi ngoi ngai / lo lung dang noi: can rieng nguoi do"""
     c = TL.CAST[who]; a, b = TL.SCHED[lid][0], TL.SCHED[lid][1]; uu = max(0.0, min(1.0, (t-a)/max(b-a, 1e-3)))
     x = xs[who] if abs(xs[who]-960) < 200 else 960.0                              # chi co mot nguoi: khong de lech sang mep
-    h = min(_top(TL, who), 3.2*c['R'])                                            # khong tinh hao quang / may duoi chan
+    h = min(_top(TL, who), 5.2*c['R'])                                            # khong tinh hao quang / may; du cho sung va long mu
     top = c.get('dy', 0)+S.get('dy', {}).get(who, 0)-h
     z = max(1.35, min(ZMAX, 700.0/h))*(1+.03*uu)
     S['show'] &= {who}; S.setdefault('x', {})[who] = x
@@ -102,6 +102,7 @@ def shot(S, TL, t, xs, lid, idx):
     S['focus'] = (centre+3.0*math.sin(t*1.3), 880-(feet-540.0)/z+2.0*math.sin(t*1.7))   # chan nguoi o ~82-86% chieu cao khung
     S['zoom'] = z*(1+.02*uu); S['roll'] = 0.0
     alive(S, TL, t, new, lid, who, k)
+    D.headroom(S, TL, gap=40.0)                                          # sau khi người nói được phóng to mới đo đầu
 
 
 

@@ -9,7 +9,7 @@ SUBCOL = {'trankha': (170, 225, 190), 'nhilang': (150, 190, 255), 'haotk': (200,
 def lerp(a, b, u): return a+(b-a)*max(0, min(1, u))
 def ease(u): u = max(0, min(1, u)); return u*u*(3-2*u)
 def clampf(z, f):
-    if z < .96: return f   # lui xa that su (zoom<.96): cho phep nhin vuot mep nen (nen duoc keo dan/lap vien)
+    if z < .96: return (f[0], min(f[1], HH-HH/2/z))   # lui xa that su (zoom<.96): cho phep nhin vuot mep nen (nen duoc keo dan/lap vien)
     z = max(z, 1.0)         # zoom 0.96-1.0 (rung nhe/hoi tho) van khoa trong khung nen
     return (min(max(f[0], W/2/z), W-W/2/z), min(max(f[1], HH/2/z), HH-HH/2/z))
 def walk(t, rate=5): return 'walk_a' if int(t*rate) % 2 == 0 else 'walk_b'

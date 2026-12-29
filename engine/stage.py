@@ -10,10 +10,18 @@ ORDER = ['far', 'mid', 'ground', 'props']          # drawn before characters; 'f
 LIGHT = {}
 
 _cache = {}
+def extend_down(a):
+    """kéo hàng đặc cuối cùng của lớp nền xa xuống tới đáy: zoom làm các lớp trôi khác tốc độ, không có phần này sẽ hở khe đen"""
+    solid = a[..., 3] > .99; h, w = solid.shape
+    last = np.where(solid.any(0), h-1-np.argmax(solid[::-1], axis=0), h-1)
+    return a[np.minimum(np.arange(h)[:, None], last[None, :]), np.arange(w)[None, :]]
+
+
 def load(scene):
     if scene in _cache: return _cache[scene]
     meta = json.load(open(f'{paths.BG_DIR}/layers/{scene}.json'))
     L = {n: np.asarray(Image.open(f'{paths.BG_DIR}/layers/{scene}_{n}.png').convert('RGBA'), np.float32)/255 for n in meta['layers']}
+    if 'far' in L: L['far'] = extend_down(L['far'])
     _cache[scene] = (L, meta); return L, meta
 
 def warp(rgba, z, f, c, opaque=False):

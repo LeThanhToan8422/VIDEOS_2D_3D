@@ -27,7 +27,7 @@ def stage(S, t, TL, u):
     orb_for(S, t, TL, [])
     X.update(satang=200, bachlong=360, bajie=520, wukong=860, minh=1040, honghai=1240, r001=690)
     for w in list(X): S['base'][w] = dict(pose='stand')
-    S['items'].append((lambda cr, xx, yy, s, t=t: guardarm(cr, xx, yy, s, t, .15, .75), 1850, 640, 1.0))
+    S['items'].append((lambda cr, xx, yy, s, t=t: guardarm(cr, xx, yy, s, t, .15, .75), 1850, 400, 1.0))
     S['base']['honghai'] = dict(pose='sit', eyes='open', mouth='frown'); D['honghai'] = -50
     S['base']['minh'] = dict(pose='kneel')
     if lid == 'l1': S['base']['minh'] = dict(pose='kneel', eyes='open', mouth='flat')

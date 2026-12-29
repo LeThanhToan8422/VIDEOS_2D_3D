@@ -32,7 +32,7 @@ def stage(S, t, TL, u):
         S['bg'] = 'ancient_cave'; only(S, ('none',))
         if t < c1[1]+.4: black(1.0)
         S['zoom'] = 1.0; S['focus'] = (960, 650)
-        S['items'].append((lambda cr, xx, yy, s, t=t: guardarm(cr, xx, yy, s, t, .9, .8), 1750, 640, 1.0))
+        S['items'].append((lambda cr, xx, yy, s, t=t: guardarm(cr, xx, yy, s, t, .9, .8), 1750, 400, 1.0))
         S['screen'].append(lambda cr, t=t: (cr.set_source_rgba(1, .2, .1, .12+.05*math.sin(t*6)), cr.rectangle(0, 0, W, HH), cr.fill()))
         panel(S, 340, 60, 1240, 400, 'GUARDIAN NETWORK', ['FIRE UNIT: COMPATIBILITY CONFIRMED', 'NEW COMMANDER SIGNATURE DETECTED', 'IDENTITY: LÊ MINH'], R=38, warn=True)
     else:

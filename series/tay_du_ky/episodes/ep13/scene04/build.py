@@ -33,7 +33,7 @@ def stage(S, t, TL, u):
     if rch > 0: S['shake'] = 4
     if t > l5: X['honghai'] = lerp(1330, 1480, ease(cl((t-l5)/3.0)))
     if t > l5: S['base']['honghai'] = dict(pose='tantrum', eyes='shock', mouth='vO')
-    S['items'].append((lambda cr, xx, yy, s, t=t, rch=rch: guardarm(cr, xx, yy, s, t, 1.0, ease(rch)), 1850, 640, 1.0))
+    S['items'].append((lambda cr, xx, yy, s, t=t, rch=rch: guardarm(cr, xx, yy, s, t, 1.0, ease(rch)), 1850, 400, 1.0))
     if lid == 'l1': S['base']['r001'] = dict(pose='stand', eyes='shock', mouth='vO')
     if lid == 'l2': S['base']['minh'] = dict(pose='cross', eyes='open', mouth='flat')
     if lid == 'l3': S['base']['honghai'] = dict(pose='hips', eyes='angry', mouth='vA')

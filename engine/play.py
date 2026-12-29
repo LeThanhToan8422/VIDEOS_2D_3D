@@ -24,7 +24,7 @@ def run(cfg):
     TL = Timeline(LINES, DUR, AUD, beats_after=cfg.get('beats_after'), head=cfg.get('head', [('open', 1.2)]), tail=cfg.get('tail', [('end', 1.4)]), prefix=cfg.get('prefix', ''))
     S_ = TL.SCHED; END_T = TL.END_T
     if groupshot.suits(HERE): groupshot.enable()                    # canh dong nguoi: cat nhom 3 thay vi dan hang ngang
-    TL.KIND = KIND; TL.CAST = cast   # director.py doc loai cam xuc tung cau va be ngang nhan vat
+    TL.KIND = KIND; TL.CAST = cast; TL.FEET = cfg['feet']   # director.py doc loai cam xuc tung cau va be ngang nhan vat
 
     def default_state(t):
         lid = TL.cur_line(t)
@@ -78,7 +78,7 @@ def run(cfg):
             for g_ in S.get('ghosts', {}).get(who, []): chars.append((c['fn'], _x+g_[0], c['R']*S.get('rs', {}).get(who, 1.0), dict(_e), dict(kw, _alpha=g_[1], _dy=kw.get('_dy', 0)+(g_[2] if len(g_) > 2 else 0)), S.get('depth', {}).get(who, 0)-.01))   # bong mo khi lao nhanh
             chars.append((c['fn'], _x, c['R']*S.get('rs', {}).get(who, 1.0), _e, kw, S.get('depth', {}).get(who, 0)))
         chars = [(c[0], c[1], c[2], c[3], c[4]) for c in sorted(chars, key=lambda c: (c[5] if len(c) > 5 else 0))]   # ve tu xa den gan theo S['depth'] (sort on dinh)
-        z = S['zoom']*punch; sky = S.get('sky'); fc = (min(max(S['focus'][0], W/2/z), W-W/2/z) if z >= 1 else min(max(S['focus'][0], 0), 1920), S['focus'][1]) if sky else clampf(z, S['focus'])   # tren troi: chi khoa truc x (y tu do)
+        z = S['zoom']*punch; sky = S.get('sky'); fc = (min(max(S['focus'][0], W/2/z), W-W/2/z) if z >= 1 else min(max(S['focus'][0], 0), 1920), min(S['focus'][1], HH-HH/2/z)) if sky else clampf(z, S['focus'])   # tren troi: chi khoa truc x (y tu do)
         bgimg = None
         if sky:    # the gioi mo rong len troi: nen goc truot xuong, troi + may cuon theo do cao (action.sky_world)
             bgn = S.get('bg', cfg['bg'])
@@ -114,7 +114,7 @@ def run(cfg):
         if S.get('roll'):   # may nghieng nhe (dutch) o cau gat
             M = cv2.getRotationMatrix2D((W/2, HH/2), S['roll'], 1+abs(S['roll'])*.016); acc = cv2.warpAffine(acc, M, (W, HH), borderMode=cv2.BORDER_REFLECT)
         si = TL.sub_image(t)
-        if si is not None: acc = acc*(1-si[..., 3:4])+si[..., :3]*si[..., 3:4]
+        if si is not None and (lid or acc.max() > .03): acc = acc*(1-si[..., 3:4])+si[..., :3]*si[..., 3:4]    # đuôi phụ đề không nán lại trên khung chuyển đen
         _first = cfg['sc'] == 'scene01'; _last = cfg['sc'] == 'scene08' or cfg.get('keep_fade')
         if t < .4 and _first: acc = acc*ease(t/.4)                    # chi dau tap moi mo tu den
         if S['fade'] and _last: acc = acc*(1-S['fade'])                # chi cuoi tap moi tat dan; cac canh giua chuyen canh bang xfade (finalize_ep)
