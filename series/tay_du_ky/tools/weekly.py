@@ -6,7 +6,7 @@ control.py tự gọi khi bản gần nhất đã quá 7 ngày.
 import sys, pathlib, json, shutil, subprocess, tempfile, datetime as dt
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard, rules
+import paths, dashboard, rules, quota
 
 PUB = paths.SERIES_DIR/'publish'; OUT = PUB/'analysis'; MODEL = 'sonnet'
 
@@ -50,11 +50,12 @@ NHẬN XÉT TUẦN TRƯỚC:
 
 
 def run():
-    text = prompt()
+    quota.guard(); text = prompt()
     with tempfile.TemporaryDirectory() as tmp:      # thu muc trong: khong nap CLAUDE.md cua du an (do token)
         r = subprocess.run([claude_exe(), '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--no-session-persistence'],
                            input=text, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=tmp, timeout=600)
     out = r.stdout.strip()
+    if r.returncode or not out: quota.note(r.stderr + out[-500:])
     if r.returncode or not out: raise RuntimeError(f'Claude không trả kết quả: {(r.stderr or out)[-250:]}')
     OUT.mkdir(exist_ok=True); today = dt.date.today().isoformat(); body = f'# Phân tích tuần, ngày {today}\n\n{out}\n'
     for name in (f'{today}.md', 'latest.md'): (OUT/name).write_text(body, encoding='utf-8')

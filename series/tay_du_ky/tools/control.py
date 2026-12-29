@@ -7,7 +7,7 @@ import sys, pathlib, os, json, html, re, time, shutil, ctypes, argparse, subproc
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard, weekly, autopub, writer, boss, catalog, renderq, rules, work
+import paths, dashboard, weekly, autopub, writer, boss, catalog, renderq, rules, work, meeting, quota, auto_build, cleanup, visual
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; TOOLS = SD/'tools'; PUB = SD/'publish'; WORK = paths.WORK.parent
 PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); JOB = {'name': None}; LOCK = threading.Lock()
@@ -108,8 +108,40 @@ def weekly_loop():
     """qua 7 ngay thi phan tich; loi thi hom sau moi thu lai (khong goi Claude lien tuc)"""
     while True:
         time.sleep(90)
-        if TRIED['day'] != time.strftime('%F') and weekly.due(): TRIED['day'] = time.strftime('%F'); analyze()
+        if TRIED['day'] != time.strftime('%F') and not quota.until() and weekly.due(): TRIED['day'] = time.strftime('%F'); analyze()
         time.sleep(3600)
+
+
+def push_titles():
+    """tiêu đề mới cho tập đã nằm trên kho (đã duyệt, chưa hẹn lịch) phải lên GitHub thì máy đăng mới thấy"""
+    new = dashboard.jread(PUB/'titles.json', {})
+    def build(rel, tmp):
+        try: have = json.loads(run(['git', 'show', f'origin/master:{rel}/titles.json']))
+        except Exception: have = {}  # noqa  (chua co tren GitHub)
+        man = json.loads(run(['git', 'show', f'origin/master:{rel}/manifest.json']))
+        add = {e: t for e, t in new.items() if f'output/{e}_FULL.mp4' in man and e not in have}
+        if not add: raise LookupError
+        f = tmp/'titles.json'; f.write_text(json.dumps({**have, **add}, ensure_ascii=False, indent=1), encoding='utf-8'); return {'titles.json': f}
+    try: commit_origin(build, 'publish: tieu de moi'); LOG.append('Họp: đã gửi tiêu đề mới lên GitHub.')
+    except LookupError: pass
+
+
+MEETING = threading.Lock()
+
+
+def meeting_loop():
+    """moi ngay hop mot lan, tu 9 gio; loi thi mai thu lai"""
+    tried = None
+    while True:
+        time.sleep(150)
+        if tried == time.strftime('%F') or time.localtime().tm_hour < 9 or quota.until() or not meeting.due(): continue
+        tried = time.strftime('%F')
+        try:
+            with MEETING: meeting.run(LOG.append); push_titles()
+        except quota.Paused as e:
+            tried = None; LOG.append(str(e))
+        except Exception as e:  # noqa
+            LOG.append(f'Họp hằng ngày lỗi: {e}')
 
 
 AUTOPUB = WORK/'autopublish.flag'; HELD = {}; WRITING = threading.Lock(); WTRIED = {'day': None}
@@ -182,6 +214,7 @@ def incidents(s):
     out += [(f'failed:{e}', f'Render {e} hỏng nhiều lần, đã bị bỏ khỏi hàng đợi.') for e in s.get('failed', [])]
     out += [(f'error:{t[:40]}', f'Lỗi: {t}') for t in s.get('errors', [])]
     out += [(f'late:{k}', f'Bài {k} quá giờ mà chưa công khai.') for k in s.get('late', [])]
+    out += [(f'build:{e}', f'Tự dựng {e} hỏng 3 lần: {why[:200]}') for e, why in s.get('build_failed', {}).items()]
     if min((s.get('disks') or {}).values(), default=99) < 8: out.append(('disk', f'Ổ đĩa sắp đầy: {s["disks"]}'))
     return out
 
@@ -197,13 +230,16 @@ def boss_do(code, ep):
         bad = autopub.problems(ep, look=False)
         bad = [x for x in bad if not x.startswith('render chưa kết thúc')]
         if bad: return f'{ep}: máy đo không đạt, không đăng – {"; ".join(bad)[:150]}'
+        r = visual.review(ep)                        # sàn điểm: Sếp cũng không được cho đăng dưới mức này
+        heavy = [x for x in r['loi'] if x.get('muc_do') == 'nang']
+        if r['diem'] < visual.FLOOR or heavy: return f'{ep}: hình {r["diem"]}/10, {len(heavy)} lỗi nặng – dưới sàn {visual.FLOOR}, giữ lại không đăng.'
         HELD.pop(ep, None); return approve_start(ep, checked=True)
     return f'Việc "{code}" phải do người bấm.'
 
 
 def boss_auto_once():
     """sự cố mới (mỗi việc hỏi một lần mỗi ngày) -> Sếp quyết và làm ngay. Tắt: tạo boss_auto.off trong tdk_work."""
-    if BOSS_OFF.exists() or JOB['name']: return
+    if BOSS_OFF.exists() or JOB['name'] or quota.until(): return
     s = state(); seen = dashboard.jread(BOSS_SEEN, {}); today = time.strftime('%F')
     new = [(k, t) for k, t in incidents(s) if seen.get(k) != today]
     if not new or not BOSS_LOCK.acquire(blocking=False): return
@@ -255,7 +291,9 @@ def autopublish_once():
             RERENDER.pop(ep)
         if any(x < ep and x not in held() and f'output/{x}_FULL.mp4' not in dashboard.jread(PUB/'manifest.json', {}) for x in queue_left() + failed_eps()):
             continue                      # dang truoc khong theo thu tu se nhay coc truyen
+        if quota.until(): return                                  # chưa xem được hình thì chờ, đừng giữ oan
         bad = autopub.problems(ep)
+        if bad and quota.until(): return
         if bad: HELD[ep] = '; '.join(bad)[:200]; LOG.append(f'{ep}: KHÔNG tự đăng – {HELD[ep]}'); continue
         LOG.append(f'{ep}: qua kiểm tra máy, tự đăng.'); approve_start(ep, checked=True); return
 
@@ -277,13 +315,33 @@ def write_script():
         WRITING.release()
 
 
+def build_loop():
+    """kịch bản đã duyệt mà chưa thành video thì tự dựng, mỗi lần một tập"""
+    while True:
+        time.sleep(600)
+        try:
+            if not quota.until() and auto_build.run(LOG.append): render_start()
+        except Exception as e:  # noqa
+            LOG.append(f'Tự dựng tập: {e}')
+
+
+def cleanup_loop():
+    while True:
+        time.sleep(3600)
+        try: cleanup.run(True, LOG.append)
+        except Exception as e:  # noqa
+            LOG.append(f'Dọn video đã đăng lỗi: {e}')
+
+
 def writer_loop():
     while True:
         time.sleep(300)
         try: writer.settle(LOG.append)
         except Exception as e:  # noqa
             LOG.append(f'Tự duyệt kịch bản lỗi: {e}')
-        if WTRIED['day'] != time.strftime('%F') and writer.due(): WTRIED['day'] = time.strftime('%F'); write_script()
+        if WTRIED['day'] != time.strftime('%F') and not quota.until() and writer.due():
+            write_script()
+            if not quota.until(): WTRIED['day'] = time.strftime('%F')      # hết hạn mức giữa chừng thì lát nữa viết tiếp
         time.sleep(3600)
 
 
@@ -352,6 +410,16 @@ def publish_commit(ep, push=True):
             merged.update({k: v for k, v in loc.items() if f'/{ep}_' in k})
             f = tmp/name; f.write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding='utf-8'); files[name] = f
         files.update({f'thumbs/{f.name}': f for f in (PUB/'thumbs').glob(f'{ep}-*.jpg')})
+        n = str(int(ep[2:])); name = dashboard.jread(PUB/'meta.json', {}).get(n)     # GitHub không có kịch bản mới: gửi kèm tên tập
+        if name:
+            try: meta = json.loads(run(['git', 'show', f'origin/master:{rel}/meta.json']))
+            except Exception: meta = {}  # noqa
+            f = tmp/'meta.json'; f.write_text(json.dumps({**meta, n: name}, ensure_ascii=False, indent=1), encoding='utf-8'); files['meta.json'] = f
+        hook = dashboard.jread(PUB/'titles.json', {}).get(ep)
+        if hook:
+            try: have = json.loads(run(['git', 'show', f'origin/master:{rel}/titles.json']))
+            except Exception: have = {}  # noqa
+            f = tmp/'titles.json'; f.write_text(json.dumps({**have, ep: hook}, ensure_ascii=False, indent=1), encoding='utf-8'); files['titles.json'] = f
         return files
     return commit_origin(build, f'publish: duyet {ep}', push)
 
@@ -507,6 +575,10 @@ def state():
     may = dashboard.jread(WORK/'may.json', {})
     if may.get('state') == 'nhuong' and may.get('external') and time.time() - may.get('time', 0) < 120: alerts.insert(0, may.get('why', ''))
     out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), week=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), used=boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    out['meeting_running'] = MEETING.locked()
+    out['build_failed'] = auto_build.broken()
+    if quota.until(): out['alerts'] = [quota.text()] + out['alerts']
+    out['meeting'] = dashboard.jread(PUB/'meetings'/'latest.json', None)
     out['rules'] = rules.board(out)
     return out
 
@@ -585,6 +657,9 @@ if __name__ == '__main__':
     threading.Thread(target=autopublish_loop, daemon=True).start()
     threading.Thread(target=boss_loop, daemon=True).start()
     threading.Thread(target=writer_loop, daemon=True).start()
+    threading.Thread(target=meeting_loop, daemon=True).start()
+    threading.Thread(target=build_loop, daemon=True).start()
+    # cleanup_loop TẮT (29/12/2026): đặc tả 2.0 §15 cấm xoá bản duy nhất; bật lại khi có kho sao lưu và checksum
     print('Trung tâm điều khiển:', url, '- đóng cửa sổ này để tắt.')
     if not a.no_browser: webbrowser.open(url)
     srv.serve_forever()

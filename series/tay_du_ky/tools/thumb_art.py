@@ -41,6 +41,33 @@ SPEC = {
 }
 
 
+def auto_spec(n):
+    """tập chưa có thiết kế tay: nền cảnh 1, hai nhân vật nói nhiều nhất, câu móc là tiêu đề họp đặt hoặc tên tập"""
+    import collections, re, json, build_scenes as b
+    ep = f'ep{n:02d}'; f = paths.EPISODES/ep/'spec.txt'
+    if not f.exists(): return None
+    text = f.read_text('utf-8'); bg = re.search(r'^## scene01 .*?bg=(\w+)', text, re.M); W = b.who_table()
+    said = [ln.split('|') for ln in text.splitlines() if ln.count('|') == 5]
+    top = [c for c, _ in collections.Counter(x[1] for x in said if W.get(x[1]) in b.CAST).most_common(2)]
+    if not bg or not top: return None
+    chars = []
+    for i, c in enumerate(top):
+        fn = re.search(r'fn=(\w+)', b.CAST[W[c]])[1]
+        strong = collections.Counter(x[2] for x in said if x[1] == c and x[2] in ('shock', 'panic', 'rage', 'scheme', 'joy'))      # ảnh bìa cần mặt cường điệu
+        kind = strong.most_common(1)[0][0] if strong else ('shock', 'scheme')[i]
+        if i and chars[0][3] == kind: kind = 'rage' if kind != 'rage' else 'shock'      # hai mặt phải khác nhau
+        chars.append((fn, (.24, .72)[i] if len(top) > 1 else .5, (.85, 1.0)[i], kind, 0))
+    try: hook = json.loads((paths.SERIES_DIR/'publish'/'titles.json').read_text('utf-8')).get(ep)
+    except (OSError, ValueError): hook = None
+    if not hook:                        # không lặp tên tập (đã in ở dưới): lấy một câu thoại ngắn, gắt
+        hook = next((x[3] for k in ('rage', 'shock', 'panic', 'scheme') for x in said if x[2] == k and 2 <= len(x[3].split()) <= 6 and len(x[3]) <= 24), None)
+    words = (hook or publish.ep_meta(n)[0]).upper().split(); short = ''
+    for w in words:
+        if len(short) + len(w) > 24: break
+        short = f'{short} {w}'.strip()
+    return dict(bg=bg[1], hook=short, chars=chars)
+
+
 def draw_cairo(size, spec, vertical):
     W, H = size; s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(s)
     base = H/720 if not vertical else H/1500            # cỡ nhân vật theo chiều cao khung
@@ -77,7 +104,7 @@ def hook_text(im, text, vertical):
 
 
 def art(n, big, k=1):
-    sp = SPEC[n]; size = (1280, 720) if big else (1080, 1920)
+    sp = SPEC.get(n) or auto_spec(n); size = (1280, 720) if big else (1080, 1920)
     bg = backdrop(sp['bg'], size).convert('RGBA')
     ch = draw_cairo(size, sp, not big)
     dim = Image.new('RGBA', size, (14, 6, 30, 70)); bg = Image.alpha_composite(bg, dim)   # nền tối nhẹ cho nhân vật nổi
@@ -91,7 +118,7 @@ def main(eps):
     prev = '--preview' in eps; eps = [e for e in eps if e != '--preview']; od = paths.WORK.parent/'rv'/'thumb_art' if prev else thumbs.OUT; od.mkdir(parents=True, exist_ok=True)
     for it in publish.items():
         if eps and it['ep'] not in eps: continue
-        if it['n'] not in SPEC: continue
+        if it['n'] not in SPEC and not auto_spec(it['n']): continue
         out = art(it['n'], it['kind'] == 'long', it.get('k', 1)); p = od/f"{it['id']}.jpg"; out.save(p, quality=92); print('ok', p.name)
 
 

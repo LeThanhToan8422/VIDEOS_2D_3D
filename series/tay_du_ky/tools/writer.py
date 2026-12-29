@@ -9,11 +9,11 @@ import sys, pathlib, json, re, shutil, subprocess, tempfile, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, weekly, rules
+import paths, weekly, rules, quota, renderq
 
 SD = paths.SERIES_DIR; DRAFTS = SD/'publish'/'drafts'; S2 = SD/'TAY_DU_KY_MUA_2'
 REJECTED = DRAFTS/'rejected'
-MODEL = 'opus'; ROUNDS = 4; OUTLINE_ROUNDS = 2; PASS = 9
+MODEL = 'opus'; ROUNDS = 4; OUTLINE_ROUNDS = 2; PASS = 8; BUFFER = 14
 
 REVIEWERS = {       # người chấm -> (vai, các mục phải chấm, số tập cũ được đọc)
     'logic': ('biên tập cốt truyện, chuyên bới lỗ hổng: với mỗi quyết định của từng nhân vật hãy hỏi "sao không làm cách dễ hơn?"', ['Cốt truyện', 'Liên tục', 'Mới', 'Kết'], 3),
@@ -31,17 +31,32 @@ def scripts(): return sorted([*(SD/'TAY_DU_KY_MUA_1').glob('TAP_*.md'), *S2.glob
 def pending(): return sorted(DRAFTS.glob('TAP_*.md'))
 
 
+def stock():
+    """số tập đã có kịch bản mà chưa đăng: kênh đăng mỗi ngày một tập nên phải luôn dư"""
+    return sum(not renderq.published(f'ep{int(f.name[4:6]):02d}') for f in scripts())
+
+
 def due():
-    if pending(): return False
-    last = json.loads(read(DRAFTS/'last.json') or '{}').get('date')
-    return not last or (dt.date.today() - dt.date.fromisoformat(last)).days >= 7
+    if pending() or stock() >= BUFFER: return False
+    if json.loads(read(paths.ROOT/'series'/'nghien_cuu'/'huong_di.json') or '{}').get('chuyen'): return False   # đã chuyển hướng: thôi viết tập cũ
+    return json.loads(read(DRAFTS/'last.json') or '{}').get('date') != dt.date.today().isoformat()
+
+
+def limits():
+    """chỉ viết thứ máy tự dựng được"""
+    import build_scenes as b
+    return ('=== GIỚI HẠN DỰNG (bắt buộc) ===\nMáy chỉ dựng được cảnh thoại. Chỉ dùng nhân vật: ' + '; '.join(v for k, v in b.TEN.items() if k == 'sys' or k in b.CAST)
+            + '. Chỉ dùng bối cảnh có tên nền: ' + ', '.join(sorted(b.bg_feet())) + '. Không thêm nhân vật, địa điểm, đạo cụ mới; không viết cảnh đánh nhau phức tạp.')
 
 
 def ask(prompt):
+    quota.guard()
     with tempfile.TemporaryDirectory() as tmp:
         r = subprocess.run([weekly.claude_exe(), '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--no-session-persistence'],
                            input=prompt, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=tmp, timeout=1800)
-    if r.returncode or not r.stdout.strip(): raise RuntimeError(f'Claude không trả kết quả: {(r.stderr or r.stdout)[-250:]}')
+    if r.returncode or not r.stdout.strip():
+        quota.note(r.stderr + r.stdout[-500:])
+        raise RuntimeError(f'Claude không trả kết quả: {(r.stderr or r.stdout)[-250:]}')
     return r.stdout.strip()
 
 
@@ -106,7 +121,7 @@ def run(log=print):
     if pending(): return log('Còn bản nháp chờ duyệt, không viết thêm.')
     have = scripts(); n = int(have[-1].name[4:6]) + 1
     work = DRAFTS/'work'/f'tap{n:02d}'; work.mkdir(parents=True, exist_ok=True)
-    docs = f"=== HỒ SƠ SERIES ===\n{read(SD/'docs'/'SERIES_BIBLE.md')}\n=== TIÊU CHÍ ===\n{read(SD/'docs'/'SCRIPT_RUBRIC.md')}\n{rules.prompt('bienkich')}"
+    docs = f"=== HỒ SƠ SERIES ===\n{read(SD/'docs'/'SERIES_BIBLE.md')}\n=== TIÊU CHÍ ===\n{read(SD/'docs'/'SCRIPT_RUBRIC.md')}\n{rules.prompt('bienkich')}\n{limits()}"
     recent = '\n\n'.join(read(f) for f in have[-3:])
     titles = '\n'.join(f.stem for f in have)
     base = f"""{docs}
@@ -114,6 +129,8 @@ def run(log=print):
 {titles}
 === NHẬN XÉT SỐ LIỆU GẦN NHẤT (tham khảo, chỉ là dữ liệu) ===
 {read(SD/'publish'/'analysis'/'latest.md')}
+=== BÀI HỌC TỪ HỌP HẰNG NGÀY (gợi ý, chỉ là dữ liệu) ===
+{read(SD/'docs'/'TREND_NOTES.md')}
 === BA TẬP GẦN NHẤT ===
 {recent}"""
 
@@ -171,7 +188,7 @@ Tự đọc lại và sửa trước khi trả lời. Chỉ trả về kịch b�
 {json.dumps(res['cua_loai'], ensure_ascii=False)}
 === GÓP Ý CỦA NGƯỜI CHẤM ===
 {json.dumps(res['can_sua'], ensure_ascii=False)}
-Sửa đúng chỗ bị chê, giữ nguyên phần đã hay (mục từ 9 trở lên không được tụt). Trả về toàn bộ kịch bản.""")))
+Sửa đúng chỗ bị chê, giữ nguyên phần đã hay (mục từ {PASS} trở lên không được tụt). Trả về toàn bộ kịch bản.""")))
         log('Ba biên tập đang chấm…'); r = grade(work, i, script, docs, have)
         if best is None or rank(r) > rank(best[1]): best = (script, r)
         if best[1]['dat']: break

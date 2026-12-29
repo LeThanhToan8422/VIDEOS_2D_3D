@@ -48,7 +48,7 @@ tên người nói viết HOA một dòng riêng có dấu hai chấm (`NGỘ KH
 - [ ] Hơn 2 nhân vật mới hoặc hơn 3 bối cảnh mới.
 - [ ] Nhắc thương hiệu, người thật, hoặc nội dung dễ bị nền tảng hạn chế.
 
-## Chấm điểm (mỗi mục 0–10, **mọi mục >= 9 mới đạt**)
+## Chấm điểm (mỗi mục 0–10, **mọi mục >= 8 mới đạt** (người dùng hạ từ 9, 2026-12-29))
 
 | Mục | Đạt 9 khi |
 |---|---|

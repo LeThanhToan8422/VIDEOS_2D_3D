@@ -7,7 +7,7 @@
   },
   {
    "how": "kiem",
-   "text": "Ba người chấm riêng (logic, hài và nhân vật, khán giả) đều cho mọi mục từ 9 mới là ĐẠT; chi tiết ở docs/SCRIPT_RUBRIC.md."
+   "text": "Ba người chấm riêng (logic, hài và nhân vật, khán giả) đều cho mọi mục từ 8 mới là ĐẠT; chi tiết ở docs/SCRIPT_RUBRIC.md."
   },
   {
    "how": "dan",
@@ -62,7 +62,7 @@
   },
   {
    "how": "nguoi",
-   "text": "Máy chỉ bắt lỗi kỹ thuật. Hình, diễn xuất và hài phải đạt 9/10 do người xem chấm."
+   "text": "Máy chỉ bắt lỗi kỹ thuật. Claude xem hình: từ 8/10 và không lỗi nặng thì đạt; dưới 7 hoặc có lỗi nặng thì không ai được cho đăng."
   }
  ],
  "dangbai": [

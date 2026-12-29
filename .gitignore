@@ -17,3 +17,6 @@ secrets/
 series/*/episodes/ep0[2-9]/**/audio/*.wav
 series/*/episodes/ep[12][0-9]/**/audio/*.wav
 *.bak
+series/*/publish/meetings/
+series/nghien_cuu/so_lieu_kenh.json
+series/nghien_cuu/huong_di.json

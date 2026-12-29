@@ -176,6 +176,21 @@ def to_codes(spec):
     return '\n'.join(out) + '\n'
 
 
+def fix_speakers(spec, script):
+    """kịch bản ghi rõ tên người nói: spec gán khác thì lấy theo kịch bản (chỉ câu đủ dài, không nhầm được)"""
+    W = who_table(); code = {}; said = spoken(script); at = 0; out = []
+    for k, v in W.items(): code.setdefault(v, k)
+    for ln in spec.splitlines():
+        f = ln.split('|')
+        if not ln.startswith('## ') and len(f) == 6 and len(norm(f[3]).split()) >= 3:
+            j = next((j for j in range(at, len(said)) if norm(f[3]) in said[j][1]), None)
+            if j is not None:
+                at = j; who = said[j][0]
+                if who and who != W.get(f[1]) and who in code and (who == 'sys') == (f[2] == 'sys'): f[1] = code[who]
+        out.append('|'.join(f))
+    return '\n'.join(out) + '\n'
+
+
 def check_spec(spec, script):
     """(loi chan, so cau khong khop nguyen van)"""
     W = who_table(); feet = bg_feet(); errs = []; off = 0; src = norm(script); n = 0; opt = None; said = spoken(script); at = 0
@@ -193,11 +208,13 @@ def check_spec(spec, script):
             except ValueError: errs.append(f'dòng {i}: nghỉ sau không phải số')
             if (W.get(f[1]) == 'sys') != (f[2] == 'sys'): errs.append(f'dòng {i}: cảm xúc sys chỉ dành cho System')
             if norm(f[3]) not in src: off += 1
-            j = next((j for j in range(at, len(said)) if norm(f[3]) in said[j][1]), None)      # doi chieu nguoi noi voi nhan trong kich ban
+            j = next((j for j in range(at, len(said)) if norm(f[3]) in said[j][1]), None) if len(norm(f[3]).split()) >= 3 else None      # doi chieu nguoi noi; cau qua ngan khop lung tung nen bo qua
             if j is not None:
                 at = j
                 if said[j][0] and said[j][0] != W.get(f[1]): errs.append(f'dòng {i}: kịch bản ghi người nói là {said[j][0]}, spec ghi {W.get(f[1], f[1])}')
     if not n: errs.append('không có câu thoại nào')
+    got = [ln[3:].split()[0] for ln in spec.splitlines() if ln.startswith('## ')]
+    if got != ['scene%02d' % i for i in range(1, 9)]: errs.append(f'phải đủ scene01..scene08 đúng thứ tự, đang có {len(got)} cảnh')
     return errs, off, n
 
 
@@ -209,6 +226,7 @@ def from_script(ep, md):
     who = '; '.join(f'{k} = {v}' for k, v in TEN.items() if k == 'sys' or k in CAST)
     out = writer.ask(PROMPT.format(bgs=', '.join(sorted(bg_feet())), codes=who, kinds=' '.join(KINDS), script=script))
     out = to_codes('\n'.join(l for l in out.splitlines() if not l.startswith('```')))
+    out = fix_speakers(out, script)
     errs, off, n = check_spec(out, script)
     spec.parent.mkdir(parents=True, exist_ok=True)
     if errs or off > n*.05:

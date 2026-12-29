@@ -263,17 +263,19 @@ const ROOMS = {
   dangbai: {name:'Đăng bài',   icon:'🚀', color:'#249b7e', who:'Long', x:-11, z:7,  wall:0xbfe6da, rug:0x4fb89c, shirt:0x2faa8a, pants:0x3b3f4a, hair:0x211712, style:'short', skin:0xedbb92},
   phantich:{name:'Phân tích',  icon:'📊', color:'#7a5cc8', who:'Linh', x:0,   z:7,  wall:0xd6caf2, rug:0x9a7fdc, shirt:0x8b6bd8, pants:0x2f3440, hair:0x4a2c19, style:'bun',   skin:0xfaceaa},
   kho:     {name:'Kho video',  icon:'📦', color:'#c9731f', who:'Phúc', x:11,  z:7,  wall:0xf5dcb0, rug:0xe0a04c, shirt:0xf0943a, pants:0x444a59, hair:0x1d1510, style:'short', skin:0xd9a474},
+  thietke:  {name:'Thiết kế',   icon:'🎨', color:'#b0457d', who:'Vy',   x:22,  z:-11, wall:0xf3cbe4, rug:0xd677ae, shirt:0xd65f9e, pants:0x39344a, hair:0x5a2f22, style:'long',  skin:0xfcd9bd},
+  nghiencuu:{name:'Nghiên cứu', icon:'🔭', color:'#2e8fa3', who:'Minh', x:22,  z:9.5,  wall:0xc2e6ec, rug:0x55b3c4, shirt:0x2f9fb5, pants:0x333947, hair:0x16110e, style:'spiky', skin:0xeec19a},
 };
 const screens = {}, crates = [];
 for (const [key, r] of Object.entries(ROOMS)){
   const c = r.z < 0 ? 1 : -1, accent = parseInt(r.color.slice(1), 16);          // c: huong ra hanh lang
   rbox(9.8, .05, 8.8, .3, new THREE.MeshLambertMaterial({color:0x8b909c}), r.x, -.225, r.z).castShadow = false;
   rbox(4.8, .035, 3.9, .7, new THREE.MeshLambertMaterial({color:new THREE.Color(r.rug).lerp(new THREE.Color(0x232838), .55)}), r.x - 1.6, -.185, r.z - .35).castShadow = false; rbox(4.3, .037, 3.4, .55, new THREE.MeshLambertMaterial({color:new THREE.Color(r.rug).lerp(new THREE.Color(0x3a4052), .72)}), r.x - 1.6, -.182, r.z - .35).castShadow = false;
-  partition(r.x - 5, r.z, .12, 9, 1.4);                        if (key === 'duyet' || key === 'kho') partition(r.x + 5, r.z, .12, 9, 1.4);
+  partition(r.x - 5, r.z, .12, 9, 1.4);                        if (['duyet','kho','thietke','nghiencuu'].includes(key)) partition(r.x + 5, r.z, .12, 9, 1.4);
   if (r.z < 0) partition(r.x - 2.65, r.z + c*4.5, 4.7, .12, .9); partition(r.x + 3.85, r.z + c*4.5, 2.3, .12, .9);
   chair(r.x - 1.6, r.z - 1.15, 0, accent); screens[key] = desk(r.x - 1.6, r.z + .1, accent);
   if (r.z < 0){
-    const bx = r.x + {bienkich:1.0, sanxuat:-1.6, duyet:-1.5}[key];
+    const bx = r.x + {bienkich:1.0, sanxuat:-1.6, duyet:-1.5, thietke:-1.5}[key];
     rbox(9.7, 4.9, .3, .06, 0x343a49, r.x, 2.2, r.z - 4.75); mesh(new THREE.BoxGeometry(9.8, .09, .36), new THREE.MeshBasicMaterial({color:accent}), null, r.x, 4.7, r.z - 4.75).castShadow = false;
     panel(sign(r.name, r.icon, r.color), 4.6, .96, bx, 4.14, r.z - 4.57);
     if (key !== 'bienkich') frameArt(r.x + 3.6, 1.95, r.z - 4.55, '#2a3146', r.color);
@@ -291,7 +293,7 @@ rbox(8.4, .05, 8.6, .5, 0x666c7c, 20.6, -.21, 0).castShadow = false;
 rbox(4.9, .14, 2.4, 1, 0xa6744c, 20.6, 1.18, 0); for (const x of [19.2, 22]){ cyl(.16, .2, 1.1, 0x4a4f5a, x, .55, 0); cyl(.6, .65, .08, 0x4a4f5a, x, .04, 0); }
 for (const [x, z] of [[19.4, -.3], [21.8, .35]]){ rbox(.7, .05, .48, .05, 0xc9ced8, x, 1.28, z); }
 for (const [x, c] of [[20.2, 0xe4605e], [20.9, 0x4f8fd6], [21.2, 0x8fc25a]]) cyl(.09, .08, .2, c, x, 1.35, -.2);
-const SEATS = {bienkich:[18.9,-1.85,0], sanxuat:[20.6,-1.85,0], duyet:[22.3,-1.85,0], dangbai:[18.9,1.85,Math.PI], phantich:[20.6,1.85,Math.PI], kho:[22.3,1.85,Math.PI]};
+const SEATS = {bienkich:[18.9,-1.85,0], sanxuat:[20.6,-1.85,0], duyet:[22.3,-1.85,0], dangbai:[18.9,1.85,Math.PI], phantich:[20.6,1.85,Math.PI], kho:[22.3,1.85,Math.PI], thietke:[17.45,0,Math.PI/2], nghiencuu:[23.75,0,-Math.PI/2]};
 Object.values(SEATS).forEach(([x, z, ry]) => chair(x, z, ry, 0x5a6785));
 // man hinh lon: so lieu that
 const tv = canvasTex(1024, 576, (g, w, h, s) => {
@@ -461,14 +463,14 @@ Object.entries(ROOMS).forEach(([key, r], i) => {
 
 // duong di: roi ghe sang loi di ben canh ban -> cua -> hanh lang -> cua phong kia
 const aisle = r => r.x + 1.2;
-function roomOf(p){ return p.x < 16.4 && p.x > -16.4 && Math.abs(p.z) > 2.4 ? Object.values(ROOMS).find(r => Math.abs(p.x - r.x) <= 5.5 && Math.sign(p.z) === Math.sign(r.z)) : null; }
+function roomOf(p){ return Math.abs(p.z) > (p.x > 16.4 ? 4.9 : 2.4) ? Object.values(ROOMS).find(r => Math.abs(p.x - r.x) <= 5.5 && Math.sign(p.z) === Math.sign(r.z)) : null; }
 function path(from, to){
-  const A = roomOf(from), B = roomOf(to), pts = [], v = (x, z) => new THREE.Vector3(x, 0, z);
+  const A = roomOf(from), B = roomOf(to), v = (x, z) => new THREE.Vector3(x, 0, z);
   if (A && A === B) return [v(aisle(A), from.z), v(aisle(A), to.z), to.clone()];
-  if (A) pts.push(v(aisle(A), from.z), v(aisle(A), 0));
-  if (B) pts.push(v(aisle(B), 0), v(aisle(B), to.z));
-  else if (to.x > 16) pts.push(v(16.6, 0), v(16.9, to.z > 0 ? 3 : -3), v(to.x, to.z > 0 ? 3 : -3));
-  if (!A && from.x > 16) pts.unshift(v(from.x, from.z > 0 ? 3 : -3), v(16.9, from.z > 0 ? 3 : -3), v(16.6, 0));
+  const out = (r, p) => r.x > 16 ? [v(aisle(r), p.z), v(aisle(r), 4.6*Math.sign(r.z)), v(16.6, 4.6*Math.sign(r.z)), v(16.6, 0)] : [v(aisle(r), p.z), v(aisle(r), 0)];
+  const meet = p => { const s = p.z > 0 ? 3 : -3; return [v(p.x, s), v(16.9, s), v(16.6, 0)]; };     // tu trong phong hop ra hanh lang
+  const pts = A ? out(A, from) : from.x > 16 ? meet(from) : [];
+  if (B) pts.push(...out(B, to).reverse()); else if (to.x > 16) pts.push(...meet(to).reverse());
   pts.push(to.clone()); return pts;
 }
 const go = (a, to, opt) => a.tasks.push(Object.assign({walk:to}, opt));
@@ -517,7 +519,7 @@ function react(prev, s){
   if (s.views !== prev.views) visit('phantich', 'bienkich', `Số liệu mới: ${s.views.toLocaleString('vi')} view.`, 'Để anh ghi lại.');
   if (prev.render && !s.render) visit('sanxuat', 'kho', 'Render dừng rồi anh.', 'Vậy lấy gì mà đăng?');
 }
-const busy = a => S && ((a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload) || (a.key === 'phantich' && S.analyzing) || (a.key === 'bienkich' && S.writing));
+const busy = a => S && ((a.key === 'nghiencuu' && S.meeting_running) || (a.key === 'sanxuat' && S.render) || (a.key === 'dangbai' && S.upload) || (a.key === 'phantich' && S.analyzing) || (a.key === 'bienkich' && S.writing));
 const rnd = n => Math.floor(Math.random()*n), pick = l => l[rnd(l.length)];
 function weighted(table){ let t = 0; for (const k in table) t += table[k]; let r = Math.random()*t; for (const k in table) if ((r -= table[k]) <= 0) return k; return Object.keys(table)[0]; }
 
@@ -551,6 +553,8 @@ const PERSONA = {
   dangbai: {rank:1, title:'em',  food:['bánh tráng trộn','xôi mặn','hủ tiếu'], drink:'trà sữa', hobby:['lướt mạng','đá bóng','săn sale']},
   phantich:{rank:2, title:'chị', food:['cơm gà','bánh cuốn','mì Quảng'], drink:'cà phê đen', hobby:['giải đố','làm bảng tính','chạy bộ']},
   kho:     {rank:2, title:'anh', food:['cơm sườn','lẩu','bò kho'], drink:'cà phê sữa', hobby:['câu cá','sửa đồ','nấu ăn']},
+  thietke:  {rank:2, title:'chị', food:['bánh ướt','bún riêu','bánh flan'], drink:'matcha', hobby:['vẽ tranh','chụp ảnh','săn phông chữ']},
+  nghiencuu:{rank:1, title:'em',  food:['mì tôm trứng','bánh mì','nem nướng'], drink:'cacao', hobby:['lướt xu hướng','xem kênh nước ngoài','đọc báo']},
 };
 const chance = p => Math.random() < p, cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const WORDS = {
@@ -741,6 +745,11 @@ function errand(a){           // chuoi 1-3 viec ngau nhien theo tam trang, khong
 }
 const say_ = list => fresh(() => pick(list));
 function idle(){
+  const m = S.meeting;      // bien ban hop that hom nay: chieu lai trong phong hop, moi ngay mot lan
+  if (m && m.phat_bieu && m.phat_bieu.length && localStorage.getItem('daHop') !== m.date){
+    if (meeting('họp ngày ' + m.date.slice(8) + '/' + m.date.slice(5, 7), m.phat_bieu.map(p => [p.vai, p.loi]))) localStorage.setItem('daHop', m.date);
+    return;
+  }
   if (clock > meetAt && S.days <= 3){
     const ok = meeting('kho video sắp hết', [
       ['kho', say_([`Báo cáo: kho chỉ còn ${S.days} ngày.`, `Anh đếm rồi, còn đúng ${S.days} ngày video.`, `Họp gấp nha, dự trữ còn ${S.days} ngày.`])],
@@ -821,7 +830,7 @@ function update(dt){
     const blink = a.mode === 'nap' || a.mode === 'laugh' || (clock + a.seed) % 3.7 < .12 ? .12 : 1; a.eyes.forEach(e => e.scale.y = blink);
     a.cup.visible = a.mode === 'drink' || a.mode === 'coffee' || a.mode === 'water';
     screens[a.key].emissive.setHex(a.seated && p.distanceTo(a.home) < .1 ? (busy(a) ? (Math.sin(clock*9) > 0 ? 0x35c8f0 : 0x1f7f9c) : 0x31527d) : 0x000000);
-    if (a.seated && p.distanceTo(a.home) < .5) a.tag.pos.set(p.x, -.1, p.z + 3.1); else a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
+    if (a.seated && p.distanceTo(a.home) < .5) a.tag.pos.set(p.x + (a.key === 'thietke' ? 3 : 0), -.1, p.z + 3.1); else a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
     a.tag.el.textContent = `${trouble(a.key) ? trouble(a.key).inc.icon + ' ' : ''}${busy(a) ? '🔵 ' : ''}${MOODS[a.mood].icon} ${a.name} · ${a.room.name}${ICON_ACT[a.mode] ? ' ' + ICON_ACT[a.mode] : ''}`;
   }
   worldTick(dt); uiTick(dt);
@@ -1057,7 +1066,7 @@ const ICONS = {
   list:'M9 6h11M9 12h11M9 18h11M4 6h.500M4 12h.500M4 18h.500', play:'M7 4l13 8-13 8z', clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z', team:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2 20c1-5 13-5 14 0M17 11a3 3 0 100-6M18 15c2 .500 3.500 2 4 5', warn:'M12 3l10 18H2zM12 10v5M12 18v.500',
 };
 const ico = n => `<svg class="i" viewBox="0 0 24 24"><path d="${ICONS[n]}"/></svg>`;
-const WHO_ICON = {'':['home','#2f63e0'], bienkich:['user','#3e6fb0'], sanxuat:['clap','#4f5bd5'], duyet:['heart','#d6416c'], dangbai:['bars','#249b7e'], phantich:['star','#e2a312'], kho:['box','#c9731f'], boss:['crown','#d97757']};
+const WHO_ICON = {'':['home','#2f63e0'], bienkich:['user','#3e6fb0'], sanxuat:['clap','#4f5bd5'], duyet:['heart','#d6416c'], dangbai:['bars','#249b7e'], phantich:['star','#e2a312'], kho:['box','#c9731f'], thietke:['heart','#b0457d'], nghiencuu:['star','#2e8fa3'], boss:['crown','#d97757']};
 const pop = (id) => { for (const p of document.querySelectorAll('.pop')) p.style.display = p.id === id && p.style.display !== 'block' ? 'block' : 'none'; };
 document.getElementById('b-bell').onclick = () => pop('p-bell');
 document.getElementById('b-gear').onclick = () => pop('p-gear');
@@ -1273,7 +1282,7 @@ document.getElementById('manage').onclick = () => openSheet('video');
 function chrome(){
   if (!S) return;
   const on = S.render;
-  document.getElementById('top').innerHTML = `<span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Mất kết nối' : on ? 'Đang sản xuất' : 'Đang hoạt động'}</span><span class="extra">${ico('team')}7 nhân sự</span><span class="extra">${ico('eye')}${num(S.views)} view</span><span>${ico('clock')}Kho ${S.days} ngày</span>`;
+  document.getElementById('top').innerHTML = `<span><i class="dot ${offline ? 'off' : ''}"></i>${offline ? 'Mất kết nối' : on ? 'Đang sản xuất' : 'Đang hoạt động'}</span><span class="extra">${ico('team')}${Object.keys(ROOMS).length + 1} nhân sự</span><span class="extra">${ico('eye')}${num(S.views)} view</span><span>${ico('clock')}Kho ${S.days} ngày</span>`;
   document.getElementById('badge-tasks').textContent = tasksList(S).length || '';
   // chuong: su co dang co (kem cach xu ly) + canh bao tu may chu; so tren chuong dem dung danh sach nay
   const issues = Object.values(active).filter(c => c.inc.key !== 'vui'), extra = (S.alerts || []).filter(a => !issues.some(c => c.msg === a));
@@ -1328,7 +1337,7 @@ for (const [x, z] of [[RM.sanxuat.x + 2.2, RM.sanxuat.z - 4.1], [RM.sanxuat.x + 
 }
 // ---------- bang lon trong tung phong: chieu viec dang lam cua nguoi do (so that tu /api/work va /api/state)
 const BW = 1024, BH = 400, boards = {};
-const BAT = {bienkich:[1.0, 2.35], sanxuat:[-1.6, 2.35], duyet:[-1.5, 2.35], dangbai:[-1.6, 1.55], phantich:[-1.6, 1.55], kho:[-1.6, 1.55]};   // [lech x, do cao]
+const BAT = {bienkich:[1.0, 2.35], sanxuat:[-1.6, 2.35], duyet:[-1.5, 2.35], dangbai:[-1.6, 1.55], phantich:[-1.6, 1.55], kho:[-1.6, 1.55], thietke:[-1.5, 2.35], nghiencuu:[-1.6, 1.55]};   // [lech x, do cao]
 function clip(g, text, max){ text = String(text ?? ''); if (g.measureText(text).width <= max) return text; while (text && g.measureText(text + '…').width > max) text = text.slice(0, -1); return text + '…'; }
 function lines(g, text, x, y, max, lh, n){
   const words = String(text ?? '').split(/\s+/); let line = '', used = 0;
@@ -1342,6 +1351,16 @@ const bar = (g, x, y, w, h, part, color) => { g.fillStyle = '#233458'; g.beginPa
 const frameImg = new Image(); let frameKey = 0;
 frameImg.onload = () => drawBoard('sanxuat');
 const DRAW = {
+  thietke(g){
+    const m = S && S.meeting, t = Object.entries((m && m.tieu_de) || {});
+    txt(g, t.length ? 'Tiêu đề mới đặt' : 'Chờ họp để đặt tiêu đề', 34, 150, 54, '#fff', 800);
+    t.slice(0, 5).forEach(([k, v], i) => txt(g, `${k}: ${v}`, 34, 210 + i*42, 34, '#c9d4ee', 600, 940));
+  },
+  nghiencuu(g){
+    const m = S && S.meeting, k = (m && m.kenh) || [];
+    txt(g, k.length ? `Đang theo dõi ${k.length} kênh` : 'Chưa nghiên cứu lần nào', 34, 150, 54, '#fff', 800);
+    k.slice(0, 5).forEach((v, i) => txt(g, '• ' + v, 34, 210 + i*42, 34, '#c9d4ee', 600, 940));
+  },
   bienkich(g){
     const W = LIVE && LIVE.writer;
     if (!W || !W.tap){ txt(g, W && W.running ? 'Đang bắt đầu viết…' : 'Chưa có kịch bản nào đang viết', 34, 190, 54, '#fff', 700); txt(g, 'Bấm "Viết kịch bản" trong phần Sếp hoặc đợi lịch tuần.', 34, 260, 32, '#98a6c4'); return; }
@@ -1509,6 +1528,9 @@ const row = (a, b2) => `<div class="row"><span>${a}</span><b>${b2}</b></div>`;
 const doc = (p, text) => `<div class="row"><a href="/file/${p}" target="_blank">${text}</a></div>`;
 const dm = d => d.slice(8) + '/' + d.slice(5, 7);
 const PANEL = {
+  huong: m => m && m.huong_di && m.huong_di.quyet_dinh ? `<p><b>Hướng đi: ${({giu:'giữ', chinh:'chỉnh', chuyen:'chuyển'})[m.huong_di.quyet_dinh]}</b> ${esc(m.huong_di.ly_do)}</p>` : '',
+  thietke: s => { const t = Object.entries((s.meeting && s.meeting.tieu_de) || {}); return t.length ? t.map(([k, v]) => row(ep(k), esc(v))).join('') : '<p class="mute">Chưa đặt tiêu đề mới.</p>'; },
+  nghiencuu: s => { const k = (s.meeting && s.meeting.kenh) || []; return PANEL.huong(s.meeting) + (k.length ? '<p><b>Kênh đang theo dõi</b></p>' + k.map(n => `<div class="row"><span>${esc(n)}</span></div>`).join('') : '<p class="mute">Chưa nghiên cứu lần nào.</p>') + (s.meeting ? '<div class="row"><a href="/file/publish/meetings/latest.md" target="_blank">Đọc xu hướng và biên bản</a></div>' : ''); },
   bienkich: s => s.drafts.map(d => `<p><b>${esc(d.title)}</b><br><span class="${d.ok ? '' : 'warn'}">${d.ok ? 'Biên tập chấm: đạt' : `Biên tập chấm: chưa đạt (thấp nhất ${d.low}, ${d.gate} lỗi loại)`}</span></p>`
       + doc(`publish/drafts/${d.name}.md`, 'Đọc kịch bản') + doc(`publish/drafts/${d.name}.json`, 'Xem góp ý')
       + `<button class="primary" data-act="script-ok" data-name="${d.name}" data-ask="Duyệt kịch bản này?">Duyệt</button><button data-act="script-no" data-name="${d.name}" data-why="1">Bỏ, ghi lý do</button>`).join('')
@@ -1525,13 +1547,15 @@ const PANEL = {
     + doc('docs/REVIEW_LOG.md', 'Nhật ký chấm'),
   dangbai: s => (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.slice(0, 12).map(([e, d]) => row(ep(e) + (e.includes('-s') ? ' · short ' + e.split('-s')[1] : e.includes('-') ? ' · đầy đủ' : ''), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
     + '<p class="mute">Lịch được xếp lúc 08:30, mỗi ngày đúng một video.</p>' + doc('publish/state.json', 'Sổ trạng thái'),
-  phantich: s => row('Tổng view', s.views.toLocaleString('vi')) + '<p><b>Xem nhiều nhất</b></p>' + s.top.map(([v, k, id]) => row(`<a href="https://youtu.be/${esc(id)}" target="_blank">${esc(k)}</a>`, v.toLocaleString('vi'))).join('') + doc('publish/reports/latest.md', 'Báo cáo số liệu')
+  phantich: s => row('Tổng view', s.views.toLocaleString('vi')) + '<p><b>Xem nhiều nhất</b></p>' + s.top.map(([v, k, id]) => row(`<a href="https://youtu.be/${esc(id)}" target="_blank">${esc(k)}</a>`, v.toLocaleString('vi'))).join('') + (s.meeting ? `<p><b>Họp ngày ${dm(s.meeting.date)}</b></p><p>${esc(s.meeting.ket_luan)}</p><p><a href="/file/publish/meetings/latest.md" target="_blank">Đọc biên bản họp</a></p>` : '<p class="mute">Chưa họp lần nào.</p>') + doc('publish/reports/latest.md', 'Báo cáo số liệu')
     + (s.social ? row('Facebook (lượt hiển thị)', s.social.facebook.toLocaleString('vi')) + row('TikTok (lượt xem)', s.social.tiktok.toLocaleString('vi')) : '<p class="mute">Số Facebook, TikTok sẽ có sau lượt đăng 08:30 kế tiếp.</p>') + '<p><b>Nhận xét hằng tuần (Claude)</b></p>' + (s.analysis ? doc('publish/analysis/latest.md', 'Đọc bản ngày ' + dm(s.analysis.date)) : '<p class="mute">Chưa có bản nào.</p>')
     + (s.analyzing ? '<b>Đang phân tích…</b>' : btn('Phân tích ngay', 'analyze', '', '', 'Gọi Claude sẽ tốn token trong gói của bạn. Chạy?')),
   kho: s => row('Đủ đăng', `${s.days} ngày`) + Object.entries(s.disks).map(([k, v]) => row(`Ổ ${k}: còn trống`, v + ' GB')).join(''),
 };
 // moi nguoi dang lam viec THAT gi (lay tu trang thai he thong, khong phai tro dien)
 const NOW = {
+  thietke: s => s.meeting && Object.keys(s.meeting.tieu_de || {}).length ? `Đã đặt tiêu đề cho ${Object.keys(s.meeting.tieu_de).map(ep).join(', ')}` : 'Chờ kịch bản mới để đặt tiêu đề',
+  nghiencuu: s => s.meeting_running ? 'Đang tìm kênh và xu hướng' : s.meeting ? `Nghiên cứu gần nhất: ${dm(s.meeting.date)}` : 'Chưa nghiên cứu lần nào',
   bienkich: s => s.writing ? 'Đang viết kịch bản mới' : s.drafts.length ? `Chờ sếp xem nháp ${s.drafts.length} tập` : 'Không có việc viết đang chờ',
   sanxuat: s => s.render ? `Đang render ${s.at || 'video'}` : s.queue.length ? `Render đang dừng, còn ${s.queue.length} tập trong hàng chờ` : 'Hết hàng chờ render',
   duyet: s => s.waiting.length ? (s.autopub ? `Chờ tới giờ tự đăng: ${s.waiting.map(ep).join(', ')}` : `Chờ sếp duyệt: ${s.waiting.map(ep).join(', ')}`) : 'Không có tập chờ duyệt',
@@ -1573,7 +1597,7 @@ function notify(prev, s){
 
 // ---------------------------------------------------------------- camera
 const view = new URLSearchParams(location.search);
-const HOME = {yaw:-.14, pitch:.72, dist:+view.get('dist') || (innerWidth < innerHeight ? 104 : 63), x:+view.get('x') || (innerWidth < innerHeight ? 1 : -2), z:+view.get('z') || .9};
+const HOME = {yaw:-.14, pitch:.72, dist:+view.get('dist') || (innerWidth < innerHeight ? 116 : 70), x:+view.get('x') || (innerWidth < innerHeight ? 3 : 1), z:+view.get('z') || .9};
 const cam = Object.assign({}, HOME), goal = Object.assign({}, HOME), target = new THREE.Vector3();
 const who = key => key === 'boss' ? boss : staff[key] || null;
 let drag = null, follow = who(view.get('follow'));

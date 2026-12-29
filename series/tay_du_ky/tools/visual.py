@@ -6,10 +6,10 @@ Claude chỉ thấy ảnh tĩnh: không nghe được tiếng, có thể sót l�
 import sys, pathlib, subprocess, tempfile, json, re, base64, io, time
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, weekly
+import paths, weekly, quota
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = paths.SERIES_DIR/'output'; SAVE = paths.WORK.parent; MODEL = 'sonnet'; PASS = 9
+OUT = paths.SERIES_DIR/'output'; SAVE = paths.WORK.parent; MODEL = 'sonnet'; PASS = 8; FLOOR = 7      # người dùng hạ từ 9 (2026-12-29); dưới FLOOR hoặc lỗi nặng thì không ai được cho đăng
 # (khung mỗi ô, số cột, số hàng, cách nhau bao nhiêu giây)
 FULL = ((640, 360), 3, 3, 5.0); SHORT = ((360, 640), 5, 2, 8.0)
 
@@ -25,7 +25,7 @@ Lỗi "nang" (không được đăng):
 Lỗi "nhe": bố cục lệch, nhân vật lơ lửng nhẹ, khoảng trống xấu, biểu cảm không hợp.
 KHÔNG tính là lỗi: cận cảnh cố ý cắt ở vai hay ngực mà mặt còn đủ; khung đang chuyển cảnh (mờ chồng, quét ngang); nhoè do chuyển động, chớp sáng, chữ hiệu ứng đánh nhau.
 
-Chỉ báo lỗi bạn chắc chắn. Điểm 0-10 cho cả video: 9 trở lên nghĩa là đăng được ngay.
+Chỉ báo lỗi bạn chắc chắn. Điểm 0-10 cho cả video: 8 trở lên nghĩa là đăng được ngay.
 Chỉ trả về một khối JSON: {"diem": 0, "loi": [{"khung": "tên video và thời điểm", "muc_do": "nang hoặc nhe", "mo_ta": "..."}]}"""
 
 
@@ -52,8 +52,9 @@ def sheets(files, layout):
         yield page
 
 
-def ask(pages):
-    content = [{'type': 'text', 'text': RULES}]
+def send(prompt, pages):
+    """một lượt hỏi kèm ảnh, không cấp công cụ; trả về chữ Claude viết"""
+    quota.guard(); content = [{'type': 'text', 'text': prompt}]
     for p in pages:
         buf = io.BytesIO(); p.save(buf, 'JPEG', quality=88)
         content.append({'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}})
@@ -62,13 +63,22 @@ def ask(pages):
         r = subprocess.run([weekly.claude_exe(), '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--no-session-persistence',
                             '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose'],
                            input=msg + '\n', capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=tmp, timeout=1800)
-    out = ''
+    out = ''; failed = ''
     for line in r.stdout.splitlines():
         try: j = json.loads(line)
         except ValueError: continue
-        if j.get('type') == 'result' and not j.get('is_error'): out = j.get('result', '')
+        if j.get('type') == 'result':
+            if j.get('is_error'): failed = str(j.get('result', ''))
+            else: out = j.get('result', '')
+    if r.returncode or not out: quota.note(failed + r.stderr)
+    if r.returncode or not out: raise RuntimeError(f'Claude không xem được hình: {(out or r.stderr or r.stdout)[-250:]}')
+    return out
+
+
+def ask(pages):
+    out = send(RULES, pages)
     found = re.search(r'\{.*\}', out, re.S)
-    if r.returncode or not found: raise RuntimeError(f'Claude không xem được hình: {(out or r.stderr or r.stdout)[-250:]}')
+    if not found: raise RuntimeError(f'Claude không chấm được: {out[-250:]}')
     j = json.loads(found[0])
     if not isinstance(j.get('diem'), (int, float)): raise RuntimeError('Claude trả thiếu điểm')
     return j

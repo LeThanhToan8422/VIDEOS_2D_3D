@@ -68,7 +68,7 @@ def ep_meta(n, se=None):
     se = se or series_of()
     META = se.pub/'meta.json'; name = genre = None
     ep = se.dir/'scripts'/f'ep{n:02d}.ep'
-    md = next(iter(sorted(se.dir.glob(f'*MUA*/TAP_{n:02d}_*.md'))), None)
+    md = next(iter(sorted(se.dir.glob(f'*MUA*/TAP_{n:02d}*.md'))), None)
     if ep.exists():
         m = re.search(r'^TITLE\s+(.+)', ep.read_text(encoding='utf-8'), re.M); name = m.group(1).strip().capitalize() if m else ''; genre = ''
     elif md:
@@ -95,10 +95,11 @@ def items(se=None):
         shorts = [f.relative_to(se.dir).as_posix() for f in sorted((se.dir/'output'/'shorts').glob(f'{ep}_short_*.mp4'))]
         if not shorts: shorts = [k for k in sorted(man) if f'/shorts/{ep}_short_' in k]
         base = f'{se.name} - Tập {n}: {name}'
+        hook = jload(se.pub/'titles.json', {}).get(ep)      # tiêu đề câu khách do họp hằng ngày đặt
         desc = se.desc.format(title=base, genre=genre)
-        out.append(dict(id=f'{ep}-full', series=se.id, ep=ep, n=n, kind='long', file=f'output/{ep}_FULL.mp4', title=base[:100], description=desc, tags=se.tags))
+        out.append(dict(id=f'{ep}-full', series=se.id, ep=ep, n=n, kind='long', file=f'output/{ep}_FULL.mp4', title=(f'{hook} | {se.name} T{n}' if hook else base)[:100], description=desc, tags=se.tags))
         for k, rel in enumerate(shorts, 1):
-            out.append(dict(id=f'{ep}-s{k}', series=se.id, ep=ep, n=n, kind='short', k=k, file=rel, title=f'{se.name} T{n}: {name} (phần {k}) #Shorts'[:100],
+            out.append(dict(id=f'{ep}-s{k}', series=se.id, ep=ep, n=n, kind='short', k=k, file=rel, title=(f'{hook} | {se.name} T{n} (phần {k}) #Shorts' if hook else f'{se.name} T{n}: {name} (phần {k}) #Shorts')[:100],
                             description=f'{desc}\n\n#Shorts', tags=se.tags+['shorts']))
     return out
 
@@ -147,13 +148,15 @@ def cmd_push(a):
         f = local(it['file'], se)
         if not f.exists(): continue
         name = asset_name(it['file'], se); size = f.stat().st_size; x = have.get(name)
-        if x and x['size'] == size: man[it['file']] = size; continue
+        if x and x['size'] == size and x.get('state') == 'uploaded': man[it['file']] = size; continue      # 'starter' = lần trước tải đứt giữa chừng
         print(f'tải lên {it["file"]} ({size/1e6:.0f} MB)')
         if a.dry: continue
         if x: gh('DELETE', f"https://api.github.com/repos/{REPO}/releases/assets/{x['id']}")
         with open(f, 'rb') as fh:
             r = gh('POST', f'{up}?name={name}', data=fh, headers={'Content-Type': 'video/mp4'}, timeout=3600)
-        r.raise_for_status(); man[it['file']] = size; se.save('manifest.json', man)
+        r.raise_for_status()
+        if r.json().get('state') != 'uploaded': raise RuntimeError(f'{it["file"]}: GitHub chưa nhận đủ file')
+        man[it['file']] = size; se.save('manifest.json', man)
     if a.dry: print('(chạy thử, không ghi gì)'); return
     se.save('manifest.json', man); print('xong; manifest:', len(man), 'file')
     if se.id != MAIN: print(f'Nhớ commit series/{se.id}/publish lên GitHub thì máy đăng mới thấy.')
