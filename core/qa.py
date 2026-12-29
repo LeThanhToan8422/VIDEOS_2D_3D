@@ -62,11 +62,27 @@ def judge(m, kind, limits):
     return bad, warn
 
 
+SIZES, RATES = ([1080, 1920], [1920, 1080]), ('24/1', '30/1', '60/1')
+
+
+def for_series(limits, root, sid):
+    """khung, fps, độ dài của video full theo "format" trong series.json; khai sai thì giữ mức chung. Các ngưỡng tiếng, đen, im lặng không đổi được ở đây"""
+    try: f = json.loads((root/'series'/sid/'series.json').read_text('utf-8'))['format']
+    except (OSError, ValueError, KeyError): return limits
+    if not isinstance(f, dict): return limits
+    out = dict(limits); long = dict(limits['long']); sec = f.get('seconds')
+    if f.get('size') in SIZES: long['size'] = f['size']
+    if f.get('fps') in RATES: out['fps'] = f['fps']
+    if isinstance(sec, list) and len(sec) == 2 and all(isinstance(x, (int, float)) for x in sec) and 10 <= sec[0] < sec[1] <= 1200: long['seconds'] = sec
+    out['long'] = long
+    return out
+
+
 def episode(con, episode_id, root=importer.ROOT, measure=measure, log=print):
     """kiểm mọi file còn trên máy của một tập, ghi qa_reports; trả về (đạt?, findings) hoặc None nếu không có file"""
     rows = con.execute('SELECT storage_uri, type FROM assets WHERE episode_id=? AND local=1 ORDER BY type, part', (episode_id,)).fetchall()
     if not rows: return None
-    limits = config.get(con, 'qa.limits'); files = {}
+    limits = for_series(config.get(con, 'qa.limits'), root, episode_id.split(':')[0]); files = {}
     for r in rows:
         f = root/r['storage_uri']
         if f.exists():

@@ -51,7 +51,7 @@ def mat(col, rough=.85, metal=0.0, emit=0.0):
         if emit: b.inputs['Emission Color'].default_value = lin(col); b.inputs['Emission Strength'].default_value = emit
         elif col in WOOD: grain(m, (1.5, 14, 14), .55, .5)                  # vân gỗ kéo dọc
         elif metal: grain(m, (9, 9, 9), .4, .3)
-        elif col != '#1d74c9': grain(m, (2.2, 2.2, 2.2), .28, .25)
+        elif col not in ('#1d74c9', '#2a9be0'): grain(m, (2.2, 2.2, 2.2), .28, .25)
         MATS[key] = m
     return MATS[key]
 
@@ -142,8 +142,8 @@ def wall(side, ylo, yhi):
     for i in range(n):
         for j in range(m):
             v = noise.noise((ys[i]*.09, xs[j]*.11, side*2.0)); w = noise.noise((ys[i]*.031, xs[j]*.037, side*5.0))
-            sand = mixc(lin('#e2762a'), lin('#f6a648'), P.clamp(.5+v))
-            grass = mixc(mixc(lin('#2f8a18'), lin('#6cc41e'), P.clamp(.5+v*1.2)), lin('#b7d628'), P.clamp(w*1.6))
+            sand = mixc(lin('#b96a3c'), lin('#cf8a55'), P.clamp(.5+v))
+            grass = mixc(mixc(lin('#566b34'), lin('#7f8f48'), P.clamp(.5+v*1.2)), lin('#a39a55'), P.clamp(w*1.6))
             tc.append(mixc(sand, grass, P.clamp((xs[j]-4+w*9)/5))[:3]+(1.0,))
     for i in range(n-1):
         for j in range(m-1):
@@ -155,9 +155,9 @@ wall(-1, -90, 190); wall(1, -90, 190)
 
 # sông dưới đáy
 obj('river', [(-40, -200, -37), (40, -200, -37), (40, 340, -37), (-40, 340, -37)], [(0, 1, 2, 3)], grain(mat('#1d74c9', .08), (.5, .16, 1), .5, .9))
-for _ in range(120):
-    x, y = rnd.uniform(-13, 13), rnd.uniform(-80, 180)
-    prim('box', (x, y, -36.9), (rnd.uniform(.15, .35), rnd.uniform(1.5, 5), .05), '#cdeeff', emit=.35)
+for _ in range(14):                                       # đá ngầm sát hai vách, có vành bọt
+    x, y = rnd.choice((-1, 1))*rnd.uniform(7, 15), rnd.uniform(-80, 180); s = rnd.uniform(.5, 1.8)
+    prim('ball', (x, y, -36.8), (s*1.2, s*1.5, s*.9), rnd.choice(['#3d3346', '#4a3a4e', '#352c40']), rot=(rnd.random()*.4, rnd.random()*.4, rnd.random()*6))
 
 def rock(x, y, z, s, col):
     prim('ball', (x, y, z), (s*rnd.uniform(.8, 1.4), s*rnd.uniform(.8, 1.4), s*rnd.uniform(.5, .9)), col, rot=(rnd.random(), rnd.random(), rnd.random()*6))
@@ -200,7 +200,7 @@ for side in (-1, 1):
         else: rock(x, y, 0, rnd.uniform(.5, 1.8), rnd.choice(['#c96a3a', '#b35634', '#d98c58']))
 
 # bụi cỏ
-def tufts(n, xr, yr, z=0.0, cols=('#3f9a18', '#6fc41e', '#a8dc2c')):
+def tufts(n, xr, yr, z=0.0, cols=('#5d7030', '#83893c', '#a89c52')):
     buckets = {c: ([], []) for c in cols}
     for _ in range(n):
         x, y = rnd.uniform(*xr), rnd.uniform(*yr)
@@ -210,7 +210,7 @@ def tufts(n, xr, yr, z=0.0, cols=('#3f9a18', '#6fc41e', '#a8dc2c')):
             v += [(ox-w, oy, z), (ox+w, oy, z), (ox+rnd.uniform(-.12, .12), oy+rnd.uniform(-.1, .1), z+h)]; f.append((b, b+1, b+2))
     for c, (v, f) in buckets.items(): obj('tuft', v, f, mat(c, .9))
 
-tufts(5200, (-55, -23.5), (-16, 30)); tufts(2600, (23.5, 45), (-18, 16))
+tufts(450, (-55, -23.5), (-16, 30)); tufts(300, (23.5, 45), (-18, 16))
 for side in (-1, 1):
     for _ in range(90):
         x = side*(P.HALF+rnd.uniform(.2, 14)); y = rnd.uniform(-20, 20)
@@ -223,10 +223,10 @@ for i, c in enumerate(('#e8c79a', '#c79a70', '#a8765a', '#d9a066', '#f3dcb4')):
 def pebble(x, y, z, s):
     o = bpy.data.objects.new('soi', rnd.choice(PEB)); SC.collection.objects.link(o)
     o.location = (x, y, z); o.scale = (s*rnd.uniform(.8, 1.5), s*rnd.uniform(.8, 1.3), s*.55); o.rotation_euler.z = rnd.random()*6
-for _ in range(5200):
+for _ in range(420):
     side = rnd.choice((-1, 1)); x = side*(P.HALF+rnd.uniform(.1, 13)**1.0); y = rnd.gauss(0, 3.4)
     pebble(x, y, .02, rnd.uniform(.08, .24))
-for _ in range(1500):
+for _ in range(110):
     side = rnd.choice((-1, 1)); x = side*(P.HALF+rnd.uniform(.6, 30)); y = rnd.uniform(-28, 34)
     if abs(y) < 3: continue
     beam((x, y, 0), (x, y, .24), .012, '#3f9a1f')
@@ -257,6 +257,32 @@ for _ in range(420):
     side = rnd.choice((-1, 1)); x = side*(P.HALF+rnd.uniform(24, 130)); y = rnd.uniform(-90, 200)
     z = rnd.uniform(.6, 2.2)
     clump(x, y, z, rnd.uniform(2.0, 4.6))
+
+# ---------------------------------------------------------------- hội đua ở hai đầu cầu: lều, thùng, cổng, cờ
+def tent(x, y, c1, c2):
+    for k in range(8):
+        a = k*math.pi/4
+        beam((x+1.7*math.cos(a), y+1.7*math.sin(a), 0), (x+1.7*math.cos(a), y+1.7*math.sin(a), 1.9), .06, '#f2e3c2')
+    prim('cyl', (x, y, 2.05), (3.9, 3.9, .35), c2); prim('cone', (x, y, 3.2), (4.1, 4.1, 2.0), c1)
+    prim('ball', (x, y, 4.35), (.4, .4, .4), '#ffd000'); prim('box', (x, y, .5), (2.0, 1.0, 1.0), '#c98a4c')
+def barrel(x, y, z=0):
+    prim('cyl', (x, y, z+.55), (.85, .85, 1.1), '#a5662f')
+    for h in (.2, .9): prim('cyl', (x, y, z+h), (.9, .9, .09), '#3c3a3c', metal=.7)
+def crate(x, y, s=1.0, z=0):
+    prim('box', (x, y, z+s/2), (s, s, s), '#d9b277', rot=(0, 0, rnd.uniform(-.3, .3)))
+def gate(x, y0, y1, cloth):
+    for y in (y0, y1): beam((x, y, 0), (x, y, 4.4), .12, '#8a5a30'); prim('ball', (x, y, 4.55), (.4, .4, .4), '#ffd000')
+    n = 9
+    for k in range(n):
+        for r in range(2):
+            prim('box', (x, y0+(k+.5)*(y1-y0)/n, 3.55+r*.4), (.08, (y1-y0)/n, .4), cloth[(k+r) % 2])
+for side, x in ((-1, -31.0), (1, 30.0)):
+    tent(x+side*-3, 9.5, '#e8332b' if side < 0 else '#2f6fc4', '#fff3d6')
+    if side > 0: tent(x+5, 13.0, '#ffb000', '#fff3d6')
+    for k in range(4): barrel(x+side*(k*1.0-2), 5.6+(k % 2)*.5)
+    crate(x+side*2.6, 6.2, 1.1); crate(x+side*3.6, 6.0, .8); crate(x+side*2.7, 6.2, .7, z=1.1)
+gate(-22.9, 5.0, 11.0, ('#ffffff', '#e8332b'))
+gate(23.4, 3.0, 9.5, ('#ffffff', '#1d1410'))
 
 # ---------------------------------------------------------------- cầu treo chính
 PX = [-P.HALF+.45+i*.72 for i in range(int((2*P.HALF-.9)/.72)+1)]
@@ -335,22 +361,22 @@ def update_swing(t):
 # ---------------------------------------------------------------- khu năm 1831: cầu trụ đá trên sông, phố cổ
 OY = P.OY
 for sx in (-1, 1):
-    obj('bank', [(sx*14, OY-90, 0), (sx*140, OY-90, 0), (sx*140, OY+110, 0), (sx*14, OY+110, 0)], [(0, 1, 2, 3) if sx > 0 else (3, 2, 1, 0)], mat('#7d9156'))
-    prim('box', (sx*14.6, OY, -5), (1.4, 200, 10), '#8d7f6c')
+    obj('bank', [(sx*14, OY-90, 0), (sx*140, OY-90, 0), (sx*140, OY+110, 0), (sx*14, OY+110, 0)], [(0, 1, 2, 3) if sx > 0 else (3, 2, 1, 0)], mat('#5fb32a'))
+    prim('box', (sx*14.6, OY, -5), (1.4, 200, 10), '#d79a5c')
     for dy in (-2.6, 2.6):
-        for k in range(9): prim('box', (sx*15.2, OY+dy, k*.8+.4), (1.7-(k % 2)*.12, 1.3-(k % 2)*.12, .76), '#b3a48c' if k % 2 else '#9d8f79')
-        prim('box', (sx*15.2, OY+dy, 7.5), (2.2, 1.8, .5), '#cabb9f')
-obj('river2', [(-14, OY-200, -9), (14, OY-200, -9), (14, OY+200, -9), (-14, OY+200, -9)], [(0, 1, 2, 3)], mat('#4a6f7c', .1))
+        for k in range(9): prim('box', (sx*15.2, OY+dy, k*.8+.4), (1.7-(k % 2)*.12, 1.3-(k % 2)*.12, .76), '#f0c98a' if k % 2 else '#dca86a')
+        prim('box', (sx*15.2, OY+dy, 7.5), (2.2, 1.8, .5), '#ffe0a3')
+obj('river2', [(-14, OY-200, -9), (14, OY-200, -9), (14, OY+200, -9), (-14, OY+200, -9)], [(0, 1, 2, 3)], grain(mat('#2a9be0', .08), (.6, .2, 1), .45, .9))
 for _ in range(120):
     x = rnd.choice((-1, 1))*rnd.uniform(19, 70); y = OY+rnd.uniform(3, 95)
     w, h = rnd.uniform(3, 6), rnd.uniform(3, 8)
-    prim('box', (x, y, h/2), (w, w, h), rnd.choice(['#d9bd8b', '#c79a6b', '#b7755a', '#e4d2a8']))
-    prim('cone', (x, y, h+1.1), (w*1.45, w*1.45, 2.2), rnd.choice(['#7c3b32', '#5b4a44', '#8f4a36']), rot=(0, 0, math.pi/4))
+    prim('box', (x, y, h/2), (w, w, h), rnd.choice(['#ffd27a', '#ff9a4d', '#f0643c', '#fff0c2', '#6fd0c4']))
+    prim('cone', (x, y, h+1.1), (w*1.45, w*1.45, 2.2), rnd.choice(['#c9302a', '#2f6fc4', '#e0552a']), rot=(0, 0, math.pi/4))
 for _ in range(60):
     x = rnd.choice((-1, 1))*rnd.uniform(16, 50); y = OY+rnd.uniform(-40, 60)
     if y < OY+2 and abs(x) < 30: continue
     tree(x, y, 0, rnd.uniform(.8, 1.4))
-tufts(500, (-30, -16), (OY-20, OY+4), cols=('#6d8a3c', '#8aa84c')); tufts(500, (16, 30), (OY-20, OY+4), cols=('#6d8a3c', '#8aa84c'))
+tufts(500, (-30, -16), (OY-20, OY+4), cols=('#4aa81c', '#8ccc2c')); tufts(500, (16, 30), (OY-20, OY+4), cols=('#4aa81c', '#8ccc2c'))
 PX2 = [-13.6+i*.7 for i in range(40)]
 planks2 = [prim('box', (x, OY, 0), (.6, 3.4, .14), rnd.choice(['#8d6a48', '#7c5a3c', '#9a7854'])) for x in PX2]
 H2 = [-14+i*2 for i in range(15)]

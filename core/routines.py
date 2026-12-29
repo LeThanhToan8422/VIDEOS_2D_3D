@@ -1,6 +1,6 @@
 """Việc định kỳ của công ty, chạy trong vòng `core.cli run`. Mỗi việc nhớ lần chạy cuối trong audit; việc này lỗi không chặn việc khác."""
 import datetime as dt, pathlib
-from core import analytics, backup, diagnose, budget, ceo, community, config, credentials, db, followup, heartbeat, importer, meetings, orchestrator, learning, outcomes, release, replies, repair, reviews, scorecard, strategy, watchdog
+from core import analytics, backup, diagnose, budget, ceo, community, config, credentials, db, followup, heartbeat, importer, meetings, orchestrator, learning, outcomes, release, replies, repair, reviews, scorecard, strategy, study, watchdog
 from core.publishing import verify
 
 
@@ -26,6 +26,8 @@ def jobs(con, root):
         'diagnose': (12, lambda: diagnose.run(con, work_dir()/'meetings', root, **(dict(ask=reviews.claude, search=reviews.claude_web) if config.get(con, 'ceo.use_claude') else {}))),
         'review_month': (12, lambda: reviews.run(con, work_dir()/'meetings', 'month')),
         **({'replies': (12, lambda: (replies.draft(con, reviews.claude) if not budget.over(con) else None, replies.send(con, replies.youtube_post)))} if config.get(con, 'ceo.use_claude') else {}),
+        **({'study': (8, lambda: None if budget.over(con) else study.run(con, work_dir()/'nghien_cuu', root)),
+            'discover': (72, lambda: None if budget.over(con) else study.discover(con, work_dir()/'nghien_cuu', root))} if config.get(con, 'ceo.use_claude') else {}),
         'watchdog': (1/6, lambda: (watchdog.once(con, root), budget.warn(con))),
         'verify': (config.get(con, 'publish.verify_every_hours'), check_posts),
         'credentials': (6, lambda: credentials.run(con)),
@@ -44,7 +46,7 @@ def jobs(con, root):
 
 
 # việc điều hành công ty, không dựng và không đăng gì: chạy được cả khi vòng đầy đủ chưa bật
-COMPANY = ('diagnose', 'scorecard', 'learning', 'canary', 'drill', 'review_week', 'review_month', 'replies', 'heartbeat', 'watchdog', 'credentials', 'metrics', 'community', 'views_hourly', 'daily', 'meetings', 'outcomes', 'followup', 'repair', 'ceo')
+COMPANY = ('diagnose', 'scorecard', 'learning', 'canary', 'drill', 'review_week', 'review_month', 'replies', 'heartbeat', 'watchdog', 'credentials', 'metrics', 'community', 'views_hourly', 'daily', 'meetings', 'outcomes', 'followup', 'repair', 'ceo', 'study', 'discover')
 
 
 def run(con, root=importer.ROOT, now=None, table=None):

@@ -63,8 +63,9 @@ def next_step(con, se, pipe, row, root):
     if not content or content[2].get('sha256') != files.get(uri, {}).get('sha256'): return 'review', 'chờ kiểm nội dung', 'QUALITY_REVIEW'
     passed, score, _ = content
     need = config.get(con, 'quality.floor' if config.get(con, 'quality.boss_floor') else 'quality.pass')
+    own = state.bar(root, se.id); need = max(need, own)
     if not passed or score is None or score < need: return None, f'kiểm nội dung không đạt (điểm {score})', 'REVISION_REQUIRED'
-    ok = f'Sếp cho đăng nguyên trạng (điểm {score})' if score < config.get(con, 'quality.pass') else 'đã duyệt'
+    ok = f'Sếp cho đăng nguyên trạng (điểm {score})' if score < max(config.get(con, 'quality.pass'), own) else 'đã duyệt'
     if not config.get(con, 'pipeline.auto_package'): return None, f'{ok}, chờ bật tự đóng gói đăng', 'APPROVED'
     return 'package', ok, 'APPROVED'
 

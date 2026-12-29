@@ -1,5 +1,5 @@
 """python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | verify-posts | routines | ceo | meeting | weekly | cost | credentials | repair <mã> --note "mô tả lỗi" | comments | optimize | strategy | autostart on|off | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
-import argparse, os, subprocess, sys, time
+import argparse, json, os, subprocess, sys, time
 from core import agent_bench, policy, actions, memory, release, agents, analytics, assets, autostart, ceo, community, config, credentials, db, optimize, repair, routines, health, importer, knowledge, orchestrator, qa, strategy, watchdog, worker
 from core.publishing import verify
 
@@ -25,7 +25,7 @@ def lock_run():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup', 'dead', 'retry-dead', 'golive', 'restore-drill', 'review-week', 'review-month', 'manifest', 'scorecard', 'diagnose']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd ten_series:ep01; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true'); ap.add_argument('--company', action='store_true', help='run: chỉ họp, thi hành, đo; không dựng không đăng')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup', 'dead', 'retry-dead', 'golive', 'restore-drill', 'review-week', 'review-month', 'manifest', 'scorecard', 'diagnose', 'study', 'discover']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd ten_series:ep01; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true'); ap.add_argument('--company', action='store_true', help='run: chỉ họp, thi hành, đo; không dựng không đăng')
     a = ap.parse_args(argv)
     if a.cmd == 'run' and not a.only:
         lock = lock_run()                     # giữ biến này tới khi main() thoát
@@ -81,6 +81,12 @@ def main(argv=None):
     elif a.cmd == 'scorecard':                # dest = YYYY-MM, bỏ trống = tháng này tới hôm nay
         from core import budget, scorecard
         print('\n'.join(scorecard.report(con, a.dest or budget.today()[:7])[0]))
+    elif a.cmd == 'study':
+        from core import study
+        r = study.run(con, routines.work_dir()/'nghien_cuu'); print(json.dumps(r, ensure_ascii=False, indent=1) if r else 'không có video mới đạt mức học')
+    elif a.cmd == 'discover':
+        from core import study
+        print(study.discover(con, routines.work_dir()/'nghien_cuu'), 'kênh mới')
     elif a.cmd == 'manifest':                 # dest = series:epNN
         from core import epmanifest
         if not a.dest or ':' not in a.dest: ap.error('cần series:epNN')

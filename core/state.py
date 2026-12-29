@@ -1,4 +1,5 @@
 """Chuyển trạng thái chỉ qua đây: kiểm tra đường đi hợp lệ, điều kiện, và ghi nhật ký (from, to, actor, lý do)."""
+import json
 from core import agents, db
 
 _E = 'IDEA RESEARCHING PLANNED SCRIPT_DRAFT SCRIPT_REVIEW SCRIPT_APPROVED IN_PRODUCTION QUALITY_REVIEW APPROVED READY_TO_PUBLISH SCHEDULED PUBLISHED ANALYZING COMPLETED'.split()
@@ -38,8 +39,15 @@ def _move(con, table, key, ident, graph, to, actor, reason, correlation_id):
     return row
 
 
-def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None):
-    from core import config
+def bar(root, sid):
+    """mức đạt riêng series khai ở series.json, khối "review" {reference, pass}; không khai thì 0"""
+    try: v = json.loads((root/'series'/sid/'series.json').read_text('utf-8'))['review']['pass']
+    except (OSError, ValueError, KeyError, TypeError): return 0
+    return v if isinstance(v, (int, float)) and 0 <= v <= 10 else 10          # khai sai thì chặn, không nới
+
+
+def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None, root=None):
+    from core import config, importer
     with db.tx(con):
         if to == 'APPROVED':
             agents.require(con, actor, 'approve.content')
@@ -47,6 +55,7 @@ def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None)
             latest = {r['reviewer']: r for r in rows}                  # mỗi người kiểm chỉ tính báo cáo mới nhất
             scored = [r['score'] for r in rows if r['score'] is not None]
             need = config.get(con, 'quality.floor' if actor == 'ceo' and config.get(con, 'quality.boss_floor') else 'quality.pass')
+            need = max(need, bar(root or importer.ROOT, episode_id.split(':')[0]))      # mức riêng series chỉ siết thêm
             if not latest or not all(r['gates_passed'] for r in latest.values()) or not scored or scored[-1] < need:
                 raise Rejected(f'{episode_id}: chưa có báo cáo kiểm duyệt đạt (hard gate + điểm >= {need})')
         _move(con, 'episodes', 'episode_id', episode_id, EPISODE, to, actor, reason, correlation_id)

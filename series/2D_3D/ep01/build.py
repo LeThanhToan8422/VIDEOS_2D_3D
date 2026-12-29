@@ -52,23 +52,78 @@ def actors_layer(cr, t, eye, tgt, fov):
         k = a['h']*ppm/100.0
         if y-110*k > H or y < -40 or x+60*k < 0 or x-60*k > W: continue
         wet = a.get('wet')
+        if a.get('wet') is None: wet = False
         if a['act'] not in ('sit',) and not wet and a['pos'][2] > P.RIVER+1:     # bóng đổ
-            cr.save(); cr.translate(x, y); cr.scale(k, k*.22); cr.new_path(); cr.arc(0, 0, 22, 0, 2*math.pi); cr.set_source_rgba(.1, .05, .02, .28); cr.fill(); cr.restore()
-        cr.save(); cr.translate(x, y+(20*k if wet else 0)); cr.rotate(a['lean']); cr.scale(k*(-1 if a['flip'] else 1), k)
-        if wet: cr.rectangle(-90, -190, 180, 190-22); cr.clip()
-        chars.draw(cr, a['who'], t, a['act'], a['expr'], a['phase'], mouth_of(t) if a['talk'] else 'flat')
+            cr.save(); cr.translate(x, y); cr.scale(k, k*.22); cr.new_path(); cr.arc(0, 0, 22, 0, 2*math.pi); cr.set_source_rgba(.1, .05, .02, .4); cr.fill(); cr.restore()
+        sink = (36+3*math.sin(t*5+a['phase']*9))*k if wet else 0
+        cr.save(); cr.translate(x, y+sink); cr.translate(0, -50*k); cr.rotate(a['lean']); cr.translate(0, 50*k); cr.scale(k*(-1 if a['flip'] else 1), k)
+        if wet: cr.rectangle(-90, -200, 180, 200-sink/k); cr.clip()
+        cr.push_group()
+        turn = a['turn']
+        if turn is None:                                          # đang đi thì nhìn theo hướng đi (bờ đông) trên màn hình
+            turn = 0.0
+            if a['act'] in ('march', 'walk', 'drum', 'baton'):
+                q = P.project(P.add(a['pos'], (1.0, 0, 0)), eye, tgt, fov)
+                if q: turn = max(-1.0, min(1.0, (q[0]-x)/(a['h']*ppm*.25)))
+        chars.draw(cr, a['who'], t, a['act'], a['expr'], a['phase'], mouth_of(t) if a['talk'] else 'flat', turn)
+        body = cr.pop_group()
+        cr.save(); cr.translate(3.2, 2.0); cr.set_source_rgba(.12, .02, .2, .34); cr.mask(body); cr.restore()
+        cr.set_source(body); cr.paint()
         cr.restore()
         if wet:                                                                  # gợn nước quanh người
             for j in range(3):
                 u = (t*.9+j/3) % 1
                 cr.save(); cr.translate(x, y-2*k); cr.scale(1, .26); cr.new_path(); cr.arc(0, 0, k*(22+40*u), 0, 2*math.pi); cr.restore()
                 cr.set_source_rgba(.9, .97, 1, .9*(1-u)); cr.set_line_width(max(2, 2.4*k)); cr.stroke()
+        u = a['splash']/.8
+        if 0 <= u < 1:                                                          # cú chạm nước: cột nước và giọt văng
+            r = random.Random(int(a['phase']*100))
+            for j in range(26):
+                an = -math.pi/2+r.choice((-1, 1))*r.uniform(.45, 1.3); v = r.uniform(70, 170)*k       # văng sang hai bên, không che mặt
+                px = x+math.cos(an)*v*u; py = y+math.sin(an)*v*u+120*k*u*u
+                cr.new_path(); cr.arc(px, py, max(3, min(15, r.uniform(2, 5)*k)*(1-u*.6)), 0, 2*math.pi)
+                cr.set_source_rgba(.93, .98, 1, 1-u*u); cr.fill_preserve(); chars.col(cr, '#1d5f9c', .7*(1-u)); cr.set_line_width(2); cr.stroke()
 
 def burst(cr, x, y, r, fill='#ffe14a', n=12, a=1.0):
     for i in range(n*2):
         an = i*math.pi/n; rr = r if i % 2 == 0 else r*.45
         (cr.move_to if i == 0 else cr.line_to)(x+rr*math.cos(an), y+rr*math.sin(an))
     cr.close_path(); chars.col(cr, fill, a); cr.fill_preserve(); chars.col(cr, chars.INK, a); cr.set_line_width(7); cr.stroke()
+
+def mark(cr, s, x, y, sz, fill):
+    """chữ hiệu ứng viền đậm, giữa tại (x, y)"""
+    cr.select_font_face('Arial', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(sz)
+    cr.new_path(); cr.move_to(x-cr.text_extents(s).x_advance/2, y); cr.text_path(s)
+    chars.col(cr, chars.INK); cr.set_line_width(sz*.2); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke_preserve(); chars.col(cr, fill); cr.fill()
+
+def sway_gauge(cr, t, pr, x):
+    """thước đo biên độ đu: hai vạch đỉnh - đáy và mũi tên hai đầu, lớn dần thấy được"""
+    bell = 1-(x/P.HALF)**2; mid = -1.6*bell; amp = P.sway_amp(t)*bell
+    hi, lo, now = pr((x, -2.3, mid+amp)), pr((x, -2.3, mid-amp)), pr((x, -2.3, P.deck(x, t)))
+    if not (hi and lo and now) or lo[1]-hi[1] < 24: return
+    for p in (hi, lo):
+        cr.set_dash([22, 14]); cr.new_path(); cr.move_to(p[0]-130, p[1]); cr.line_to(p[0]+130, p[1])
+        cr.set_source_rgb(1, 1, 1); cr.set_line_width(9); cr.stroke(); cr.set_dash([])
+    for w, c in ((22, chars.INK), (11, '#ffd23f')):
+        cr.new_path(); cr.move_to(hi[0], hi[1]); cr.line_to(lo[0], lo[1])
+        for p, d in ((hi, 1), (lo, -1)): cr.move_to(p[0]-30, p[1]+34*d); cr.line_to(p[0], p[1]); cr.line_to(p[0]+30, p[1]+34*d)
+        chars.col(cr, c); cr.set_line_width(w); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+    cr.new_path(); cr.arc(now[0], now[1], 19, 0, 2*math.pi); chars.col(cr, '#ff3320'); cr.fill_preserve(); cr.set_source_rgb(1, 1, 1); cr.set_line_width(6); cr.stroke()
+
+def newspaper(cr, t):
+    """tờ báo 1831 bật lên sau khi cầu sập"""
+    u = (t-P.CRACK2-.75)/.28
+    if u < 0: return
+    cr.save(); cr.translate(W/2, 690); cr.rotate(-.07+.5*(1-P.ease_out(u))); k = .2+.8*P.ease_out(u); cr.scale(k, k)
+    cr.rectangle(-362, -232, 744, 488); cr.set_source_rgba(0, 0, 0, .35); cr.fill()
+    cr.rectangle(-380, -250, 744, 488); chars.col(cr, '#f6ecd2'); cr.fill_preserve(); chars.col(cr, chars.INK); cr.set_line_width(8); cr.stroke()
+    def line(s, y, sz):
+        cr.select_font_face('Times New Roman', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(sz)
+        cr.move_to(-8-cr.text_extents(s).x_advance/2, y); chars.col(cr, chars.INK); cr.show_text(s)
+    line('TIN NƯỚC ANH · 1831', -178, 50); line('CẦU TREO SẬP!', -52, 92); line('Lính đi đều bước qua', 32, 58)
+    cr.new_path()
+    for y in (86, 122, 158, 194): cr.move_to(-330, y); cr.line_to(314-(60 if y == 194 else 0), y)
+    chars.col(cr, '#8d836b'); cr.set_line_width(11); cr.stroke(); cr.restore()
 
 def fx_layer(cr, t, eye, tgt, fov):
     i, k = P.seg(t)
@@ -77,7 +132,7 @@ def fx_layer(cr, t, eye, tgt, fov):
     if i in (2, 4, 5, 6, 8, 9):
         ph = (t*chars.P_RUNG*2) % 1.0
         for a in P.actors(t):
-            if a['act'] != 'march': continue
+            if a['act'] not in ('march', 'drum', 'baton'): continue
             p = pr(a['pos'])
             if not p: continue
             x, y, z, ppm = p
@@ -85,27 +140,38 @@ def fx_layer(cr, t, eye, tgt, fov):
                 u = ph/.45
                 for s in (-1, 1):
                     cr.new_path(); cr.arc(x+s*ppm*(.35+.55*u), y-ppm*.08*u, ppm*(.10+.12*u), 0, 2*math.pi); cr.set_source_rgba(1, .9, .7, .5*(1-u)); cr.fill()
-    # sóng rung chạy dọc cầu khi giải thích
+    # cầu đu ngày càng mạnh: đo ngay trên hình
+    if i == 5:
+        lead = next(a['pos'] for a in P.actors(t) if a['who'] == 'hung')
+        sway_gauge(cr, t, pr, lead[0]-2.0)
+    if i == 9: newspaper(cr, t)
+    if i == 11 and t > P.CRACK+.1:                                    # đội vừa lên bờ giật mình
+        for j, a in enumerate(x for x in P.actors(t) if x['who'].startswith(('binh', 'blue'))):
+            p = pr((a['pos'][0], a['pos'][1], a['pos'][2]+a['h']*1.18))
+            if p: mark(cr, '?!' if j % 2 else '!', p[0], p[1]+10*math.sin(t*14+j), p[3]*.62, '#ffd23f')
+    # ly nước trên ván: nhịp chân trùng nhịp cầu thì nước sóng mạnh dần rồi đổ
     if i in (6, 8):
-        for j, color in enumerate(('#ffe14a', '#ffffff')):
-            pts = []
-            for n in range(90):
-                x = -P.HALF+n*(2*P.HALF/89); bell = 1-(x/P.HALF)**2
-                amp = (1.5+1.0*(i == 8))*bell*P.ease(k*2.5)
-                p = pr((x, 0, P.deck(x, t)+2.6+j*.9+amp*math.sin(x*.55-t*9+j*2)))
-                if p: pts.append(p)
-            if len(pts) > 2:
-                cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
-                for wdt, c, al in ((17, chars.INK, .55), (9, color, .95)):
-                    cr.move_to(*pts[0][:2])
-                    for p in pts[1:]: cr.line_to(*p[:2])
-                    chars.col(cr, c, al); cr.set_line_width(wdt); cr.stroke()
-    # mỗi cái đẩy xích đu: mũi tên nhỏ
+        grow = P.ease(k*1.4) if i == 6 else 1.0
+        tip = P.ease((k-.26)/.12) if i == 8 else 0.0
+        p = pr(P.cup_pos(t))
+        if p and (i == 6 or k < .6): cup(cr, p[0], p[1], p[3]*.0105, t, grow, tip)
+    # xích đu: đánh dấu độ cao từng lượt đẩy, lượt sau cao hơn lượt trước
     if i == 7:
+        t0 = P.at(7, 0); n = 0
+        while True:
+            tp = t0+(n+.25)/.8
+            if tp > t or n > 5: break
+            an = P.swing_angle(tp)
+            p = pr((P.SWING[0]+P.SWING_LEN*math.sin(an), P.SWING[1], P.SWING_TOP-P.SWING_LEN*math.cos(an)))
+            if p:
+                cr.set_dash([16, 12]); cr.new_path(); cr.move_to(p[0]-150, p[1]); cr.line_to(p[0], p[1]); cr.set_source_rgb(1, 1, 1); cr.set_line_width(7); cr.stroke(); cr.set_dash([])
+                cr.new_path(); cr.arc(p[0], p[1], 40, 0, 2*math.pi); chars.col(cr, '#ffd23f'); cr.fill_preserve(); chars.col(cr, chars.INK); cr.set_line_width(5); cr.stroke()
+                cr.select_font_face('Arial', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(52); cr.move_to(p[0]-14, p[1]+18); cr.show_text(str(n+1))
+            n += 1
         a = P.swing_angle(t); av = P.swing_angle(t+.03)-a
-        if abs(a) < .28 and av < 0:
-            p = pr((P.SWING[0]-1.9, P.SWING[1]-.6, 1.6))
-            if p: burst(cr, p[0], p[1], p[3]*.45)
+        if a < -.05 and av > 0:
+            p = pr((P.SWING[0]-P.SWING_LEN+.6, P.SWING[1], 1.15))
+            if p: burst(cr, p[0], p[1], p[3]*.4); mark(cr, 'ĐẨY!', p[0]-p[3]*.3, p[1]-p[3]*1.75, p[3]*.55, '#ffd23f')
     # chốt: tia lửa lúc gãy
     for c, pos, last in ((P.CRACK, (P.HALF-.55, -2.0, .4), 11), (P.CRACK2, (6.0, P.OY, 0.0), 9)):
         if 0 <= t-c < .45:
@@ -113,10 +179,36 @@ def fx_layer(cr, t, eye, tgt, fov):
             if p: burst(cr, p[0], p[1], max(90, p[3]*1.3)*(.5+1.6*(t-c)), '#fff1b8', 13, 1-(t-c)/.45)
     # căng dần ở con chốt trước khi gãy
     if (i == 11 and t < P.CRACK) or (i == 8 and k > .72):
-        p = pr((P.HALF-.55, -2.2, .45))
+        p = pr((P.HALF-.735, -1.72, .36))            # đúng chỗ vết nứt
         if p:
             u = (t*3) % 1
-            cr.new_path(); cr.arc(p[0], p[1], p[3]*(.6+.5*u), 0, 2*math.pi); cr.set_source_rgba(1, .25, .15, .9*(1-u)); cr.set_line_width(9); cr.stroke()
+            cr.new_path(); cr.arc(p[0], p[1], p[3]*(.6+.5*u), 0, 2*math.pi); cr.set_source_rgba(1, .25, .15, .9*(1-u)); cr.set_line_width(14); cr.stroke()
+            # mũi tên đỏ chỉ thẳng vào chốt, nhún theo nhịp
+            ax, ay = p[0]-190-18*math.sin(t*9), p[1]-272-18*math.sin(t*9)
+            cr.save(); cr.translate(ax, ay); cr.rotate(math.atan2(250, 175))
+            cr.new_path()
+            for n, (x, y) in enumerate(((0, -22), (95, -22), (95, -58), (185, 0), (95, 58), (95, 22), (0, 22))): (cr.move_to if n == 0 else cr.line_to)(x, y)
+            cr.close_path(); cr.set_source_rgb(1, .2, .12); cr.fill_preserve(); cr.set_source_rgb(1, 1, 1); cr.set_line_width(9); cr.stroke(); cr.restore()
+
+def cup(cr, x, y, s, t, grow, tip):
+    """ly thuỷ tinh cao 100 đơn vị, đáy ở (x, y)"""
+    cr.save(); cr.translate(x, y); cr.scale(s, s); cr.rotate(tip*1.45)
+    wave = grow*19*math.sin(2*math.pi*P.RUNG*t)*(1-tip)
+    def glass():
+        cr.new_path(); cr.move_to(-30, 0); cr.line_to(30, 0); cr.line_to(40, -100); cr.line_to(-40, -100); cr.close_path()
+    glass(); cr.set_source_rgba(.85, .96, 1, .35); cr.fill()
+    cr.save(); glass(); cr.clip()
+    cr.new_path(); cr.move_to(-50, -60-wave); cr.curve_to(-18, -60-wave*.4, 16, -60+wave*1.1, 50, -60+wave); cr.line_to(50, 10); cr.line_to(-50, 10); cr.close_path()
+    cr.set_source_rgba(.05, .55, .95, .95); cr.fill_preserve(); cr.set_source_rgb(.8, .95, 1); cr.set_line_width(5); cr.stroke(); cr.restore()
+    glass(); chars.col(cr, chars.INK); cr.set_line_width(5); cr.stroke()
+    cr.move_to(-27, -90); cr.line_to(-21, -14); cr.set_source_rgba(1, 1, 1, .75); cr.set_line_width(6); cr.stroke()
+    if grow > .55 and tip < 1:                                  # giọt văng ra
+        for j in range(9):
+            u = (t*P.RUNG*2+j*.29) % 1; sg = -1 if j % 2 else 1
+            cr.new_path(); cr.arc(sg*(34+40*u+j*2), -88-58*u+80*u*u, 5.5*(1-u*.5), 0, 2*math.pi); cr.set_source_rgba(.3, .75, 1, 1-u*.6); cr.fill()
+    cr.restore()
+    if tip > .3:                                                # vũng nước đổ
+        cr.save(); cr.translate(x+62*s, y); cr.scale(1, .3); cr.new_path(); cr.arc(0, 0, 70*s*tip, 0, 2*math.pi); cr.restore(); cr.set_source_rgba(.1, .6, .95, .8); cr.fill()
 
 # ---------------------------------------------------------------- chữ
 _fc = {}
@@ -131,14 +223,15 @@ def text(d, s, y, sz, color=(255, 255, 255), stroke=12):
 
 def titles(img, t):
     d = ImageDraw.Draw(img); i, k = P.seg(t)
+    counting = i == 12 and k > .45                      # chữ lớn đã hiện câu đếm thì không lặp ở phụ đề
     for s, a, b in CAPS:
-        if a <= t < b:
+        if a <= t < b and not (counting and s.lower().strip(' .,!') in ('một', 'hai', 'một hai', 'hai một')):
             pop = 1.0+.14*max(0.0, 1-(t-a)/.1)
-            text(d, s, 1330-int(48*pop), int(96*pop), (255, 255, 255)); break
-    if i == 9 and t > P.at(9, .12): text(d, '1831', 260, int(230*(1+.05*math.sin(t*5))), (255, 214, 60), 18)
+            text(d, s, 1475-int(48*pop), int(96*pop), (255, 255, 255)); break
+    if i == 9 and P.at(9, .12) < t < P.CRACK2+.75: text(d, '1831', 260, int(230*(1+.05*math.sin(t*5))), (255, 214, 60), 18)
     for c, a in ((P.CRACK, 'RẮC!'), (P.CRACK2, 'RẮC!')):
-        if 0 <= t-c < .8: text(d, a, 560 if c == P.CRACK2 else 380, int(230*(1+.35*max(0, 1-(t-c)/.15))), (255, 82, 50), 20)
-    if i == 12 and k > .45: text(d, 'MỘT, HAI, MỘT...', 330, 92, (255, 222, 70), 12)
+        if 0 <= t-c < .8: text(d, a, 640 if c == P.CRACK2 else 380, int(230*(1+.35*max(0, 1-(t-c)/.15))), (255, 82, 50), 20)
+    if counting: text(d, 'MỘT, HAI, MỘT...', 330, 92, (255, 222, 70), 12)
 
 # ---------------------------------------------------------------- ghép khung
 def camera_speed(t):
@@ -163,18 +256,36 @@ def motion_blur(rgb, t):
         out += cv2.warpAffine(rgb, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return (out/n).astype(np.uint8)
 
-def grade(bg):
+def mood(t):
+    """hệ số màu (B, G, R): cầu càng đu càng lạnh và sầm; gãy rồi thì hoàng hôn; chuyện 1831 ngả ấm xưa"""
+    i, _ = P.seg(t)
+    if i == 9: return (.82, .98, 1.1)
+    if i == 7: return (1.0, 1.0, 1.0)
+    danger = P.clamp((P.sway_amp(t)-.1)/.7)*(1 if i >= 5 else 0)
+    base = (1.0+.08*danger, 1-.2*danger, 1-.27*danger)
+    dusk = P.ease((t-P.CRACK)/1.2)
+    return tuple(P.lerp(a, b, dusk) for a, b in zip(base, (.78, .9, 1.09)))
+
+def grade(bg, tint=(1.0, 1.0, 1.0)):
     """BGR nền 3D -> đậm màu hơn, tương phản hơn, chỗ sáng toả quầng"""
     small = cv2.resize(bg, (270, 480), interpolation=cv2.INTER_AREA).astype(np.float32)
     glow = cv2.GaussianBlur(np.clip(small-205, 0, None)*2.2, (0, 0), 9)
     glow = cv2.resize(glow, (W, H), interpolation=cv2.INTER_LINEAR)
     hsv = cv2.cvtColor(bg, cv2.COLOR_BGR2HSV).astype(np.float32)
-    hsv[..., 1] = np.clip(hsv[..., 1]*1.07, 0, 255)
+    hsv[..., 1] = np.clip(hsv[..., 1]*.9, 0, 255)                     # nền dịu để nhân vật dẫn mắt
     x = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)/255
     x = x+.38*(x*x*(3-2*x)-x)                                  # đường cong chữ S
-    return np.clip(x*255+glow*.55, 0, 255).astype(np.uint8)
+    return np.clip((x*255+glow*.55)*np.float32(tint), 0, 255).astype(np.uint8)
 
 VIG = None
+def depth(bg, t):
+    """cảnh cận người: làm mờ phần xa phía trên để nhân vật nổi khỏi nền"""
+    i, k = P.seg(t); eye, tgt, _ = P.camera(t)
+    if i in (7, 9) or (i == 8 and k > .5) or math.dist(eye, tgt) > 13: return bg
+    soft = cv2.GaussianBlur(bg, (0, 0), 4.0).astype(np.float32)
+    w = np.clip((1250-np.arange(H, dtype=np.float32))/450, 0, 1)[:, None, None]
+    return (bg*(1-w)+soft*w).astype(np.uint8)
+
 def frame(f, bgdir=BG):
     global VIG
     t = f/FPS
@@ -184,7 +295,7 @@ def frame(f, bgdir=BG):
     if VIG is None:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         VIG = (1-.22*np.clip((((xx-W/2)/(W*.75))**2+((yy-H/2)/(H*.68))**2)-.25, 0, 1))[..., None]
-    buf = np.dstack([grade(bg), np.full((H, W), 255, np.uint8)]).copy()
+    buf = np.dstack([grade(depth(bg, t), mood(t)), np.full((H, W), 255, np.uint8)]).copy()
     surf = cairo.ImageSurface.create_for_data(memoryview(buf), cairo.FORMAT_ARGB32, W, H)
     cr = cairo.Context(surf)
     eye, tgt, fov = P.camera(t)
