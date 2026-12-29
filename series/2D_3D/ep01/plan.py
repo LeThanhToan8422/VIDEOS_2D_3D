@@ -3,7 +3,7 @@ mốc thời gian, mặt cầu, đường máy quay, vị trí nhân vật. Ch�
 import math, wave, pathlib, random
 
 W, H, FPS = 1080, 1920, 30
-WORK = pathlib.Path.home()/'tdk_work'/'taisao'/'ep01'
+WORK = pathlib.Path.home()/'tdk_work'/'2D_3D'/'ep01'
 N = 13                      # số câu kể
 FLY = .5                    # giây máy bay chuyển giữa hai đoạn (không cắt cứng)
 GAP = .12

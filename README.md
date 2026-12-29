@@ -7,14 +7,16 @@ VIDEOS_2D_3D/
 ├─ core/      # MIN CHILL: database, hàng đợi, điều phối, kiểm tra, đăng bài, Sếp
 ├─ studio/    # văn phòng 3D, đăng bài, số liệu, chạy hàng render
 ├─ engine/    # đường dẫn và xử lý giọng đọc dùng chung
-├─ series/    # kenh.json, lich_dang.json, nghien_cuu/ và một thư mục cho mỗi series
+├─ series/    # kenh.json, lich_dang.json và đúng hai series
 ├─ tests/
 └─ docs/
 ```
 
 ## Series
-- `series/tai_sao/`: "Tại Sao Thế?", nhân vật 2D trên nền 3D (Blender). Luật quay: `series/tai_sao/docs/QUAY_PHIM.md`.
-- Series nhân vật 3D trên nền 3D: chưa làm.
+- `series/2D_3D/`: nhân vật 2D trên nền 3D (Blender). Luật quay: `series/2D_3D/docs/QUAY_PHIM.md`.
+- `series/3D_3D/`: nhân vật 3D trên nền 3D (chưa có tập).
+
+Video của series nằm ở `series/<mã>/output/epNN_FULL.mp4`.
 
 ## Chạy
 - Văn phòng (chỉ xem, có khung nhắn Sếp): `start.bat`, rồi mở http://127.0.0.1:8791.

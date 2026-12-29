@@ -45,6 +45,7 @@ def numbers(series_dir):
     for f in series_dir.glob('*MUA*/TAP_*.md'):
         if m := re.match(r'TAP_(\d+)', f.name): out[int(m[1])] = 'SCRIPT_APPROVED'
     for f in series_dir.glob('scripts/ep*.ep'): out[int(f.stem[2:])] = 'SCRIPT_APPROVED'
+    for f in series_dir.glob('ep??/lines.py'): out[int(f.parent.name[2:])] = 'SCRIPT_APPROVED'
     for f in (series_dir/'output').glob('ep*_FULL.mp4'): out[int(f.name[2:4])] = 'QUALITY_REVIEW'
     return out
 

@@ -7,7 +7,7 @@ from core import actions, budget, ceo, config, db, orchestrator, queue, render
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ROUNDS, KEEP, LIMIT = 3, 200, 4000      # số vòng làm việc một câu; số tin giữ lại; độ dài tối đa một câu hỏi
-EPISODE = re.compile(r'^([a-z0-9_]+):(ep\d{2})$')
+EPISODE = re.compile(r'^([A-Za-z0-9_]+):(ep\d{2})$')
 def minutes_dir():
     """biên bản họp vận hành nằm cạnh database, ngoài dự án"""
     d = db.default_path().parent/'meetings'; d.mkdir(parents=True, exist_ok=True); return d

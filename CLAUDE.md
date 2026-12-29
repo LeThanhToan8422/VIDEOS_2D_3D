@@ -3,8 +3,10 @@
 Xem `README.md` để biết cấu trúc repo và cách chạy. Engine dùng chung ở `engine/`; mỗi series nằm trong `series/<tên>/`.
 
 ## Hai series (người dùng chốt, 2026-12-29)
-1. **"Tại Sao Thế?"** (`series/tai_sao/`): nhân vật 2D trên nền 3D Blender. Người dùng đã đồng ý hướng hình ảnh này. Luật quay: `series/tai_sao/docs/QUAY_PHIM.md`. Chưa đăng.
-2. **Nhân vật 3D trên nền 3D**: chưa làm.
+1. **2D_3D** (`series/2D_3D/`): nhân vật 2D trên nền 3D Blender. Người dùng đã đồng ý hướng hình ảnh này. Luật quay: `series/2D_3D/docs/QUAY_PHIM.md`. Chưa đăng.
+2. **3D_3D** (`series/3D_3D/`): nhân vật 3D trên nền 3D. Chưa có tập.
+
+**Chỉ hai series này** (người dùng: đừng tạo series dư thừa). Trong `series/` không để thư mục nào khác; ghi chép nghiên cứu ở `docs/nghien_cuu/`. Video ở `series/<mã>/output/epNN_FULL.mp4`.
 
 Mục tiêu người dùng đặt: 100.000 đến hơn 1.000.000 view mỗi video.
 

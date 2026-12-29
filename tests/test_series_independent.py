@@ -1,8 +1,8 @@
 """mã dùng chung không được biết tên series nào: thêm hay xoá một series không được làm hỏng hệ thống"""
-import pathlib, unittest
+import pathlib, re, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-NAMES = ('tai_sao', 'tay_du_ky', 'what_if')
+NAMES = ('tai_sao', 'tay_du_ky', 'what_if')                # series đã bỏ; series hiện có đọc từ series/
 
 
 class SeriesIndependent(unittest.TestCase):
@@ -12,7 +12,7 @@ class SeriesIndependent(unittest.TestCase):
 
     def test_no_series_name_in_shared_code(self):
         names = set(NAMES) | {f.parent.name for f in (ROOT/'series').glob('*/series.json')}
-        bad = [f'{f.relative_to(ROOT)}: {n}' for f in self.shared() for n in names if n in f.read_text('utf-8')]
+        bad = [f'{f.relative_to(ROOT)}: {n}' for f in self.shared() for n in names if re.search(rf'(?<![A-Za-z0-9_]){n}(?![A-Za-z0-9_])', f.read_text('utf-8'))]        # không tính tên repo VIDEOS_2D_3D
         self.assertEqual(bad, [])
 
     def test_office_page_loads_nothing_from_a_series(self):

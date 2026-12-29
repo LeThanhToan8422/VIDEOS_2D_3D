@@ -11,7 +11,7 @@ from lines import LINES, SHOW
 W, H, FPS, SR = P.W, P.H, P.FPS, 48000      # VieNeu ghi 48 kHz
 BLENDER = r'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe'
 BG = P.WORK/'bg'
-OUT = HERE/'tai_sao_ep01.mp4'
+OUT = HERE.parent/'output'/'ep01_FULL.mp4'; OUT.parent.mkdir(exist_ok=True)
 FONT = 'C:/Windows/Fonts/arialbd.ttf'
 cv2.setNumThreads(2)
 

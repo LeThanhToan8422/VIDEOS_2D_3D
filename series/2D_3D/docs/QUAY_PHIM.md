@@ -1,7 +1,7 @@
-# "Tại Sao Thế?" – luật quay dựng
+# 2D_3D – luật quay dựng
 
 Series giải thích "vì sao" bằng một câu chuyện ngắn, khung dọc 1080x1920, một giọng kể (VieNeu "Thiện Minh", tempo 1.12).
-Học nghề quay của @RicksClips3000 (xem `series/nghien_cuu/RicksClips3000.md`); nhân vật, câu chuyện, giọng là của riêng ta.
+Học nghề quay của @RicksClips3000 (xem `docs/nghien_cuu/RicksClips3000.md`); nhân vật, câu chuyện, giọng là của riêng ta.
 
 ## Cách dựng
 - **Nền 3D** (Blender EEVEE, `scene3d.py`) + **nhân vật 2D** vẽ bằng cairo (`chars.py`) ghép lên theo cùng một phép chiếu (`plan.py`).

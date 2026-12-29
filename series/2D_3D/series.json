@@ -1,11 +1,11 @@
 {
-  "name": "Tại Sao Thế?",
-  "short": "Tại Sao",
+  "name": "2D_3D",
+  "short": "2D_3D",
   "icon": "❓",
   "color": "#2f86d6",
   "channel": "chung",
   "publish": "dung",
-  "note": "Đang làm thử, chưa đăng.",
+  "note": "Nhân vật 2D trên nền 3D. Đang làm thử, chưa đăng.",
   "dang": {
     "tags": [
       "tại sao thế",
@@ -15,6 +15,6 @@
     ],
     "desc": "{title}\n\n#taisaothe #khoahoc #hoathinh",
     "caption": "{title}\n#taisaothe #khoahoc #fyp",
-    "playlist_desc": "Tại Sao Thế? - mỗi video một câu hỏi."
+    "playlist_desc": "Mỗi video một câu hỏi."
   }
 }

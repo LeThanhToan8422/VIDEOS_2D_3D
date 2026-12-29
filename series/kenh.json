@@ -7,7 +7,7 @@
   "short_first": "12:00",
   "short_step_minutes": 0,
   "ahead_days": 2,
-  "default_series": "tai_sao",
+  "default_series": "2D_3D",
   "resend_after_minutes": 120,
   "max_attempts": 3
 }
