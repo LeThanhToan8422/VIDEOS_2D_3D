@@ -22,6 +22,7 @@ def jobs(con, root):
         'verify': (config.get(con, 'publish.verify_every_hours'), check_posts),
         'credentials': (6, lambda: credentials.run(con)),
         'metrics': (6, lambda: (analytics.ingest(con, root), analytics.evaluate(con))),
+        'views_hourly': (1, lambda: analytics.hourly(con, root)),
         'community': (12, lambda: community.ingest(con)),
         'backup': (24, lambda: (backup.database(con, work_dir()/'db_backup'), backup.masters(con, root))),
         'daily': (1/6, lambda: orchestrator.daily(con, root, dt.datetime.now(budget.VN))),

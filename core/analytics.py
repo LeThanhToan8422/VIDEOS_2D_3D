@@ -2,6 +2,7 @@
 Đọc các file GitHub Actions đã thu: stats.json (YouTube), social.json (Facebook/TikTok)."""
 import datetime as dt, json, statistics
 from core import db, importer
+from core.publishing import buffer, youtube
 
 MIN_VIEWS = 100          # dưới mức này không kết luận
 LIFT = 1.2               # biến thể hơn/kém nền 20% mới coi là khác
@@ -35,6 +36,65 @@ def ingest(con, root=importer.ROOT, today=None):
     return n
 
 
+MARKS = (48, 168)        # mốc 48 giờ và 7 ngày sau đăng
+MARK_SLACK = 12          # máy tắt quá lâu qua mốc thì mốc đó bỏ trống, không lấy số muộn thay vào
+
+
+def fetch_views(platform, ids):
+    """{id bài: view} hỏi thẳng nền tảng; bài chưa công khai hoặc không trả số thì không có trong kết quả"""
+    out = {}
+    if platform == 'youtube':
+        tok = youtube.token(); youtube.check_channel(tok)
+        for i in range(0, len(ids), 50):
+            for v in youtube.get(tok, 'videos?part=statistics,status&maxResults=50&id=' + ','.join(ids[i:i+50]))['items']:
+                if v['status'].get('privacyStatus') == 'public' and 'viewCount' in v['statistics']: out[v['id']] = int(v['statistics']['viewCount'])
+        return out
+    for i in range(0, len(ids), 10):
+        batch = ids[i:i+10]
+        data = buffer.gql('query{' + ' '.join(f'a{n}: post(input: {{id: {json.dumps(x)}}}) {buffer.POST_FIELDS}' for n, x in enumerate(batch)) + '}')
+        for n, pid in enumerate(batch):
+            r = data.get(f'a{n}') or {}; m = {x['type']: x['value'] for x in r.get('metrics') or []}
+            views = m['views'] if 'views' in m else m.get('impressions')
+            if r.get('status') == 'sent' and views is not None: out[pid] = int(views)
+    return out
+
+
+def hourly(con, root=importer.ROOT, now=None, fetch=fetch_views):
+    """lưu view theo số giờ sau đăng. Dùng bảng metrics: platform = '<nền tảng>@h', day = số giờ (4 chữ số)"""
+    now = now or dt.datetime.now(dt.timezone.utc); want = {}
+    for cfg in sorted((root/'series').glob('*/series.json')):
+        sid = cfg.parent.name; rel = f'series/{sid}/publish/state.json'
+        state = {**importer.jread(root/rel, {}), **importer.origin(root, rel, {})}
+        for k, v in state.items():
+            if k == 'days': continue
+            posts = {p: e for p, e in v.items() if isinstance(e, dict)}
+            dues = [e['dueAt'] for e in posts.values() if e.get('dueAt')]           # sổ YouTube không ghi giờ hẹn: cùng giờ với nền tảng kia
+            for p, e in posts.items():
+                due = e.get('dueAt') or (min(dues) if dues else None)
+                if not due or not e.get('id'): continue
+                age = int((now - dt.datetime.fromisoformat(due.replace('Z', '+00:00'))).total_seconds() // 3600)
+                if 0 <= age < MARKS[-1] + MARK_SLACK: want.setdefault(p, {})[e['id']] = (f'{sid}:{k}', age)
+    n = 0; errors = []
+    for platform, posts in want.items():
+        try: found = fetch(platform, list(posts))
+        except (Exception, SystemExit) as e:                      # một nền tảng hỏng không làm mất số của nền tảng khác
+            errors.append(f'{platform}: {type(e).__name__}'); continue
+        with db.tx(con):
+            for pid, views in found.items():
+                item, age = posts[pid]; put(con, f'{platform}@h', item, f'{age:04d}', 'hourly', views); n += 1
+    if errors: raise RuntimeError('không lấy được view: ' + ', '.join(errors))
+    return n
+
+
+def marks(con, platform):
+    """{item: {48: view, 168: view}}: lần đo đầu tiên từ mốc trở đi, trong khoảng MARK_SLACK giờ"""
+    out = {}
+    for r in con.execute('SELECT item, day, views FROM metrics WHERE platform=? ORDER BY day', (f'{platform}@h',)):
+        for mark in MARKS:
+            if mark <= int(r['day']) < mark + MARK_SLACK: out.setdefault(r['item'], {}).setdefault(mark, r['views'])
+    return out
+
+
 def latest(con, platform, until=None):
     """{item: views mới nhất}; chỉ những bài thật sự có số"""
     rows = con.execute('SELECT item, views FROM metrics WHERE platform=? AND day<=? AND views IS NOT NULL ORDER BY day', (platform, until or '9999')).fetchall()
@@ -53,6 +113,10 @@ def weekly(con, today=None):
         if len(short) >= 3 and len(full) >= 3 and total >= MIN_VIEWS:
             lines.append(f'{platform}: trung vị Short {statistics.median(short):.0f}, bản full {statistics.median(full):.0f}')
         if total < MIN_VIEWS: actions.append(f'{platform}: {total} view, chưa đủ để kết luận; tiếp tục đăng đều')
+    for platform in ('youtube', 'facebook', 'tiktok'):
+        for mark, name in zip(MARKS, ('48 giờ', '7 ngày')):
+            got = [m[mark] for m in marks(con, platform).values() if mark in m]
+            if got: lines.append(f'{platform} mốc {name} sau đăng: trung vị {statistics.median(got):.0f} view ({len(got)} video)')
     lines += retention(con)
     return dict(lines=lines + actions, actions=actions)
 
