@@ -92,13 +92,23 @@
   #floors{position:fixed;left:14px;bottom:252px;z-index:4;display:flex;flex-direction:column;gap:4px;padding:6px}
   #floors button{border:0;border-radius:9px;padding:7px 14px;background:transparent;color:#e9eefb;font:600 13px "Segoe UI";cursor:pointer;text-align:left}
   #floors button.on{background:#2f63e0}
-  .flabel{margin-left:128px;position:fixed;left:0;top:0;pointer-events:none;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.85);white-space:nowrap;z-index:1}
+  .flabel{margin-left:172px;position:fixed;left:0;top:0;pointer-events:none;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.85);white-space:nowrap;z-index:1}
+  .flabel{padding:6px 14px;border-radius:12px;background:rgba(18,24,42,.6);border:1px solid rgba(160,185,230,.2)}
   .flabel b{display:block;font:700 17px "Segoe UI"} .flabel span{font:600 11px "Segoe UI";color:#cbd6ee;letter-spacing:.3px}
   svg.ava{width:32px;height:32px;display:block;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
   #wx{display:flex;gap:8px;align-items:center;padding:0 12px;height:44px;border-radius:12px;background:rgba(24,31,46,.84);border:1px solid rgba(160,185,230,.22)} #wx:empty{display:none}
   #wx i{font-style:normal;font-size:22px} #wx b{display:block;font-size:13px} #wx small{font-size:11px;color:#c6d2ee}
   #stat .line svg.i{background:rgba(90,140,255,.18);border-radius:8px;padding:4px;width:26px;height:26px}
   @media (max-width:1100px){ .flabel,#wx{display:none} }
+  #brand{border-radius:24px 24px 34px 34px;background:linear-gradient(rgba(58,70,104,.72),rgba(24,31,46,.82))}
+  #brand .logo{background:linear-gradient(135deg,#7ef0ff,#8a8dff 55%,#ff9ee6);clip-path:polygon(50% 0,92% 26%,92% 74%,50% 100%,8% 74%,8% 26%);border-radius:0;box-shadow:none}
+  #brand div b{font-size:22px;background:linear-gradient(90deg,#c9a2ff,#7ad8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rail button[data-s="series"] svg.i{color:#5fb8ff!important} .rail button[data-s="wins"] svg.i{color:#ffcc3d!important} .rail button[data-s="stats"] svg.i{color:#ff9d45!important}
+  .rail button[data-s="tasks"] svg.i{color:#4fe0b0!important} .rail button[data-s="video"] svg.i{color:#ff6b6b!important} .rail button[data-s="make"] svg.i{color:#b48cff!important} .rail button[data-s="boss"] svg.i{color:#7ab8ff!important}
+  #stat .line{background:rgba(255,255,255,.07);border-radius:99px;padding:2px 10px 2px 3px;margin:4px 0;width:max-content;max-width:100%}
+  #floors button::before{content:'';display:inline-block;width:12px;height:12px;margin-right:9px;background:var(--f,#8fb4ff);transform:rotate(45deg);border-radius:3px}
+  #floors button[data-lv="3"]{--f:#c9a2ff} #floors button[data-lv="2"]{--f:#6fd0ff} #floors button[data-lv="1"]{--f:#5fe0a8} #floors button[data-lv="0"]{--f:#ffc36b}
+  #who{border-radius:34px 34px 22px 22px!important} #who svg.ava{width:38px;height:38px;box-shadow:0 0 0 2px #e8eef8, 0 7px 0 -2px rgba(160,190,240,.55), 0 10px 14px rgba(0,0,0,.45)} #who button small{margin-top:7px;font-weight:700}
   /* ---------- giao dien toi kieu kinh ---------- */
   :root{--ink:#e9eefb;--blue:#6db3ff;--blue2:#4d86ff;--panel:rgba(24,31,46,.84);--edge:rgba(160,185,230,.22);color-scheme:dark}
   html,body{color:var(--ink)}
@@ -165,12 +175,14 @@
 <div id="floors" class="box"></div>
 <div id="modal"><div class="box" id="sheet"><header><span id="title"></span><button id="close">✕</button></header><div id="body"></div></div></div>
 <script src="/file/publish/office/three.min.js"></script>
+<script src="/file/publish/office/kit.js"></script>
 <script>
 'use strict';
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(30, innerWidth/innerHeight, .5, 400);
 const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.18;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; document.body.appendChild(renderer.domElement);
 const hemi = new THREE.HemisphereLight(0xfffaf0, 0xa8957c, 1.7); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffdfae, 2.1); sun.position.set(-18, 30, 16); sun.castShadow = true;
@@ -179,7 +191,7 @@ const fill = new THREE.DirectionalLight(0xbcd4ff, .6); fill.position.set(20, 14,
 
 // ---------------------------------------------------------------- nhieu tang
 const FH = 7.5;                                             // chieu cao mot tang
-const LIFT = -4.2, LZ = -7;                                 // thang may o loi giua
+const LIFT = -2.2, LZ = -6.5;                                // thang may o loi giua
 const CX = .8;                                              // tam toa nha
 const BASE = -FH - .9;                                      // mat duong
 let CUR = scene;                                            // do dac moi tao duoc gan vao day
@@ -217,21 +229,30 @@ function glow(x, z, w, d, color, op){ const k = color + ':' + (op || .3);
   const p = mesh(new THREE.PlaneGeometry(w, d), m, null, x, -.14, z); p.rotation.x = -Math.PI/2; p.castShadow = p.receiveShadow = false; return p; }
 const neon = (w, h, d, c, x, y, z, parent) => { const m = mesh(new THREE.BoxGeometry(w, h, d), lit(c), parent, x, y, z); m.castShadow = m.receiveShadow = false; return m; };
 
+// ---------------------------------------------------------------- mo hinh KayKit (CC0), xem tools/kit.py
+const kitMat = {}, kitGeo = {};
+for (const [name, url] of Object.entries(KIT.tex)){ const t = new THREE.TextureLoader().load(url); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; kitMat[name] = new THREE.MeshLambertMaterial({map:t}); }
+const bytes = b64 => { const raw = atob(b64), a = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); return a.buffer; };
+function kit(name, x, y, z, k, ry, parent){
+  const m = KIT.models[name];
+  if (!kitGeo[name]){ const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bytes(m.p)), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(new Int8Array(bytes(m.n)), v => v/127), 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(bytes(m.u)), 2));
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(m.i)), 1)); kitGeo[name] = g; }
+  const o = mesh(kitGeo[name], kitMat[m.t], parent, x, y, z); o.rotation.y = ry || 0;
+  Array.isArray(k) ? o.scale.set(...k) : o.scale.setScalar(k || 1); return o;
+}
+
 const tags = [], bubbles = [];
 function label(text, pos){ const el = document.createElement('div'); el.className = 'tag'; el.textContent = text; document.body.appendChild(el); const t = {el, pos}; tags.push(t); return t; }
 
 // ---------------------------------------------------------------- do dac
 const K = 1.62;                                             // ti le nguoi + do dac
-function chair(x, z, ry, color){
-  const g = group(x, z, ry); g.scale.setScalar(K); color = color || 0x3d4454;
-  for (let i = 0; i < 5; i++){ const a = i*Math.PI*.4; box(.06, .04, .3, 0x565c68, Math.sin(a)*.14, .06, Math.cos(a)*.14, g).rotation.y = a; ball(.035, 0x22252b, Math.sin(a)*.28, .035, Math.cos(a)*.28, g); }
-  cyl(.04, .05, .38, 0xb6bbc4, 0, .27, 0, g); rbox(.52, .1, .5, .12, color, 0, .48, 0, g); rbox(.48, .66, .1, .05, color, 0, .9, -.27, g);
-  for (const s of [-.29, .29]) rbox(.07, .05, .3, .03, 0x2b2f38, s, .68, -.04, g);
-}
+function chair(x, z, ry, color){ kit('chair_C', x, 0, z, 1.45, ry); }
 function desk(x, z, accent){
   const g = group(x, z); g.scale.setScalar(K);
-  rbox(1.8, .07, .86, .1, 0xe8c99a, 0, .755, 0, g);
-  for (const a of [-.8, .8]) rbox(.07, .73, .7, .03, 0xf4f4f2, a, .37, 0, g);
+  kit('table_medium_long', 0, 0, 0, [.62, .79, .45], 0, g);
   const scr = new THREE.MeshLambertMaterial({color:0x39404d, emissive:0x1d3f6e});
   const mon = group(.52, .12, -.5, g); rbox(.66, .42, .05, .02, 0x2a2f3a, 0, 1.09, 0, mon); box(.6, .36, .01, scr, 0, 1.09, -.03, mon);
   ball(.05, accent, 0, 1.09, .03, mon).scale.z = .25; cyl(.025, .025, .14, 0x9aa0ab, 0, .86, .03, mon); rbox(.26, .025, .18, .06, 0x9aa0ab, 0, .8, .03, mon);
@@ -270,33 +291,52 @@ const wood = canvasTex(512, 512, g => { for (let i = 0; i < 8; i++){ g.fillStyle
   g.strokeStyle = 'rgba(120,75,35,.12)'; for (let j = 0; j < 5; j++){ g.beginPath(); g.moveTo(i*64 + 10 + j*11, 0); g.bezierCurveTo(i*64 + j*14, 170, i*64 + 30 + j*8, 340, i*64 + 8 + j*12, 512); g.stroke(); } } });
 wood.redraw(); wood.wrapS = wood.wrapT = THREE.RepeatWrapping; wood.repeat.set(6, 2);
 const flat = o => { o.castShadow = false; return o; };         // san va tuong lon khong do bong: tang tren khong lam toi tang duoi
-const FLOOR_NAME = [['Tầng 1 · Phát hành', 'ĐĂNG BÀI · PHÂN TÍCH · GÓC NGHỈ'], ['Tầng 2 · Sản xuất', 'SẢN XUẤT · KIỂM DUYỆT · KHO VIDEO'], ['Tầng 3 · Sáng tạo', 'BIÊN KỊCH · THIẾT KẾ · NGHIÊN CỨU'], ['Tầng 4 · Điều hành', 'SẾP CLAUDE · PHÒNG HỌP']];
-const B = {x0:-19.2, x1:20.8, zb:-13.9, zf:2.7, r:5.5};
-function outline(grow){                                        // mep san nhin tu tren: canh trai -> goc bo -> mat truoc -> canh phai
-  const x0 = B.x0 - grow, x1 = B.x1 + grow, zf = B.zf + grow, r = B.r + grow, pts = [[x0, B.zb]];
-  for (let i = 0; i <= 10; i++){ const a = Math.PI*(1 - i/20); pts.push([x0 + r + Math.cos(a)*r, zf - r + Math.sin(a)*r]); }
-  for (let i = 0; i <= 10; i++){ const a = Math.PI*(.5 - i/20); pts.push([x1 - r + Math.cos(a)*r, zf - r + Math.sin(a)*r]); }
-  pts.push([x1, B.zb]); return pts;
-}
+const B = {x0:-19.2, x1:20.8, zb:-13.9, zf:2.2, r:5.5};
+const hump = (x, c, w) => Math.exp(-(((x - c)/w)**2));
+const frontZ = (x, grow) => {                                 // mep truoc luon song, hai dau bo tron
+  const x0 = B.x0 - grow, x1 = B.x1 + grow, d = Math.max(0, Math.min(x - x0, x1 - x)), r = B.r;
+  return B.zf + grow + 1.3*hump(x, -12.6, 4.5) + 1.7*hump(x, 9, 7) - 1.5*hump(x, -4.4, 2.6) - (d < r ? r - Math.sqrt(r*r - (r - d)**2) : 0);
+};
+function outline(grow){ const x0 = B.x0 - grow, x1 = B.x1 + grow, pts = [[x0, B.zb]];
+  for (let i = 0; i <= 80; i++){ const u = (1 - Math.cos(Math.PI*i/80))/2, x = x0 + (x1 - x0)*u; pts.push([x, frontZ(x, grow)]); }
+  pts.push([x1, B.zb]); return pts; }
 const slabShape = grow => new THREE.Shape(outline(grow).map(([x, z]) => new THREE.Vector2(x, -z)));
 function slab(y, th, color, grow){ const g = new THREE.ExtrudeGeometry(slabShape(grow), {depth:th, bevelEnabled:false}); g.rotateX(-Math.PI/2); return flat(mesh(g, mat(color), null, 0, y - th, 0)); }
-function strip(y, color, rad, grow){                          // vien den chay theo mep san
-  const pts = outline(grow).map(([x, z]) => new THREE.Vector3(x, y, z)), path = new THREE.CurvePath();
-  for (let i = 1; i < pts.length; i++) path.add(new THREE.LineCurve3(pts[i-1], pts[i]));
-  const m = mesh(new THREE.TubeGeometry(path, 120, rad, 6), lit(color), null, 0, 0, 0); m.castShadow = m.receiveShadow = false; return m;
+function tube(points, radius, material, segs){
+  const c = new THREE.CatmullRomCurve3(points.map(q => new THREE.Vector3(...q)));
+  const m = mesh(new THREE.TubeGeometry(c, segs || 32, radius, 8), material, null, 0, 0, 0); m.castShadow = false; return m;
 }
-function ribbon(y0, y1, material, grow, from, to){            // vach kinh uon theo mep san
-  const pts = outline(grow).slice(from || 0, to), pos = [];
-  for (let i = 1; i < pts.length; i++){ const [ax, az] = pts[i-1], [bx, bz] = pts[i]; pos.push(ax, y0, az, bx, y0, bz, bx, y1, bz, ax, y0, az, bx, y1, bz, ax, y1, az); }
+function strip(y, color, rad, grow){ const pts = outline(grow).map(([x, z]) => new THREE.Vector3(x, y, z)), path = new THREE.CurvePath();
+  for (let i = 1; i < pts.length; i++) path.add(new THREE.LineCurve3(pts[i-1], pts[i]));
+  const m = mesh(new THREE.TubeGeometry(path, 320, rad, 6), lit(color), null, 0, 0, 0); m.castShadow = m.receiveShadow = false; return m; }
+function ribbon(y0, y1, material, grow, keep){                // vach kinh uon theo mep san
+  const pts = outline(grow), pos = [];
+  for (let i = 1; i < pts.length; i++){ const [ax, az] = pts[i-1], [bx, bz] = pts[i]; if (keep && !keep((ax + bx)/2)) continue; pos.push(ax, y0, az, bx, y0, bz, bx, y1, bz, ax, y0, az, bx, y1, bz, ax, y1, az); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length/3*2), 2)); g.computeVertexNormals();
   return flat(mesh(g, material, null, 0, 0, 0));
 }
-const pane = new THREE.MeshLambertMaterial({color:0xbfe2ff, transparent:true, opacity:.13, depthWrite:false, side:THREE.DoubleSide});
-const rail = new THREE.MeshLambertMaterial({color:0xd8efff, transparent:true, opacity:.24, depthWrite:false, side:THREE.DoubleSide});
+const pane = new THREE.MeshLambertMaterial({color:0xbfe2ff, transparent:true, opacity:.12, depthWrite:false, side:THREE.DoubleSide});
+const rail = new THREE.MeshLambertMaterial({color:0xd8efff, transparent:true, opacity:.22, depthWrite:false, side:THREE.DoubleSide});
+const oak = new THREE.MeshLambertMaterial({color:0xc58a4e, emissive:0x3a2210});
+const water3 = new THREE.MeshLambertMaterial({color:0x6fd6ee, emissive:0x1d6a86, transparent:true, opacity:.82});
+const fallTex = canvasTex(128, 256, g => { g.clearRect(0, 0, 128, 256); g.fillStyle = 'rgba(150,225,255,.42)'; g.fillRect(0, 0, 128, 256);
+  for (let i = 0; i < 90; i++){ const x = (i*47)%128, y = (i*83)%256, h = 30 + (i*29)%80; g.fillStyle = `rgba(255,255,255,${.25 + (i%5)*.12})`; g.fillRect(x, y, 1 + i%3, h); g.fillRect(x, y - 256, 1 + i%3, h); } });
+fallTex.redraw(); fallTex.wrapS = fallTex.wrapT = THREE.RepeatWrapping;
+const fallMat = new THREE.MeshBasicMaterial({map:fallTex, transparent:true, opacity:1, depthWrite:false, side:THREE.DoubleSide});
+const halos = {};
+function halo(x, y, z, size, color, op){                      // quang sang quanh den
+  const k = color + ':' + op, m = halos[k] || (halos[k] = new THREE.SpriteMaterial({map:glowTex, color, transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false}));
+  const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.set(size, size, 1); CUR.add(sp); return sp; }
+function lights(a, b, sag, n){                                // day den treo
+  const pts = []; for (let i = 0; i <= n; i++){ const u = i/n; pts.push([a[0] + (b[0] - a[0])*u, a[1] + (b[1] - a[1])*u - Math.sin(u*Math.PI)*sag, a[2] + (b[2] - a[2])*u]); }
+  tube(pts, .025, mat(0x2b2f38), n);
+  for (const [x, y, z] of pts){ const m = mesh(new THREE.SphereGeometry(.11, 8, 6), lit(0xffd98a), null, x, y - .15, z); m.castShadow = false; halo(x, y - .15, z, .9, 0xffb64a, .55); } }
+const CORE = -5.6, CZ = -6.6;                                 // thac nuoc giua gieng troi
+function basin(y, r){ cyl(r, r + .1, .34, 0xe4e9f2, CORE, y + .17, CZ); const w = mesh(new THREE.CylinderGeometry(r - .2, r - .2, .06, 32), water3, null, CORE, y + .34, CZ); w.castShadow = false; halo(CORE, y + .7, CZ + r*.6, r*2.6, 0x58d8ff, .28); }
 const leafGeo = new THREE.SphereGeometry(1, 7, 5);
 let seed = 7; const rnd01 = () => (seed = (seed*137 + 71) % 9973)/9973;
-function leaves(list, size){                                   // nhieu la: ve mot lenh cho moi mau
-  [0x2f7d46, 0x45995a, 0x63ad5c].forEach((c, ci) => {
+function leaves(list, size){
+  [0x2f7d46, 0x45995a, 0x6fb35c].forEach((c, ci) => {
     const own = list.filter((_, i) => i % 3 === ci); if (!own.length) return;
     const m = new THREE.InstancedMesh(leafGeo, mat(c), own.length), d = new THREE.Object3D();
     own.forEach(([x, y, z], i) => { d.position.set(x, y, z); d.rotation.set(rnd01()*3, rnd01()*3, rnd01()*3); const k = size*(.7 + rnd01()*.7); d.scale.set(k, k*.55, k*.8); d.updateMatrix(); m.setMatrixAt(i, d.matrix); });
@@ -304,36 +344,67 @@ function leaves(list, size){                                   // nhieu la: ve m
   });
 }
 function bush(out, x, y, z, rx, ry, rz, n){ for (let i = 0; i < n; i++) out.push([x + (rnd01() - .5)*rx, y + (rnd01() - .5)*ry, z + (rnd01() - .5)*rz]); }
-const flabels = [];
+function tree(out, x, y, z, h){ cyl(.14, .24, h, 0x7a5236, x, y + h/2, z); bush(out, x, y + h + .5, z, h*.95, h*.7, h*.95, 90); }
+const FLOOR_NAME = [['Tầng 1 · Phát hành', 'ĐĂNG BÀI · PHÂN TÍCH · GÓC NGHỈ'], ['Tầng 2 · Sản xuất', 'SẢN XUẤT · KIỂM DUYỆT · KHO VIDEO'], ['Tầng 3 · Sáng tạo', 'BIÊN KỊCH · THIẾT KẾ · NGHIÊN CỨU'], ['Tầng 4 · Điều hành', 'SẾP CLAUDE · PHÒNG HỌP']];
+const flabels = [], frames = [];
 floors.forEach((f, lv) => {
   onFloor(lv);
-  slab(-.27, .55, 0x2f2b31, 0);
-  const fl = new THREE.ShapeGeometry(slabShape(-.12)); fl.rotateX(-Math.PI/2); const t = wood.clone(); t.needsUpdate = true; t.repeat.set(.12, .12);
+  slab(-.27, .55, 0xe9e4dc, 0);
+  const fl = new THREE.ShapeGeometry(slabShape(-.14), 8); fl.rotateX(-Math.PI/2); const t = wood.clone(); t.needsUpdate = true; t.repeat.set(.12, .12);
   mesh(fl, new THREE.MeshLambertMaterial({map:t}), null, 0, -.25, 0).castShadow = false;
-  strip(-.3, 0xffe2b0, .09, .03); strip(-.8, 0xc9d3e6, .06, -.05);
-  ribbon(-.25, .85, rail, -.1); strip(.88, 0xdbe6f5, .035, -.1);
-  ribbon(.85, FH - .85, pane, -.02, 0, 9); ribbon(.85, FH - .85, pane, -.02, 17);        // kinh hai hong, mat truoc de trong
-  for (const [x, z] of [[B.x0, B.zb], [B.x0, -8], [B.x0, B.zf - B.r], [B.x0 + 1.7, 1.1], [B.x1 - 1.7, 1.1], [B.x1, B.zf - B.r], [B.x1, -8], [B.x1, B.zb]]) flat(box(.14, FH - .55, .14, 0xaeb9cc, x, (FH - .55)/2 - .27, z));
-  flat(box(B.x1 - B.x0, FH - .55, .3, 0x54463c, CX, (FH - .55)/2 - .27, B.zb + .1));                       // tuong sau
-  const green = []; bush(green, LIFT, FH*.45, B.zb + .45, 5.6, FH*.8, .35, 340);            // tuong cay sau loi thang
-  for (let x = B.x0 + 6; x < B.x1 - 6; x += 1.7 + rnd01()*3.2){ const n = 5 + rnd01()*16; for (let i = 0; i < n; i++) green.push([x + (rnd01() - .5)*1.1, -.25 - rnd01()*n*.06, B.zf + .12 + rnd01()*.18]); }
-  for (const x of [-7.4, -1]) { rbox(1, .6, 1, .12, 0xe8ded0, x, .05, -11.6); bush(green, x, .85, -11.6, 1.2, .8, 1.2, 40); }
-  leaves(green, .24);
-  // thang may tron + cau thang
-  for (const [y, c] of [[-.2, 0x8fa0bd], [FH - 1, 0x8fa0bd]]){ const ring = mesh(new THREE.TorusGeometry(1.9, .09, 8, 40), mat(c), null, LIFT, y, LZ); ring.rotation.x = Math.PI/2; }
-  flat(mesh(new THREE.CylinderGeometry(1.9, 1.9, FH - .8, 32, 1, true), rail, null, LIFT, (FH - .8)/2 - .2, LZ));
-  for (let i = 0; i < 4; i++){ const a = Math.PI/4 + i*Math.PI/2; flat(box(.1, FH - .7, .1, 0xc9d3e6, LIFT + Math.cos(a)*1.9, (FH - .7)/2 - .25, LZ + Math.sin(a)*1.9)); }
-  if (lv < 3){ const dir = lv % 2 ? -1 : 1, n = 18;
-    for (let i = 0; i < n; i++){ const u = i/(n - 1), x = LIFT + dir*(u*5.6 - 2.8); flat(box(.42, .14, 1.5, 0xd9b98a, x, .1 + u*(FH - .5), -10.6)); flat(box(.09, .9, .06, 0xc9d3e6, x, .6 + u*(FH - .5), -9.9)); }
-    const hand = flat(box(Math.hypot(5.6, FH - .5), .09, .09, 0xe8eef8, LIFT, 1.08 + (FH - .5)/2, -9.9)); hand.rotation.z = dir*Math.atan2(FH - .5, 5.6); }
+  strip(-.3, 0xffe2b0, .08, .03); strip(-.82, 0xdfe6f4, .07, -.06);
+  ribbon(-.25, .9, rail, -.12); strip(.93, 0xe8eef8, .045, -.12);
+  if (lv < 3){
+    ribbon(.9, FH - .85, pane, -.02, x => x < B.x0 + 4 || x > B.x1 - 4);
+    for (const [from, to] of [[B.x0 + .4, -7.9], [-1, B.x1 - .4]]) flat(box(to - from, FH - .55, .3, 0x6b584a, (from + to)/2, (FH - .55)/2 - .27, B.zb + .1));
+    CUR = frames[lv] = new THREE.Group(); f.add(CUR);
+    for (const [x, dir] of [[B.x0 + .15, 1], [B.x1 - .15, -1], [-7.9, -1], [-.9, 1]]){          // khung go cong om hai dau moi canh
+      const wide = x < -10 || x > 10 ? 3.4 : 1.7, z = dx => frontZ(x + dir*dx, -.3);
+      tube([[x + dir*wide, -.2, z(wide)], [x + dir*wide*.25, 1.1, z(wide*.25)], [x, FH*.45, z(.1)], [x + dir*wide*.25, FH - 2, z(wide*.25)], [x + dir*wide, FH - .8, z(wide)]], x < -10 || x > 10 ? .34 : .2, oak);
+    }
+    onFloor(lv);
+  }
+  const green = [];
+  for (let x = B.x0 + 3; x < B.x1 - 3; x += 1.4 + rnd01()*2.6){ const n = 6 + rnd01()*18, z = frontZ(x, .08); for (let i = 0; i < n; i++) green.push([x + (rnd01() - .5)*1.1, -.2 - rnd01()*n*.055, z + rnd01()*.16]); }
+  if (lv < 3){ for (const x of [-7.1, -1.7]){ rbox(.9, .6, .9, .14, 0xe8ded0, x, .05, -11.9); bush(green, x, 1, -11.9, 1.3, 1.3, 1.1, 60); }
+    bush(green, CORE, FH*.5, B.zb + .3, 3.6, FH*.85, .4, 260);
+    for (let i = 0; i < 12; i++){ const x = [B.x0 + 1.5, -8.4, -.3, B.x1 - 1.5][i%4]; bush(green, x, FH - 1.2 - (i%3)*.3, frontZ(x, -1.1), .9, .8, .7, 14); } }
+  leaves(green, .23);
+  // gieng troi: ho nuoc, thac, cau thang xoan, thang may tron
+  basin(-.25, 1.9);
+  if (lv < 3){
+    const sheet = mesh(new THREE.CylinderGeometry(1.1, 1.55, FH - .5, 28, 1, true, -Math.PI*.55, Math.PI*1.1), fallMat, null, CORE, (FH - .5)/2 + .05, CZ); sheet.castShadow = sheet.receiveShadow = false; sheet.userData.keep = true;
+    halo(CORE, FH*.5, CZ + 1.2, 4.2, 0x8fe4ff, .2);
+    const dir = lv % 2 ? -1 : 1, hand = [], edge = [], R = 2.35, n = 26;
+    for (let i = 0; i <= n; i++){ const u = i/n, a = Math.PI*(1.5 + dir*(u - .5)*1.25), x = CORE + Math.cos(a)*R, z = CZ + Math.sin(a)*R, y = -.2 + u*FH;
+      const st = flat(box(1.05, .16, .62, 0xf0e7da, x, y, z)); st.rotation.y = -a; hand.push([CORE + Math.cos(a)*(R + .5), y + 1, CZ + Math.sin(a)*(R + .5)]); edge.push([x, y - .12, z]); }
+    tube(hand, .06, lit(0xdfe6f4), 40); tube(edge, .09, lit(0xffe2b0), 40);
+  }
+  for (const y of lv < 3 ? [-.2, FH - 1] : [-.2]){ const ring = mesh(new THREE.TorusGeometry(1.05, .08, 8, 36), mat(0xaab8d0), null, LIFT, y, LZ); ring.rotation.x = Math.PI/2; }
+  if (lv < 3){ flat(mesh(new THREE.CylinderGeometry(1.05, 1.05, FH - .8, 28, 1, true), rail, null, LIFT, (FH - .8)/2 - .2, LZ));
+    for (let i = 0; i < 4; i++){ const a = Math.PI/4 + i*Math.PI/2; flat(box(.08, FH - .7, .08, 0xc9d3e6, LIFT + Math.cos(a)*1.05, (FH - .7)/2 - .25, LZ + Math.sin(a)*1.05)); } }
   const el = document.createElement('div'); el.className = 'flabel'; el.innerHTML = `<b>${FLOOR_NAME[lv][0]}</b><span>${FLOOR_NAME[lv][1]}</span>`; document.body.appendChild(el); flabels.push({el, pos:new THREE.Vector3(B.x1 + .5, lv*FH + 3.2, B.zf - B.r)});
 });
-// mai nha: chi hien khi xem ca toa
-const roof = new THREE.Group(); roof.position.y = 4*FH; scene.add(roof); CUR = roof;
-slab(.15, .7, 0xd9dde6, .35); strip(-.3, 0xffe2b0, .1, .4); strip(.2, 0xeef2f8, .09, .35);
-slab(.7, .55, 0x3a3f4d, -3); rbox(6, 1.4, 5, .5, 0x8d95a8, LIFT, 1.3, -8);
-{ const green = []; for (let x = B.x0 + 4; x < B.x1 - 3; x += 2.6) bush(green, x, .55, -1.2, 1.8, .7, 1.2, 28); leaves(green, .3); }
-panel(sign('MIN CHILL', '', '#39c0ff'), 12, 2.5, CX, 2.6, -2);
+// ---------- san thuong (tang 4): cay, day den, kinh thien van
+onFloor(3);
+{ const green = [];
+  for (const x of [-18, -7.6, -.8, 2.2, 18.4]) tree(green, x, -.2, -12.6, 2.1 + rnd01());
+  for (let x = B.x0 + 2; x < B.x1 - 1; x += 2.4){ rbox(1.9, .5, .8, .12, 0xd9cdbc, x, 0, -13.3); bush(green, x, .65, -13.3, 1.9, .6, .8, 22); }
+  tree(green, 18.6, -.2, -3, 1.8); tree(green, -18, -.2, -4, 1.6); leaves(green, .3); }
+for (const [x, z] of [[-18.5, -1.6], [-7.8, -1.2], [3, -1.6], [15.6, -.6]]) cyl(.07, .09, 3.6, 0x3b404a, x, 1.6, z);
+lights([-18.5, 3.4, -1.6], [-7.8, 3.4, -1.2], .7, 14); lights([-7.8, 3.4, -1.2], [3, 3.4, -1.6], .7, 14); lights([3, 3.4, -1.6], [15.6, 3.4, -.6], .8, 15);
+for (const [x, z, a] of [[-8.6, -4.2, .5], [-7.2, -3, -.3]]){ for (let i = 0; i < 3; i++){ const leg = cyl(.03, .03, 1.4, 0x6b707b, x + Math.cos(i*2.1)*.3, .4, z + Math.sin(i*2.1)*.3); leg.rotation.set(-Math.sin(i*2.1)*.35, 0, Math.cos(i*2.1)*.35); }
+  const sc = cyl(.14, .22, 1.5, 0xd9dde8, x, 1.3, z); sc.rotation.set(1.05, a, 0); }
+// ---------- mai: vom kinh phong sep, hop kinh phong hop (an khi xem rieng mot tang)
+const roof = new THREE.Group(); roof.position.y = 3*FH; scene.add(roof); CUR = roof;
+{ const dome = flat(mesh(new THREE.SphereGeometry(1, 40, 14, 0, Math.PI*2, 0, Math.PI*.5), rail, null, -12.6, 3.9, -9.4)); dome.scale.set(7, 3.4, 4.6); dome.material = new THREE.MeshLambertMaterial({color:0x9fd8ff, emissive:0x1d4a66, transparent:true, opacity:.36, depthWrite:false, side:THREE.DoubleSide});
+  for (let i = -3; i <= 3; i++){ const u = i/3.4, k = Math.sqrt(1 - u*u); tube(Array.from({length:13}, (_, j) => { const a = j/12*Math.PI; return [-12.6 + u*7, 3.9 + Math.sin(a)*3.4*k, -9.4 + Math.cos(a)*4.6*k]; }), .07, oak); }
+  const rim = mesh(new THREE.TorusGeometry(1, .03, 6, 60), oak, null, -12.6, 3.9, -9.4); rim.rotation.x = Math.PI/2; rim.scale.set(7, 4.6, 6);
+  for (const [x, z] of [[-18.6, -11.5], [-6.6, -11.5], [-18, -6.6], [-7.2, -6.6]]) tube([[x, -FH*0 - .2, z], [x + (x < -12.6 ? -.5 : .5), 2, z], [x, 3.9, z]], .16, oak);
+  lights([-19, 3.7, -5.4], [-6.4, 3.7, -5.4], .5, 14); }
+rbox(12.4, .4, 8.6, .9, 0xe9e4dc, 8.9, 5.1, -8.4); strip2: for (const z of [-4.1, -12.7]) neon(11.2, .09, .09, 0xffe2b0, 8.9, 4.86, z);
+for (const [x, z, w, d] of [[2.9, -8.4, .06, 8.2], [14.9, -8.4, .06, 8.2]]) flat(box(w, 4.9, d, pane, x, 2.45, z));
+for (const [x, z] of [[2.9, -12.4], [2.9, -4.4], [14.9, -12.4], [14.9, -4.4], [8.9, -12.4]]) flat(box(.14, 5, .14, 0xaeb9cc, x, 2.4, z));
 onFloor(null);
 const sky = canvasTex(256, 160, (g, w, h, v) => {
   v = v || {top:'#7fc4ff', bottom:'#e8f6ff', night:false, kind:'nang'};
@@ -966,7 +1037,7 @@ const PERIODS = [
   [18, 'tối',       '🌙', '#1d2a58', '#6b5a8c', 0xa9b8ff, .55, .95, 1.9],
   [22, 'khuya',     '🌌', '#0b1230', '#26345e', 0x8fa6ff, .35, .75, 2.2],
 ];
-const DUSK = [18, 'tối', '🌆', '#121c42', '#6d5a86', 0xffd2b0, 1.45, 1.85, 1.7];
+const DUSK = [18, 'tối', '🌆', '#152463', '#f29a5c', 0xffd2b0, 1.45, 1.85, 1.7];
 const periodNow = () => PERIODS.filter(p => hourNow() >= p[0]).pop();
 const lightNow = () => (prefs.sky || 'dusk') === 'dusk' && !QP.has('hour') ? DUSK : periodNow();
 
@@ -1050,7 +1121,7 @@ const water = mesh(new THREE.PlaneGeometry(420, 420), new THREE.MeshLambertMater
 
 let flashAt = 0, flash = 0, painted = '';
 function paintWorld(){
-  const p = lightNow(), dim = {may:.7, suong:.6, mua:.55, muato:.4, giong:.32, bao:.3}[WX.kind] || 1;
+  const p = lightNow(), dim = {may:.95, suong:.6, mua:.55, muato:.4, giong:.32, bao:.3}[WX.kind] || 1;
   const gray = c => new THREE.Color(c).lerp(new THREE.Color('#7d8799'), 1 - dim).getStyle();
   document.body.style.background = `linear-gradient(${gray(p[3])}, ${gray(p[4])})`;
   scene.fog = scene.fog || new THREE.Fog(0, 80, 240); scene.fog.color.set(gray(p[4])).lerp(new THREE.Color('#1c2544'), .35);
@@ -1166,8 +1237,9 @@ function hud(){
   q.onchange = () => { prefs.quality = q.value; savePrefs(); forcedLite = false; applyQuality(); paintWorld(); };
   fk.onchange = () => { prefs.fake = fk.checked; savePrefs(); if (!fk.checked && fakeInc){ delete active.vui; fakeInc = null; } };
 }
-const cabin = (() => { const g = group(LIFT, LZ, 0, scene); cyl(1.7, 1.7, .2, 0x2f63e0, 0, -.14, 0, g); cyl(1.75, 1.75, .14, 0xdfe5f0, 0, 4.6, 0, g); neon(1.4, .06, 1.4, 0xfff1d2, 0, 4.5, 0, g); return g; })();
+const cabin = (() => { const g = group(LIFT, LZ, 0, scene); cyl(.95, .95, .2, 0x2f63e0, 0, -.14, 0, g); cyl(.98, .98, .14, 0xdfe5f0, 0, 4.4, 0, g); neon(.8, .06, .8, 0xfff1d2, 0, 4.3, 0, g); return g; })();
 function moveLift(dt){
+  fallTex.offset.y += dt*.9;
   const rider = [...Object.values(staff), boss].find(a => Math.abs(a.root.position.x - LIFT) < .2 && a.root.position.z < LZ + .4);
   if (rider) cabin.position.y = rider.root.position.y;
 }
@@ -1430,10 +1502,8 @@ for (let i = 0, n = 7; i < 190; i++){                       // cao oc phia xa
   const h = 8 + n % 30, w = 6 + n % 6, d = 6 + (n >> 3) % 6;
   mesh(new THREE.BoxGeometry(w, h, d), towerMats[n % 4], null, x, BASE + h/2, z).castShadow = false; box(w + .3, .4, d + .3, 0x39415a, x, BASE + h + .2, z).castShadow = false;
 }
-const facade = windows('#3a2f33', ['#ffd489', '#ffe9bd'], 8, 10, 5), brick = new THREE.MeshBasicMaterial({map:facade});
-for (const [x, z, w, h, d] of [[-34, -18, 11, 15, 12], [-46, -2, 12, 11, 14], [-33, -34, 14, 20, 10], [36, -16, 12, 13, 12], [48, 0, 11, 17, 14], [34, -34, 13, 19, 10], [-52, -24, 10, 22, 10], [54, -24, 10, 24, 10], [-32, 14, 8, 6, 8], [36, 16, 8, 7, 8]]){
-  mesh(new THREE.BoxGeometry(w, h, d), brick, null, x, BASE + h/2, z).castShadow = false; box(w + .6, .6, d + .6, 0x5b4a48, x, BASE + h + .3, z).castShadow = false;
-}
+for (const [n, x, z, k, a] of [['A', -36, -14, 6.5, 0], ['C', -34, -32, 6, .2], ['E', -47, 2, 5.5, 1.57], ['F', -50, -20, 6, 0], ['D', 38, -12, 6, 0], ['B', 37, -30, 6.5, -.2], ['G', 49, 3, 5.5, -1.57], ['H', 53, -22, 6, 0],
+  ['A', -46, 24, 4.5, 1.57], ['B', 46, 26, 4.5, -1.57], ['C', -20, -40, 5.5, 0], ['H', 22, -42, 5.5, 0], ['D', -62, -4, 6, 1.57], ['E', 64, -8, 6, -1.57]]){ kit('building_' + n, x, BASE, z, k, a).castShadow = false; halo(x, BASE + 3, z + k*1.1, 7, 0xffc070, .22); }
 const ground = mesh(new THREE.PlaneGeometry(420, 420), mat(0x232a3d), null, 0, BASE - .05, 0); ground.rotation.x = -Math.PI/2; ground.castShadow = false;
 box(50, .2, 26, 0x555c70, CX, BASE + .1, -5); box(130, .06, 9, 0x171c2a, CX, BASE + .03, 15); box(9, .06, 80, 0x171c2a, -30, BASE + .03, -8); box(9, .06, 80, 0x171c2a, 31, BASE + .03, -8);
 for (let x = -60; x < 62; x += 6) box(2.6, .02, .25, 0xd9d4c0, x, BASE + .07, 15);
@@ -1441,7 +1511,10 @@ for (let z = 10; z < 21; z += 1.6) box(4.5, .02, .7, 0xcfd3dd, -20, BASE + .075,
 { const green = [];
   for (const [x, z] of [[-23, 9], [-14, 9.4], [-4, 9.4], [8, 9.4], [18, 9.4], [25, 9], [-24, -6], [26, -6], [-24, -18], [26, -18]]){ cyl(.22, .3, 2.2, 0x6b4a32, x, BASE + 1.1, z); bush(green, x, BASE + 3, z, 2.8, 2.2, 2.8, 110); }
   leaves(green, .42); }
-for (const x of [-36, -18, 0, 18, 36]){ cyl(.1, .14, 4.6, 0x2b303d, x, BASE + 2.3, 20); neon(.55, .35, .55, 0xffdca0, x, BASE + 4.7, 20); glow(x, 19, 8, 8, 0xffb860, .4).position.y = BASE + .12; }
+for (const x of [-36, -18, 0, 18, 36]){ kit('streetlight', x, BASE, 20.4, 5.2, Math.PI/2); halo(x, BASE + 5, 20, 3.4, 0xffc070, .8); glow(x, 19, 8, 8, 0xffb860, .4).position.y = BASE + .12; }
+for (const [n, x, z, a] of [['taxi', -44, 13, Math.PI/2], ['sedan', -12, 13, Math.PI/2], ['hatchback', 27, 17, -Math.PI/2], ['stationwagon', 47, 17, -Math.PI/2], ['sedan', -30, -20, 0], ['taxi', 31, 2, 0]]){ kit('car_' + n, x, BASE + .2, z, 4, a); halo(x + (a > 0 ? 2.2 : a < 0 ? -2.2 : 0), BASE + .8, z + (a ? 0 : 2.2), 2.2, 0xfff0c0, .7); }
+for (const [x, z, w, d, c] of [[-22, 12.4, 26, .12, 0xff5a4e], [18, 17.6, 30, .12, 0xffd27a], [-30.8, -14, .12, 26, 0xffd27a], [31.8, -28, .12, 22, 0xff5a4e]]) neon(w, .04, d, c, x, BASE + .12, z);
+for (const [x, z] of [[-27, 4], [28, 4], [-27, -14], [28, -14]]) kit('bench', x, BASE + .2, z, 6, x < 0 ? Math.PI/2 : -Math.PI/2);
 
 // ---------- den neon, quang sang, man hinh tuong
 function screen(w, h, x, y, z, draw){ const t = canvasTex(512, Math.round(512*h/w), draw); t.redraw(); rbox(w + .14, h + .14, .08, .03, 0x0d111b, x, y, z - .05); panel(t, w, h, x, y, z + .001).castShadow = false; return t; }
@@ -1626,10 +1699,10 @@ for (const r of Object.values(R)){ onFloor(r.lv); deskLamp(r.x - 2.75, r.z + .45
 // do them cho phong day dan nhu van phong that
 function miniDesk(x, z, ry, accent){
   const g = group(x, z, ry); g.scale.setScalar(1.25);
-  rbox(1.7, .07, .8, .08, 0xf0e3cc, 0, .76, 0, g); for (const a of [-.76, .76]) rbox(.06, .74, .66, .02, 0x8a8f9c, a, .37, 0, g);
+  kit('table_medium_long', 0, 0, 0, [.58, .79, .42], 0, g);
   for (const [mx, ry2] of [[-.34, .2], [.34, -.2]]){ const m = group(mx, -.2, ry2, g); rbox(.6, .38, .04, .02, 0x1c212c, 0, 1.12, 0, m); const sc = mesh(new THREE.PlaneGeometry(.55, .33), lit(accent), m, 0, 1.12, .024); sc.castShadow = false; box(.05, .14, .05, 0x8a93a8, 0, .87, 0, m); }
   rbox(.5, .025, .18, .03, 0x2b2f38, 0, .81, .14, g);
-  rbox(.5, .08, .46, .1, 0x2e3340, 0, .48, .72, g); rbox(.46, .56, .08, .04, 0x2e3340, 0, .86, .96, g); cyl(.04, .04, .42, 0x9aa0ab, 0, .24, .72, g);
+  kit('chair_B', 0, 0, .75, .95, Math.PI, g);
 }
 for (const r of Object.values(R)){ onFloor(r.lv);
   miniDesk(r.x - 3.5, r.z + 2.5, .12, acc(r)); miniDesk(r.x + 3.6, r.z + 2.5, -.12, acc(r)); }
@@ -1638,28 +1711,38 @@ for (const k of ['sanxuat', 'duyet', 'phantich']){ const r = R[k]; onFloor(r.lv)
 { const r = R.kho; onFloor(r.lv);
   for (let i = 0; i < 3; i++){ const x = r.x + 2.1 + i*1.15, z = r.z - 4.2; rbox(1, 3.3, .7, .05, 0x1d212c, x, 1.65, z);
     for (let k = 0; k < 9; k++){ box(.82, .24, .02, 0x3d4454, x, .4 + k*.32, z + .36); const l = mesh(new THREE.BoxGeometry(.07, .07, .03), new THREE.MeshBasicMaterial({color:0x4dff9a}), null, x - .28 + (k%3)*.07, .4 + k*.32, z + .38); l.castShadow = false; leds.push(l); } } }
+for (const r of Object.values(R)){ onFloor(r.lv);
+  if (!['kho', 'sanxuat', 'duyet', 'phantich'].includes(r === R.kho ? 'kho' : r === R.sanxuat ? 'sanxuat' : r === R.duyet ? 'duyet' : r === R.phantich ? 'phantich' : '')){
+    kit('cabinet_medium_decorated', r.x + 3.7, 0, r.z - 3.9, 1.2); kit('shelf_B_large_decorated', r.x + 3.5, 3.3, r.z - 4.6, 1.25); }
+  kit('cactus_medium_A', r.x - 4.3, 0, r.z + 3.6, 1.25); kit('cactus_small_A', r.x + 4.3, 0, r.z + 3.8, 1.4);
+  kit('rug_rectangle_stripes_A', r.x + 3.4, -.22, r.z + 2.6, [1.1, .3, 1.2]); }
 // goc nghi: quay bar, ghe cao, goi luoi
 onFloor(0);
-rbox(5.4, 1.25, 1, .15, 0xa9764a, -11.4, .62, -10.6); rbox(5.7, .12, 1.25, .08, 0xf2ead9, -11.4, 1.3, -10.6); rbox(1.3, .8, .5, .08, 0x2b2f38, -13, 1.75, -10.8);
-for (let i = 0; i < 4; i++){ cyl(.34, .34, .12, 0xd9694a, -13.2 + i*1.25, .95, -9.4); cyl(.05, .05, .95, 0x9aa0ab, -13.2 + i*1.25, .47, -9.4);  }
+for (let i = 0; i < 3; i++) kit('kitchencounter_straight_B', -14 + i*2.3, 0, -10.8, [1.15, 1.2, .7]);
+kit('kitchencounter_straight_A_decorated', -9.2, 0, -11, [1, 1.1, .8]); kit('fridge_A_decorated', -16.5, 0, -10.8, 1.1);
+for (let i = 0; i < 4; i++){ kit('chair_stool', -14.3 + i*1.7, 0, -9, [1.1, 1.9, 1.1]); halo(-14.3 + i*1.7, 3.6, -10, 1.6, 0xffc978, .6); cyl(.2, .28, .3, 0xffdca0, -14.3 + i*1.7, 3.7, -10.4); }
+kit('couch_pillows', -15.4, 0, -4.6, 1.3, Math.PI/2); kit('armchair_pillows', -10.6, 0, -6.4, 1.2, -.5); kit('table_low', -12.6, 0, -4.6, .9, Math.PI/2);
+kit('table_round_A_small_decorated', -16, 0, -7.6, .95); kit('rug_oval_A', -12.6, -.23, -4.6, [2.2, .3, 2]); kit('lamp_standing', -16.8, 0, -2.8, 1.3); halo(-16.8, 3, -2.8, 3, 0xffc070, .5);
 for (const [x, z, c] of [[-9.6, -4.4, 0x3fb3c4], [-8.9, -6.6, 0xf2a63a], [-10.7, -3, 0x9b72cf]]){ const bag = ball(.85, c, x, .45, z); bag.scale.set(1, .62, 1); ball(.5, c, x - .15, .9, z - .2).scale.set(1, .8, 1); }
 // ---------- tang tret: sanh don khach
 const lobby = new THREE.Group(); lobby.position.y = -FH; scene.add(lobby); CUR = lobby;
-slab(-.27, .6, 0x3a3540, .5); { const fl = new THREE.ShapeGeometry(slabShape(.35)); fl.rotateX(-Math.PI/2); mesh(fl, mat(0xbfb2a0), null, 0, -.25, 0).castShadow = false; }
+slab(-.27, .6, 0x8c8378, .5); { const fl = new THREE.ShapeGeometry(slabShape(.35)); fl.rotateX(-Math.PI/2); mesh(fl, mat(0xbfb2a0), null, 0, -.25, 0).castShadow = false; }
 flat(box(B.x1 - B.x0, FH - .55, .3, 0x6a5848, CX, (FH - .55)/2 - .27, B.zb + .1));
-for (let x = B.x0 + 1.5; x < B.x1 - .5; x += 4.3){ flat(box(.22, FH - .55, .22, 0xc9d3e6, x, (FH - .55)/2 - .27, B.zf - .6 - (x < B.x0 + 5 || x > B.x1 - 5 ? 2.2 : 0))); neon(2.2, .07, .5, 0xfff1d2, x + 1.6, FH - 1, -5); }
-ribbon(-.25, FH - .85, pane, -.02, 0, 9); ribbon(-.25, FH - .85, pane, -.02, 17);
+for (let x = B.x0 + 1.5; x < B.x1 - .5; x += 4.3){ flat(box(.1, FH - .55, .1, 0xc9d3e6, x, (FH - .55)/2 - .27, frontZ(x, -.2))); neon(2.2, .07, .5, 0xfff1d2, x + 1.6, FH - 1, -5); }
+ribbon(-.25, FH - .85, pane, -.05);
 rbox(5.4, 1.4, 1.4, .6, 0xf1e6d2, 8.5, .7, -3.2); rbox(5.6, .14, 1.6, .5, 0x9c6b45, 8.5, 1.46, -3.2);
 flat(rbox(6, 3.2, .3, .08, 0x8a5f41, 8.5, 1.9, -6.2)); panel((() => { const t = canvasTex(640, 320, g => { g.clearRect(0, 0, 640, 320); g.textAlign = 'center'; g.fillStyle = '#ffe9bd'; g.shadowColor = '#ffb347'; g.shadowBlur = 26; g.font = 'italic 700 120px "Segoe Script","Segoe UI"'; g.fillText('Welcome', 320, 150); g.font = '700 54px "Segoe UI"'; g.fillText('MIN CHILL STUDIO', 320, 246); }); t.redraw(); return t; })(), 5.4, 2.7, 8.5, 2, -6.02);
-for (const [x, z] of [[-13, -5], [15.5, -5]]){ rbox(4.6, .55, 1.4, .25, 0xe6ddcc, x, .4, z); rbox(4.6, 1, .45, .2, 0xd4cab6, x, .95, z - .6); cyl(.8, .8, .08, 0xb98d61, x, .55, z + 2.2); cyl(.08, .08, .55, 0x6b707b, x, .27, z + 2.2); }
-cyl(2.1, 2.2, .5, 0xd9dde6, -4.2, .25, -2.4); cyl(1.85, 1.85, .06, 0x5fc7ee, -4.2, .52, -2.4); cyl(.35, .45, 1.1, 0xd9dde6, -4.2, .9, -2.4);
-for (let i = 0; i < 7; i++){ const a = i*.9; neon(.09, 1.3 + (i%3)*.35, .09, 0xbfeaff, -4.2 + Math.cos(a)*.75, 1.3, -2.4 + Math.sin(a)*.75); }
+for (const [x, z] of [[-13, -5], [15.5, -5]]){ rbox(4.6, .55, 1.4, .25, 0xe6ddcc, x, .4, z); rbox(4.6, 1, .45, .2, 0xd4cab6, x, .95, z - .6); kit('table_low', x, 0, z + 2.2, .8); kit('armchair_pillows', x + 3.1, 0, z + 1.6, 1.1, -1.2); cyl(0, 0, 0, 0xb98d61, x, .55, z + 2.2); cyl(.08, .08, .55, 0x6b707b, x, .27, z + 2.2); }
+for (const [x, z, r] of [[-5.6, -6.6, 2.6], [-4.4, -3, 2], [-5.6, .2, 2.4], [-3.4, 3, 1.8], [-6.4, 4.8, 2.2], [-4.6, 7, 1.6]]){ cyl(r + .25, r + .3, .24, 0xe4e9f2, x, -.14, z); const w = mesh(new THREE.CylinderGeometry(r, r, .06, 32), water3, null, x, .02 + rnd01()*.02, z); w.castShadow = false; halo(x, .6, z, r*2.4, 0x58d8ff, .24); }
+{ const sheet = mesh(new THREE.CylinderGeometry(1.1, 1.6, FH - .4, 28, 1, true, -Math.PI*.55, Math.PI*1.1), fallMat, null, CORE, (FH - .4)/2, CZ); sheet.castShadow = false; sheet.userData.keep = true; }
+for (const x of [B.x0 + 3.5, -10, 1.5, B.x1 - 3.5]) for (const d of [-1, 1]){ const z = frontZ(x, -1.2); tube([[x, -.3, z - .3], [x + d*.3, FH*.45, z - .2], [x + d*1.3, FH*.75, z], [x + d*2.6, FH - .7, z + .1]], .3, oak); }
 { const green = []; for (const x of [-17, -9.5, 1.5, 19]){ rbox(1.4, .8, 1.4, .25, 0xe8ded0, x, .4, -1.6); bush(green, x, 1.6, -1.6, 1.6, 1.8, 1.6, 90); } leaves(green, .3); }
 glow(8.5, -2, 12, 9, 0xffc070, .3); glow(-13, -3, 9, 8, 0xffc070, .25); glow(-4.2, -2.4, 7, 7, 0x66ccff, .3);
 onFloor(null);
-const still = [boss.root, ...crates, ...spinners, water, ...Object.values(staff).map(a => a.root)];
+const still = [boss.root, ...crates, ...spinners, ...frames.filter(Boolean), water, ...Object.values(staff).map(a => a.root)];
 merge(scene, true, [...floors, roof, lobby, ...still]);
 [...floors, roof, lobby].forEach(f => merge(f, true, still));
+frames.filter(Boolean).forEach(g => merge(g, true));
 
 async function poll(){
   try{
@@ -1752,13 +1835,13 @@ function notify(prev, s){
 
 // ---------------------------------------------------------------- camera
 const view = new URLSearchParams(location.search);
-const HOME = {yaw:-.06, pitch:.19, dist:+view.get('dist') || (innerWidth < innerHeight ? 185 : 105), x:+view.get('x') || 1.6, z:+view.get('z') || -4, y:12.4};
+const HOME = {yaw:-.04, pitch:.2, dist:+view.get('dist') || (innerWidth < innerHeight ? 185 : 100), x:+view.get('x') || 1.6, z:+view.get('z') || -4, y:11.2};
 const cam = Object.assign({}, HOME), goal = Object.assign({}, HOME), target = new THREE.Vector3();
 const who = key => key === 'boss' ? boss : staff[key] || null;
 let drag = null, follow = who(view.get('follow')), shown = null;          // shown: tang dang mo (null = ca toa nha)
 const levelOf = v => Math.round(v.y/FH);
 function showFloor(lv){
-  shown = lv; floors.forEach((f, i) => f.visible = lv === null || i <= lv); roof.visible = lv === null;
+  shown = lv; floors.forEach((f, i) => f.visible = lv === null || i <= lv); roof.visible = lv === null; frames.forEach((g, i) => { if (g) g.visible = lv !== i; });
   document.querySelectorAll('#floors button').forEach(el => el.classList.toggle('on', el.dataset.lv === String(lv)));
 }
 function pickFloor(lv){ follow = null; opened = null; showFloor(lv); drawSide();
