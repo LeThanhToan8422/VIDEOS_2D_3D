@@ -1,11 +1,12 @@
 """Số liệu theo thời điểm và nguồn (metric không có thì NULL, không ghi 0), xem lại tuần, và thí nghiệm tăng trưởng (đặc tả §18, §21, §22.2).
 Đọc các file GitHub Actions đã thu: stats.json (YouTube), social.json (Facebook/TikTok)."""
 import datetime as dt, json, statistics
-from core import db, importer
+from core import db, importer, memory
 from core.publishing import buffer, youtube
 
 MIN_VIEWS = 100          # dưới mức này không kết luận
 LIFT = 1.2               # biến thể hơn/kém nền 20% mới coi là khác
+VERDICTS = {'ADOPT': ('winning', 'NÊN GIỮ'), 'REJECT': ('failed', 'KHÔNG LÀM NỮA'), 'ITERATE': ('audience', 'chưa khác rõ'), 'INCONCLUSIVE': ('audience', 'chưa đủ số, không kết luận')}
 
 
 def put(con, platform, item, day, source, views=None, likes=None, comments=None, reach=None):
@@ -173,5 +174,7 @@ def evaluate(con, today=None):
         with db.tx(con):
             con.execute("UPDATE experiments SET status='CLOSED', decision=?, result=?, closed_at=? WHERE experiment_id=?", (decision, db.dumps(result), db.now(), x['experiment_id']))
             db.audit(con, 'ceo', 'experiment.close', x['experiment_id'], after={'decision': decision, **result})
+        grp, says = VERDICTS[decision]                         # mọi kết luận vào bộ nhớ, biên kịch đọc lại
+        memory.add(con, grp, 'observation', f"Thử nghiệm '{x['hypothesis'][:200]}': {says}.", f"experiment:{x['experiment_id']}", 'thấp', days=90)
         done.append((x['hypothesis'], decision))
     return done

@@ -36,6 +36,10 @@ def current(con, grp=None, today=None):
 
 
 def brief(con, limit=5):
-    """lời dặn cho người viết / người dựng: chỉ khuyến nghị có độ tin cậy từ 'vừa' trở lên"""
-    good = [n for n in current(con) if n['kind'] == 'recommendation' and n['confidence'] != 'thấp'][:limit]
-    return '=== GỢI Ý TỪ SỐ LIỆU ===\n' + '\n'.join(f"- {n['content']} (nguồn: {n['source']}, tin cậy {n['confidence']})" for n in good) if good else ''
+    """lời dặn cho người viết / người dựng: khuyến nghị tin cậy từ 'vừa' trở lên, và kết quả các thử nghiệm đã xong"""
+    notes = current(con); out = []
+    good = [n for n in notes if n['kind'] == 'recommendation' and n['confidence'] != 'thấp'][:limit]
+    if good: out.append('=== GỢI Ý TỪ SỐ LIỆU ===\n' + '\n'.join(f"- {n['content']} (nguồn: {n['source']}, tin cậy {n['confidence']})" for n in good))
+    tried = [n for n in notes if n['source'].startswith('experiment:')][:limit]
+    if tried: out.append('=== KẾT QUẢ THỬ NGHIỆM ĐÃ XONG (tin cậy thấp: cùng lúc còn nhiều thứ đổi) ===\n' + '\n'.join(f"- {n['content']}" for n in tried))
+    return '\n'.join(out)

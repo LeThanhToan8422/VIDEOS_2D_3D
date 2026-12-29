@@ -1,7 +1,7 @@
 """Sếp điều hành theo luật (không tốn token): đọc trạng thái THẬT -> quyết theo policy -> ghi sổ quyết định -> làm việc được phép.
 Việc nằm ngoài danh sách ACTIONS chỉ được báo, không tự làm. Họp hằng ngày và xem lại hằng tuần viết thành biên bản."""
 import datetime as dt, pathlib
-from core import actions as plan, agents, analytics, budget, community, config, db, decisions, followup, knowledge, queue
+from core import actions as plan, agents, analytics, budget, community, config, db, decisions, followup, knowledge, queue, teamreport
 
 SAFE_RETRY = ('qa', 'render', 'preview', 'review')       # chạy lại không tạo gì ra ngoài
 
@@ -35,7 +35,7 @@ def problems(con, s):
     if s['unknown_posts']:
         out.append(('posts', {'bài': s['unknown_posts']}, ['đối chiếu lại nền tảng', 'đăng lại'], 'đối chiếu lại nền tảng', 'không bao giờ đăng lại khi chưa rõ', 'trạng thái được xác minh', ('verify',)))
     for i in s['incidents']:
-        if i['subsystem'] in ('queue', 'publish'): continue                                       # đã tính ở trên
+        if i['subsystem'] in ('queue', 'publish', 'episode'): continue                                       # đã tính ở trên
         out.append((f"incident:{i['subsystem']}:{i['resource']}", i, ['theo dõi', 'sửa'], 'sửa' if i['severity'] <= 2 else 'theo dõi', i['cause'][:200], 'sự cố đóng', None))
     return out
 
@@ -72,6 +72,7 @@ def meeting(con, folder, now=None):
     lines += ['', '## Việc các cuộc họp trước giao'] + followup.report(con)
     lines += ['', '## Quyết định gần đây'] + [f"- {r['decision']}: {r['reason']}" + (f" → {r['outcome']}" if r['outcome'] else '') for r in decisions.recent(con, 8)]
     lines += ['', '## Khán giả'] + [f'- {x}' for x in community.lines(con)]
+    lines += [f'- {teamreport.goal_line(con, r[0])}' for r in con.execute('SELECT DISTINCT series_id FROM episodes ORDER BY 1')]
     lines += ['', '## Bài học hay lặp'] + [f"- {x['category']} ({x['times']} lần): {x['advice']}" for x in knowledge.lessons(con)[:5]]
     if now.weekday() == 0:
         w = analytics.weekly(con, now.date().isoformat()); lines += ['', '## Xem lại tuần'] + [f'- {x}' for x in w['lines']]

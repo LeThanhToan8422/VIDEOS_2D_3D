@@ -15,6 +15,7 @@ SPEC = {
     'meeting.min_gap_minutes': (60, integer(0, 1440), False),     # chuyện dồn trong khoảng này thì gom một lần (sự cố nặng nhất họp ngay)
     'followup.auto_release': (False, lambda v: type(v) is bool, True),      # việc họp giao: bản sửa đạt test + review thì tự gộp
     'meeting.research_per_day': (3, integer(0, 6), False),        # trong đó được kèm nghiên cứu (tốn lượt Claude)
+    'goal.full_views_7d': (50, integer(1, 10_000_000), True),     # mục tiêu người xem: trung vị view YouTube bản full sau 7 ngày
     'publish.time': ('12:00', clock, True),
     'publish.ahead_days': (2, integer(0, 7), False),
     'publish.verify_grace_hours': (6, num(1, 72), False),

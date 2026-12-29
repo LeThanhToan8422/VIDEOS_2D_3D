@@ -5,12 +5,13 @@ nên tắt giữa chừng rồi chạy lại vẫn đúng. Bước riêng của 
   script  : mẫu file kịch bản cần dựng tự động        built  : file cho biết tập đã dựng xong
   build, review, package : script nhận một đối số epNN. Thoát mã 0 = xong, 75 = để sau (vd hết hạn mức), khác = lỗi.
 Tập đã đăng, đang giữ, hoặc đã có trên kho đăng thì không đụng tới. Tập đã có video full thì không dựng/render lại."""
-import os, json, pathlib, subprocess, sys
-from core import breaker, config, db, decisions, importer, knowledge, pipeline, preview, queue, render, state
+import os, json, subprocess, sys
+from core import actions, breaker, config, db, decisions, followup, importer, knowledge, pipeline, preview, queue, render, state
 from core.publishing import channel
 
 REVIEWER = 'qa.content'
 LATER = 75
+FIXES = 3                  # sửa chừng này lần vẫn không đạt thì thôi giao thêm, để sự cố nằm đó
 BOSS = 'Sếp cho đăng'
 DONE_STATUS = {'SCHEDULED', 'PUBLISHED', 'ANALYZING', 'COMPLETED', 'CANCELLED', 'ON_HOLD', 'REJECTED'}
 CHAIN = ['SCRIPT_APPROVED', 'IN_PRODUCTION', 'QUALITY_REVIEW', 'APPROVED', 'READY_TO_PUBLISH']
@@ -93,6 +94,32 @@ def advance(con, eid, target, note):
         else: state.episode(con, eid, step, 'orchestrator', note)
 
 
+def faults(con, root, se, row, target):
+    """(dấu của lần không đạt, [lỗi cụ thể]) lấy từ báo cáo đã ghi"""
+    eid = row['episode_id']
+    if target != 'REVISION_REQUIRED':
+        seen = preview.latest(con, eid); found = seen[2] if seen else {}
+        return found.get('stamp', 'khung'), [f"{x.get('khung', '')} {x.get('mo_ta', '')}".strip() for x in found.get('loi', []) if isinstance(x, dict)]
+    files = pipeline.current_report(con, eid, root) or {}
+    bad = [f'{uri.rsplit("/", 1)[-1]}: {x}' for uri, f in files.items() for x in f.get('fail', [])]
+    content = report(con, eid, REVIEWER)
+    return 'full', bad or [str(x.get('mo_ta', '')) for x in (content[2].get('visual') if content else None) or [] if isinstance(x, dict)]
+
+
+def assign_fix(con, root, se, row, target, note):
+    """tập không đạt thì có người sửa. Chưa có video full: sửa cảnh. Đã có: không render lại, sửa để tập sau không bị"""
+    eid = row['episode_id']; ep = f"ep{row['number']:02d}"; head = f'{followup.FIX}{eid}:'
+    mark, bad = faults(con, root, se, row, target)
+    if con.execute('SELECT count(*) FROM actions WHERE key LIKE ? AND key!=?', (head + '%', head + mark)).fetchone()[0] >= FIXES: return
+    if mark == 'full': what = f'[P1] {se.id} {ep} {note}. KHÔNG dựng/render lại {ep} (đã có video full): sửa engine/ hoặc lời dặn để các tập SAU không bị.'
+    else: what = f'[P1] {se.id} {ep} {note}. Sửa cảnh ở series/{se.id}/episodes/{ep}/ hoặc engine/ (chưa có video full).'
+    actions.add(con, head + mark, (what + (' Lỗi: ' + '; '.join(bad) if bad else ''))[:600], 'engineer', days=2)
+
+
+def close_fixes(con, eid, note):
+    for r in con.execute("SELECT key FROM actions WHERE status='OPEN' AND key LIKE ?", (f'{followup.FIX}{eid}:%',)).fetchall(): actions.close(con, r['key'], note)
+
+
 def tick(con, root=importer.ROOT, only=None):
     """xếp việc cho các tập. Dựng và đóng gói mỗi lúc một tập, theo thứ tự số tập. only: chỉ lo một episode_id. Trả về [(tập, việc)] mới xếp."""
     if config.get(con, 'queue.mode') != 'RUN': return []
@@ -105,8 +132,11 @@ def tick(con, root=importer.ROOT, only=None):
         if target:
             try: advance(con, eid, target, note)
             except state.Rejected as e: db.open_incident(con, 3, 'orchestrator', eid, str(e)); continue
-        if target == 'REVISION_REQUIRED' or step == 'blocked': db.open_incident(con, 3, 'episode', eid, note)
-        else: db.resolve_incident(con, 'episode', eid, note)
+        if target == 'REVISION_REQUIRED' or step == 'blocked':
+            db.open_incident(con, 2, 'episode', eid, note); assign_fix(con, root, se, row, target, note)      # mức 2: có họp ngay
+        else:
+            db.resolve_incident(con, 'episode', eid, note)
+            if step in ('render', 'package') or target == 'APPROVED': close_fixes(con, eid, f'tập đã qua: {note}')
         if not step or step == 'blocked': continue
         if step == 'render':
             render.add(con, se.id, ep, actor='orchestrator'); new.append((eid, step)); continue

@@ -2,7 +2,7 @@
 Họp vận hành đọc trạng thái thật, không tốn lượt Claude. Chuyện liên quan người xem thì xếp thêm một lượt nghiên cứu (tốn lượt, có trần riêng).
 Mỗi chuyện chỉ kéo một lần họp."""
 import datetime as dt, statistics
-from core import actions, budget, config, db, followup, importer, orchestrator, queue
+from core import actions, budget, config, db, followup, importer, orchestrator, queue, teamreport
 
 MIN_ITEMS, MIN_MEDIAN = 6, 50        # dưới mức này chưa đủ để gọi là bật lên hay tụt
 
@@ -11,7 +11,7 @@ def reasons(con, now):
     """[(mã, 'ops'|'market', nội dung, người lo hoặc None nếu không cần mở việc)]"""
     out = []
     for r in con.execute('SELECT incident_id, subsystem, resource, cause FROM incidents WHERE resolved_at IS NULL AND severity<=2 ORDER BY opened_at'):
-        out.append((f"incident:{r['incident_id']}", 'ops', f"Sự cố {r['subsystem']} {r['resource']}: {r['cause'][:200]}", 'ceo'))
+        out.append((f"incident:{r['incident_id']}", 'ops', f"Sự cố {r['subsystem']} {r['resource']}: {r['cause'][:200]}", None if r['subsystem'] == 'episode' else 'ceo'))      # tập không đạt đã có việc sửa riêng
     for r in con.execute("SELECT task_id, type, error FROM tasks WHERE status='DEAD_LETTER' ORDER BY created_at"):
         out.append((f"task:{r['task_id']}", 'ops', f"Việc {r['type']} hỏng hẳn: {(r['error'] or '')[:200]}", 'engineer'))
     for a in actions.open_list(con):
@@ -53,7 +53,8 @@ def step(con, folder, now=None, root=importer.ROOT):
     stamp = now.astimezone(dt.timezone.utc); day = now.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat(timespec='seconds')
     last = con.execute("SELECT max(at) FROM audit_events WHERE action='meeting.reason'").fetchone()[0]
     if count(con, 'meeting.reason', day) >= config.get(con, 'meeting.max_per_day'): return None
-    urgent = any(k.startswith('incident:') and con.execute('SELECT severity FROM incidents WHERE incident_id=?', (k.split(':', 1)[1],)).fetchone()[0] == 1 for k, *_ in new)
+    hot = "SELECT 1 FROM incidents WHERE incident_id=? AND (severity=1 OR subsystem='episode')"           # không chờ gom
+    urgent = any(k.startswith('incident:') and con.execute(hot, (k.split(':', 1)[1],)).fetchone() for k, *_ in new)
     if not urgent and last and (stamp - dt.datetime.fromisoformat(last)).total_seconds() < 60*config.get(con, 'meeting.min_gap_minutes'): return None      # gom lại họp một lần
     tag = f'{now:%H%M}'; meeting_id = f'{now.date()}_{tag}'
     for key, _, text, owner in new:
@@ -65,6 +66,7 @@ def step(con, folder, now=None, root=importer.ROOT):
             if queue.enqueue(con, 'research', {'series': se.id, 'ep': f'{now.date()}+{tag}'}, f'research:{se.id}:{meeting_id}', lane=orchestrator.STAGE_LANE['research'], actor='ceo')[1]:
                 extra.append(se.id)
     lines = [f'# Họp đột xuất {now:%H:%M ngày %d/%m/%Y}', '', '## Lý do'] + [f'- {x[2]}' for x in new]
+    lines += ['', '## Người xem'] + [f'- {teamreport.goal_line(con, r[0])}' for r in con.execute('SELECT DISTINCT series_id FROM episodes ORDER BY 1')]
     lines += ['', '## Việc các cuộc họp trước giao'] + followup.report(con)
     lines += ['', '## Việc đang mở'] + [f"- {a['title']} – {a['owner']}, hạn {a['due']}" for a in actions.open_list(con)]
     if extra: lines += ['', '## Nghiên cứu thêm', f"Đã xếp một lượt nghiên cứu cho: {', '.join(extra)}"]

@@ -42,3 +42,10 @@ Mở http://127.0.0.1:8791 và bấm "Nhắn Sếp" (hoặc thêm `#chat` vào �
 - Việc trùng từ 60% không giao lại; thứ tự làm: sự cố, rồi P1–P3, rồi hạn.
 - `python -m core.cli run --company`: chỉ họp, thi hành, đo, canh; không dựng, không đăng, chạy 1 nhân. Phải tắt trước khi bật vòng đầy đủ (chung một khoá).
 - Văn phòng: nút "Biên bản họp" trong khung Sếp (hoặc `#hop`).
+
+## Sáu chỗ hở đã vá (29/12/2026)
+- **Tập không đạt** (khung mẫu, kiểm kỹ thuật, kiểm nội dung): sự cố mức 2, họp ngay (không chờ gom), mở việc `meeting:fix:<tập>:<dấu>` cho Kỹ thuật. Chưa có video full thì sửa cảnh; đã có thì không render lại, chỉ sửa để tập sau không bị. Tối đa 3 việc sửa mỗi tập. Chỉ chạy khi vòng đầy đủ (`core.cli run`) đang bật.
+- **Việc nội dung** (`core/content.py`): họp nghiên cứu giao cho An (biên kịch) và Vy (ảnh bìa), mỗi người tối đa 3 việc đang mở. An làm ở kịch bản kế tiếp, nghiệm thu khi bản đó đạt và dẫn chứng phải là câu có thật trong kịch bản. Vy làm ở ảnh bìa tập kế tiếp chưa có bìa (chỉ đổi câu móc và biểu cảm). Hai lần không đạt thì KẸT.
+- **Báo cáo trước họp** (`core/teamreport.py`): số của từng vai tính từ dữ liệu, đưa vào đề bài họp và biên bản. Lượt họp vẫn là một lượt Claude.
+- **Mục tiêu bản full** (`goal.full_views_7d`, mặc định 50, chỉ chủ kênh đổi): Linh, Minh. Chưa đạt thì họp nghiên cứu bắt buộc đề một thay đổi. Trả lời bình luận chưa tự làm.
+- **Kết luận thử nghiệm**: ghi vào bộ nhớ (90 ngày) và vào lời dặn biên kịch.

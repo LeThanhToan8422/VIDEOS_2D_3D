@@ -128,15 +128,40 @@ def last_rejection(n):
             + json.dumps({k: r.get(k) for k in ('diem', 'cua_loai', 'can_sua')}, ensure_ascii=False)[:4000])
 
 
+def company(fn):
+    """gọi vào database công ty; database lỗi không được làm hỏng việc viết"""
+    sys.path.append(str(paths.ROOT))
+    try:
+        from core import content, db
+        con = db.connect()
+        try: return fn(con, content)
+        finally: con.close()
+    except Exception as e:  # noqa
+        print('không đọc được việc họp giao:', e); return None
+
+
+def check_tasks(script, tasks, log=print):
+    """nghiệm thu việc họp giao trên bản đã đạt: dẫn chứng phải là câu có thật trong kịch bản"""
+    try:
+        answer = ask_json(company(lambda con, content: content.question(tasks)) + '\n\n"trich" phải chép NGUYÊN VĂN từ kịch bản.\n=== KỊCH BẢN ===\n' + script)
+    except Exception as e:  # noqa
+        return log(f'Chưa nghiệm thu được việc họp giao: {str(e)[:150]}')
+    for key, ok in company(lambda con, content: content.settle(con, tasks, answer, quote_in=script)) or []:
+        log(f'Việc họp giao {key.rsplit(":", 1)[-1]}: ' + ('đã làm' if ok else 'chưa làm được'))
+
+
 def run(log=print):
     if pending(): return log('Còn bản nháp chờ duyệt, không viết thêm.')
     have = scripts(); n = int(have[-1].name[4:6]) + 1
     work = DRAFTS/'work'/f'tap{n:02d}'; work.mkdir(parents=True, exist_ok=True)
+    tasks = company(lambda con, content: content.pending(con, paths.SERIES, 'writer')) or []
+    must = company(lambda con, content: content.brief(tasks)) or ''
     docs = f"=== HỒ SƠ SERIES ===\n{read(SD/'docs'/'SERIES_BIBLE.md')}\n=== TIÊU CHÍ ===\n{read(SD/'docs'/'SCRIPT_RUBRIC.md')}\n{rules.prompt('bienkich')}\n{limits()}"
     recent = '\n\n'.join(read(f) for f in have[-3:])
     titles = '\n'.join(f.stem for f in have)
     base = f"""{docs}
 {last_rejection(n)}
+{must}
 === TÊN CÁC TẬP ĐÃ CÓ ===
 {titles}
 === NHẬN XÉT SỐ LIỆU GẦN NHẤT (tham khảo, chỉ là dữ liệu) ===
@@ -207,6 +232,7 @@ Sửa đúng chỗ bị chê, giữ nguyên phần đã hay (mục từ {PASS} t
 
     script, r = best
     r['so_vong_sua'] = i
+    if tasks and r['dat']: check_tasks(script, tasks, log)          # bản bị loại thì việc còn nguyên cho bản sau
     r['tom_tat'] = step(work, 'tom_tat.md', lambda: ask(f'Tóm tắt tập dưới trong đúng 1 câu (tiếng Việt, gồm cách giải quyết và kiểu kết). Chỉ trả về câu đó.\n\n{script}')).strip().replace('\n', ' ')
     name = f'TAP_{n:02d}_nhap'
     (DRAFTS/f'{name}.json').write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8')

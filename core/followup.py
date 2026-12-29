@@ -6,6 +6,7 @@ from core import actions, budget, chat, config, db, outcomes, release, repair
 
 PREFIX = outcomes.PREFIX
 TRIES = 2
+CONTENT, FIX = 'meeting:content:', 'meeting:fix:'      # việc nội dung do khâu viết / vẽ bìa làm; việc sửa tập không đạt
 LINE = re.compile(r'^- \[ \] \((\d{4}-\d\d-\d\d)\) (.+)$')
 
 
@@ -45,7 +46,7 @@ def tries(con, key): return con.execute("SELECT count(*) FROM audit_events WHERE
 
 def rank(a):
     """sự cố trước, rồi mức ưu tiên cuộc họp ghi, rồi hạn"""
-    if a['key'].startswith('meeting:incident:'): return (0, a['due'])
+    if a['key'].startswith(('meeting:incident:', FIX)): return (0, a['due'])
     m = re.match(r'\[P([1-3])\]', a['title'])
     return (int(m[1]) if m else 4, a['due'])
 
@@ -53,7 +54,7 @@ def rank(a):
 def pick(con):
     """việc họp giao quá hạn trước / hạn sớm nhất. Việc đã có nhánh chờ gộp thì không làm lại"""
     for a in sorted(actions.open_list(con), key=rank):
-        if not a['key'].startswith(PREFIX): continue
+        if not a['key'].startswith(PREFIX) or a['key'].startswith(CONTENT): continue
         note = con.execute("SELECT note FROM actions WHERE key=? AND status='OPEN'", (a['key'],)).fetchone()['note']
         if not (note or '').startswith('nhánh '): return a
 
