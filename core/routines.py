@@ -23,7 +23,7 @@ def jobs(con, root):
         'review_week': (12, lambda: reviews.run(con, work_dir()/'meetings', 'week')),
         'scorecard': (12, lambda: scorecard.run(con, work_dir()/'meetings')),
         'learning': (12, lambda: learning.run(con)),
-        'diagnose': (12, lambda: diagnose.run(con, work_dir()/'meetings', root)),
+        'diagnose': (12, lambda: diagnose.run(con, work_dir()/'meetings', root, **(dict(ask=reviews.claude, search=reviews.claude_web) if config.get(con, 'ceo.use_claude') else {}))),
         'review_month': (12, lambda: reviews.run(con, work_dir()/'meetings', 'month')),
         **({'replies': (12, lambda: (replies.draft(con, reviews.claude) if not budget.over(con) else None, replies.send(con, replies.youtube_post)))} if config.get(con, 'ceo.use_claude') else {}),
         'watchdog': (1/6, lambda: (watchdog.once(con, root), budget.warn(con))),

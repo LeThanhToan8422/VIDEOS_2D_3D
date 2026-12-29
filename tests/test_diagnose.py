@@ -69,5 +69,29 @@ class Diagnose(unittest.TestCase):
         diagnose._published = lambda con: {('ep05', 1): '2026-03-05', ('ep12', 1): '2026-03-06'}
         try: self.assertEqual((diagnose.retention_end(self.con, self.root, self.work, '2026-03-01')[1], diagnose.retention_end(self.con, self.root, self.work, '2026-03-01', 9)[1]), (2, 1))
         finally: diagnose._published = real
+    def test_research_is_about_the_chosen_weak_spot(self):
+        self.closed(3, 'DONE'); self.closed(3, 'STUCK'); asked = []
+        def search(prompt): asked.append(prompt); return '- Cắt nhỏ việc trước khi giao giúp ít kẹt hơn https://example.org/a (2026-01-01)'
+        text = diagnose.run(self.con, self.out, self.root, self.work, self.day, search=search).read_text('utf-8')
+        self.assertIn('% việc đã đóng bị KẸT', asked[0]); self.assertIn('example.org', text)
+        self.assertIn('Gợi ý chưa kiểm chứng', actions.open_list(self.con)[0]['title'])
+
+    def test_blind_spot_needs_a_real_quote(self):
+        self.con.execute("INSERT INTO experiments VALUES('e','h','youtube','[]','[]',3,3,'RUNNING',NULL,NULL,'2026-03-01',NULL)")
+        fake = lambda p: '{"van_de": "bịa", "dan_chung": "máy cháy ba lần trong tuần", "cach_do": "đếm"}'
+        self.assertIsNone(diagnose.blind_spot(self.con, self.day, [], fake))
+        real = lambda p: '{"van_de": "thử nghiệm không bao giờ kết luận", "dan_chung": "thử nghiệm RUNNING: 1 cái", "cach_do": "số thử nghiệm đã đóng"}'
+        text = diagnose.run(self.con, self.out, self.root, self.work, self.day, ask=real).read_text('utf-8')
+        self.assertIn('Điểm mù', text)
+        self.assertTrue([a for a in actions.open_list(self.con) if a['key'].startswith('meeting:blind:')])
+
+    def test_solved_one_off_incident_is_not_a_blind_spot(self):
+        db.open_incident(self.con, 3, 'community', 'youtube', 'khoá chưa có quyền đọc bình luận'); db.resolve_incident(self.con, 'community', 'youtube', 'đã đăng nhập lại')
+        self.assertFalse(any('quyền đọc' in x for x in diagnose.evidence(self.con, dt.date.today())))
+
+    def test_metric_stuck_without_data_gets_a_task(self):
+        for k in range(3): text = self.go(self.day + dt.timedelta(days=7*k)).read_text('utf-8')
+        self.assertIn('đã giao việc thu số', text)
+
 
 if __name__ == '__main__': unittest.main()
