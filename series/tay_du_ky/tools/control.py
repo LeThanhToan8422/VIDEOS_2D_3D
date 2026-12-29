@@ -173,6 +173,61 @@ def boss_start(problem):
     return 'Đã gửi vấn đề cho Sếp.'
 
 
+BOSS_SEEN = WORK/'boss_seen.json'; BOSS_OFF = WORK/'boss_auto.off'
+
+
+def incidents(s):
+    """[(mã, mô tả)] những việc nhân viên phải báo Sếp"""
+    out = [(f'held:{e}', f'Video {e} bị Kiểm duyệt giữ lại: {why}') for e, why in s.get('held', {}).items()]
+    out += [(f'failed:{e}', f'Render {e} hỏng nhiều lần, đã bị bỏ khỏi hàng đợi.') for e in s.get('failed', [])]
+    out += [(f'error:{t[:40]}', f'Lỗi: {t}') for t in s.get('errors', [])]
+    out += [(f'late:{k}', f'Bài {k} quá giờ mà chưa công khai.') for k in s.get('late', [])]
+    if min((s.get('disks') or {}).values(), default=99) < 8: out.append(('disk', f'Ổ đĩa sắp đầy: {s["disks"]}'))
+    return out
+
+
+def boss_do(code, ep):
+    if code == 'render-start': return render_start()
+    if code == 'rerender': return rerender(ep)
+    if code == 'clean': return clean_temp()
+    if code == 'publish-now': return publish_now()
+    if code == 'hold': return set_hold(ep, True)
+    if code == 'approve':                              # chỉ tập đang bị giữ vì hình; file hỏng / mất tiếng thì không bao giờ đăng
+        if ep not in HELD: return f'{ep}: không nằm trong diện đang giữ chờ quyết.'
+        bad = autopub.problems(ep, look=False)
+        bad = [x for x in bad if not x.startswith('render chưa kết thúc')]
+        if bad: return f'{ep}: máy đo không đạt, không đăng – {"; ".join(bad)[:150]}'
+        HELD.pop(ep, None); return approve_start(ep, checked=True)
+    return f'Việc "{code}" phải do người bấm.'
+
+
+def boss_auto_once():
+    """sự cố mới (mỗi việc hỏi một lần mỗi ngày) -> Sếp quyết và làm ngay. Tắt: tạo boss_auto.off trong tdk_work."""
+    if BOSS_OFF.exists() or boss.used_today() >= boss.MAX_PER_DAY or JOB['name']: return
+    s = state(); seen = dashboard.jread(BOSS_SEEN, {}); today = time.strftime('%F')
+    new = [(k, t) for k, t in incidents(s) if seen.get(k) != today]
+    if not new or not BOSS_LOCK.acquire(blocking=False): return
+    try:
+        key, text = new[0]; BOSS.update(busy=True, error=''); LOG.append(f'Nhân viên báo Sếp: {text[:120]}')
+        seen[key] = today; BOSS_SEEN.write_text(json.dumps(seen, ensure_ascii=False), 'utf-8')
+        r = boss.ask(text, s, auto=True)
+        LOG.append(f'Sếp: {r["chan_doan"][:200]}')
+        for a in r['hanh_dong']:
+            if a['ma'] in boss.AUTO: LOG.append(f'Sếp quyết "{a["nhan"]}": {boss_do(a["ma"], a["ep"])}')
+    except Exception as e:  # noqa
+        BOSS['error'] = str(e)[:250]; LOG.append(f'Sếp: {e}')
+    finally:
+        BOSS['busy'] = False; BOSS_LOCK.release()
+
+
+def boss_loop():
+    while True:
+        time.sleep(600)
+        try: boss_auto_once()
+        except Exception as e:  # noqa
+            LOG.append(f'Gọi Sếp lỗi: {e}')
+
+
 def keeper():
     """giu may thuc khi dang render/dang tai len; o gan day thi tu don khung tam"""
     while True:
@@ -213,7 +268,7 @@ def autopublish_loop():
 
 def write_script():
     if not WRITING.acquire(blocking=False): return
-    try: writer.run(LOG.append)
+    try: writer.run(LOG.append); writer.settle(LOG.append)
     except Exception as e:  # noqa
         LOG.append(f'Viết kịch bản lỗi: {e}')
     finally:
@@ -223,6 +278,9 @@ def write_script():
 def writer_loop():
     while True:
         time.sleep(300)
+        try: writer.settle(LOG.append)
+        except Exception as e:  # noqa
+            LOG.append(f'Tự duyệt kịch bản lỗi: {e}')
         if WTRIED['day'] != time.strftime('%F') and writer.due(): WTRIED['day'] = time.strftime('%F'); write_script()
         time.sleep(3600)
 
@@ -523,6 +581,7 @@ if __name__ == '__main__':
     threading.Thread(target=keeper, daemon=True).start()
     threading.Thread(target=weekly_loop, daemon=True).start()
     threading.Thread(target=autopublish_loop, daemon=True).start()
+    threading.Thread(target=boss_loop, daemon=True).start()
     threading.Thread(target=writer_loop, daemon=True).start()
     print('Trung tâm điều khiển:', url, '- đóng cửa sổ này để tắt.')
     if not a.no_browser: webbrowser.open(url)

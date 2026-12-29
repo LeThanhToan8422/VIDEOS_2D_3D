@@ -12,6 +12,11 @@ Hài 2D chibi, ngang 1920x1080, 24fps, thoại tiếng Việt (VieNeu-TTS). Ep01
 - **Đọc trước khi làm:** `series/what_if/docs/DESIGN_RULES.md` (quy tắc **Hybrid PNG + Rig Pycairo – Cách 1** bắt buộc cho mọi nhân vật chính & phụ) và `series/what_if/docs/REVIEW_LOG.md`.
 - **Quy tắc nhân vật bắt buộc (người dùng duyệt, 2026-12-26):** Mọi nhân vật (chính và phụ) dùng kiến trúc **Hybrid PNG Sprite (`series/what_if/assets/hair/*.png`, nạp qua `_hair_png()`) + Rig Pycairo sống** (mắt/mày/miệng/5 viseme/tay/chân animate 24fps). Tuyệt đối **không để tóc che mắt**, tóc mai phải ôm gọn má, mỗi nhân vật 1 silhouette tóc riêng biệt.
 
+## Ai duyệt (người dùng yêu cầu, 2026-12-29)
+Mọi việc duyệt, review, kiểm tra là của **Claude**; người dùng chỉ theo dõi và nhắn khi có vấn đề. Đừng thêm "việc cần làm" cho người dùng trên văn phòng (trừ việc phải có tay người: cắm điện, đăng nhập lại, đóng chương trình) và đừng dừng lại chờ họ duyệt mẫu: tự xem, tự chấm, làm, rồi báo lại. Vẫn hỏi trước khi xoá dữ liệu hoặc đổi luật/thiết kế họ đã đặt.
+
+Trong hệ thống: nhân viên gặp sự cố thì tự báo **Sếp Claude** (`control.boss_auto_once`), Sếp là người **quyết định cuối** và việc được làm ngay (luật ở `series/noi_quy.json` mục `sep`). Người dùng không theo dõi liên tục.
+
 ## Quy ước kỹ thuật
 - Script vào qua `engine/paths.py` (bootstrap 6 dòng đầu mỗi file). Không hardcode `build/`; dùng `paths.WORK`, `paths.BG_DIR`.
 - Khung render tạm ở `C:\Users\as\tdk_work\` (ổ D còn ít chỗ). Xóa khung sau khi ghép xong mp4.

@@ -51,7 +51,7 @@ def picture(f, dur):
     return [f'{f.name}: {x}' for x in bad[:3]] + (['không quét được hình'] if r.returncode else [])
 
 
-def problems(ep):
+def problems(ep, look=True):
     bad = []
     st = paths.WORK.parent/f'run_{ep}.status.txt'
     if st.exists():
@@ -76,7 +76,7 @@ def problems(ep):
     if not bad:
         for f in [full] + shorts: bad += picture(f, probe_dur(f))
     if shorts and abs(total - full_dur) > 20: bad.append('tổng độ dài Shorts lệch bản full (ghép thiếu cảnh?)')
-    if not bad:                                  # máy đo đạt rồi mới tốn token cho Claude xem hình
+    if look and not bad:                         # máy đo đạt rồi mới tốn token cho Claude xem hình
         try:
             import visual; bad += visual.problems(ep)
         except Exception as e:  # noqa           # không xem được thì KHÔNG coi là đạt

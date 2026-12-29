@@ -1133,7 +1133,6 @@ function tasksList(s){
   const list = [];
   for (const w of s.waiting || []) if (!s.autopub && !(s.hold || {})[w]) list.push([`Duyệt ${ep(w)}`, btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} theo lịch?`)]);
   for (const c of Object.values(active)){ const plan = planOf(c.inc.key); if (plan && plan[0] === 'you') list.push([esc(c.msg), (plan[2] || '') + `<span class="mute">${esc(plan[1])}</span>`]); }
-  for (const d of s.drafts || []) list.push([`Đọc kịch bản nháp: ${esc(d.title)}`, '']);
   return list;
 }
 function bossSheet(s){
@@ -1141,7 +1140,7 @@ function bossSheet(s){
   const problems = Object.values(active).filter(c => c.inc.key !== 'vui');
   const ask = (label, text) => `<button class="primary" data-act="boss" data-why="0" data-reason="${esc(text)}" data-ask="Gọi Claude sẽ tốn token trong gói của bạn. Gửi?">${label}</button>`;
   if (!s.boss) return card('Phòng Sếp chưa mở', '<p>Trung tâm đang chạy bản cũ. Đóng cửa sổ start.bat rồi mở lại (giữ nguyên cửa sổ render).</p>', true);
-  return card('Nhờ Sếp giải quyết', `<p class="mute">Bình thường Sếp không tốn gì. Chỉ khi bạn bấm nút dưới đây mới gọi Claude. Còn ${b.left} lượt hôm nay. Sếp chỉ đọc và đề xuất, bạn bấm mới làm.</p>`
+  return card('Nhờ Sếp giải quyết', `<p class="mute">Nhân viên gặp sự cố sẽ tự báo Sếp, Sếp quyết và làm ngay (tốn token). Còn ${b.left} lượt hôm nay. Bạn cũng có thể hỏi Sếp bằng nút dưới.</p>`
       + (b.busy ? '<p><b>Sếp đang xem xét…</b></p>' : problems.map(c => `<div class="row"><span>${esc(c.msg)}</span>${ask('Nhờ Sếp', c.msg)}</div>`).join('') + ask('Sếp kiểm tra toàn hệ thống', 'Kiểm tra toàn hệ thống, tìm lỗi và việc cần làm'))
       + (b.error ? `<p class="warn">${esc(b.error)}</p>` : ''))
     + card('Kết luận gần nhất', r ? `<p class="mute">${r.time} · về: ${esc(r.problem)}</p><p>${esc(r.chan_doan)}</p>`
@@ -1149,7 +1148,7 @@ function bossSheet(s){
       + (r.viec_cho_ban.length ? '<p><b>Việc cần bạn làm</b></p><ul>' + r.viec_cho_ban.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '') : '<p class="mute">Chưa nhờ lần nào.</p>');
 }
 const SHEETS = {
-  tasks:['Nhiệm vụ của bạn', s => { const l = tasksList(s); return card('Cần làm', l.length ? l.map(([a, b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join('') : '<p>Không có gì phải làm. Máy đang tự lo.</p>', true); }],
+  tasks:['Việc chỉ bạn làm được', s => { const l = tasksList(s); return card('Cần làm', l.length ? l.map(([a, b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join('') : '<p>Không có gì phải làm. Máy đang tự lo.</p>', true); }],
   stats:['Thống kê', s => card('Tổng quan', `<div class="kpis">${kpi('Đủ video để đăng', `${s.days} ngày`)}${kpi('Tập đã ra video', `${s.made ?? s.rendered}/20`, `${s.pushed ?? 0} tập đã lên GitHub`)}${kpi('View YouTube', num(s.views))}${kpi('Facebook', s.social ? num(s.social.facebook) : '–', 'lượt hiển thị')}${kpi('TikTok', s.social ? num(s.social.tiktok) : '–', 'lượt xem')}${kpi('Bài đã xếp lịch', s.queued ?? '–')}</div>`, true)
       + card('View theo tập', chart(s)) + card('Phòng phân tích', PANEL.phantich(s))],
   video:['Duyệt video & lịch đăng', s => card('Kiểm duyệt', PANEL.duyet(s)) + card('Lịch 14 ngày tới', calendarHtml(s))],

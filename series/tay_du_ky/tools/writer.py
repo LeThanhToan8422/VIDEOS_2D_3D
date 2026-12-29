@@ -185,7 +185,7 @@ Sửa đúng chỗ bị chê, giữ nguyên phần đã hay (mục từ 9 trở 
     (DRAFTS/'last.json').write_text(json.dumps({'date': dt.date.today().isoformat()}), encoding='utf-8')
     shutil.rmtree(work, ignore_errors=True)                    # bỏ nháp rồi viết lại thì phải viết mới
     low = min(r['diem'].values())
-    log(f'Đã có nháp tập {n}: ' + ('ĐẠT' if r['dat'] else f'CHƯA ĐẠT (điểm thấp nhất {low})') + ', chờ bạn duyệt.')
+    log(f'Đã có nháp tập {n}: ' + ('ĐẠT' if r['dat'] else f'CHƯA ĐẠT (điểm thấp nhất {low})') + '.')
 
 
 def drafts():
@@ -194,6 +194,13 @@ def drafts():
         r = json.loads(read(f.with_suffix('.json')) or '{}')
         out.append(dict(name=f.stem, title=(read(f).splitlines() or [f.stem])[0].lstrip('# '), ok=r.get('dat', False), low=min(r.get('diem', {}).values(), default=0), gate=len(r.get('cua_loai', []))))
     return out
+
+
+def settle(log=print):
+    """nguoi dung chi theo doi: ban nhap dat thi nhan, khong dat thi loai (van con trong thu muc ban bi bo)"""
+    for d in drafts():
+        msg = decide(d['name'], d['ok'])
+        log(f'Biên tập tự duyệt {d["name"][:6]}: {"đạt" if d["ok"] else "chưa đạt, loại"} (điểm thấp nhất {d["low"]}). {msg}')
 
 
 def decide(name, approve, reason=''):

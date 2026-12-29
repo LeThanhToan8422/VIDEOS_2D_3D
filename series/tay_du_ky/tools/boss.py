@@ -1,5 +1,5 @@
-"""Sếp Claude: CHỈ được gọi khi người dùng bấm "Nhờ Sếp" (tốn token gói Claude). Không cấp công cụ nào:
-Sếp đọc trạng thái + đuôi nhật ký đã che khóa, chẩn đoán, đề xuất việc trong DANH SÁCH CHO PHÉP; người dùng bấm thì control.py mới làm.
+"""Sếp Claude quyết định cuối: nhân viên gặp sự cố thì tự gọi (control.boss_auto_once), hoặc người dùng bấm "Nhờ Sếp". Tốn token gói Claude.
+Không cấp công cụ nào: Sếp đọc trạng thái + đuôi nhật ký đã che khóa, chẩn đoán, chọn việc trong DANH SÁCH CHO PHÉP; control.py làm.
 """
 import sys, pathlib, json, re, subprocess, tempfile, time, datetime as dt
 for _a in pathlib.Path(__file__).resolve().parents:
@@ -8,8 +8,9 @@ import paths, weekly, rules
 
 WORK = paths.WORK.parent; REPORT = WORK/'boss_report.json'; MAX_PER_DAY = 5
 ACTIONS = {'render-start': 'Chạy render', 'render-stop': 'Dừng render sau tập này', 'rerender': 'Render lại', 'clean': 'Dọn khung tạm',
-           'publish-now': 'Đăng lại ngay', 'hold': 'Giữ lại không đăng', 'unhold': 'Bỏ giữ'}
-NEED_EP = {'rerender', 'hold', 'unhold'}
+           'publish-now': 'Đăng lại ngay', 'approve': 'Đăng nguyên trạng', 'hold': 'Giữ lại không đăng', 'unhold': 'Bỏ giữ'}
+NEED_EP = {'rerender', 'hold', 'unhold', 'approve'}
+AUTO = {'render-start', 'rerender', 'clean', 'publish-now', 'hold', 'approve'}      # việc Sếp được tự làm (dừng render, bỏ giữ: chỉ người bấm)
 
 
 def redact(text):
@@ -53,7 +54,7 @@ def last():
     except (OSError, ValueError): return None
 
 
-def ask(problem, state):
+def ask(problem, state, auto=False):
     n = used_today()
     if n >= MAX_PER_DAY: raise RuntimeError(f'Hôm nay đã nhờ Sếp {n} lần, hết lượt (giới hạn để không tốn token).')
     prompt = f"""Bạn là "Sếp" của một xưởng làm video hoạt hình tự động trên Windows (render Python + ffmpeg -> đẩy lên GitHub Release -> GitHub Actions đăng YouTube/Facebook/TikTok).
@@ -64,6 +65,7 @@ Trả về DUY NHẤT một JSON tiếng Việt:
  "hanh_dong": [{{"ma": "một trong {', '.join(ACTIONS)}", "ep": "epNN nếu cần", "ly_do": "ngắn"}}],
  "viec_cho_ban": ["việc người dùng phải tự làm, nếu có (kể cả sửa mã)"]}}
 Chỉ đề xuất hành động thật sự giải quyết vấn đề; không có thì để mảng rỗng.
+{'Bạn là người QUYẾT ĐỊNH CUỐI, người dùng đang vắng: các hành động trong hanh_dong sẽ được LÀM NGAY, không ai duyệt lại.' if auto else ''}
 {rules.prompt('sep')}
 
 DỮ LIỆU:
