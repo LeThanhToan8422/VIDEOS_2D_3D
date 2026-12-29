@@ -13,6 +13,8 @@ SPEC = {
     'meeting.time': ('09:00', clock, False),
     'publish.time': ('12:00', clock, True),
     'publish.ahead_days': (2, integer(0, 7), False),
+    'publish.verify_grace_hours': (6, num(1, 72), False),
+    'publish.verify_every_hours': (6, num(1, 72), False),
     'backlog.target': (14, integer(1, 60), False),
     'backlog.max_new_per_day': (1, integer(0, 3), False),
     'qa.limits': ({'fps': '24/1', 'long': {'size': [1920, 1080], 'seconds': [60, 1200]}, 'short': {'size': [1080, 1920], 'seconds': [10, 180]},

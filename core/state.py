@@ -20,7 +20,7 @@ PUBLISH = {
     'SUBMITTING': {'SCHEDULED', 'PUBLISHED', 'UNKNOWN', 'FAILED'},
     'SCHEDULED': {'PUBLISHED', 'UNKNOWN', 'FAILED', 'CANCELLED'},
     'UNKNOWN': {'SCHEDULED', 'PUBLISHED', 'FAILED'},                    # phải đối chiếu; KHÔNG quay lại SUBMITTING
-    'FAILED': {'SUBMITTING', 'CANCELLED'},
+    'FAILED': {'SUBMITTING', 'SCHEDULED', 'PUBLISHED', 'CANCELLED'},     # hai đích giữa: đối chiếu thấy bài vẫn còn
     'PUBLISHED': EPISODE['COMPLETED'], 'CANCELLED': EPISODE['COMPLETED'],
 }
 

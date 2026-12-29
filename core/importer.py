@@ -75,8 +75,13 @@ def run(con, root=ROOT, checksum=False, today=None):
                     if not isinstance(info, dict): continue
                     status = STATE.get(info.get('state'), 'UNKNOWN'); eid = f'{sid}:ep{int(m[1]):02d}'; part = int(m[3] or 0)
                     if status == 'UNKNOWN': report['warnings'].append(f'{eid} phần {part} {platform}: {info.get("state")} – cần đối chiếu')
-                    con.execute('INSERT INTO publish_jobs VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(idempotency_key) DO UPDATE SET status=excluded.status, '
-                                'platform_post_id=excluded.platform_post_id, scheduled_at=excluded.scheduled_at, error=excluded.error, updated_at=excluded.updated_at',
+                    # đã hỏi nền tảng về đúng bài này thì giữ trạng thái đã xác minh, không lấy theo sổ
+                    seen = 'publish_jobs.verified_at IS NOT NULL AND publish_jobs.platform_post_id IS excluded.platform_post_id'
+                    con.execute('INSERT INTO publish_jobs(publish_job_id, episode_id, part, platform, status, scheduled_at, idempotency_key, platform_post_id, url, error, created_at, updated_at) '
+                                'VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(idempotency_key) DO UPDATE SET '
+                                f'status=CASE WHEN {seen} THEN publish_jobs.status ELSE excluded.status END, error=CASE WHEN {seen} THEN publish_jobs.error ELSE excluded.error END, '
+                                f'verified_at=CASE WHEN {seen} THEN publish_jobs.verified_at END, '
+                                'platform_post_id=excluded.platform_post_id, scheduled_at=excluded.scheduled_at, updated_at=excluded.updated_at',
                                 (db.new_id(), eid, part, platform, status, info.get('dueAt') or days.get(f'ep{int(m[1]):02d}'), f'{eid}:{part}:{platform}', info.get('id'), None, info.get('error'), t, t))
                     report['publish_jobs'] += 1
     with db.tx(con): db.audit(con, 'importer', 'import', 'legacy-json', after={k: v for k, v in report.items() if k != 'warnings'})

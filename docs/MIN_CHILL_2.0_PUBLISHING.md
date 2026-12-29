@@ -36,3 +36,11 @@ Bài chưa xong làm lượt GitHub báo thất bại để có thư.
 
 ## Khôi phục
 Revert commit của phần này: `publish.py` cũ và workflow cũ trở lại, sổ đăng giữ nguyên định dạng (chỉ thêm hai trạng thái `submitting`, `unknown`).
+
+## Kiểm tra sau đăng (`core/publishing/verify.py`, đặc tả §17.1)
+`python -m core.cli verify-posts`: hỏi YouTube và Buffer về mọi bài chưa xác nhận đã công khai. Chỉ đọc nền tảng và sổ đăng; ghi vào database (`PUBLISHED` kèm link, `SCHEDULED`, `UNKNOWN`, `FAILED`) và mở sự cố cho bài có vấn đề: mất khỏi kênh, bị từ chối, quá giờ hẹn hơn 6 giờ chưa lên, riêng tư không có giờ hẹn. Không hỏi được nền tảng thì không đổi gì và mở sự cố.
+Trạng thái đã xác minh không bị lệnh `import` ghi đè (migration 003). Vòng `core.cli run` tự gọi mỗi 6 giờ (`publish.verify_every_hours`).
+
+Lượt chạy thật đầu tiên 2026-12-29: 81 bài, 66 đã công khai, 15 đang hẹn, 0 có vấn đề.
+
+Chưa kiểm: thumbnail, mô tả, video có phát được không; bài đã xác nhận công khai rồi bị gỡ; sự cố chưa hiện lên văn phòng.
