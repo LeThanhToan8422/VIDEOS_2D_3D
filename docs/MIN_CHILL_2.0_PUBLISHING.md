@@ -28,7 +28,7 @@ Bài chưa xong làm lượt GitHub báo thất bại để có thư.
 
 ## Chưa kiểm chứng
 - Chưa gửi thật bài nào bằng code mới; bước push giữa lượt trên GitHub Actions chưa chạy thật.
-- **Chưa có hiệu lực**: GitHub chạy code ở nhánh `master`, code mới ở `phase1-foundation`.
+- Đã gộp vào `master` ngày 2026-12-29; lượt chạy thử (`go=false`) trên GitHub thành công.
 
 ## Giới hạn còn lại
 - Nếu ai sửa tiêu đề/nội dung bài ngay trên nền tảng, bài `unknown` đó có thể không được nhận ra.
