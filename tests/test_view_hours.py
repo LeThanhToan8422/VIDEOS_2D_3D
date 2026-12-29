@@ -26,7 +26,7 @@ class ViewHours(unittest.TestCase):
         for p in ('youtube', 'facebook', 'tiktok'):
             self.assertEqual(analytics.marks(self.con, p), {'s:ep01-s1': {48: 50, 168: 900}})
             self.assertEqual(analytics.latest(self.con, p), {})        # số theo giờ không lẫn vào số theo ngày
-        self.assertIn('tiktok mốc 7 ngày sau đăng: trung vị 900 view (1 video)', analytics.weekly(self.con)['lines'])
+        self.assertIn('tiktok Short mốc 7 ngày sau đăng: trung vị 900 view (1 video, chưa đủ để kết luận)', analytics.weekly(self.con)['lines'])
 
     def test_missed_mark_stays_empty(self):
         self.take(90, 70); self.assertEqual(analytics.marks(self.con, 'youtube'), {})

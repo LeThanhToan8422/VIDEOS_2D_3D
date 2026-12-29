@@ -125,14 +125,13 @@ def weekly(con, today=None):
         if not now: lines.append(f'{platform}: chưa có số liệu'); continue
         total = sum(now.values()); best = max(now, key=now.get)
         lines.append(f'{platform}: {total} view trên {len(now)} bài' + (f', tăng {total - sum(old.values())} trong 7 ngày' if old else ', chưa đủ 7 ngày để so') + f'; cao nhất {best} ({now[best]})')
-        short = [v for k, v in now.items() if '-s' in k]; full = [v for k, v in now.items() if k.endswith('-full')]
-        if len(short) >= 3 and len(full) >= 3 and total >= MIN_VIEWS:
-            lines.append(f'{platform}: trung vị Short {statistics.median(short):.0f}, bản full {statistics.median(full):.0f}')
         if total < MIN_VIEWS: actions.append(f'{platform}: {total} view, chưa đủ để kết luận; tiếp tục đăng đều')
     for platform in ('youtube', 'facebook', 'tiktok'):
+        seen = marks(con, platform)                          # chỉ so video cùng tuổi và cùng định dạng: gộp bài mới đăng với bài cũ cho số sai
         for mark, name in zip(MARKS, ('48 giờ', '7 ngày')):
-            got = [m[mark] for m in marks(con, platform).values() if mark in m]
-            if got: lines.append(f'{platform} mốc {name} sau đăng: trung vị {statistics.median(got):.0f} view ({len(got)} video)')
+            for label, short in (('Short', True), ('bản full', False)):
+                got = [m[mark] for k, m in seen.items() if mark in m and ('-s' in k) == short]
+                if got: lines.append(f'{platform} {label} mốc {name} sau đăng: trung vị {statistics.median(got):.0f} view ({len(got)} video' + (', chưa đủ để kết luận)' if len(got) < 5 else ')'))
     lines += retention(con)
     seen = latest_detail(con, 'avg_view_percent')
     for label, mine in (('Short', [v for k, v in seen.items() if '-s' in k]), ('bản full', [v for k, v in seen.items() if k.endswith('-full')])):
