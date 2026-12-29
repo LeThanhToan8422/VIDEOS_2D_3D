@@ -6,7 +6,7 @@ nên tắt giữa chừng rồi chạy lại vẫn đúng. Bước riêng của 
   build, review, package : script nhận một đối số epNN. Thoát mã 0 = xong, 75 = để sau (vd hết hạn mức), khác = lỗi.
 Tập đã đăng, đang giữ, hoặc đã có trên kho đăng thì không đụng tới. Tập đã có video full thì không dựng/render lại."""
 import json, pathlib, subprocess, sys
-from core import config, db, importer, pipeline, preview, queue, render, state
+from core import config, db, importer, knowledge, pipeline, preview, queue, render, state
 from core.publishing import channel
 
 REVIEWER = 'qa.content'
@@ -91,6 +91,7 @@ def tick(con, root=importer.ROOT):
     """xếp việc cho các tập. Dựng và đóng gói mỗi lúc một tập, theo thứ tự số tập. Trả về [(tập, việc)] mới xếp."""
     if config.get(con, 'queue.mode') != 'RUN': return []
     importer.run(con, root)
+    knowledge.ingest(con)
     new = []; busy = {r['type'] for r in con.execute("SELECT type FROM tasks WHERE status IN ('QUEUED','RETRY_WAIT','RUNNING')")}
     for se, pipe, row, step, note, target in plan(con, root):
         eid = row['episode_id']; ep = f"ep{row['number']:02d}"

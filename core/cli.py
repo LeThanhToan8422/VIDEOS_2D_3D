@@ -1,10 +1,10 @@
-"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | plan | run"""
+"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
 import argparse, os, sys, time
-from core import agents, assets, db, health, importer, orchestrator, qa, watchdog, worker
+from core import agents, assets, db, health, importer, knowledge, orchestrator, qa, watchdog, worker
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'plan', 'run']); ap.add_argument('dest', nargs='?'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'plan', 'run', 'lessons', 'lesson-fixed']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
@@ -30,6 +30,14 @@ def main(argv=None):
             for eid, step in orchestrator.tick(con): print(time.strftime('%H:%M:%S'), 'xếp', step, eid, flush=True)
             while worker.run_one(db.default_path(), me, ['ai', 'publish', 'cpu'], hs): pass
             time.sleep(60)
+    elif a.cmd == 'lessons':
+        knowledge.ingest(con)
+        for x in knowledge.lessons(con):
+            print(f"{x['series_id']}:{x['category']:11} sửa ở {x['owner']:6} {x['times']:3} lần, {x['episodes']} tập ({x['confidence']}) – {x['advice']}")
+            for e in x['examples']: print('      ', e[:160])
+    elif a.cmd == 'lesson-fixed':             # dest = series:nhóm, --note "đã sửa gì"
+        if not a.dest or ':' not in a.dest: ap.error('cần series:nhóm')
+        knowledge.resolve(con, *a.dest.split(':', 1), 'ceo', a.note); print('đã đánh dấu')
     elif a.cmd == 'backup':
         if not a.dest: ap.error('cần đường dẫn file sao lưu')
         print(db.backup(con, a.dest))

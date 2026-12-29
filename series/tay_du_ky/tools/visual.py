@@ -26,7 +26,7 @@ Lỗi "nhe": bố cục lệch, nhân vật lơ lửng nhẹ, khoảng trống x
 KHÔNG tính là lỗi: cận cảnh cố ý cắt ở vai hay ngực mà mặt còn đủ; khung đang chuyển cảnh (mờ chồng, quét ngang); nhoè do chuyển động, chớp sáng, chữ hiệu ứng đánh nhau.
 
 Chỉ báo lỗi bạn chắc chắn. Điểm 0-10 cho cả video: 8 trở lên nghĩa là đăng được ngay.
-Chỉ trả về một khối JSON: {"diem": 0, "loi": [{"khung": "tên video và thời điểm", "muc_do": "nang hoặc nhe", "mo_ta": "..."}]}"""
+Chỉ trả về một khối JSON: {"diem": 0, "loi": [{"khung": "tên video và thời điểm", "muc_do": "nang hoặc nhe", "nhom": "che_mat|che_chu|bang_to|dong_nguoi|lo_lung|bien_dang|cat_khung|lop_hinh|khac", "mo_ta": "..."}]}"""
 
 
 def duration(f):

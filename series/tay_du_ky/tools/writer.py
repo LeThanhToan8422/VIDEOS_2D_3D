@@ -45,7 +45,9 @@ def due():
 def limits():
     """chỉ viết thứ máy tự dựng được"""
     import build_scenes as b
-    return ('=== GIỚI HẠN DỰNG (bắt buộc) ===\nMáy chỉ dựng được cảnh thoại. Chỉ dùng nhân vật: ' + '; '.join(v for k, v in b.TEN.items() if k == 'sys' or k in b.CAST)
+    sys.path.insert(0, str(paths.ROOT))
+    from core import knowledge
+    return knowledge.brief_for(paths.SERIES) + '\n' + ('=== GIỚI HẠN DỰNG (bắt buộc) ===\nMáy chỉ dựng được cảnh thoại. Chỉ dùng nhân vật: ' + '; '.join(v for k, v in b.TEN.items() if k == 'sys' or k in b.CAST)
             + '. Chỉ dùng bối cảnh có tên nền: ' + ', '.join(sorted(b.bg_feet())) + '. Không thêm nhân vật, địa điểm, đạo cụ mới; không viết cảnh đánh nhau phức tạp.')
 
 

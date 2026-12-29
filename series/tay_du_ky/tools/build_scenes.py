@@ -224,7 +224,10 @@ def from_script(ep, md):
     import writer
     W = who_table(); script = pathlib.Path(md).read_text('utf-8')
     who = '; '.join(f'{k} = {v}' for k, v in TEN.items() if k == 'sys' or k in CAST)
-    out = writer.ask(PROMPT.format(bgs=', '.join(sorted(bg_feet())), codes=who, kinds=' '.join(KINDS), script=script))
+    sys.path.insert(0, str(paths.ROOT))
+    from core import knowledge
+    notes = knowledge.brief_for(paths.SERIES)
+    out = writer.ask(PROMPT.format(bgs=', '.join(sorted(bg_feet())), codes=who, kinds=' '.join(KINDS), script=script) + ('\n\n' + notes if notes else ''))
     out = to_codes('\n'.join(l for l in out.splitlines() if not l.startswith('```')))
     out = fix_speakers(out, script)
     errs, off, n = check_spec(out, script)
