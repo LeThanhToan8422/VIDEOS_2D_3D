@@ -21,5 +21,14 @@ Lệnh: `python -m core.cli routines | ceo | meeting | weekly | cost | credentia
 - `repair` tắt (`repair.enabled`), chưa chạy với Claude thật. Không tự merge, deploy, rollback.
 - `backup.master_dir` chưa đặt: video gốc chưa có bản sao thứ hai.
 - Sếp quyết theo luật, chưa dùng Claude để lập chiến lược. Chưa tự tạo thí nghiệm.
-- Chưa đọc bình luận khán giả, chưa có giữ chân người xem, chưa benchmark Agent, chưa làm Phase 6.
+- Bình luận và giữ chân người xem: có mã, chờ đăng nhập lại YouTube (`publish.py auth`) để cấp quyền; sau đó cập nhật secret `YOUTUBE_JSON` trên GitHub và bật YouTube Analytics API.
+- Benchmark mới có bộ cho người kiểm hình (`tools/bench_qa.py`, tốn 4 lượt Claude), chưa chạy lần nào. Chưa có bộ cho biên kịch, nghiên cứu, engineer.
+- Phase 6 mới có báo cáo tối ưu (`core.cli optimize`); chưa thử nhà cung cấp hay model khác.
+
+## Khán giả, benchmark, tối ưu
+| File | Việc |
+|---|---|
+| `core/community.py` | Đọc và phân loại bình luận (không lưu tên, không trả lời) |
+| `core/bench.py` | Chấm Agent bằng bộ việc đã biết đáp án; kém mốc thì `WORSE` |
+| `core/optimize.py` | Thời gian render, dung lượng, lượt gọi Claude, Short so với full |
 - Công cụ hệ thống cũ (họp, Sếp, biên kịch) vẫn chạy song song khi mở `control.py`.

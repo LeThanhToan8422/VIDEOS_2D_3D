@@ -1,7 +1,7 @@
 """Sếp điều hành theo luật (không tốn token): đọc trạng thái THẬT -> quyết theo policy -> ghi sổ quyết định -> làm việc được phép.
 Việc nằm ngoài danh sách ACTIONS chỉ được báo, không tự làm. Họp hằng ngày và xem lại hằng tuần viết thành biên bản."""
 import datetime as dt, pathlib
-from core import agents, analytics, budget, config, db, decisions, knowledge, queue
+from core import agents, analytics, budget, community, config, db, decisions, knowledge, queue
 
 SAFE_RETRY = ('qa', 'render', 'preview', 'review')       # chạy lại không tạo gì ra ngoài
 
@@ -66,6 +66,7 @@ def meeting(con, folder, now=None):
     lines = [f'# Họp ngày {now:%d/%m/%Y}', '', '## Tình hình', f"- Tập chưa hẹn đăng: {s['stock']} (sẵn trong kho: {s['ready']})", f"- Sự cố đang mở: {len(s['incidents'])}",
              f"- Việc hỏng hẳn: {len(s['dead'])}", f"- Bài cần đối chiếu: {s['unknown_posts']}", f"- Lượt gọi Claude hôm nay: {s['calls_today']}"]
     lines += ['', '## Quyết định gần đây'] + [f"- {r['decision']}: {r['reason']}" + (f" → {r['outcome']}" if r['outcome'] else '') for r in decisions.recent(con, 8)]
+    lines += ['', '## Khán giả'] + [f'- {x}' for x in community.lines(con)]
     lines += ['', '## Bài học hay lặp'] + [f"- {x['category']} ({x['times']} lần): {x['advice']}" for x in knowledge.lessons(con)[:5]]
     if now.weekday() == 0:
         w = analytics.weekly(con, now.date().isoformat()); lines += ['', '## Xem lại tuần'] + [f'- {x}' for x in w['lines']]

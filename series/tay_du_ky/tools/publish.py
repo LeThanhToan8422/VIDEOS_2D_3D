@@ -82,7 +82,7 @@ def cmd_auth(a):
         def log_message(self, *x): pass
     srv = http.server.HTTPServer(('127.0.0.1', 8765), H)
     url = 'https://accounts.google.com/o/oauth2/v2/auth?' + urllib.parse.urlencode({'client_id': s['client_id'], 'redirect_uri': 'http://127.0.0.1:8765', 'response_type': 'code',
-          'access_type': 'offline', 'prompt': 'consent', 'scope': 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/yt-analytics.readonly'})
+          'access_type': 'offline', 'prompt': 'consent', 'scope': 'https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/yt-analytics.readonly https://www.googleapis.com/auth/youtube.force-ssl'})
     print(f'Mở trình duyệt; CHỌN ĐÚNG KÊNH "{channel}".'); webbrowser.open(url)
     while 'code' not in got and 'error' not in got: srv.handle_request()
     if 'error' in got: raise SystemExit('Google trả lỗi: ' + got['error'])

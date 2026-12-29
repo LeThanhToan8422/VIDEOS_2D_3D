@@ -53,7 +53,18 @@ def weekly(con, today=None):
         if len(short) >= 3 and len(full) >= 3 and total >= MIN_VIEWS:
             lines.append(f'{platform}: trung vị Short {statistics.median(short):.0f}, bản full {statistics.median(full):.0f}')
         if total < MIN_VIEWS: actions.append(f'{platform}: {total} view, chưa đủ để kết luận; tiếp tục đăng đều')
+    lines += retention(con)
     return dict(lines=lines + actions, actions=actions)
+
+
+def retention(con, root=importer.ROOT):
+    """tỉ lệ còn xem ở mốc 10% và cuối video, từ retention.json (chỉ có khi khoá được cấp quyền xem số liệu)"""
+    early, end = [], []
+    for cfg in sorted((root/'series').glob('*/series.json')):
+        for curve in read(root, f'series/{cfg.parent.name}/publish/retention.json').values():
+            if len(curve) >= 10: early.append(curve[len(curve)//10][1]); end.append(curve[-1][1])
+    if not early: return ['giữ chân người xem: chưa có số liệu (cần đăng nhập lại YouTube để cấp quyền)']
+    return [f'giữ chân ({len(early)} video): còn {statistics.median(early)*100:.0f}% ở mốc 10%, {statistics.median(end)*100:.0f}% ở cuối']
 
 
 def add_experiment(con, hypothesis, platform, baseline, variant, min_sample=3, age_days=3):
