@@ -72,6 +72,14 @@ class Buffer:
 POST_FIELDS = '{ status sentAt externalLink error { message } metrics { type value } }'
 
 
+def numbers(metrics):
+    """(view, tiếp cận, cảm xúc). Bài mới đăng, Buffer trả 0 hết khi nền tảng chưa gửi số: coi là chưa có, không phải 0"""
+    m = {x['type']: x['value'] for x in metrics or []}
+    views = m['views'] if 'views' in m else m.get('impressions')
+    if views == 0 and m.get('reach') == 0 and not m.get('reactions'): return None, None, None
+    return views, m.get('reach'), m.get('reactions')
+
+
 def check(se):
     """bài Facebook/TikTok đã lên thật chưa; ghi social.json, trả về danh sách bài hỏng mới"""
     st = se.state(); soc = ch.jload(se.pub/'social.json', {}); now = dt.datetime.now(dt.timezone.utc); want = []
@@ -88,10 +96,10 @@ def check(se):
         batch = want[i:i+10]
         data = gql('query{' + ' '.join(f'a{n}: post(input: {{id: {json.dumps(x[2])}}}) {POST_FIELDS}' for n, x in enumerate(batch)) + '}')
         for n, (k, p, pid, due) in enumerate(batch):
-            r = data.get(f'a{n}') or {}; m = {x['type']: x['value'] for x in r.get('metrics') or []}
+            r = data.get(f'a{n}') or {}; views, reach, reactions = numbers(r.get('metrics'))
             late = r.get('status') != 'sent' and (now - due).total_seconds() > 6*3600
             bad = (r.get('error') or {}).get('message') or ('quá giờ hẹn mà chưa gửi' if late else '') or ('lỗi' if r.get('status') == 'error' else '')
             if bad and not soc.get(k, {}).get(p, {}).get('bad'): new_bad.append(f'{se.id}/{k}/{p}: {bad}')
-            soc.setdefault(k, {})[p] = dict(status=r.get('status'), bad=bad[:200], link=r.get('externalLink'), views=m['views'] if 'views' in m else m.get('impressions'),
-                                            reach=m.get('reach'), reactions=m.get('reactions'))
+            soc.setdefault(k, {})[p] = dict(status=r.get('status'), bad=bad[:200], link=r.get('externalLink'), views=views,
+                                            reach=reach, reactions=reactions)
     se.save('social.json', soc); print(f'{se.name}: đã kiểm tra {len(want)} bài Facebook/TikTok'); return new_bad
