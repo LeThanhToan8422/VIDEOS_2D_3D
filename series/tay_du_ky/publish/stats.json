@@ -228,7 +228,15 @@
     "length": 496,
     "views": 8,
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 7,
+     "estimatedMinutesWatched": 0,
+     "averageViewDuration": 4,
+     "averageViewPercentage": 0.93,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep01-s1": {
     "video": "BUUtUWMKbKA",
@@ -236,7 +244,15 @@
     "length": 97,
     "views": 248,
     "likes": 4,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 247,
+     "estimatedMinutesWatched": 60,
+     "averageViewDuration": 34,
+     "averageViewPercentage": 35.34,
+     "subscribersGained": 1,
+     "shares": 0
+    }
    },
    "ep01-s2": {
     "video": "VCFILcrBs7Q",
@@ -244,7 +260,15 @@
     "length": 130,
     "views": 110,
     "likes": 4,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 109,
+     "estimatedMinutesWatched": 32,
+     "averageViewDuration": 44,
+     "averageViewPercentage": 34.38,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep01-s3": {
     "video": "zR495T7_4t4",
@@ -252,7 +276,15 @@
     "length": 170,
     "views": 333,
     "likes": 5,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 333,
+     "estimatedMinutesWatched": 154,
+     "averageViewDuration": 58,
+     "averageViewPercentage": 34.54,
+     "subscribersGained": 1,
+     "shares": 0
+    }
    },
    "ep01-s4": {
     "video": "s5HoSPMmiY4",
@@ -260,7 +292,15 @@
     "length": 100,
     "views": 121,
     "likes": 2,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 121,
+     "estimatedMinutesWatched": 26,
+     "averageViewDuration": 29,
+     "averageViewPercentage": 29.710000000000004,
+     "subscribersGained": 1,
+     "shares": 0
+    }
    },
    "ep02-full": {
     "video": "Db7SjndRUmY",
@@ -268,7 +308,15 @@
     "length": 423,
     "views": 18,
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 18,
+     "estimatedMinutesWatched": 1,
+     "averageViewDuration": 7,
+     "averageViewPercentage": 1.68,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep02-s1": {
     "video": "tF4DYK3x4CM",
@@ -276,15 +324,31 @@
     "length": 171,
     "views": 71,
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 72,
+     "estimatedMinutesWatched": 27,
+     "averageViewDuration": 61,
+     "averageViewPercentage": 36.16,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep02-s2": {
     "video": "XFcAqeIaFB0",
     "public": true,
     "length": 138,
-    "views": 1777,
+    "views": 1786,
     "likes": 6,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 1613,
+     "estimatedMinutesWatched": 534,
+     "averageViewDuration": 38,
+     "averageViewPercentage": 27.779999999999998,
+     "subscribersGained": 3,
+     "shares": 0
+    }
    },
    "ep02-s3": {
     "video": "emGJwF2npj4",
@@ -292,7 +356,15 @@
     "length": 115,
     "views": 223,
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 224,
+     "estimatedMinutesWatched": 58,
+     "averageViewDuration": 30,
+     "averageViewPercentage": 26.669999999999998,
+     "subscribersGained": 2,
+     "shares": 0
+    }
    },
    "ep03-full": {
     "video": "UFYIJYKJQfQ",
@@ -300,7 +372,15 @@
     "length": 421,
     "views": 30,
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 24,
+     "estimatedMinutesWatched": 7,
+     "averageViewDuration": 33,
+     "averageViewPercentage": 8.02,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep03-s1": {
     "video": "LWvbONGHu9Y",
@@ -308,7 +388,15 @@
     "length": 80,
     "views": 950,
     "likes": 6,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 948,
+     "estimatedMinutesWatched": 317,
+     "averageViewDuration": 32,
+     "averageViewPercentage": 40.19,
+     "subscribersGained": 2,
+     "shares": 0
+    }
    },
    "ep03-s2": {
     "video": "hBHaqkBT8Us",
@@ -316,7 +404,15 @@
     "length": 109,
     "views": 948,
     "likes": 8,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 643,
+     "estimatedMinutesWatched": 284,
+     "averageViewDuration": 45,
+     "averageViewPercentage": 42.06,
+     "subscribersGained": 1,
+     "shares": 0
+    }
    },
    "ep03-s3": {
     "video": "IosrYlP79rQ",
@@ -324,7 +420,15 @@
     "length": 107,
     "views": 1121,
     "likes": 7,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 1136,
+     "estimatedMinutesWatched": 266,
+     "averageViewDuration": 28,
+     "averageViewPercentage": 26.99,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep03-s4": {
     "video": "o6s1RXlmZ9k",
@@ -332,7 +436,15 @@
     "length": 128,
     "views": 236,
     "likes": 2,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 219,
+     "estimatedMinutesWatched": 82,
+     "averageViewDuration": 48,
+     "averageViewPercentage": 37.95,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep04-full": {
     "video": "VuLrDKrxf8g",
@@ -348,7 +460,15 @@
     "length": 109,
     "views": 69,
     "likes": 1,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 31,
+     "estimatedMinutesWatched": 9,
+     "averageViewDuration": 49,
+     "averageViewPercentage": 45.36,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep04-s2": {
     "video": "RJg59JL9Zzg",
@@ -356,7 +476,15 @@
     "length": 135,
     "views": 174,
     "likes": 1,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 36,
+     "estimatedMinutesWatched": 20,
+     "averageViewDuration": 48,
+     "averageViewPercentage": 35.62,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep04-s3": {
     "video": "bwpZ51xlVZk",
@@ -364,13 +492,21 @@
     "length": 130,
     "views": 388,
     "likes": 3,
-    "comments": 0
+    "comments": 0,
+    "analytics": {
+     "views": 98,
+     "estimatedMinutesWatched": 27,
+     "averageViewDuration": 21,
+     "averageViewPercentage": 16.75,
+     "subscribersGained": 0,
+     "shares": 0
+    }
    },
    "ep05-full": {
     "video": "tVQQSge-PSg",
     "public": true,
     "length": 396,
-    "views": 5,
+    "views": 6,
     "likes": 0,
     "comments": 0
    },
@@ -386,7 +522,7 @@
     "video": "MjJLVE7J8XA",
     "public": true,
     "length": 101,
-    "views": 63,
+    "views": 64,
     "likes": 0,
     "comments": 0
    },
@@ -410,7 +546,7 @@
     "video": "IpbudPpfLfM",
     "public": true,
     "length": 130,
-    "views": 1,
+    "views": 0,
     "likes": 0,
     "comments": 0
    },
@@ -455,6 +591,6 @@
     "comments": 0
    }
   },
-  "analytics_error": "403 YouTube Analytics API has not been used in project 208075068380 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=208075068380 then retry. If you enabled th"
+  "analytics_error": ""
  }
 }
