@@ -25,7 +25,7 @@ def lock_run():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup', 'dead', 'retry-dead', 'golive', 'restore-drill', 'review-week', 'review-month', 'manifest', 'scorecard']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true'); ap.add_argument('--company', action='store_true', help='run: chỉ họp, thi hành, đo; không dựng không đăng')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup', 'dead', 'retry-dead', 'golive', 'restore-drill', 'review-week', 'review-month', 'manifest', 'scorecard', 'diagnose']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true'); ap.add_argument('--company', action='store_true', help='run: chỉ họp, thi hành, đo; không dựng không đăng')
     a = ap.parse_args(argv)
     if a.cmd == 'run' and not a.only:
         lock = lock_run()                     # giữ biến này tới khi main() thoát
@@ -57,6 +57,11 @@ def main(argv=None):
     elif a.cmd == 'meeting': print(ceo.meeting(con, routines.work_dir()/'meetings').read_text('utf-8'))
     elif a.cmd == 'weekly':
         analytics.ingest(con); analytics.evaluate(con); print('\n'.join(analytics.weekly(con)['lines']))
+    elif a.cmd == 'diagnose':                     # chỉ xem số, không mở việc
+        from core import diagnose
+        since = (diagnose.today() - __import__('datetime').timedelta(days=diagnose.WINDOW)).isoformat()
+        for r in diagnose.measure(con, importer.ROOT, routines.work_dir(), since): print(f"{r['ten']}: {r['gia_tri']} / cần {r['muc']} (n={r['n']}) điểm nghẽn {r['diem'] if r['du'] else 'chưa đủ số'}")
+        print('đang đầu tư:', diagnose.opened(con))
     elif a.cmd == 'cost':
         from core import costs
         print('trần ngày:', config.get(con, 'budget.daily_calls'))
