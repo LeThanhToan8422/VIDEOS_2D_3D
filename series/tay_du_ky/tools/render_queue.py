@@ -50,14 +50,20 @@ def step(runner, me, log=print):
     return name, row['status'] == 'SUCCEEDED'
 
 
-def main():
+def main(only=None):
+    """only = 'ep10' hoặc 'what_if:ep06': đưa tập đó lên đầu, render xong (hoặc hỏng hẳn) thì thoát"""
     g = guard.start()                       # ưu tiên thấp + nhường máy khi bạn dùng việc khác
+    if os.name == 'nt': __import__('ctypes').windll.kernel32.SetThreadExecutionState(0x80000001)      # không cho máy ngủ khi vòng render còn chạy
     me = f'render:{os.getpid()}'
     def ready(sid, ep):
         with renderq.session() as con: return preview.passed(con, paths.ROOT, sid, ep)
 
     runner = render.Runner(paths.ROOT, W, lambda sid, ep: renderq.published(renderq.entry(sid, ep)), ready)
+    if only:
+        if renderq.published(only): raise SystemExit(f'{only} đã đăng hoặc đã hẹn lịch: không render lại')
+        renderq.add(only, top=True)
     while not (W/'queue.stop').exists():
+        if only and only not in renderq.pending(): break
         with renderq.session() as con: checks = pipeline.waiting(con)
         if renderq.pending() or checks:
             if not room(): print(time.strftime('%H:%M:%S'), 'o dia sap day, cho', flush=True)
@@ -67,4 +73,4 @@ def main():
         time.sleep(60)
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else None)

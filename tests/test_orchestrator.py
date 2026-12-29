@@ -33,6 +33,13 @@ class Flow(unittest.TestCase):
             con.execute('INSERT INTO qa_reports VALUES(?,?,?,?,?,?,?,?)', (db.new_id(), 's:ep01', 1, score, db.dumps({'sha256': sha}), 'qa.content', 'v', db.now())); con.close()
         return fake
 
+    def test_only_one_episode(self):
+        self.assertEqual(orchestrator.tick(self.con, self.root, only='s:ep02'), [('s:ep02', 'build')])
+        self.assertEqual(self.status(1), 'SCRIPT_APPROVED')                          # tập khác không bị đụng
+        self.assertTrue(orchestrator.live(self.con, 's:ep02'))
+        self.take('ai', lambda p: None)
+        self.assertFalse(orchestrator.live(self.con, 's:ep02'))
+
     def produce(self):
         """dựng và render xong tập 1"""
         self.assertEqual(self.tick(), [('s:ep01', 'build')])                        # mỗi lúc chỉ dựng một tập

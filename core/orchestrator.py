@@ -87,14 +87,15 @@ def advance(con, eid, target, note):
         state.episode(con, eid, step, 'orchestrator', note)
 
 
-def tick(con, root=importer.ROOT):
-    """xếp việc cho các tập. Dựng và đóng gói mỗi lúc một tập, theo thứ tự số tập. Trả về [(tập, việc)] mới xếp."""
+def tick(con, root=importer.ROOT, only=None):
+    """xếp việc cho các tập. Dựng và đóng gói mỗi lúc một tập, theo thứ tự số tập. only: chỉ lo một episode_id. Trả về [(tập, việc)] mới xếp."""
     if config.get(con, 'queue.mode') != 'RUN': return []
     importer.run(con, root)
     knowledge.ingest(con)
     new = []; busy = {r['type'] for r in con.execute("SELECT type FROM tasks WHERE status IN ('QUEUED','RETRY_WAIT','RUNNING')")}
     for se, pipe, row, step, note, target in plan(con, root):
         eid = row['episode_id']; ep = f"ep{row['number']:02d}"
+        if only and eid != only: continue
         if target:
             try: advance(con, eid, target, note)
             except state.Rejected as e: db.open_incident(con, 3, 'orchestrator', eid, str(e)); continue
@@ -114,6 +115,14 @@ def tick(con, root=importer.ROOT):
         elif queue.get(con, tid)['status'] == 'SUCCEEDED':           # báo xong mà chưa có kết quả: không tự lặp, báo để xem
             db.open_incident(con, 3, 'orchestrator', eid, f'việc {step} báo xong nhưng không thấy kết quả')
     return new
+
+
+def live(con, only):
+    """còn việc nào đang chờ/chạy cho chế độ một tập không (kể cả render của đúng tập đó)"""
+    sid, ep = only.split(':')
+    job = render.find(con, sid, ep)
+    if job and job['status'] in render.LIVE: return True
+    return bool(con.execute("SELECT count(*) FROM tasks WHERE lane IN ('ai','publish','cpu') AND status IN ('QUEUED','RETRY_WAIT','RUNNING')").fetchone()[0])
 
 
 def command(root, stage, run=subprocess.run):

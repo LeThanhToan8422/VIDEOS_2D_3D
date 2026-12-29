@@ -11,7 +11,7 @@ def verify_posts(con):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'plan', 'run', 'lessons', 'lesson-fixed']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'plan', 'run', 'lessons', 'lesson-fixed']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
@@ -44,8 +44,12 @@ def main(argv=None):
                 checked = time.time()
                 try: print(time.strftime('%H:%M:%S'), 'kiểm tra sau đăng:', len(verify_posts(con)['problems']), 'bài có vấn đề', flush=True)
                 except Exception as e: print('kiểm tra sau đăng lỗi:', type(e).__name__, e, flush=True)
-            for eid, step in orchestrator.tick(con): print(time.strftime('%H:%M:%S'), 'xếp', step, eid, flush=True)
+            new = orchestrator.tick(con, only=a.only)
+            for eid, step in new: print(time.strftime('%H:%M:%S'), 'xếp', step, eid, flush=True)
             while worker.run_one(db.default_path(), me, ['ai', 'publish', 'cpu'], hs): pass
+            if a.only and not new and not orchestrator.live(con, a.only):
+                note = next((n for _, _, row, _, n, _ in orchestrator.plan(con) if row['episode_id'] == a.only), 'không có tập này')
+                print(time.strftime('%H:%M:%S'), 'dừng:', a.only, '–', note, flush=True); return 0
             time.sleep(60)
     elif a.cmd == 'lessons':
         knowledge.ingest(con)
