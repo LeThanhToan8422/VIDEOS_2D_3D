@@ -8,6 +8,11 @@ from core import actions, budget, ceo, config, db, orchestrator, queue, render
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ROUNDS, KEEP, LIMIT = 3, 200, 4000      # số vòng làm việc một câu; số tin giữ lại; độ dài tối đa một câu hỏi
 EPISODE = re.compile(r'^([a-z0-9_]+):(ep\d{2})$')
+def minutes_dir():
+    """biên bản họp vận hành nằm cạnh database, ngoài dự án"""
+    d = db.default_path().parent/'meetings'; d.mkdir(parents=True, exist_ok=True); return d
+
+
 CLI = ('status', 'health', 'plan', 'cost', 'actions', 'notes', 'lessons', 'meeting', 'routines')
 
 RULES = """Bạn là Sếp Claude của công ty MIN CHILL, đang chat với chủ kênh trong văn phòng 3D. Trả lời tiếng Việt, ngắn, dễ hiểu, không dùng thuật ngữ nếu không cần.
@@ -40,8 +45,8 @@ def exe():
 
 def command_line(session):
     deny = ['Read(./secrets/**)', 'Read(secrets/**)', 'Read(**/secrets/**)', 'Read(**/.env*)']
-    return [exe(), '-p', '--restricted', '--tools', 'Read,Glob,Grep', '--disallowedTools', *deny, '--strict-mcp-config', '--output-format', 'json',
-            '--append-system-prompt', RULES, *(['--resume', session] if session else [])]
+    return [exe(), '-p', '--restricted', '--tools', 'Read,Glob,Grep', '--disallowedTools', *deny, '--strict-mcp-config', '--output-format', 'json', '--add-dir', str(minutes_dir()),
+            '--append-system-prompt', f'{RULES}\nBiên bản họp vận hành ở {minutes_dir()}; biên bản họp nghiên cứu ở series/<tên>/publish/meetings/.', *(['--resume', session] if session else [])]
 
 
 def claude(prompt, session):
@@ -120,6 +125,16 @@ class Chat:
         self.file.parent.mkdir(parents=True, exist_ok=True); tmp = self.file.with_suffix('.tmp')
         tmp.write_text(json.dumps(self.data, ensure_ascii=False), 'utf-8'); tmp.replace(self.file)
 
+    def meetings(self):
+        """tình trạng việc họp giao và các biên bản mới nhất, cho văn phòng"""
+        from core import followup
+        con = db.connect(self.db_path)
+        try: report = followup.report(con)
+        finally: con.close()
+        files = sorted((self.db_path.parent/'meetings').glob('*.md')) + sorted((self.root/'series').glob('*/publish/meetings/????-??-??*.md'))
+        files.sort(key=lambda f: f.stat().st_mtime, reverse=True)
+        return {'report': report, 'minutes': [{'name': f.stem, 'text': redact(f.read_text('utf-8', 'replace'))[:8000]} for f in files[:8]]}
+
     def view(self): return {'busy': self.busy, 'messages': list(self.data['messages'])}
 
     def reset(self):
@@ -140,11 +155,12 @@ class Chat:
         if wait: t.join()
 
     def snapshot(self, con):
+        from core import followup                   # followup dùng lại chat, nên nạp muộn để không nạp vòng
         s = ceo.snapshot(con)
         logs = sorted(self.db_path.parent.glob('run_ep*.status.txt'), key=lambda f: f.stat().st_mtime)
         render_log = logs[-1].read_text('utf-8', 'replace').splitlines()[-4:] if logs else []
         return redact(json.dumps(dict(bay_gio=dt.datetime.now(budget.VN).strftime('%H:%M %d/%m/%Y'), tap=s['episodes'], kho=s['stock'], su_co=s['incidents'][:10],
-                                      viec_hong=s['dead'][:5], luot_claude_hom_nay=s['calls_today'], che_do=config.get(con, 'queue.mode'), nhat_ky_render=render_log), ensure_ascii=False))
+                                      viec_hong=s['dead'][:5], luot_claude_hom_nay=s['calls_today'], che_do=config.get(con, 'queue.mode'), nhat_ky_render=render_log, viec_hop_giao=followup.report(con)[:15]), ensure_ascii=False))
 
     def work(self, text):
         con = None

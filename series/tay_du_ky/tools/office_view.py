@@ -32,17 +32,22 @@ class Viewer(control.Handler):
             tag = f'<script src="/chat.js" data-token="{TOKEN}"></script>\n</body>'
             return self.reply((control.TOOLS/'office3d.html').read_text('utf-8').replace('</body>', tag).encode(), 'text/html; charset=utf-8')
         if path == '/chat.js': return self.reply((control.TOOLS/'chat.js').read_bytes(), 'text/javascript; charset=utf-8')
+        if path == '/meetings':
+            if not self.allowed(): return self.send_error(403)
+            return self.reply(json.dumps(CHAT.meetings(), ensure_ascii=False).encode())
         if path == '/chat':
             if not self.allowed(): return self.send_error(403)
             return self.reply(json.dumps(CHAT.view(), ensure_ascii=False).encode())
         return super().do_GET()
 
     def do_POST(self):
+        try: size = int(self.headers.get('Content-Length', 0))
+        except ValueError: return self.send_error(400)
+        if not 0 <= size <= 64_000: return self.send_error(413)
+        body = self.rfile.read(size)                 # đọc hết trước khi từ chối, không thì Windows cắt kết nối
         if urllib.parse.urlparse(self.path).path != '/chat' or not self.allowed() or self.headers.get('Content-Type') != 'application/json': return self.send_error(403)
         try:
-            size = int(self.headers.get('Content-Length', 0))
-            if not 0 < size <= 64_000: return self.send_error(413)
-            q = json.loads(self.rfile.read(size))
+            q = json.loads(body)
             error = (None if CHAT.reset() else 'Sếp đang trả lời') if q.get('reset') else CHAT.send(str(q.get('text', '')))
         except (ValueError, AttributeError): return self.send_error(400)
         self.reply(json.dumps(dict(CHAT.view(), error=error), ensure_ascii=False).encode())

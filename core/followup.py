@@ -2,9 +2,9 @@
 Mỗi lượt lấy một việc: việc sửa mã giao người sửa mã (nhánh riêng, test, review), việc khác giao Sếp Claude làm bằng lệnh công ty.
 Chỉ đóng XONG khi có bằng chứng. Thử 2 lần không được thì ghi KẸT kèm lý do để cuộc họp sau xử tiếp."""
 import datetime as dt, hashlib, json, re
-from core import actions, budget, chat, config, db, release, repair
+from core import actions, budget, chat, config, db, outcomes, release, repair
 
-PREFIX = ('todo:', 'meeting:', 'weekly:')       # việc do họp giao
+PREFIX = outcomes.PREFIX
 TRIES = 2
 LINE = re.compile(r'^- \[ \] \((\d{4}-\d\d-\d\d)\) (.+)$')
 
@@ -13,6 +13,15 @@ def backlogs(root): return sorted((root/'series').glob('*/publish/meetings/backl
 
 
 def key_of(sid, text): return f'todo:{sid}:{hashlib.sha1(text.encode()).hexdigest()[:10]}'
+
+
+def words(text): return set(re.findall(r'\w+', re.sub(r'^\[P\d\]\s*', '', text).lower()))
+
+
+def same(a, b):
+    """hai việc gần như một (trùng từ 60%)"""
+    x, y = words(a), words(b)
+    return bool(x and y) and len(x & y)/len(x | y) >= .6
 
 
 def sync(con, root):
@@ -24,8 +33,9 @@ def sync(con, root):
             m = LINE.match(line)
             if m:
                 key = key_of(sid, m[2])
-                if key not in status: actions.add(con, key, m[2][:600], 'engineer', days=3); status[key] = 'OPEN'
-                elif status[key] == 'DONE': line = line.replace('- [ ]', '- [x]', 1); changed = True
+                titles = [r['title'] for r in con.execute("SELECT title FROM actions WHERE key LIKE ?", (f'todo:{sid}:%',))]
+                if key not in status and not any(same(m[2], t) for t in titles): actions.add(con, key, m[2][:600], 'engineer', days=3); status[key] = 'OPEN'
+                elif status.get(key) == 'DONE': line = line.replace('- [ ]', '- [x]', 1); changed = True
             out.append(line)
         if changed: f.write_text('\n'.join(out) + '\n', 'utf-8')
 
@@ -33,22 +43,47 @@ def sync(con, root):
 def tries(con, key): return con.execute("SELECT count(*) FROM audit_events WHERE action='followup.try' AND resource=?", (key,)).fetchone()[0]
 
 
+def rank(a):
+    """sự cố trước, rồi mức ưu tiên cuộc họp ghi, rồi hạn"""
+    if a['key'].startswith('meeting:incident:'): return (0, a['due'])
+    m = re.match(r'\[P([1-3])\]', a['title'])
+    return (int(m[1]) if m else 4, a['due'])
+
+
 def pick(con):
     """việc họp giao quá hạn trước / hạn sớm nhất. Việc đã có nhánh chờ gộp thì không làm lại"""
-    for a in actions.open_list(con):
+    for a in sorted(actions.open_list(con), key=rank):
         if not a['key'].startswith(PREFIX): continue
         note = con.execute("SELECT note FROM actions WHERE key=? AND status='OPEN'", (a['key'],)).fetchone()['note']
         if not (note or '').startswith('nhánh '): return a
 
 
+def merge(con, branch, root):
+    """gộp một nhánh đã qua test và review. Bản đang dùng còn sửa dở thì chờ lượt sau, không tính là thất bại"""
+    try: applied, why, _ = release.apply(con, branch, root)
+    except RuntimeError as e: return 'RETRY', f'không gộp được {branch}: {e}'[:300]
+    if applied == 'APPLIED': return 'DONE', f'đã gộp {branch}: {why}'
+    if why.startswith('không fast-forward'): return 'STAGED', f'nhánh {branch} đã qua test và review, chờ gộp'
+    return 'RETRY', f'không gộp được: {why}'
+
+
+def merge_waiting(con, root):
+    if not config.get(con, 'followup.auto_release'): return
+    for r in con.execute("SELECT key, note FROM actions WHERE status='OPEN' AND note LIKE 'nhánh %'").fetchall():
+        result, note = merge(con, r['note'].split()[1], root)
+        if result == 'DONE': actions.close(con, r['key'], note)
+        elif result == 'RETRY': con.execute("UPDATE actions SET note=? WHERE key=? AND status='OPEN'", (note, r['key']))
+
+
 def engineer(con, a, root, fix):
     if not config.get(con, 'repair.enabled'): return 'BLOCKED', 'repair.enabled đang tắt'
     slug = re.sub(r'[^a-z0-9]+', '-', a['key'].lower()).strip('-')[-40:]
-    result, note, branch = fix(con, slug, 'Việc cuộc họp giao: ' + a['title'], root)
+    problem = (f"Việc cuộc họp giao: {a['title']}\nKHÔNG được sửa (sửa là bị bỏ cả bản): {', '.join(repair.PROTECTED)}. "
+               'Cần chạy định kỳ thì thêm việc vào core/routines.py (chạy trên máy), không thêm workflow. Không làm được trọn việc mà không đụng vùng cấm thì đừng sửa gì.')
+    result, note, branch = fix(con, slug, problem, root)
     if result != 'STAGED': return 'RETRY', note
     if not config.get(con, 'followup.auto_release'): return 'STAGED', f'nhánh {branch} đã qua test và review, chờ gộp'
-    applied, why, _ = release.apply(con, branch, root)
-    return ('DONE', f'đã gộp {branch}: {why}') if applied == 'APPLIED' else ('RETRY', f'không gộp được: {why}')
+    return merge(con, branch, root)
 
 
 ORDER = """VIỆC CUỘC HỌP GIAO (chủ kênh yêu cầu: đã họp thì phải làm): {title}
@@ -79,7 +114,7 @@ def boss(con, a, root, ask, run):
 
 def step(con, root, fix=None, ask=None, run=None):
     """làm một việc; trả về (mã, kết quả, ghi chú) hoặc None"""
-    sync(con, root)
+    sync(con, root); merge_waiting(con, root); sync(con, root)
     if not config.get(con, 'ceo.use_claude') or budget.over(con): return None
     a = pick(con)
     if not a: return None
@@ -104,4 +139,4 @@ def report(con, days=7):
     out += [f"- KẸT: {r['title'][:120]} → {(r['note'] or '')[:160]}" for r in closed if r['status'] == 'BLOCKED']
     for r in con.execute(f"SELECT title, note, due FROM actions WHERE ({likes}) AND status='OPEN' ORDER BY due, rowid"):
         out.append(f"- CHƯA XONG (hạn {r['due']}): {r['title'][:120]}" + (f" → {r['note'][:160]}" if r['note'] else ''))
-    return out or ['- Chưa có việc nào được giao']
+    return (out or ['- Chưa có việc nào được giao']) + outcomes.lines(con)

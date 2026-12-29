@@ -45,3 +45,12 @@ class Follow(unittest.TestCase):
         replies = iter(['```viec\n[{"lenh": "status"}]\n```', 'XONG: trạng thái ghi 0 lỗi'])
         out = followup.step(self.con, self.root, ask=lambda p, s: (next(replies), 'p'), run=lambda *a: '0 lỗi')
         self.assertEqual(out[1], 'DONE')
+
+    def test_dirty_tree_waits_then_merges_without_redoing(self):
+        config.set(self.con, 'followup.auto_release', True, 'owner', 'x'); calls = []
+        fix = lambda *a: (calls.append(1), ('STAGED', 'ok', 'fix/a'))[1]
+        with mock.patch.object(release, 'apply', lambda *a: ('REJECTED', 'không fast-forward được: còn sửa dở', 'b')):
+            self.assertEqual(followup.step(self.con, self.root, fix=fix)[1], 'STAGED')
+        self.assertEqual(self.row()['status'], 'OPEN')
+        with mock.patch.object(release, 'apply', lambda *a: ('APPLIED', 'đạt', 'b')): followup.step(self.con, self.root, fix=fix)
+        self.assertEqual(self.row()['status'], 'DONE'); self.assertEqual(len(calls), 1)

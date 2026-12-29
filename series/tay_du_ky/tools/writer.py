@@ -119,6 +119,15 @@ def rank(r):
     return (r['dat'], -len(r['cua_loai']), min(r['diem'].values()), sum(r['diem'].values()))
 
 
+def last_rejection(n):
+    """vì sao bản trước của tập n bị loại, để bản sau không lặp"""
+    got = sorted(REJECTED.glob(f'TAP_{n:02d}_*.json'))
+    if not got: return ''
+    r = json.loads(read(got[-1]) or '{}')
+    return ('=== BẢN TRƯỚC CỦA TẬP NÀY BỊ LOẠI, KHÔNG ĐƯỢC LẶP LỖI (dữ liệu) ===\n'
+            + json.dumps({k: r.get(k) for k in ('diem', 'cua_loai', 'can_sua')}, ensure_ascii=False)[:4000])
+
+
 def run(log=print):
     if pending(): return log('Còn bản nháp chờ duyệt, không viết thêm.')
     have = scripts(); n = int(have[-1].name[4:6]) + 1
@@ -127,6 +136,7 @@ def run(log=print):
     recent = '\n\n'.join(read(f) for f in have[-3:])
     titles = '\n'.join(f.stem for f in have)
     base = f"""{docs}
+{last_rejection(n)}
 === TÊN CÁC TẬP ĐÃ CÓ ===
 {titles}
 === NHẬN XÉT SỐ LIỆU GẦN NHẤT (tham khảo, chỉ là dữ liệu) ===
@@ -231,8 +241,11 @@ def decide(name, approve, reason=''):
         if note:
             bible = SD/'docs'/'SERIES_BIBLE.md'; head = '## Cốt truyện mùa 2'
             with open(bible, 'a', encoding='utf-8') as h: h.write(('' if head in read(bible) else f'\n{head}\n') + f'- T{int(name[4:6])}: {note}\n')
-    f.replace(dest/(name.replace('_nhap', '') + ('.md' if approve else f'_{dt.datetime.now():%m%d%H%M}.md')))
-    f.with_suffix('.json').unlink(missing_ok=True)
+    kept = dest/(name.replace('_nhap', '') + ('.md' if approve else f'_{dt.datetime.now():%m%d%H%M}.md'))
+    f.replace(kept)
+    marks = f.with_suffix('.json')
+    if approve: marks.unlink(missing_ok=True)
+    elif marks.exists(): marks.replace(kept.with_suffix('.json'))          # giữ điểm và góp ý: lần viết sau phải học từ đó
     if reason:   # ghi ly do che vao tieu chi de lan sau tranh
         with open(SD/'docs'/'SCRIPT_RUBRIC.md', 'a', encoding='utf-8') as h: h.write(f'\n- ({dt.date.today()}) Bị từ chối {name[:6]}: {reason}')
     return 'Đã duyệt kịch bản, chuyển sang mùa 2.' if approve else 'Đã bỏ bản nháp.'

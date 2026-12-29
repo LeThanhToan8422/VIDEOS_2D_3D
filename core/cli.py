@@ -25,7 +25,7 @@ def lock_run():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true'); ap.add_argument('--company', action='store_true', help='run: chỉ họp, thi hành, đo; không dựng không đăng')
     a = ap.parse_args(argv)
     if a.cmd == 'run' and not a.only:
         lock = lock_run()                     # giữ biến này tới khi main() thoát
@@ -80,6 +80,16 @@ def main(argv=None):
         for se, _, row, step, note, _t in orchestrator.plan(con): print(f"{row['episode_id']:18} {step or '-':8} {note}")
     elif a.cmd == 'run':                      # vòng điều phối (render do render_queue.py chạy riêng)
         hs = orchestrator.handlers(db.default_path()); me = f'orchestrator:{os.getpid()}'
+        if a.company:
+            try:
+                import psutil                  # nhường máy cho render: 1 nhân, ưu tiên thấp, tiến trình con theo luôn
+                me_ = psutil.Process(); me_.cpu_affinity([0]); me_.nice(psutil.BELOW_NORMAL_PRIORITY_CLASS if os.name == 'nt' else 10)
+            except Exception as err: print('không hạ được ưu tiên:', err)
+        while a.company:
+            table = {k: v for k, v in routines.jobs(con, importer.ROOT).items() if k in routines.COMPANY}
+            for name in routines.run(con, table=table): print(time.strftime('%H:%M:%S'), 'đã làm', name, flush=True)
+            while worker.run_one(db.default_path(), me, ['ai'], hs): pass
+            time.sleep(60)
         while True:
             if not a.only: routines.run(con)                 # chế độ một tập chỉ lo đúng tập đó
             new = orchestrator.tick(con, only=a.only)

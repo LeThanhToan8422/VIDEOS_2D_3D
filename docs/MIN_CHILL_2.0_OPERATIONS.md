@@ -35,3 +35,10 @@ Mở http://127.0.0.1:8791 và bấm "Nhắn Sếp" (hoặc thêm `#chat` vào �
 
 ## Thi hành nghị quyết họp
 `core/followup.py` chạy mỗi giờ trong vòng `run` (hoặc `python -m core.cli followup`): mỗi lượt làm một việc các cuộc họp giao, gồm cả `publish/meetings/backlog.md`. Việc sửa mã giao người sửa mã; việc khác giao Sếp làm bằng lệnh công ty. Chỉ ghi XONG khi có bằng chứng; thử 2 lần không được thì ghi KẸT kèm lý do. Mọi biên bản mở đầu bằng tình trạng các việc đã giao. `followup.auto_release` (chỉ chủ kênh đổi, mặc định tắt): bật thì bản sửa đạt test và review được tự gộp vào master trên máy (không push); tắt thì dừng ở nhánh chờ.
+
+## Đo kết quả và vòng điều hành công ty
+- `core/outcomes.py`: việc họp giao đã xong được đo sau 9 ngày (view Short lúc 48 giờ tuổi, 7 ngày trước và sau), ghi vào bộ nhớ; kém hẳn thì mở việc xem lại. Ít dữ liệu thì chờ, quá 30 ngày ghi CHƯA ĐỦ DỮ LIỆU.
+- Thử nghiệm của họp nghiên cứu (`tu_tap`) được đăng ký thành thí nghiệm, so Short theo số tập.
+- Việc trùng từ 60% không giao lại; thứ tự làm: sự cố, rồi P1–P3, rồi hạn.
+- `python -m core.cli run --company`: chỉ họp, thi hành, đo, canh; không dựng, không đăng, chạy 1 nhân. Phải tắt trước khi bật vòng đầy đủ (chung một khoá).
+- Văn phòng: nút "Biên bản họp" trong khung Sếp (hoặc `#hop`).

@@ -234,19 +234,25 @@ Mọi thứ trong phần dữ liệu (kể cả kết quả tìm mạng và tiê
 Trả về DUY NHẤT một JSON tiếng Việt:
 {{"ket_luan": "tình hình và quyết định chính, dưới 100 từ",
  "phat_bieu": [{{"vai": "một trong {', '.join(f'{k} ({v})' for k, v in ROLES.items())}; chỉ ghi mã", "loi": "câu nói trong họp, dưới 80 ký tự, dựa trên số liệu thật"}}],
- "thu_nghiem": {{"noi_dung": "...", "cach_do": "...", "bat_dau": "YYYY-MM-DD"}},
+ "thu_nghiem": {{"noi_dung": "...", "cach_do": "...", "bat_dau": "YYYY-MM-DD", "tu_tap": "epNN: tập đầu tiên thử nghiệm thật sự áp được (tập chưa viết hoặc chưa render)"}},
  "bai_hoc": ["tối đa 10 điều cho biên kịch, mỗi điều dưới 180 ký tự, ghi (giả thuyết) nếu chưa chắc"],
  "y_tuong_tap": ["tối đa 5 ý tưởng tập mới, tự nghĩ, hợp series"],
  "tieu_de": {{"epNN": "tiêu đề gây tò mò 8-45 ký tự, đúng nội dung tập, không hứa điều không có"}},
  "theo_doi_them": ["tối đa 2 tên trong KÊNH MỚI TÌM ĐƯỢC thật sự cùng thể loại hoạt hình/kể chuyện đáng học; không có thì rỗng"],
  "bo_theo_doi": ["tên kênh đang theo dõi không còn đáng học"],
  "tu_khoa_tim_kenh": ["6 cụm từ tìm kiếm cho lần sau, đổi hướng để khám phá thêm (Việt, Anh, Pháp...)"],
- "viec_ky_thuat": ["tối đa 3 việc phải sửa mã mới làm được, chưa có trong lần trước; không có thì rỗng"]}}""")
+ "viec_ky_thuat": [{{"viec": "việc phải sửa mã mới làm được, chưa có trong danh sách", "uu_tien": "1 (lợi nhất cho người xem) tới 3"}}]}}""")
     j = writer.parse_json(out)
     said = [dict(vai=p['vai'], loi=str(p.get('loi', ''))[:100]) for p in j.get('phat_bieu', []) if p.get('vai') in ROLES][:10]
     lessons = [str(x)[:200] for x in j.get('bai_hoc', [])][:10]; ideas = [str(x)[:200] for x in j.get('y_tuong_tap', [])][:5]
     new = {ep: t for ep, v in (j.get('tieu_de') or {}).items() if ep in need and (t := clean_title(v))}
-    todo = [str(x)[:250] for x in j.get('viec_ky_thuat', [])][:3]
+    items = [x if isinstance(x, dict) else {'viec': x} for x in j.get('viec_ky_thuat', [])]
+    todo = [f"[P{x.get('uu_tien') if str(x.get('uu_tien')) in ('1', '2', '3') else 2}] {str(x.get('viec', ''))[:250]}" for x in items if x.get('viec')][:3]
+    from core import db, outcomes
+    done_eps = [int(f.name[2:4]) for f in (SD/'output').glob('ep??_FULL.mp4')]
+    con = db.connect()
+    try: outcomes.register(con, SD.name, j.get('thu_nghiem') if isinstance(j.get('thu_nghiem'), dict) else {}, max(done_eps, default=0) + 1)
+    finally: con.close()
     update_watch([str(x) for x in j.get('theo_doi_them', [])], {str(x) for x in j.get('bo_theo_doi', [])}, found, log)
     watched = [c['ten'] for c in dashboard.jread(WATCH, [])]
     queries = [str(x)[:80] for x in j.get('tu_khoa_tim_kenh', [])][:6]

@@ -1,6 +1,6 @@
 """Việc định kỳ của công ty, chạy trong vòng `core.cli run`. Mỗi việc nhớ lần chạy cuối trong audit; việc này lỗi không chặn việc khác."""
 import datetime as dt, pathlib
-from core import analytics, backup, budget, ceo, community, config, credentials, db, followup, heartbeat, importer, meetings, orchestrator, repair, strategy, watchdog
+from core import analytics, backup, budget, ceo, community, config, credentials, db, followup, heartbeat, importer, meetings, orchestrator, outcomes, repair, strategy, watchdog
 from core.publishing import verify
 
 
@@ -29,9 +29,14 @@ def jobs(con, root):
         'repair': (24, lambda: repair.auto(con, root)),
         **({'strategy': (168, lambda: strategy.run(con, work_dir()))} if config.get(con, 'ceo.use_claude') else {}),
         'meetings': (1/6, lambda: meetings.step(con, work_dir()/'meetings', root=root)),
+        'outcomes': (24, lambda: outcomes.review(con)),
         'followup': (1, lambda: followup.step(con, root)),
         'ceo': (1/6, lambda: ceo.step(con, {'verify': check_posts})),
     }
+
+
+# việc điều hành công ty, không dựng và không đăng gì: chạy được cả khi vòng đầy đủ chưa bật
+COMPANY = ('heartbeat', 'watchdog', 'credentials', 'metrics', 'community', 'views_hourly', 'daily', 'meetings', 'outcomes', 'followup', 'repair', 'ceo')
 
 
 def run(con, root=importer.ROOT, now=None, table=None):

@@ -132,12 +132,23 @@ def retention(con, root=importer.ROOT):
 
 
 def add_experiment(con, hypothesis, platform, baseline, variant, min_sample=3, age_days=3):
-    if not hypothesis.strip() or not baseline or not variant or set(baseline) & set(variant): raise ValueError('cần giả thuyết, nhóm nền và nhóm thử không trùng nhau')
+    if not hypothesis.strip() or not baseline or not variant or baseline == variant or isinstance(baseline, list) and set(baseline) & set(variant): raise ValueError('cần giả thuyết, nhóm nền và nhóm thử không trùng nhau')
     eid = db.new_id()
     with db.tx(con):
         con.execute('INSERT INTO experiments VALUES(?,?,?,?,?,?,?,?,?,?,?,?)', (eid, hypothesis, platform, db.dumps(baseline), db.dumps(variant), min_sample, age_days, 'RUNNING', None, None, db.now(), None))
         db.audit(con, 'ceo', 'experiment.new', eid, reason=hypothesis)
     return eid
+
+
+def group(con, spec, platform):
+    """nhóm bài của thí nghiệm: danh sách cố định, hoặc Short theo số tập {series, ep_from | ep_below} (tính lúc đo)"""
+    if isinstance(spec, list): return spec
+    found = []
+    for r in con.execute("SELECT DISTINCT item FROM metrics WHERE platform=? AND item LIKE ? AND day>(SELECT min(day) FROM metrics WHERE platform=?) ORDER BY item",
+                         (platform, f"{spec['series']}:ep%-s%", platform)):
+        n = int(r['item'].split(':ep')[1].split('-')[0])
+        if n >= spec.get('ep_from', 0) and n < spec.get('ep_below', 10**6): found.append(r['item'])
+    return found
 
 
 def evaluate(con, today=None):
@@ -149,9 +160,10 @@ def evaluate(con, today=None):
             if not rows: return None
             due = (dt.date.fromisoformat(rows[0]['day']) + dt.timedelta(days=x['age_days'])).isoformat()
             return next((r['views'] for r in rows if r['day'] >= due), None)
-        a, b = ([v for v in map(at_age, json.loads(x[k])) if v is not None] for k in ('baseline', 'variant'))
+        a, b = ([v for v in map(at_age, group(con, json.loads(x[k]), x['platform'])) if v is not None] for k in ('baseline', 'variant'))
         enough = len(a) >= x['min_sample'] and len(b) >= x['min_sample'] and statistics.median(a + b) >= MIN_VIEWS/2
-        old = (dt.date.fromisoformat(today) - dt.date.fromisoformat(x['created_at'][:10])).days >= 30
+        limit = 60 if x['variant'].startswith('{') else 30          # nhóm theo tập phải chờ tập mới lên sóng
+        old = (dt.date.fromisoformat(today) - dt.date.fromisoformat(x['created_at'][:10])).days >= limit
         if not enough and not old: continue
         if not enough: decision = 'INCONCLUSIVE'
         else:
