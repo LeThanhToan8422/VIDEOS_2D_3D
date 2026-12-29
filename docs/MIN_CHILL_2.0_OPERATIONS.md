@@ -15,6 +15,10 @@ Không chạy `control.py` song song: đó là hệ thống cũ, có luồng t�
 ## Xem tình hình
 `status`, `health`, `actions` (việc đang mở), `cost`, `plan` (điều phối sẽ làm gì), `meeting`, `weekly`, `lessons`, `notes`.
 
+## Việc tự chạy khi `run` mở
+Mỗi ngày sau giờ họp: nghiên cứu (`research.py`), viết thêm kịch bản khi kho dưới 14 tập (`write_next.py`, model Opus, khoảng 8–30 lượt một tập), tự sửa một việc hỏng nếu `repair.enabled`.
+`licenses` kiểm nguồn file media; `bench engineer|script|research` chấm Agent (tốn lượt Claude).
+
 ## Quyền chỉ chủ sở hữu đổi
 Ngân sách (`budget.*`), ngưỡng duyệt (`quality.*`), `repair.enabled`, `ceo.use_claude`, `backup.master_dir`.
 

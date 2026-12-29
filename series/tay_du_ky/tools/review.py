@@ -4,7 +4,10 @@ import sys, pathlib
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path[:0] = [str(_a/'engine'), str(_a)]; break
 import paths, autopub, visual, quota
-from core import db, importer
+from core import db, importer, policy
+
+
+def ask(prompt): return visual.send(prompt, [])
 
 
 def main(ep, con=None):
@@ -12,6 +15,10 @@ def main(ep, con=None):
     quota.guard()
     bad = autopub.problems(ep, look=False)
     seen = None if bad else visual.review(ep, print)                 # máy đo hỏng thì khỏi tốn token
+    if seen:                                                         # chữ sẽ đọc trong video: bản quyền, chính sách nền tảng
+        script = next((s for s in paths.SERIES_DIR.glob(f'*MUA*/TAP_{int(ep[2:]):02d}*.md')), None)
+        if script:
+            seen['loi'] = seen['loi'] + [dict(x, khung='kịch bản', nhom='khac') for x in policy.review(script.read_text('utf-8'), ask)]
     passed = not bad and not any(x.get('muc_do') == 'nang' for x in seen['loi'])
     score = None if bad else seen['diem']
     con = con or db.connect()

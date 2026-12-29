@@ -35,5 +35,5 @@ def write(root=ROOT, today=None):
 
 if __name__ == '__main__':
     import sys
-    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stdout.reconfigure(encoding='utf-8')  # type: ignore[union-attr]
     print('đổi' if write() else 'không đổi', check())

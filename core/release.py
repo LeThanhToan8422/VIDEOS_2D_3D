@@ -16,6 +16,11 @@ def checks(tree, changed, test_cmd=None):
         if p.endswith('.py'):
             try: py_compile.compile(str(f), doraise=True, cfile=str(tree/'.pyc.tmp'))
             except py_compile.PyCompileError as e: return f'{p}: lỗi cú pháp {e.msg[:200]}'
+    py = [str(tree/p) for p in changed if p.endswith('.py') and (tree/p).exists()]
+    if py:                                                                # lint: chỉ chặn lỗi chạy là hỏng (pyflakes chưa cài thì bỏ qua)
+        r = subprocess.run([sys.executable, '-X', 'utf8', '-m', 'pyflakes', *py], cwd=tree, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+        hard = [l for l in r.stdout.splitlines() if 'undefined name' in l and 'unable to detect' not in l]
+        if hard: return 'lint: ' + hard[0][-200:]
     r = subprocess.run(test_cmd or [sys.executable, '-X', 'utf8', '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.'], cwd=tree, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1800)
     if r.returncode: return 'test không qua: ' + r.stderr.strip()[-300:]
     if (tree/'core'/'db.py').exists():                                    # health: bản mới mở được một database trống

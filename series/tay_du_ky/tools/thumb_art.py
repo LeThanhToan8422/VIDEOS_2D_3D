@@ -103,8 +103,27 @@ def hook_text(im, text, vertical):
         d.text((x, y), ln, font=f, fill=(255, 255, 255), stroke_width=fs//9, stroke_fill=(190, 24, 52)); y += int(fs*1.15)
 
 
-def art(n, big, k=1):
-    sp = SPEC.get(n) or auto_spec(n); size = (1280, 720) if big else (1080, 1920)
+def closeup(sp):
+    """bản B: một nhân vật (người nói chính) thật to, giữa khung"""
+    name, _, _, kind, flip = sp['chars'][-1]
+    return dict(sp, chars=[(name, .62, 1.45, kind, flip)])
+
+
+def choose(a, b, send=None):
+    """'b' chỉ khi Claude chọn rõ ràng theo ghi chú ảnh bìa đã nghiên cứu; không hỏi được thì giữ 'a'"""
+    f = paths.ROOT/'series'/'nghien_cuu'/'anh_bia.md'
+    try:
+        if send is None:
+            import visual; send = visual.send
+        out = send('Chọn một trong hai ảnh bìa (ảnh 1 = A, ảnh 2 = B) cho video hài hoạt hình, theo ghi chú nghiên cứu dưới đây. Mặt không được bị chữ che hay bị cắt. '
+                   'Chỉ trả lời đúng một chữ A hoặc B.\n\n' + (f.read_text('utf-8') if f.exists() else ''), [a, b])
+    except Exception as e:  # noqa
+        print('không so được ảnh bìa, giữ bản A:', str(e)[:100]); return 'a'
+    return 'b' if out.strip().upper().startswith('B') else 'a'
+
+
+def art(n, big, k=1, spec=None):
+    sp = spec or SPEC.get(n) or auto_spec(n); size = (1280, 720) if big else (1080, 1920)
     bg = backdrop(sp['bg'], size).convert('RGBA')
     ch = draw_cairo(size, sp, not big)
     dim = Image.new('RGBA', size, (14, 6, 30, 70)); bg = Image.alpha_composite(bg, dim)   # nền tối nhẹ cho nhân vật nổi
@@ -119,7 +138,11 @@ def main(eps):
     for it in publish.items():
         if eps and it['ep'] not in eps: continue
         if it['n'] not in SPEC and not auto_spec(it['n']): continue
-        out = art(it['n'], it['kind'] == 'long', it.get('k', 1)); p = od/f"{it['id']}.jpg"; out.save(p, quality=92); print('ok', p.name)
+        big = it['kind'] == 'long'; out = art(it['n'], big, it.get('k', 1))
+        if it['n'] not in SPEC and big:                       # tập chưa có thiết kế tay: thử hai bố cục, chọn theo nghiên cứu
+            alt = art(it['n'], big, 1, closeup(auto_spec(it['n'])))
+            if choose(out, alt) == 'b': out = alt
+        p = od/f"{it['id']}.jpg"; out.save(p, quality=92); print('ok', p.name)
 
 
 if __name__ == '__main__':

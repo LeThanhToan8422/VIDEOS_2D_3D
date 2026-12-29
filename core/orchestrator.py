@@ -14,7 +14,7 @@ LATER = 75
 BOSS = 'Sếp cho đăng'
 DONE_STATUS = {'SCHEDULED', 'PUBLISHED', 'ANALYZING', 'COMPLETED', 'CANCELLED', 'ON_HOLD', 'REJECTED'}
 CHAIN = ['SCRIPT_APPROVED', 'IN_PRODUCTION', 'QUALITY_REVIEW', 'APPROVED', 'READY_TO_PUBLISH']
-STAGE_LANE = {'build': 'ai', 'preview': 'ai', 'review': 'ai', 'package': 'publish'}
+STAGE_LANE = {'build': 'ai', 'preview': 'ai', 'review': 'ai', 'package': 'publish', 'research': 'ai', 'write': 'ai'}
 
 
 def series_with_pipeline(root):
@@ -120,6 +120,18 @@ def tick(con, root=importer.ROOT, only=None):
             new.append((eid, step)); busy.add(step)
         elif queue.get(con, tid)['status'] == 'SUCCEEDED':           # báo xong mà chưa có kết quả: không tự lặp, báo để xem
             db.open_incident(con, 3, 'orchestrator', eid, f'việc {step} báo xong nhưng không thấy kết quả')
+    return new
+
+
+def daily(con, root, now):
+    """việc mỗi ngày của series (nghiên cứu, viết tập mới): sau giờ họp, mỗi ngày một việc mỗi loại. Trả về việc mới xếp"""
+    if config.get(con, 'queue.mode') != 'RUN' or now.strftime('%H:%M') < config.get(con, 'meeting.time'): return []
+    new = []
+    for se, pipe in series_with_pipeline(root):
+        for stage in ('research', 'write'):
+            if stage not in pipe: continue
+            day = now.date().isoformat()
+            if queue.enqueue(con, stage, {'series': se.id, 'ep': day}, f'{stage}:{se.id}:{day}', lane=STAGE_LANE[stage], actor='orchestrator')[1]: new.append((se.id, stage))
     return new
 
 

@@ -1,6 +1,6 @@
 """python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | verify-posts | routines | ceo | meeting | weekly | cost | credentials | repair <mã> --note "mô tả lỗi" | comments | optimize | strategy | autostart on|off | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
 import argparse, os, subprocess, sys, time
-from core import actions, memory, release, agents, analytics, assets, autostart, budget, ceo, community, config, credentials, db, optimize, repair, routines, health, importer, knowledge, orchestrator, qa, strategy, watchdog, worker
+from core import agent_bench, policy, actions, memory, release, agents, analytics, assets, autostart, budget, ceo, community, config, credentials, db, optimize, repair, routines, health, importer, knowledge, orchestrator, qa, strategy, watchdog, worker
 from core.publishing import verify
 
 
@@ -11,7 +11,7 @@ def verify_posts(con):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
@@ -96,6 +96,11 @@ def main(argv=None):
     elif a.cmd == 'rollback':
         if not a.dest: ap.error('cần mốc commit')
         print(release.rollback(con, a.dest, importer.ROOT))
+    elif a.cmd == 'licenses':
+        bad = policy.unlicensed(importer.ROOT); print('\n'.join(bad) or 'mọi file media đều có nguồn'); return 1 if bad else 0
+    elif a.cmd == 'bench':                    # dest = engineer | script | research; tốn lượt Claude
+        if a.dest not in agent_bench.SETS: ap.error('cần một trong: ' + ', '.join(agent_bench.SETS))
+        r = agent_bench.run(con, a.dest); print(f"đúng {r['score']*100:.0f}% | lỗi {r['errors']} | {r['verdict']}"); [print(' ', d) for d in r['detail']]
     elif a.cmd == 'backup':
         if not a.dest: ap.error('cần đường dẫn file sao lưu')
         print(db.backup(con, a.dest))
@@ -106,4 +111,4 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    sys.stdout.reconfigure(encoding='utf-8'); sys.exit(main())
+    sys.stdout.reconfigure(encoding='utf-8'); sys.exit(main())  # type: ignore[union-attr]

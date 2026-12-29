@@ -13,7 +13,9 @@
     "preview": "tools/preview.py",
     "preview_inputs": ["engine/*.py", "series/tay_du_ky/*.py", "series/tay_du_ky/episodes/{ep}/**/*.py", "series/tay_du_ky/episodes/{ep}/**/dur.json"],
     "review": "tools/review.py",
-    "package": "tools/package.py"
+    "package": "tools/package.py",
+    "research": "tools/research.py",
+    "write": "tools/write_next.py"
   },
   "note": "Render trên máy, đăng tự động.",
   "dang": {
