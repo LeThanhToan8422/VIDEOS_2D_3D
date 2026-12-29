@@ -5,7 +5,7 @@ import pathlib, subprocess, sys, tempfile
 from core import actions, budget, config, db, decisions
 
 # Level C và cơ chế bảo vệ: engineer không được đụng
-PROTECTED = ('secrets/', '.github/', '.git', 'core/config.py', 'core/repair.py', 'core/agents.py', 'core/state.py', 'core/budget.py', 'core/migrations/', 'series/kenh.json', 'core/chat.py', 'core/followup.py', 'core/outcomes.py', 'core/content.py', 'core/golive.py', 'core/replies.py', 'core/reviews.py', 'core/scorecard.py', 'core/diagnose.py', 'core/release.py', 'series/tay_du_ky/tools/office_view.py')
+PROTECTED = ('secrets/', '.github/', '.git', 'core/config.py', 'core/repair.py', 'core/agents.py', 'core/state.py', 'core/budget.py', 'core/migrations/', 'series/kenh.json', 'core/chat.py', 'core/followup.py', 'core/outcomes.py', 'core/content.py', 'core/golive.py', 'core/replies.py', 'core/reviews.py', 'core/scorecard.py', 'core/diagnose.py', 'core/release.py', 'studio/office_view.py')
 
 
 def git(cwd, *args):

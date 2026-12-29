@@ -61,6 +61,9 @@ class Records(unittest.TestCase):
         self.assertEqual(self.con.execute('SELECT count(*) FROM incidents WHERE resolved_at IS NULL').fetchone()[0], 1)
         self.assertEqual(kind({}), ['chi_tren_may']); self.f.unlink()
         self.assertEqual(kind({name: (5, sha)}), ['chi_tren_release']); self.assertEqual(kind({}), ['mat'])
+        pub = self.root/'series'/'s'/'publish'; pub.mkdir(); (pub/'removed.json').write_text('{"output/ep01_FULL.mp4": "chủ kênh cho xoá"}', 'utf-8')
+        self.assertEqual(kind({}), ['da_xoa'])                              # xoá có chủ ý: đóng cảnh báo
+        self.assertEqual(self.con.execute('SELECT count(*) FROM incidents WHERE resolved_at IS NULL').fetchone()[0], 0)
 
 
 if __name__ == '__main__': unittest.main()

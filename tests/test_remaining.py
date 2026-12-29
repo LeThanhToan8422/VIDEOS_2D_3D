@@ -1,11 +1,8 @@
-"""tín hiệu máy render, cắt đầu Short, bộ chấm biên kịch"""
-import datetime as dt, json, pathlib, sys, tempfile, unittest
+"""tín hiệu máy render, bộ chấm nghiên cứu, cầu dao đăng bài"""
+import datetime as dt, json, pathlib, tempfile, unittest
 from unittest import mock
 from core import agent_bench, budget, config, db, release, watch
 from core.publishing import channel as ch, engine
-
-sys.path.append(str(watch.ROOT/'series'/'tay_du_ky'/'tools'))
-import epsplit
 
 NOW = dt.datetime(2026, 1, 5, tzinfo=dt.timezone.utc)
 
@@ -33,22 +30,6 @@ class Heartbeat(unittest.TestCase):
         self.assertEqual(watch.machine(self.root, NOW, self.get([])), [])
         def boom(url): raise OSError('mất mạng')
         self.assertEqual(watch.machine(self.root, NOW, boom), ['Không đọc được tín hiệu máy render (OSError)'])
-
-
-class ShortStart(unittest.TestCase):
-    def test_only_new_episodes(self):
-        self.assertEqual((epsplit.lead_cut('ep10'), epsplit.lead_cut('ep11')), (0, 0.7))
-
-
-class WriterBench(unittest.TestCase):
-    def scene(self, n, who='BÁT GIỚI', words='Con đói quá thầy ơi.'):
-        return '\n\n'.join(f'{who}:\n{words}' for _ in range(n))
-
-    def test_checks_form(self):
-        self.assertTrue(agent_bench.scene_ok(self.scene(10)))
-        self.assertFalse(agent_bench.scene_ok(self.scene(3)))
-        self.assertFalse(agent_bench.scene_ok(self.scene(10, 'SA TĂNG')))
-        self.assertFalse(agent_bench.scene_ok(self.scene(10, words='dài ' * 30)))
 
 
 class ResearchBench(unittest.TestCase):

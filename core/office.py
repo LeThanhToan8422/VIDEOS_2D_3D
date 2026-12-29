@@ -7,6 +7,10 @@ SCENES = 8
 LEVEL = {1: 'KHẨN', 2: 'KHẨN', 3: 'Cảnh báo', 4: 'Nhắc'}
 
 
+def default_series():
+    return json.loads((importer.ROOT/'series'/'kenh.json').read_text('utf-8'))['default_series']
+
+
 def connect(path):
     con = sqlite3.connect(f'{pathlib.Path(path).resolve().as_uri()}?mode=ro', uri=True, timeout=5); con.row_factory = sqlite3.Row
     return con
@@ -14,7 +18,7 @@ def connect(path):
 
 def progress(work, sid, ep):
     """tiến độ của tập đang render, đọc từ file trạng thái và thư mục khung; chưa có gì thì None"""
-    work = pathlib.Path(work); name = ep if sid == 'tay_du_ky' else f'{sid}_{ep}'
+    work = pathlib.Path(work); name = ep if sid == default_series() else f'{sid}_{ep}'
     try: lines = (work/f'run_{name}.status.txt').read_text('utf-8', 'replace').splitlines()
     except OSError: return None
     done = sum(' XONG ' in x and x.split()[1].startswith('scene') or 'da xong, bo qua' in x for x in lines)

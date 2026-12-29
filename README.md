@@ -1,35 +1,26 @@
 # VIDEOS_2D_3D
 
-Kho sản xuất video hoạt hình tự động bằng code (Python/pycairo/numpy + TTS + ffmpeg). Mỗi **series** là một thư mục riêng, dùng chung **engine**.
+Kho sản xuất video hoạt hình tự động bằng mã. Hệ thống dùng chung cho mọi series; mỗi series là một thư mục riêng, thêm hay xoá series không đụng mã dùng chung.
 
 ```
 VIDEOS_2D_3D/
-├─ engine/                    # lõi dùng lại cho mọi series (không chứa nội dung series)
-│   ├─ paths.py               # đường dẫn trung tâm + thiết lập sys.path (đổi series bằng env TDK_SERIES)
-│   ├─ chibi.py  rig.py       # primitive vẽ, mặt/miệng/mắt, hệ pose
-│   ├─ bg.py                  # bộ dụng cụ vẽ nền, Layers (xuất lớp), grade/post
-│   ├─ stage.py               # ghép lớp nền + nhân vật + ánh sáng + camera/parallax + gương
-│   └─ anim.py                # khớp miệng (viseme) theo chữ Việt + chớp mắt
-├─ series/
-│   └─ tay_du_ky/             # series "Tây Du Ký: Đường Tăng 4.0"
-│       ├─ docs/              # DESIGN_RULES.md (quy tắc), REVIEW_LOG.md (chấm điểm từng vòng)
-│       ├─ characters.py      # 4 nhân vật + system orb + HUD
-│       ├─ lighting.py        # preset ánh sáng từng bối cảnh
-│       ├─ backgrounds/       # scenes.py (vẽ 5 bối cảnh) , legacy_props.py (đồ vật dùng chung)
-│       ├─ assets/            # backgrounds/ (lớp PNG đã xuất), voices_preview/ (giọng mẫu)
-│       ├─ episodes/ep01/scene01, scene02/   # mỗi cảnh: lines.py, tts.py, build.py, audio.py, audio/
-│       ├─ tools/             # character sheet, test giọng
-│       └─ output/            # video thành phẩm (mp4)
-└─ archive/                   # tài liệu cũ không còn dùng (series Shorts "2D trên nền 3D")
+├─ core/      # MIN CHILL: database, hàng đợi, điều phối, kiểm tra, đăng bài, Sếp
+├─ studio/    # văn phòng 3D, đăng bài, số liệu, chạy hàng render
+├─ engine/    # đường dẫn và xử lý giọng đọc dùng chung
+├─ series/    # kenh.json, lich_dang.json, nghien_cuu/ và một thư mục cho mỗi series
+├─ tests/
+└─ docs/
 ```
 
-## Chạy
-Mọi script chạy từ bất kỳ thư mục nào: `python series/tay_du_ky/episodes/ep01/scene02/build.py 0 4100` (xem từng file).
-- Khung hình tạm (hàng GB) ghi ra `WORK` = `C:\Users\as\tdk_work\<series>\` (đổi bằng env `TDK_WORK`), không nằm trong repo.
-- TTS (VieNeu) chỉ chạy được trong venv: `C:\Users\as\tdk01\.venv\Scripts\python.exe` (+ `PHONEMIZER_ESPEAK_LIBRARY="C:/Program Files/eSpeak NG/libespeak-ng.dll"`, `PYTHONIOENCODING=utf8`).
-- Dựng nền: `python series/tay_du_ky/backgrounds/scenes.py [tên_cảnh]` -> `assets/backgrounds/`.
-- Quy trình một cảnh: `tts.py` (venv) -> `audio.py` -> `build.py` (render khung) -> ghép: `ffmpeg -framerate 24 -i <WORK>/.../frames/%05d.png -i audio/mix.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -shortest output.mp4`.
+## Series
+- `series/tai_sao/`: "Tại Sao Thế?", nhân vật 2D trên nền 3D (Blender). Luật quay: `series/tai_sao/docs/QUAY_PHIM.md`.
+- Series nhân vật 3D trên nền 3D: chưa làm.
 
-## Thêm series mới
-1. Tạo `series/<tên>/` với `characters.py`, `lighting.py`, `backgrounds/`, `docs/`, `episodes/`.
-2. Chạy với `TDK_SERIES=<tên>`. Engine không cần sửa; nếu cần tính năng chung thì thêm vào `engine/`.
+## Chạy
+- Văn phòng (chỉ xem, có khung nhắn Sếp): `start.bat`, rồi mở http://127.0.0.1:8791.
+- Đăng bài: `python studio/publish.py plan | push | run`. Chỉ series có `"publish": "tu_dong"` mới được đăng.
+- Test: `python -X utf8 -m unittest discover -s tests -t .`
+- File tạm nặng ghi ra `%USERPROFILE%\tdk_work` (đổi bằng biến `TDK_WORK`).
+
+## Một series gồm
+`series/<mã>/series.json` (tên, biểu tượng, `publish`, mẫu mô tả bài đăng). Muốn vào hàng render chung thì khai `"render": "<script>"`; script nhận mã tập và ghi `output/<tập>_FULL.mp4`.

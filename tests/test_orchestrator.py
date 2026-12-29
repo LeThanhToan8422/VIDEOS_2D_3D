@@ -40,6 +40,15 @@ class Flow(unittest.TestCase):
         self.take('ai', lambda p: None)
         self.assertFalse(orchestrator.live(self.con, 's:ep02'))
 
+    def test_series_stopped_after_last_episode(self):
+        """end_at: tập sau tập cuối không được dựng, series đó không nghiên cứu hay viết thêm"""
+        (self.sd/'series.json').write_text(json.dumps({'name': 'S', 'pipeline': dict(PIPE, end_at=1, research='x.py', write='w.py')}), 'utf-8')
+        self.assertEqual(self.tick(), [('s:ep01', 'build')])
+        self.take('ai', lambda p: None)
+        self.assertNotIn('s:ep02', [e for e, _ in self.tick()])
+        import datetime as dt
+        self.assertEqual(orchestrator.daily(self.con, self.root, dt.datetime(2026, 12, 30, 23, 0)), [])
+
     def produce(self):
         """dựng và render xong tập 1"""
         self.assertEqual(self.tick(), [('s:ep01', 'build')])                        # mỗi lúc chỉ dựng một tập

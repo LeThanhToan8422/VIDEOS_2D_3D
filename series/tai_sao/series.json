@@ -1,0 +1,20 @@
+{
+  "name": "Tại Sao Thế?",
+  "short": "Tại Sao",
+  "icon": "❓",
+  "color": "#2f86d6",
+  "channel": "chung",
+  "publish": "dung",
+  "note": "Đang làm thử, chưa đăng.",
+  "dang": {
+    "tags": [
+      "tại sao thế",
+      "giải thích",
+      "khoa học",
+      "hoạt hình"
+    ],
+    "desc": "{title}\n\n#taisaothe #khoahoc #hoathinh",
+    "caption": "{title}\n#taisaothe #khoahoc #fyp",
+    "playlist_desc": "Tại Sao Thế? - mỗi video một câu hỏi."
+  }
+}

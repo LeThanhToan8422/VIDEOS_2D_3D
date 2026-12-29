@@ -13,7 +13,7 @@ def folder(): return pathlib.Path(os.environ['APPDATA'])/'Microsoft/Windows/Star
 def script(root=ROOT, python=sys.executable):
     run = lambda title, args: f'start "{title}" /min "{python}" -X utf8 {args}'
     return '\r\n'.join(['@echo off', MARK, f'cd /d "{root}"', run('minchill-dieu-phoi', '-m core.cli run'),
-                        run('minchill-render', r'series\tay_du_ky\tools\render_queue.py'), run('minchill-van-phong', r'series\tay_du_ky\tools\office_view.py'), ''])
+                        run('minchill-render', r'studio\render_queue.py'), run('minchill-van-phong', r'studio\office_view.py'), ''])
 
 
 def on(where=None):

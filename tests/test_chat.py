@@ -3,7 +3,7 @@ from unittest import mock
 import http.server, json, pathlib, sys, tempfile, threading, unittest, urllib.error, urllib.request
 from core import chat, db
 
-sys.path[:0] = [str(chat.ROOT/'engine'), str(chat.ROOT/'series'/'tay_du_ky'/'tools')]
+sys.path[:0] = [str(chat.ROOT/'engine'), str(chat.ROOT/'studio')]
 
 
 class Base(unittest.TestCase):

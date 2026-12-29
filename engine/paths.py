@@ -1,8 +1,8 @@
 """Central paths + sys.path setup. Every entry script starts with the 6-line bootstrap (see any build.py) then `import paths`.
-Change series with env TDK_SERIES (default tay_du_ky). Heavy temp output (frames) goes to WORK, outside the repo."""
-import os, sys, pathlib
+Change series with env TDK_SERIES (default: series/kenh.json default_series). Heavy temp output (frames) goes to WORK, outside the repo."""
+import os, sys, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SERIES = os.environ.get('TDK_SERIES', 'tay_du_ky')
+SERIES = os.environ.get('TDK_SERIES') or json.loads((ROOT/'series'/'kenh.json').read_text('utf-8'))['default_series']
 SERIES_DIR = ROOT/'series'/SERIES
 BG_DIR = SERIES_DIR/'assets'/'backgrounds'            # exported background layers (png + json)
 EPISODES = SERIES_DIR/'episodes'

@@ -33,6 +33,7 @@ def next_step(con, se, pipe, row, root):
     """(việc, ghi chú, trạng thái nên chuyển tới) cho một tập. việc=None nghĩa là không có gì để làm."""
     n = row['number']; ep = f'ep{n:02d}'; eid = row['episode_id']
     if row['status'] in DONE_STATUS: return None, 'đã xong hoặc đang dừng', None
+    if n > pipe.get('end_at', n): return None, f'series đã dừng ở tập {pipe["end_at"]}', None
     if ep in se.held(): return None, 'đang được giữ lại', None
     entries = se.state()
     if ep in entries.get('days', {}) or any(k.startswith(ep + '-') for k in entries): return None, 'đã đăng hoặc đã hẹn lịch', None
@@ -159,7 +160,7 @@ def daily(con, root, now):
     new = []
     for se, pipe in series_with_pipeline(root):
         for stage in ('research', 'write'):
-            if stage not in pipe: continue
+            if stage not in pipe or pipe.get('end_at'): continue          # series đã chốt tập cuối: không nghiên cứu, không viết thêm
             day = now.date().isoformat()
             if queue.enqueue(con, stage, {'series': se.id, 'ep': day}, f'{stage}:{se.id}:{day}', lane=STAGE_LANE[stage], actor='orchestrator')[1]: new.append((se.id, stage))
     return new

@@ -40,7 +40,7 @@ def typecheck(tree, changed):
 
 
 HIGH = ('core/publishing/', 'core/db.py', 'core/queue.py', 'core/worker.py', 'core/backup.py', 'core/credentials.py', 'core/autostart.py',
-        'series/tay_du_ky/tools/publish.py', 'series/tay_du_ky/tools/package.py', 'series/tay_du_ky/tools/guard.py', 'series/tay_du_ky/tools/control.py')
+        'studio/publish.py', 'studio/guard.py', 'studio/office_view.py')
 BROKEN = r'\b(AttributeError|NameError|TypeError|ImportError|ModuleNotFoundError|SyntaxError|UnboundLocalError)\b'      # lỗi do mã, không phải mạng
 CANARY_HOURS = 24
 

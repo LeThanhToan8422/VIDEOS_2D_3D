@@ -100,14 +100,3 @@ class Conclusions(unittest.TestCase):
         analytics.evaluate(con)
         self.assertIn('NÊN GIỮ', memory.brief(con)); self.assertIn('mở đầu bằng cảnh gay cấn', memory.brief(con))
 
-
-class Designer(unittest.TestCase):
-    def test_task_changes_only_hook_and_expression(self):
-        import importlib, sys
-        tools = pathlib.Path(__file__).resolve().parents[1]/'series'/'tay_du_ky'/'tools'
-        sys.path[:0] = [str(tools), str(tools.parents[2]/'engine')]
-        art = importlib.import_module('thumb_art')
-        sp = dict(bg='x', hook='CŨ', chars=[('tang', .2, 1, 'shock', 0), ('bajie', .7, 1, 'joy', 0)])
-        got = art.adjust(sp, {'hook': 'ai lấy tiền?', 'bieu_cam': ['rage', 'không có']})
-        self.assertEqual((got['hook'], got['bg'], [c[3] for c in got['chars']]), ('AI LẤY TIỀN?', 'x', ['rage', 'joy']))
-        self.assertEqual(art.adjust(sp, {'hook': 'x'*40})['hook'], 'CŨ')

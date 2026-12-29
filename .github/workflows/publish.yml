@@ -35,25 +35,25 @@ jobs:
         env: { PYTHONUTF8: '1' }
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.go }}" = "true" ]; then GO=--go; else GO=; fi
-          python series/tay_du_ky/tools/publish.py run --one-ep $GO
+          python studio/publish.py run --one-ep $GO
       - name: Lấy số liệu YouTube và viết báo cáo
         if: always()
         continue-on-error: true
         env: { PYTHONUTF8: '1' }
         run: |
-          python series/tay_du_ky/tools/analytics.py collect
-          python series/tay_du_ky/tools/analytics.py report
+          python studio/analytics.py collect
+          python studio/analytics.py report
       - name: Kiểm tra bài Facebook/TikTok đã lên thật
         if: always()
         env: { PYTHONUTF8: '1' }
-        run: python series/tay_du_ky/tools/publish.py check
+        run: python studio/publish.py check
       - name: Báo khi kho video sắp hết (mở issue, GitHub gửi thư)
         if: always()
         continue-on-error: true
         env:
           PYTHONUTF8: '1'
           GH_TOKEN: ${{ github.token }}
-        run: python series/tay_du_ky/tools/alert_stock.py --go
+        run: python studio/alert_stock.py --go
       - name: Lưu trạng thái
         if: always()        # phải lưu kể cả khi có bài lỗi, nếu không lượt sau đăng trùng
         run: |

@@ -2,7 +2,7 @@
 Số liệu tính từ database; một lượt Claude đề xuất; đề xuất thiếu trường thì bỏ. Việc được giao đi đúng đường thi hành đã có
 (biên kịch / ảnh bìa nghiệm thu trên sản phẩm; sửa mã qua nhánh, test, review, canary). Không tự sửa gì trực tiếp."""
 import datetime as dt, json, re, tempfile
-from core import actions, analytics, budget, community, config, content, decisions, knowledge, memory, repair, scorecard, teamreport
+from core import actions, analytics, budget, community, config, content, decisions, importer, knowledge, memory, repair, scorecard, teamreport
 
 WEEK_FIELDS = ('vai', 'viec', 'bang_chung')
 MONTH_FIELDS = ('van_de', 'bang_chung', 'giai_phap', 'chi_phi_rui_ro', 'cach_thu', 'tieu_chi', 'quay_lui')
@@ -80,7 +80,7 @@ def run(con, folder, kind, now=None, ask=claude, search=radar):
         need = WEEK_FIELDS if kind == 'week' else MONTH_FIELDS
         good = [x for x in said.get('de_xuat', []) if isinstance(x, dict) and all(str(x.get(k, '')).strip() for k in need)][:3]
         lines += ['', '## Nhận xét', str(said.get('nhan_xet', ''))[:900], '', '## Đề xuất'] + ['- ' + ' | '.join(f'{k}: {x[k]}' for k in need) for x in good]
-        sid = next((r[0] for r in con.execute('SELECT series_id FROM episodes ORDER BY series_id LIMIT 1')), 'tay_du_ky')
+        sid = next((r[0] for r in con.execute('SELECT series_id FROM episodes ORDER BY series_id LIMIT 1')), json.loads((importer.ROOT/'series'/'kenh.json').read_text('utf-8'))['default_series'])
         for i, x in enumerate(good):
             if kind == 'month':
                 if i == 0 and actions.add(con, f'meeting:evolution:{tag}', f"[P2] {x['van_de']}. {x['giai_phap']}. Đạt khi: {x['tieu_chi']}"[:600], 'engineer', days=7): given.append(x['van_de'])
