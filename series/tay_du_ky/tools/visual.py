@@ -84,6 +84,12 @@ def ask(pages):
     return j
 
 
+def rubric():
+    """phiên bản tiêu chí chấm: đổi RULES hoặc ngưỡng thì mã này đổi, báo cáo cũ truy được chấm theo bản nào"""
+    import hashlib
+    return hashlib.sha256(f'{RULES}|{PASS}|{FLOOR}'.encode()).hexdigest()[:10]
+
+
 def review(ep, log=lambda m: None):
     """{diem, loi, dat}. Lỗi gọi Claude thì ném ngoại lệ (không coi là đạt)."""
     full = OUT/f'{ep}_FULL.mp4'; shorts = sorted((OUT/'shorts').glob(f'{ep}_short_*.mp4'))

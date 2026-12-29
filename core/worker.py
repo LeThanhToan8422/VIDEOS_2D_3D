@@ -1,6 +1,6 @@
 """Vòng làm việc: nhận việc, gia hạn lease trong lúc chạy, ghi kết quả. handlers = {type: hàm(payload, task)}."""
 import threading
-from core import config, db, queue
+from core import config, db, failures, queue
 
 
 def run_one(path, worker, lanes, handlers):
@@ -28,9 +28,13 @@ def run_one(path, worker, lanes, handlers):
         except queue.Lost: pass                                  # việc đã bị thu hồi: bỏ kết quả
         except queue.Later as e: queue.release(con, tid, worker, str(e), e.seconds)
         except Exception as e:
+            kind = failures.classify(e); note = f'[{kind}] {type(e).__name__}: {e}'
             try:
                 # hành động ra ngoài lỗi (kể cả timeout) thì không biết đã xảy ra chưa: không tự thử lại
-                queue.fail(con, tid, worker, f'{type(e).__name__}: {e}', permanent=bool(task['side_effect']))
+                if kind == 'quota' and not task['side_effect']: queue.release(con, tid, worker, note[:300], failures.retry_after(e))
+                else:
+                    queue.fail(con, tid, worker, note, permanent=bool(task['side_effect']) or kind in ('auth', 'input'))
+                    if kind == 'auth': db.open_incident(con, 2, 'credential', task['type'], f'{note[:200]} – {failures.NEXT[kind]}')
             except queue.Lost: pass
         finally:
             stop.set(); t.join(5)

@@ -24,7 +24,7 @@ def main(ep, con=None):
     con = con or db.connect()
     with db.tx(con):
         con.execute('INSERT INTO qa_reports VALUES(?,?,?,?,?,?,?,?)', (db.new_id(), f'{paths.SERIES}:{ep}', int(passed), score,
-                    db.dumps({'sha256': importer.sha256(f), 'machine': bad, 'visual': seen and seen['loi']}), 'qa.content', visual.MODEL, db.now()))
+                    db.dumps({'sha256': importer.sha256(f), 'machine': bad, 'visual': seen and seen['loi'], 'rubric': visual.rubric()}), 'qa.content', visual.MODEL, db.now()))
         db.audit(con, 'qa.content', 'qa.report', f'{paths.SERIES}:{ep}', after={'passed': passed, 'score': score})
     print(ep, score, 'ĐẠT' if passed else 'KHÔNG ĐẠT')
 

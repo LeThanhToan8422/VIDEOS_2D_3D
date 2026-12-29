@@ -1,7 +1,7 @@
 """Báo cáo mỗi vai nộp TRƯỚC họp: tính thẳng từ dữ liệu (không qua model), để họp bàn trên số thật.
 Kèm mục tiêu người xem cho bản full (Linh đo, Minh tìm cách)."""
 import json, statistics
-from core import actions, analytics, config, content, knowledge
+from core import actions, analytics, config, content, knowledge, replies
 
 GOAL_MIN = 3            # dưới số này chưa gọi là đạt hay không
 
@@ -42,7 +42,7 @@ def build(con, root, sid, today=None):
     running = q("SELECT count(*) FROM experiments WHERE status='RUNNING'")[0][0]
     out = dict(
         kho=[f'Tập theo trạng thái: {stages or "chưa có"}'],
-        bienkich=[f'Bản nháp chờ duyệt: {len(drafts(""))}, đã bị loại: {len(drafts("rejected"))}', *tasks('writer')],
+        bienkich=[f'Bản nháp chờ duyệt: {len(drafts(""))}, đã bị loại: {len(drafts("rejected"))}', *tasks('writer'), *[f'Khán giả xin / chê (dữ liệu): {x}' for x in replies.requests_lines(con)]],
         sanxuat=[f'Việc render: {renders or "không có"}'],
         duyet=checks + [f"Lỗi hay lặp: {x['category']} {x['times']} lần" for x in knowledge.lessons(con, sid)[:3]] or ['chưa có báo cáo kiểm'],
         dangbai=[f'Ngày còn hẹn đăng từ hôm nay: {len(booked)}' + (f' (tới {booked[-1]})' if booked else ''),

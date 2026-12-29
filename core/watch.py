@@ -30,13 +30,38 @@ def last_seen(repo, tag, token=None, get=None):
         page += 1
 
 
+def troubles(v, now):
+    """cảnh báo từ nội dung tín hiệu máy render"""
+    out = [f"{v[k]} {what}" for k, what in (('dead', 'việc hỏng hẳn trên máy render'), ('stalled', 'việc kẹt không tiến triển'), ('severe', 'sự cố nặng đang mở')) if v.get(k)]
+    at = v.get('backup_ok_at')
+    if 'backup_ok_at' in v and (not at or (now - dt.datetime.fromisoformat(at)).days >= 30): out.append('Chưa có diễn tập khôi phục đạt trong 30 ngày')
+    return out
+
+
+def vitals(repo, tag, get=None):
+    """nội dung file tín hiệu, {} nếu không đọc được"""
+    def fetch(url):
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'watch'}), timeout=60) as r: return json.load(r)
+    get = get or fetch; base = f'https://api.github.com/repos/{repo}/releases'
+    try:
+        rid = get(f'{base}/tags/{tag}')['id']; page = 1
+        while True:
+            items = get(f'{base}/{rid}/assets?per_page=100&page={page}')
+            if not items: return {}
+            for x in items:
+                if x['name'] == HEARTBEAT: return get(x['browser_download_url'])
+            page += 1
+    except (OSError, ValueError, KeyError): return {}
+
+
 def machine(root=ROOT, now=None, get=None):
     """chỉ kiểm khi chạy trên GitHub Actions (có GITHUB_REPOSITORY) hoặc được đưa hàm đọc"""
     repo = os.environ.get('GITHUB_REPOSITORY')
     if not repo and not get: return []
     try: seen = last_seen(repo, jread(root/'series'/'kenh.json', {})['release_tag'], os.environ.get('GH_TOKEN'), get)
     except (OSError, ValueError, KeyError) as e: return [f'Không đọc được tín hiệu máy render ({type(e).__name__})']
-    return silent(seen, now or dt.datetime.now(dt.timezone.utc))
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return silent(seen, now) + troubles(vitals(repo, jread(root/'series'/'kenh.json', {})['release_tag'], get), now)
 
 
 def jread(f, default):

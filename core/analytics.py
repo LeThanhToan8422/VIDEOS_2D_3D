@@ -20,6 +20,21 @@ def read(root, rel):
     return importer.origin(root, rel, local)
 
 
+# tên trong stats.json -> tên lưu. Nền tảng không trả thì NULL; impressions / CTR API này không cấp
+DETAIL = {'averageViewDuration': 'avg_view_seconds', 'averageViewPercentage': 'avg_view_percent', 'estimatedMinutesWatched': 'minutes_watched',
+          'subscribersGained': 'subscribers', 'shares': 'shares'}
+
+
+def detail(con, item, day, row):
+    for key, name in DETAIL.items():
+        con.execute('INSERT INTO metric_detail VALUES(?,?,?,?,?) ON CONFLICT(item, day, name) DO UPDATE SET value=excluded.value', (item, day, name, row.get(key), 'youtube-analytics'))
+
+
+def latest_detail(con, name):
+    """{item: giá trị mới nhất}; chỉ bài thật sự có số"""
+    return {r['item']: r['value'] for r in con.execute('SELECT item, value FROM metric_detail WHERE name=? AND value IS NOT NULL ORDER BY day', (name,))}
+
+
 def ingest(con, root=importer.ROOT, today=None):
     today = today or db.now()[:10]; n = 0
     for cfg in sorted((root/'series').glob('*/series.json')):
@@ -30,6 +45,7 @@ def ingest(con, root=importer.ROOT, today=None):
                 for k, v in (d.get('videos') or {}).items():
                     if not v.get('public'): continue
                     put(con, 'youtube', f'{sid}:{k}', day, 'stats.json', v.get('views'), v.get('likes'), v.get('comments')); n += 1
+                    if v.get('analytics'): detail(con, f'{sid}:{k}', day, v['analytics'])
             for k, v in social.items():
                 for platform, m in v.items():
                     if not isinstance(m, dict) or m.get('status') != 'sent': continue
@@ -119,6 +135,9 @@ def weekly(con, today=None):
             got = [m[mark] for m in marks(con, platform).values() if mark in m]
             if got: lines.append(f'{platform} mốc {name} sau đăng: trung vị {statistics.median(got):.0f} view ({len(got)} video)')
     lines += retention(con)
+    seen = latest_detail(con, 'avg_view_percent')
+    for label, mine in (('Short', [v for k, v in seen.items() if '-s' in k]), ('bản full', [v for k, v in seen.items() if k.endswith('-full')])):
+        if mine: lines.append(f'YouTube {label}: trung vị xem được {statistics.median(mine):.0f}% độ dài ({len(mine)} video)')
     return dict(lines=lines + actions, actions=actions)
 
 
@@ -161,7 +180,8 @@ def evaluate(con, today=None):
             if not rows: return None
             due = (dt.date.fromisoformat(rows[0]['day']) + dt.timedelta(days=x['age_days'])).isoformat()
             return next((r['views'] for r in rows if r['day'] >= due), None)
-        a, b = ([v for v in map(at_age, group(con, json.loads(x[k]), x['platform'])) if v is not None] for k in ('baseline', 'variant'))
+        arms = [group(con, json.loads(x[k]), x['platform']) for k in ('baseline', 'variant')]
+        a, b = ([v for v in map(at_age, items) if v is not None] for items in arms)
         enough = len(a) >= x['min_sample'] and len(b) >= x['min_sample'] and statistics.median(a + b) >= MIN_VIEWS/2
         limit = 60 if x['variant'].startswith('{') else 30          # nhóm theo tập phải chờ tập mới lên sóng
         old = (dt.date.fromisoformat(today) - dt.date.fromisoformat(x['created_at'][:10])).days >= limit
@@ -170,7 +190,12 @@ def evaluate(con, today=None):
         else:
             ratio = statistics.median(b)/max(1, statistics.median(a))
             decision = 'ADOPT' if ratio >= LIFT else 'REJECT' if ratio <= 1/LIFT else 'ITERATE'
-        result = dict(nen=a, thu=b)
+        kept = latest_detail(con, 'avg_view_percent'); watch = [[kept[i] for i in items if i in kept] for items in arms]
+        guard = all(watch) and statistics.median(watch[1]) < .8*statistics.median(watch[0])          # thêm view mà người xem bỏ sớm hơn: chưa nhận
+        if guard and decision == 'ADOPT': decision = 'ITERATE'
+        first = lambda items: sorted(r[0] for i in items if (r := con.execute('SELECT min(day) FROM metrics WHERE platform=? AND item=?', (x['platform'], i)).fetchone()) and r[0])
+        result = dict(nen=a, thu=b, do_tin_cay='thấp' if min(len(a), len(b)) < 10 else 'vừa', chi_so_chan='tỉ lệ xem giảm hơn 20%' if guard else None,
+                      nhieu=['khác chủ đề tập', *(['khác thời điểm đăng'] if (early := first(arms[0])) and (late := first(arms[1])) and early[-1] < late[0] else [])])
         with db.tx(con):
             con.execute("UPDATE experiments SET status='CLOSED', decision=?, result=?, closed_at=? WHERE experiment_id=?", (decision, db.dumps(result), db.now(), x['experiment_id']))
             db.audit(con, 'ceo', 'experiment.close', x['experiment_id'], after={'decision': decision, **result})

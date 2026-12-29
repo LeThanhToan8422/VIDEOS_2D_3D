@@ -1,6 +1,6 @@
 """python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | verify-posts | routines | ceo | meeting | weekly | cost | credentials | repair <mã> --note "mô tả lỗi" | comments | optimize | strategy | autostart on|off | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
 import argparse, os, subprocess, sys, time
-from core import agent_bench, policy, actions, memory, release, agents, analytics, assets, autostart, budget, ceo, community, config, credentials, db, optimize, repair, routines, health, importer, knowledge, orchestrator, qa, strategy, watchdog, worker
+from core import agent_bench, policy, actions, memory, release, agents, analytics, assets, autostart, ceo, community, config, credentials, db, optimize, repair, routines, health, importer, knowledge, orchestrator, qa, strategy, watchdog, worker
 from core.publishing import verify
 
 
@@ -25,7 +25,7 @@ def lock_run():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true'); ap.add_argument('--company', action='store_true', help='run: chỉ họp, thi hành, đo; không dựng không đăng')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup', 'dead', 'retry-dead', 'golive', 'restore-drill', 'review-week', 'review-month', 'manifest', 'scorecard']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true'); ap.add_argument('--company', action='store_true', help='run: chỉ họp, thi hành, đo; không dựng không đăng')
     a = ap.parse_args(argv)
     if a.cmd == 'run' and not a.only:
         lock = lock_run()                     # giữ biến này tới khi main() thoát
@@ -57,7 +57,29 @@ def main(argv=None):
     elif a.cmd == 'meeting': print(ceo.meeting(con, routines.work_dir()/'meetings').read_text('utf-8'))
     elif a.cmd == 'weekly':
         analytics.ingest(con); analytics.evaluate(con); print('\n'.join(analytics.weekly(con)['lines']))
-    elif a.cmd == 'cost': print('hôm nay:', budget.used(con), '| trần:', config.get(con, 'budget.daily_calls'), '| 7 ngày:', budget.by_role(con))
+    elif a.cmd == 'cost':
+        from core import costs
+        print('trần ngày:', config.get(con, 'budget.daily_calls'))
+        for k, v in costs.report(con, routines.work_dir()).items(): print(f'{k}: {v}')
+    elif a.cmd == 'golive':                   # điều kiện bật toàn bộ dây chuyền, theo bằng chứng
+        from core import golive
+        rows = golive.check(con)
+        for name, ok, why in rows: print('OK ' if ok else '!! ', name, '–', why)
+        return 0 if all(ok for _, ok, _ in rows) else 1
+    elif a.cmd == 'restore-drill':
+        from core import backup
+        backup.database(con, routines.work_dir()/'db_backup'); backup.masters(con, importer.ROOT)
+        ok, bad, summary = backup.drill(con, importer.ROOT); print('ĐẠT' if ok else 'KHÔNG ĐẠT', summary, *bad, sep='\n'); return 0 if ok else 1
+    elif a.cmd in ('review-week', 'review-month'):
+        from core import reviews
+        print(reviews.run(con, routines.work_dir()/'meetings', a.cmd.split('-')[1]) or 'kỳ này đã đánh giá rồi')
+    elif a.cmd == 'scorecard':                # dest = YYYY-MM, bỏ trống = tháng này tới hôm nay
+        from core import budget, scorecard
+        print('\n'.join(scorecard.report(con, a.dest or budget.today()[:7])[0]))
+    elif a.cmd == 'manifest':                 # dest = series:epNN
+        from core import epmanifest
+        if not a.dest or ':' not in a.dest: ap.error('cần series:epNN')
+        print(epmanifest.build(con, routines.work_dir()/'manifests', *a.dest.split(':', 1)))
     elif a.cmd == 'credentials':
         for k, (ok, msg) in credentials.run(con).items(): print('OK ' if ok else '!! ', k, msg)
     elif a.cmd == 'repair':
@@ -65,6 +87,7 @@ def main(argv=None):
         print(repair.fix(con, a.dest, a.note, importer.ROOT))
     elif a.cmd == 'comments':
         n = community.ingest(con); print('chưa có quyền đọc bình luận: chạy publish.py auth' if n is None else f'{n} bình luận mới'); print('\n'.join(community.lines(con)))
+        for r in con.execute('SELECT status, reason, text FROM comment_replies ORDER BY created_at DESC LIMIT 10'): print(f"  {r['status']:6} [{r['reason']}] {r['text'] or ''}")
     elif a.cmd == 'optimize':
         analytics.ingest(con); r = optimize.report(con, routines.work_dir())
         for k, v in r.items(): print(f'{k}: {v}')
@@ -127,8 +150,22 @@ def main(argv=None):
     elif a.cmd == 'followup':                 # làm một việc các cuộc họp đã giao
         from core import followup
         print(followup.step(con, importer.ROOT) or 'không có việc nào làm được lúc này'); print('\n'.join(followup.report(con)))
+    elif a.cmd == 'dead':                     # việc hỏng hẳn: nguyên nhân, số lần thử, bước kế tiếp
+        from core import failures
+        for r in con.execute("SELECT * FROM tasks WHERE status='DEAD_LETTER' ORDER BY updated_at"):
+            print(f"{r['task_id'][:12]} {r['type']:8} thử {r['attempts']}/{r['max_attempts']}  {(r['error'] or '')[:160]}\n     -> {failures.NEXT[failures.classify(r['error'])]}")
+    elif a.cmd == 'retry-dead':               # dest = mã việc (đủ hoặc 12 ký tự đầu), --note vì sao chạy lại được
+        from core import queue
+        ids = [r[0] for r in con.execute("SELECT task_id FROM tasks WHERE status='DEAD_LETTER' AND task_id LIKE ?", ((a.dest or '?') + '%',))]
+        if len(ids) != 1 or not a.note: ap.error('cần đúng một mã việc đang dead-letter và --note')
+        queue.retry_dead(con, ids[0], 'ceo', a.note); print('đã xếp chạy lại')
     elif a.cmd == 'licenses':
         bad = policy.unlicensed(importer.ROOT); print('\n'.join(bad) or 'mọi file media đều có nguồn'); return 1 if bad else 0
+    elif a.cmd == 'bench' and a.dest == 'media':   # mẫu video lỗi cố định cho cửa chặn kỹ thuật (không tốn lượt)
+        from core import media_bench
+        ok, out = media_bench.run(con); print('ĐẠT' if ok else 'KHÔNG ĐẠT')
+        for k, v in out.items(): print(f'  {k:10} {v or "qua"}')
+        return 0 if ok else 1
     elif a.cmd == 'bench':                    # dest = engineer | script | research; tốn lượt Claude
         if a.dest not in agent_bench.SETS: ap.error('cần một trong: ' + ', '.join(agent_bench.SETS))
         r = agent_bench.run(con, a.dest); print(f"đúng {r['score']*100:.0f}% | lỗi {r['errors']} | {r['verdict']}"); [print(' ', d) for d in r['detail']]

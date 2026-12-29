@@ -1,7 +1,7 @@
 """Đưa một nhánh sửa lỗi (STAGED) vào bản đang dùng (đặc tả §24):
 staging trong worktree riêng -> gộp -> biên dịch, quét khoá, chạy test, thử mở database -> đạt mới fast-forward.
 Hỏng ở đâu thì bản đang dùng không đổi. Quay lui bằng commit revert (không xoá lịch sử)."""
-import pathlib, py_compile, subprocess, sys, tempfile
+import datetime as dt, json, pathlib, py_compile, re, subprocess, sys, tempfile
 from core import db, decisions, privacy, repair
 
 git = repair.git
@@ -37,6 +37,38 @@ def typecheck(tree, changed):
     r = subprocess.run([sys.executable, '-X', 'utf8', '-m', 'mypy', 'core', '--ignore-missing-imports', '--cache-dir', str(tree.parent/'mypy')], cwd=tree, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
     errors = [line for line in r.stdout.splitlines() if ': error:' in line]
     if r.returncode and errors: return 'kiểm kiểu: ' + errors[0][-200:]
+
+
+HIGH = ('core/publishing/', 'core/db.py', 'core/queue.py', 'core/worker.py', 'core/backup.py', 'core/credentials.py', 'core/autostart.py',
+        'series/tay_du_ky/tools/publish.py', 'series/tay_du_ky/tools/package.py', 'series/tay_du_ky/tools/guard.py', 'series/tay_du_ky/tools/control.py')
+BROKEN = r'\b(AttributeError|NameError|TypeError|ImportError|ModuleNotFoundError|SyntaxError|UnboundLocalError)\b'      # lỗi do mã, không phải mạng
+CANARY_HOURS = 24
+
+
+def changed_files(repo, branch):
+    return [x.split('\t', 1)[1] for x in git(repo, 'diff', '--name-status', '--no-renames', f'HEAD...{branch}').splitlines()]
+
+
+def risk(files):
+    """low: tài liệu, test, giao diện xem; high: đăng bài, dữ liệu, khoá, xoá, điều khiển máy; còn lại medium"""
+    if any(f.startswith(HIGH) or f.endswith('.yml') or '/publish/' in f for f in files): return 'high'
+    if all(f.startswith(('docs/', 'tests/')) or f.endswith(('.md', '.html', '.js', '.css')) for f in files): return 'low'
+    return 'medium'
+
+
+def canary(con, repo, now=None):
+    """sau khi gộp: mã mới gây lỗi chạy thì quay lui. Trả về các mốc đã quay lui"""
+    now = now or dt.datetime.now(dt.timezone.utc); undone = []
+    since = (now - dt.timedelta(hours=CANARY_HOURS)).isoformat(timespec='seconds')
+    last = con.execute("SELECT before, after, at FROM audit_events WHERE action='release' AND after IS NOT NULL AND at>=? ORDER BY id DESC LIMIT 1", (since,)).fetchone()
+    if not last: return undone
+    base = json.loads(last['before'])
+    if con.execute("SELECT 1 FROM audit_events WHERE action='release.rollback' AND resource=?", (base,)).fetchone(): return undone
+    bad = [r['cause'] for r in con.execute('SELECT cause FROM incidents WHERE opened_at>=? AND resolved_at IS NULL', (last['at'],)) if re.search(BROKEN, r['cause'])]
+    if not bad: return undone
+    try: rollback(con, base, repo); undone.append(base); db.open_incident(con, 2, 'release', base[:12], f'đã tự quay lui bản gộp vì: {bad[0][:200]}')
+    except RuntimeError as e: db.open_incident(con, 1, 'release', base[:12], f'bản gộp gây lỗi nhưng không tự quay lui được: {e}'[:300])
+    return undone
 
 
 def apply(con, branch, repo, test_cmd=None, actor='ceo'):

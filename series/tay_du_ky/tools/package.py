@@ -18,6 +18,11 @@ def main(ep):
     if f'output/{ep}_FULL.mp4' not in json.loads((pub/'manifest.json').read_text('utf-8')): raise SystemExit('chưa có video full trên Release')
     import control
     control.publish_commit(ep)
+    try:                                                              # manifest của tập: hỏng thì không làm hỏng việc đóng gói
+        sys.path.append(str(paths.ROOT)); from core import db, epmanifest
+        con = db.connect(); epmanifest.build(con, paths.WORK.parent/'manifests', paths.SERIES, ep); con.close()
+    except Exception as e:  # noqa
+        print('chưa ghi được manifest:', e)
 
 
 if __name__ == '__main__': main(sys.argv[1])
