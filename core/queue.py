@@ -3,7 +3,7 @@ QUEUED -> RUNNING -> SUCCEEDED | RETRY_WAIT -> RUNNING | DEAD_LETTER | CANCELLED
 (RUNNING gộp luôn CLAIMED của đặc tả: nhận việc là bắt đầu chạy, không có khoảng giữa.)
 Việc có side_effect (đăng bài, gửi phản hồi) mà worker chết giữa chừng thì KHÔNG tự chạy lại: vào dead-letter chờ đối chiếu."""
 import json, random, time
-from core import config, db
+from core import agents, config, db
 
 READY = ('QUEUED', 'RETRY_WAIT')
 
@@ -127,6 +127,7 @@ def cancel(con, task_id, actor, reason):
 
 def retry_dead(con, task_id, actor, reason):
     """chạy lại việc trong dead-letter sau khi đã đối chiếu"""
+    agents.require(con, actor, 'decide')
     with db.tx(con):
         row = get(con, task_id)
         if not row or row['status'] != 'DEAD_LETTER': raise Lost('việc không ở dead-letter')

@@ -588,7 +588,7 @@ def state():
     if chill:
         out['chill'] = chill
         if chill['render']: out['at'] = chill['render']['label']
-        out['alerts'] = out['alerts'] + [f"{i['resource']}: {i['cause']}" for i in chill['incidents']]
+        out['alerts'] = out['alerts'] + [f"{i['level']} · {i['resource']}: {i['cause']}" for i in chill['incidents']]
     return out
 
 

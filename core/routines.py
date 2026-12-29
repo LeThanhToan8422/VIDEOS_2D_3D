@@ -17,7 +17,7 @@ def jobs(con, root):
     def check_posts():
         importer.fetch(root); importer.run(con, root); verify.run(con)
     return {
-        'watchdog': (1/6, lambda: watchdog.once(con, root)),
+        'watchdog': (1/6, lambda: (watchdog.once(con, root), budget.warn(con))),
         'verify': (config.get(con, 'publish.verify_every_hours'), check_posts),
         'credentials': (6, lambda: credentials.run(con)),
         'metrics': (6, lambda: (analytics.ingest(con, root), analytics.evaluate(con))),

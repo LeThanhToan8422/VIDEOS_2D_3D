@@ -92,6 +92,6 @@ def check(se):
             late = r.get('status') != 'sent' and (now - due).total_seconds() > 6*3600
             bad = (r.get('error') or {}).get('message') or ('quá giờ hẹn mà chưa gửi' if late else '') or ('lỗi' if r.get('status') == 'error' else '')
             if bad and not soc.get(k, {}).get(p, {}).get('bad'): new_bad.append(f'{se.id}/{k}/{p}: {bad}')
-            soc.setdefault(k, {})[p] = dict(status=r.get('status'), bad=bad[:200], link=r.get('externalLink'), views=m.get('views') or m.get('impressions') or 0,
-                                            reach=m.get('reach') or 0, reactions=m.get('reactions') or 0)
+            soc.setdefault(k, {})[p] = dict(status=r.get('status'), bad=bad[:200], link=r.get('externalLink'), views=m['views'] if 'views' in m else m.get('impressions'),
+                                            reach=m.get('reach'), reactions=m.get('reactions'))
     se.save('social.json', soc); print(f'{se.name}: đã kiểm tra {len(want)} bài Facebook/TikTok'); return new_bad

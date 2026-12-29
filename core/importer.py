@@ -33,6 +33,12 @@ def sha256(f):
     return h.hexdigest()
 
 
+def checksum_of(con, eid, uri, f, size, force):
+    """None = giữ checksum cũ"""
+    old = con.execute('SELECT checksum, size FROM assets WHERE episode_id=? AND storage_uri=?', (eid, uri)).fetchone()
+    return None if old and old['checksum'] and old['size'] == size and not force else sha256(f)
+
+
 def numbers(series_dir):
     """{số tập: trạng thái suy từ file}"""
     out = {}
@@ -73,7 +79,7 @@ def run(con, root=ROOT, checksum=False, today=None):
                     if not local: report['warnings'].append(f'{uri}: không còn trên máy, chỉ còn bản trên GitHub Release')
                     con.execute('INSERT INTO assets(asset_id, episode_id, type, part, storage_uri, checksum, size, local, created_at) VALUES(?,?,?,?,?,?,?,?,?) '
                                 'ON CONFLICT(episode_id, type, part, version, storage_uri) DO UPDATE SET checksum=coalesce(excluded.checksum, checksum), size=excluded.size, local=excluded.local',
-                                (db.new_id(), eid, 'short' if part else 'full', part, uri, sha256(f) if checksum and local else None, size, int(local), t)); report['assets'] += 1
+                                (db.new_id(), eid, 'short' if part else 'full', part, uri, checksum_of(con, eid, uri, f, size, checksum) if local else None, size, int(local), t)); report['assets'] += 1
             for key, val in state.items():
                 m = re.fullmatch(r'ep(\d\d)-(full|s(\d+))', key)
                 if not m or int(m[1]) not in eps: continue

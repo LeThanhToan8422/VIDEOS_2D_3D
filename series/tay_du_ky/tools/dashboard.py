@@ -72,7 +72,7 @@ def view_chart(vids, soc):
     top = max(max(f, s) for _, f, s in data) or 1
     bar = lambda ep, name, n, cls: f'<div class="vbar" title="Tập {int(ep[2:])} · {name}: {n} view"><i class="{cls}" style="width:{n/top*85:.1f}%"></i><span>{n}</span></div>'
     rows = ''.join(f'<div class="vrow"><b>Tập {int(ep[2:])}</b><div>{bar(ep, "bản đầy đủ", f, "s1")}{bar(ep, "các Short", s, "s2")}</div></div>' for ep, f, s in data)
-    total = {p: sum(v.get(p, {}).get('views', 0) for v in soc.values()) for p in ('facebook', 'tiktok')}
+    total = {p: sum(v.get(p, {}).get('views') or 0 for v in soc.values()) for p in ('facebook', 'tiktok')}
     other = (f'Facebook: {total["facebook"]} lượt hiển thị · TikTok: {total["tiktok"]} lượt xem' if soc else 'Facebook và TikTok: chưa có số, sẽ có sau lượt đăng 08:30 kế tiếp')
     return (f'<h2>View YouTube theo tập</h2><div class="card"><div class="legend"><span><i class="s1"></i>Bản đầy đủ</span><span><i class="s2"></i>Tổng các Short</span></div>{rows}'
             f'<p class="mute">{other}</p></div>')
@@ -197,7 +197,7 @@ def build(offline=False, panel=None, live=None):
                  chart=[[ep, sum(v['views'] for k, v in vids.items() if k == ep+'-full'), sum(v['views'] for k, v in vids.items() if k.startswith(ep+'-s'))]
                         for ep in sorted({k[:4] for k, v in vids.items() if v['public']})],
                  net=net, publish_queue=sorted({i[:4] for i in loose}),
-                 social={p: sum(v.get(p, {}).get('views', 0) for v in soc.values()) for p in ('facebook', 'tiktok')} if soc else None)
+                 social={p: sum(v.get(p, {}).get('views') or 0 for v in soc.values()) for p in ('facebook', 'tiktok')} if soc else None)
     office = '<a class="go" href="/office3d">🏢 Mở văn phòng 3D</a>'
     note = '' if fetched else ' · Không kết nối được GitHub, đang hiện dữ liệu trên máy'
     OUT.parent.mkdir(exist_ok=True)

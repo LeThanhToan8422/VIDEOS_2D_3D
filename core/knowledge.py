@@ -3,7 +3,7 @@
 - Bài học của khâu viết được đưa vào lời dặn biên kịch và người dựng cảnh; bài học của engine thành danh sách việc sửa.
 - Đã sửa thì đánh dấu; lỗi xuất hiện lại sau đó thì mở lại."""
 import json, re, unicodedata
-from core import db
+from core import agents, db, memory
 
 # nhóm: (ai sửa, lời dặn, từ khoá để xếp nhóm khi báo cáo không ghi nhóm)
 CATEGORIES = {
@@ -80,7 +80,7 @@ def brief_for(series_id):
     """dùng trong công cụ của series: lỗi database không được làm hỏng việc viết/dựng"""
     try:
         con = db.connect()
-        try: ingest(con); return brief(con, series_id)
+        try: ingest(con); return '\n'.join(x for x in (brief(con, series_id), memory.brief(con)) if x)
         finally: con.close()
     except Exception as e:  # noqa
         print('không đọc được bộ nhớ bài học:', e); return ''
@@ -88,6 +88,7 @@ def brief_for(series_id):
 
 def resolve(con, series_id, category, actor, note):
     """đánh dấu đã sửa"""
+    agents.require(con, actor, 'decide')
     with db.tx(con):
         k = con.execute('SELECT * FROM knowledge_entries WHERE series_id=? AND category=?', (series_id, category)).fetchone()
         if not k or not note.strip(): raise ValueError('không có bài học này, hoặc thiếu ghi chú đã sửa gì')

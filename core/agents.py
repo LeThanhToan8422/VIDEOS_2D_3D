@@ -16,6 +16,18 @@ ROSTER = [
 ]
 
 
+# tác nhân hệ thống (không phải nhân sự) và việc chúng được làm
+SYSTEM = {'orchestrator': ['approve.content']}
+
+
+def require(con, actor, action):
+    """chặn ở backend: chủ sở hữu được mọi việc; nhân sự theo danh bạ (bị tắt thì không được gì)"""
+    if actor == 'owner': return
+    row = con.execute('SELECT enabled FROM agents WHERE agent_id=?', (actor,)).fetchone()
+    caps = SYSTEM.get(actor) or next((c for aid, _, _, _, c in ROSTER if aid == actor), [])
+    if action not in caps or (row and not row['enabled']): raise PermissionError(f'{actor} không được làm: {action}')
+
+
 def seed(con):
     with db.tx(con):
         for aid, name, role, level, caps in ROSTER:

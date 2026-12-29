@@ -1,0 +1,24 @@
+name: watch-minchill
+# Canh sổ đăng, độc lập với máy render. Chỉ đọc sổ và ghi series/watch.json (văn phòng đọc sau khi fetch).
+on:
+  schedule:
+    - cron: '0 6 * * *'    # 13:00 giờ VN, sau giờ đăng
+  workflow_dispatch:
+concurrency: watch-minchill
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -X utf8 -m core.watch
+      - name: Lưu nếu đổi
+        run: |
+          git add series/watch.json
+          git diff --cached --quiet && exit 0
+          git config user.name "tdk-bot"; git config user.email "tdk-bot@users.noreply.github.com"
+          git commit -m "watch: state"
+          git pull --rebase && git push

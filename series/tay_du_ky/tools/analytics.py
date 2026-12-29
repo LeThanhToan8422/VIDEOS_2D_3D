@@ -64,6 +64,11 @@ def seconds(iso):
     d, h, mi, s = (int(x or 0) for x in m.groups()); return d*86400+h*3600+mi*60+s
 
 
+def num(s, key):
+    """số YouTube trả về; không trả (đã ẩn) thì None, không phải 0"""
+    return int(s[key]) if key in s else None
+
+
 def videos(st):
     return {v['youtube']['id']: k for k, v in st.items() if k != 'days' and v.get('youtube', {}).get('id')}
 
@@ -85,7 +90,7 @@ def cmd_collect(a):
         for x in r.json()['items']:
             s = x['statistics']
             now[ids[x['id']]] = dict(video=x['id'], public=x['status']['privacyStatus'] == 'public', length=seconds(x['contentDetails']['duration']),
-                                     views=int(s.get('viewCount', 0)), likes=int(s.get('likeCount', 0)), comments=int(s.get('commentCount', 0)))
+                                     views=int(s.get('viewCount', 0)), likes=num(s, 'likeCount'), comments=num(s, 'commentCount'))
     note = ''; ret = P.jload(RETENTION, {})
     pub = [v['video'] for v in now.values() if v['public']]
     try:
@@ -135,14 +140,14 @@ def cmd_report(a):
     order = lambda k: (int(k[2:4]), 0 if k.endswith('full') else int(k.split('-s')[1]))
     L = [f'# Báo cáo YouTube ngày {today}', '']
     tot = sum(v['views'] for v in pub.values())
-    L.append(f'{len(pub)} video công khai, {tot} view, {sum(v["likes"] for v in pub.values())} like, {sum(v["comments"] for v in pub.values())} bình luận.'
+    L.append(f'{len(pub)} video công khai, {tot} view, {sum(v["likes"] or 0 for v in pub.values())} like, {sum(v["comments"] or 0 for v in pub.values())} bình luận.'
              + (f' Tăng {tot-sum(v["views"] for v in prev.values() if v["public"])} view so với {old[-1]}.' if old else ''))
     if hist[today]['analytics_error']: L += ['', f'**Chưa có thời gian xem và tỉ lệ giữ chân:** {hist[today]["analytics_error"]}']
     if tot < MIN_VIEWS*max(1, len(pub)): L += ['', f'**Ít dữ liệu:** trung bình dưới {MIN_VIEWS} view mỗi video, so sánh bên dưới chỉ để tham khảo.']
     L += ['', '| Video | View | +7 ngày | Like | Bình luận | Xem trung bình | % đã xem |', '|---|---|---|---|---|---|---|']
     for k in sorted(pub, key=order):
         v = pub[k]; an = v.get('analytics', {})
-        L.append(f"| [{k}](https://youtu.be/{v['video']}) | {v['views']} | {v['views']-prev[k]['views'] if k in prev else '–'} | {v['likes']} | {v['comments']} | "
+        L.append(f"| [{k}](https://youtu.be/{v['video']}) | {v['views']} | {v['views']-prev[k]['views'] if k in prev else '–'} | {'–' if v['likes'] is None else v['likes']} | {'–' if v['comments'] is None else v['comments']} | "
                  f"{mmss(an['averageViewDuration']) if an else '–'} | {str(round(an['averageViewPercentage']))+'%' if an else '–'} |")
     L += ['', '## Full so với Shorts', '']
     for name, group in (('Full', [v for k, v in pub.items() if k.endswith('full')]), ('Shorts', [v for k, v in pub.items() if not k.endswith('full')])):

@@ -1,7 +1,7 @@
 """Hard gate kỹ thuật (đặc tả §12.1): lỗi là chặn đăng, điểm cao cũng không qua. Đo bằng ffprobe/ffmpeg, không dùng AI.
 Một báo cáo cho một tập, gồm mọi file của tập đó kèm checksum, nên biết báo cáo ứng với đúng bản video nào."""
 import json, re, subprocess
-from core import config, db, importer
+from core import config, db, importer, privacy
 
 REVIEWER = 'qa.technical'
 
@@ -72,6 +72,9 @@ def episode(con, episode_id, root=importer.ROOT, measure=measure, log=print):
         else: files[r['storage_uri']] = {'sha256': None, 'fail': ['không còn file'], 'warn': []}
         log(('!! ' if files[r['storage_uri']]['fail'] else 'OK ') + r['storage_uri'] + ''.join(f'\n     chặn: {x}' for x in files[r['storage_uri']]['fail'])
             + ''.join(f'\n     chú ý: {x}' for x in files[r['storage_uri']]['warn']), flush=True)
+    sid, ep = episode_id.split(':')
+    for note in privacy.episode(root, sid, int(ep[2:])):
+        for x in files.values(): x['fail'].append(note)
     passed = not any(x['fail'] for x in files.values())
     version = run(['ffmpeg', '-version']).stdout.split('\n')[0][:80]
     with db.tx(con):

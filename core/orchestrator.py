@@ -6,7 +6,7 @@ nên tắt giữa chừng rồi chạy lại vẫn đúng. Bước riêng của 
   build, review, package : script nhận một đối số epNN. Thoát mã 0 = xong, 75 = để sau (vd hết hạn mức), khác = lỗi.
 Tập đã đăng, đang giữ, hoặc đã có trên kho đăng thì không đụng tới. Tập đã có video full thì không dựng/render lại."""
 import json, pathlib, subprocess, sys
-from core import config, db, importer, knowledge, pipeline, preview, queue, render, state
+from core import breaker, config, db, importer, knowledge, pipeline, preview, queue, render, state
 from core.publishing import channel
 
 REVIEWER = 'qa.content'
@@ -125,16 +125,27 @@ def live(con, only):
     return bool(con.execute("SELECT count(*) FROM tasks WHERE lane IN ('ai','publish','cpu') AND status IN ('QUEUED','RETRY_WAIT','RUNNING')").fetchone()[0])
 
 
-def command(root, stage, run=subprocess.run):
-    """handler chạy script của series cho một bước"""
+def command(root, stage, run=subprocess.run, path=None):
+    """handler chạy script của series cho một bước. path: database để ngắt mạch khi Claude lỗi liên tiếp"""
+    provider = 'claude' if STAGE_LANE.get(stage) == 'ai' else 'github'
+    def circuit(act, *a):
+        if not path: return 0
+        con = db.connect(path)
+        try: return act(con, provider, *a)
+        finally: con.close()
     def handler(payload, task):
+        rest = circuit(breaker.wait)
+        if rest: raise queue.Later(rest, f'{provider} đang nghỉ vì lỗi liên tiếp')
         sd = root/'series'/payload['series']
         script = sd/json.loads((sd/'series.json').read_text('utf-8'))['pipeline'][stage]
         r = run([sys.executable, '-X', 'utf8', str(script), payload['ep']], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=6*3600)
         if r.returncode == LATER: raise queue.Later(3600, (r.stdout or '').strip()[-200:] or 'để sau')
-        if r.returncode: raise RuntimeError((r.stderr or r.stdout or f'thoát mã {r.returncode}').strip()[-400:])
+        if r.returncode:
+            why = (r.stderr or r.stdout or f'thoát mã {r.returncode}').strip()[-400:]
+            circuit(breaker.fail, why); raise RuntimeError(why)
+        circuit(breaker.ok)
     return handler
 
 
 def handlers(path, root=importer.ROOT):
-    return {'qa': pipeline.handle_qa(path, root), **{s: command(root, s) for s in STAGE_LANE}}
+    return {'qa': pipeline.handle_qa(path, root), **{s: command(root, s, path=path) for s in STAGE_LANE}}

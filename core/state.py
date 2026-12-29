@@ -1,5 +1,5 @@
 """Chuyển trạng thái chỉ qua đây: kiểm tra đường đi hợp lệ, điều kiện, và ghi nhật ký (from, to, actor, lý do)."""
-from core import db
+from core import agents, db
 
 _E = 'IDEA RESEARCHING PLANNED SCRIPT_DRAFT SCRIPT_REVIEW SCRIPT_APPROVED IN_PRODUCTION QUALITY_REVIEW APPROVED READY_TO_PUBLISH SCHEDULED PUBLISHED ANALYZING COMPLETED'.split()
 EPISODE = {a: {b} for a, b in zip(_E, _E[1:])}
@@ -42,6 +42,7 @@ def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None)
     from core import config
     with db.tx(con):
         if to == 'APPROVED':
+            agents.require(con, actor, 'approve.content')
             rows = con.execute("SELECT reviewer, gates_passed, score FROM qa_reports WHERE episode_id=? AND reviewer!='qa.preview' ORDER BY created_at, rowid", (episode_id,)).fetchall()
             latest = {r['reviewer']: r for r in rows}                  # mỗi người kiểm chỉ tính báo cáo mới nhất
             scored = [r['score'] for r in rows if r['score'] is not None]

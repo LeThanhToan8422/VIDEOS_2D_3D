@@ -1,7 +1,7 @@
 """Sếp điều hành theo luật (không tốn token): đọc trạng thái THẬT -> quyết theo policy -> ghi sổ quyết định -> làm việc được phép.
 Việc nằm ngoài danh sách ACTIONS chỉ được báo, không tự làm. Họp hằng ngày và xem lại hằng tuần viết thành biên bản."""
 import datetime as dt, pathlib
-from core import agents, analytics, budget, community, config, db, decisions, knowledge, queue
+from core import actions as plan, agents, analytics, budget, community, config, db, decisions, knowledge, queue
 
 SAFE_RETRY = ('qa', 'render', 'preview', 'review')       # chạy lại không tạo gì ra ngoài
 
@@ -46,9 +46,13 @@ def step(con, actions=None, actor='ceo'):
     if not agents.allowed(con, actor, 'decide'): raise PermissionError(f'{actor} không được quyết định')
     s = snapshot(con); found = problems(con, s); new = []
     decisions.review(con, {p[0] for p in found})
+    still = {p[0] for p in found}
+    for a in plan.open_list(con):
+        if not a['key'].startswith('weekly:') and a['key'] not in still: plan.close(con, a['key'], 'vấn đề đã hết')
     for key, evidence, options, decision, reason, expected, action in found:
         if not decisions.record(con, key, actor, evidence, options, decision, reason, expected): continue
         new.append((key, decision))
+        plan.add(con, key, f'{decision}: {reason}'[:200], 'writer' if key == 'backlog' else 'publisher' if key == 'posts' else 'engineer')
         if not action: continue
         try:
             if action[0] == 'requeue': queue.requeue(con, action[1], actor, 'Sếp: chạy lại một lần')
@@ -70,6 +74,8 @@ def meeting(con, folder, now=None):
     lines += ['', '## Bài học hay lặp'] + [f"- {x['category']} ({x['times']} lần): {x['advice']}" for x in knowledge.lessons(con)[:5]]
     if now.weekday() == 0:
         w = analytics.weekly(con, now.date().isoformat()); lines += ['', '## Xem lại tuần'] + [f'- {x}' for x in w['lines']]
+        for i, x in enumerate(w['actions']): plan.add(con, f'weekly:{now.date()}:{i}', x, 'analyst')
+    lines += ['', '## Kế hoạch hành động'] + [f"- {a['title']} – {a['owner']}, hạn {a['due']}" + (' (QUÁ HẠN)' if a['late'] else '') for a in plan.open_list(con)]
     folder.mkdir(parents=True, exist_ok=True); f.write_text('\n'.join(lines) + '\n', 'utf-8')
     with db.tx(con): db.audit(con, 'ceo', 'meeting', f.name)
     return f
