@@ -21,12 +21,22 @@ def checks(tree, changed, test_cmd=None):
         r = subprocess.run([sys.executable, '-X', 'utf8', '-m', 'pyflakes', *py], cwd=tree, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
         hard = [l for l in r.stdout.splitlines() if 'undefined name' in l and 'unable to detect' not in l]
         if hard: return 'lint: ' + hard[0][-200:]
+    note = typecheck(tree, changed)
+    if note: return note
     r = subprocess.run(test_cmd or [sys.executable, '-X', 'utf8', '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.'], cwd=tree, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1800)
     if r.returncode: return 'test không qua: ' + r.stderr.strip()[-300:]
     if (tree/'core'/'db.py').exists():                                    # health: bản mới mở được một database trống
         probe = 'import tempfile,pathlib; from core import db; db.connect(pathlib.Path(tempfile.mkdtemp())/"h.db").close()'
         r = subprocess.run([sys.executable, '-X', 'utf8', '-c', probe], cwd=tree, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120)
         if r.returncode: return 'không mở được database: ' + r.stderr.strip()[-300:]
+
+
+def typecheck(tree, changed):
+    """kiểm kiểu khi bản sửa đụng core/ (mypy chưa cài thì bỏ qua)"""
+    if not any(p.startswith('core/') and p.endswith('.py') for p in changed): return None
+    r = subprocess.run([sys.executable, '-X', 'utf8', '-m', 'mypy', 'core', '--ignore-missing-imports', '--cache-dir', str(tree.parent/'mypy')], cwd=tree, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
+    errors = [line for line in r.stdout.splitlines() if ': error:' in line]
+    if r.returncode and errors: return 'kiểm kiểu: ' + errors[0][-200:]
 
 
 def apply(con, branch, repo, test_cmd=None, actor='ceo'):

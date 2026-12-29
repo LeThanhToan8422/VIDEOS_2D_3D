@@ -7,6 +7,9 @@ from core.publishing import channel as ch
 from core.publishing.errors import NotSent
 
 
+STOP_AFTER = 3      # lỗi liên tiếp của một nền tảng thì nghỉ hết lượt
+
+
 class CheckpointFailed(Exception):
     """không lưu bền được sổ đăng: dừng cả lượt, không gửi gì thêm"""
 
@@ -94,7 +97,7 @@ def run(platforms, go=False, one_day_ahead=False, at=None, local_ok=False, check
     queues = {sid: ch.pending(states[sid], platforms, every[sid]) for sid in ok}
     ads = ads or adapters(platforms)
     yt = next((a for a in ads if a.name == 'youtube'), None)
-    failed = []
+    failed = []; streak = {}                                      # nền tảng -> số lỗi liên tiếp trong lượt này
     if not any(queues.values()): print('Không còn gì để đăng (chưa có tập mới render xong / đã đăng hết).')
     for it, day in ch.schedule(states, queues, ok, one_day_ahead):
         se = every[it['series']]; st = states[se.id]
@@ -105,7 +108,10 @@ def run(platforms, go=False, one_day_ahead=False, at=None, local_ok=False, check
             if st[it['id']].get(ad.name, {}).get('state') in ch.DONE: continue
             print(f"{'GỬI' if go else 'CHẠY THỬ'} {it['id']:9} -> {ad.name:8} hẹn {due.isoformat(timespec='minutes')}  {it['title'][:50]}")
             if not go: continue
+            if streak.get(ad.name, 0) >= STOP_AFTER:               # ngắt mạch: nền tảng đang hỏng thì không dồn thêm, lượt sau thử lại
+                print(f'   bỏ qua: {ad.name} vừa lỗi {STOP_AFTER} lần liên tiếp'); failed.append(f"{se.id}/{it['id']}/{ad.name} (skipped)"); continue
             outcome, note = deliver(ad, it, se, st, due, checkpoint)
+            streak[ad.name] = 0 if outcome in ('sent', 'found') else streak.get(ad.name, 0) + (outcome in ('error', 'unknown') or str(note).startswith('không đối chiếu'))      # bài kẹt vì quá số lần thử không tính
             print(f'   {outcome}: {str(note)[:200]}')
             if outcome not in ('sent', 'found'): failed.append(f"{se.id}/{it['id']}/{ad.name} ({outcome})")
     if go and yt:

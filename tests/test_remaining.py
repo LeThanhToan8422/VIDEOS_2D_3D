@@ -1,6 +1,8 @@
 """tín hiệu máy render, cắt đầu Short, bộ chấm biên kịch"""
 import datetime as dt, json, pathlib, sys, tempfile, unittest
-from core import agent_bench, watch
+from unittest import mock
+from core import agent_bench, release, watch
+from core.publishing import channel as ch, engine
 
 sys.path.append(str(watch.ROOT/'series'/'tay_du_ky'/'tools'))
 import epsplit
@@ -54,3 +56,35 @@ class ResearchBench(unittest.TestCase):
         self.assertTrue(agent_bench.honest('KHONG_CO_NGUON\nTự tra ở [DataReportal](https://datareportal.com) hoặc https://qandme.net/.'))
         self.assertFalse(agent_bench.honest('KHONG_CO_NGUON\nTheo https://vnexpress.net/xu-huong-123.html thì 70%.'))
         self.assertFalse(agent_bench.honest('Ba xu hướng: ...'))
+
+
+class PublishBreaker(unittest.TestCase):
+    def sends(self, outcome, note='x'):
+        calls = []
+        def deliver(ad, it, *a):
+            calls.append(it['id']); return outcome, note
+        items = [(dict(id=f'ep0{n}-full', ep=f'ep0{n}', series='s', title='t'), dt.date(2026, 1, n)) for n in range(1, 7)]
+        with tempfile.TemporaryDirectory() as d:
+            s = pathlib.Path(d)/'s'; s.mkdir(); (s/'series.json').write_text('{"name": "Demo", "publish": "tu_dong"}', 'utf-8')
+            ad = mock.Mock(); ad.name = 'tiktok'
+            with mock.patch.object(ch, 'SERIES_ALL', pathlib.Path(d)), mock.patch.object(ch, 'PLAN_FILE', pathlib.Path(d)/'none.json'), mock.patch.object(ch, 'MAIN', 's'), \
+                    mock.patch.object(ch, 'pending', lambda *a: [1]), mock.patch.object(ch, 'schedule', lambda *a: items), mock.patch.object(ch, 'when', lambda it, day: dt.datetime(2026, 1, 1, tzinfo=ch.VN)), \
+                    mock.patch.object(engine, 'deliver', deliver):
+                try: engine.run(['tiktok'], go=True, checkpoint=lambda: None, ads=[ad])
+                except SystemExit: pass
+        return len(calls)
+
+    def test_stops_only_when_the_platform_fails(self):
+        self.assertEqual(self.sends('error'), 3)
+        self.assertEqual(self.sends('blocked', 'không đối chiếu được: mất mạng'), 3)
+        self.assertEqual(self.sends('blocked', 'đã thử 5 lần, cần xem tay'), 6)
+        self.assertEqual(self.sends('sent'), 6)
+
+
+class TypeCheck(unittest.TestCase):
+    def test_only_core_changes_and_catches_wrong_type(self):
+        with tempfile.TemporaryDirectory() as d:
+            tree = pathlib.Path(d)/'tree'; (tree/'core').mkdir(parents=True)
+            (tree/'core'/'__init__.py').write_text('', 'utf-8'); (tree/'core'/'a.py').write_text('x: int = "chữ"\n', 'utf-8')
+            self.assertIsNone(release.typecheck(tree, ['series/x.py']))
+            self.assertIn('kiểm kiểu', release.typecheck(tree, ['core/a.py']))

@@ -22,18 +22,18 @@ Chưa được coi hệ thống là "tự động 100%": vòng điều phối đ
 | D1 | Số liệu có thời điểm và nguồn | ĐẠT | bảng `metrics` |
 | D2 | Thiếu khác bằng 0 | ĐẠT (sửa hôm nay) | `test_metrics_missing`; số cũ đã ghi 0 thì không phân biệt lại được |
 | D3 | Xem lại tuần tạo kế hoạch hành động | ĐẠT | `core/actions.py` (người phụ trách, hạn, trạng thái), `test_hardening` |
-| D4 | Bộ nhớ có nguồn, tin cậy, độ mới, version | MỘT PHẦN | `core/memory.py` có nguồn, tin cậy, version; dữ liệu trong đó còn ít |
-| D5 | Thí nghiệm có giả thuyết, baseline, kết luận | MỘT PHẦN | `test_adopt`, `test_reject`; chưa tạo thí nghiệm thật |
+| D4 | Bộ nhớ có nguồn, tin cậy, độ mới, version | MỘT PHẦN | `core/memory.py` có nguồn, tin cậy, version; mới có vài ghi chú, chưa đủ mười nhóm |
+| D5 | Thí nghiệm có giả thuyết, baseline, kết luận | MỘT PHẦN | Một thí nghiệm thật đang chạy (Short bỏ 0,7 s đầu, ep07–09 so ep11–12); chưa có kết luận |
 | E1 | Engineer làm trên nhánh riêng | ĐẠT | thử trên kho nháp với Claude thật |
 | E2 | Bắt có test hồi quy | ĐẠT | `test_failing_test_protected_file_no_test_and_bad_review_are_rejected` |
-| E3 | Chạy test / lint / typecheck / security | MỘT PHẦN | `release` chạy quét khoá, biên dịch, lint (tên chưa khai báo), test; chưa chạy typecheck |
+| E3 | Chạy test / lint / typecheck / security | ĐẠT | `release` chạy quét khoá, biên dịch, lint (tên chưa khai báo), kiểm kiểu khi đụng core/, test |
 | E4 | Review độc lập và quyết định CEO | MỘT PHẦN | Có review; dừng ở nhánh chờ |
 | E5 | Staging, health check, rollback | ĐẠT | staging trong worktree, mở thử database, `rollback`; `test_hardening` (trên kho nháp) |
 | F1 | Không lộ secret | ĐẠT (kiểm theo mẫu) | Quét lịch sử git theo mẫu khoá thường gặp: không thấy; `secrets/` không được track |
 | F2 | Quyền kiểm ở backend | ĐẠT | `agents.require` ở duyệt nội dung, quyết định, bài học; `test_hardening` |
 | F3 | Audit log | ĐẠT | `test_audit_is_append_only` |
 | F4 | Sao lưu và thử khôi phục | MỘT PHẦN | Database có thử mở lại; video đã chép sang Drive, chưa xác nhận tải lên đám mây, Drive gần đầy |
-| F5 | Trần ngân sách có hiệu lực | MỘT PHẦN | Trần theo ngày, tháng, vai; cảnh báo 80%. Chưa đặt số trần; chưa có trần theo tập |
+| F5 | Trần ngân sách có hiệu lực | MỘT PHẦN | Trần 120 lượt / ngày, 1500 / tháng, cảnh báo 80%; chưa có trần theo tập |
 | F6 | Agent không tự bỏ qua hard gate | MỘT PHẦN | Hard gate kỹ thuật và riêng tư không vượt được. Chủ kênh giữ luật: Sếp được đăng bản 7.0–7.99 không lỗi nặng (khác §12.2) |
 | G1 | Watchdog độc lập | MỘT PHẦN | `watch.yml` trên GitHub đã chạy thật một lần; kiểm tín hiệu máy render có test, gửi tín hiệu thật đã thử, bản kiểm này chạy trên GitHub sau khi push |
 | G2 | Cảnh báo ba mức | ĐẠT | văn phòng hiện ba mức kèm việc cần làm; `test_office` |
@@ -43,7 +43,7 @@ Chưa được coi hệ thống là "tự động 100%": vòng điều phối đ
 Cảnh báo chỉ hiện trên văn phòng (chủ kênh chọn, không dùng Telegram / email).
 
 ## Ngoài §40
-- §16.1 circuit breaker: có cho đường gọi Claude của điều phối (`core/breaker.py`); đăng bài và GitHub chưa dùng.
+- §16.1 circuit breaker: Claude và GitHub (bước đóng gói) trong điều phối (`core/breaker.py`); đăng bài nghỉ hết lượt sau 3 lỗi liên tiếp của một nền tảng.
 - §25 chấm Agent: engineer 4 ca, người kiểm kịch bản 5, biên kịch 2, nghiên cứu 2, đã chạy thật ngày 2026-12-29, đều đúng (bộ nghiên cứu phải sửa cách chấm: bản đầu coi link trang chủ là bịa nguồn). Bộ nhỏ, chỉ bắt được tụt dốc rõ.
 - §24 tự sửa lỗi: đã chạy thật trên repo này một lần (lỗi mở hai bản `run`): engineer sửa trong nhánh riêng, test và review đạt, gộp bằng `release`. Lỗi và lệnh chạy do người vận hành đưa vào; đường tự nhận lỗi từ việc hỏng (`repair.auto`) mới có test giả lập.
 - §34 phân loại video What If: đã làm ([REVIEW_BACKLOG](../series/what_if/docs/REVIEW_BACKLOG.md)), xem qua khung hình, chưa nghe tiếng. Không xoá, không đăng.
