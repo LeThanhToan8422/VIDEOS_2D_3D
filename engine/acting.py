@@ -1,5 +1,5 @@
 """Exaggerated cartoon acting: expression kinds, speech squash&stretch, head wobble, gesture cycling, emote FX, camera punch."""
-import math, numpy as np, cairo, wave
+import math, numpy as np, cairo, cv2, wave
 from chibi import H, ell, poly, fs, stroke_curve
 def envelope(path, fps=24):
     w = wave.open(path); n = w.getnframes(); sr = w.getframerate(); d = np.frombuffer(w.readframes(n), np.int16).astype(np.float32)/32768
@@ -81,16 +81,27 @@ def fx_draw(cr, kind, x, y, s, t):
 
 # ---------------------------------------------------------------- screen-space helpers shared by scenes
 W, HH = 1920, 1080
+def _pixels(sf):
+    """(rgb, alpha) cả khung, nhưng chỉ đổi số trong vùng có nét vẽ"""
+    sf.flush(); raw = np.frombuffer(sf.get_data(), np.uint8).reshape(HH, W, 4)
+    rgb = np.zeros((HH, W, 3), np.float32); al = np.zeros((HH, W, 1), np.float32)
+    x, y, w, h = cv2.boundingRect(raw[..., 3])
+    if w and h:
+        a = raw[y:y+h, x:x+w].astype(np.float32)/255; k = a[..., 3:4]
+        rgb[y:y+h, x:x+w] = np.where(k > 1e-4, a[..., [2, 1, 0]]/np.maximum(k, 1e-4), 0); al[y:y+h, x:x+w] = k
+    return rgb, al
 def overlay_world(items, zoom, focus, pan=0):
     """items: (fn(cr, sx, sy, s), world_x, world_y, size). Returns (rgb, alpha) arrays."""
     sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, HH); cr = cairo.Context(sf)
     for fn, wx, wy, s in items:
         fn(cr, (wx-focus[0]-pan)*zoom+W/2, (wy-focus[1])*zoom+HH/2, s*zoom)
-    a = np.frombuffer(sf.get_data(), np.uint8).reshape(HH, W, 4).astype(np.float32)/255; al = a[..., 3:4]
-    return np.where(al > 1e-4, a[..., [2, 1, 0]]/np.maximum(al, 1e-4), 0), al
+    return _pixels(sf)
 def screen_layer(fn):
     sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, HH); cr = cairo.Context(sf); fn(cr)
-    a = np.frombuffer(sf.get_data(), np.uint8).reshape(HH, W, 4).astype(np.float32)/255; al = a[..., 3:4]
-    return np.where(al > 1e-4, a[..., [2, 1, 0]]/np.maximum(al, 1e-4), 0), al
+    return _pixels(sf)
 def blend(acc, layer, k=1.0):
-    rgb, al = layer; al = al*k; return acc*(1-al)+rgb*al
+    rgb, al = layer; out = acc.copy()
+    x, y, w, h = cv2.boundingRect((al[..., 0] > 0).astype(np.uint8))
+    if w and h:
+        a = al[y:y+h, x:x+w]*k; out[y:y+h, x:x+w] = acc[y:y+h, x:x+w]*(1-a)+rgb[y:y+h, x:x+w]*a
+    return out

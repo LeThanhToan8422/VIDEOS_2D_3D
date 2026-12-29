@@ -303,14 +303,19 @@ def grade(rgb, exposure=1.0, shadow_tint=(.03, .02, .10), hi_tint=(1.04, 1.0, .9
     rgb = np.clip(rgb*np.array(hi_tint, np.float32), 0, 1)
     return rgb*rgb*(3-2*rgb)*.55+rgb*.45
 
+_POST = {}                                  # vien toi + nhieu hat giong het o moi khung: tinh mot lan
 def post(rgb, bloom=.4, thr=.7, vig=.5, grain=.018, seed=3, **_):
     br = np.clip((rgb-thr)/(1-thr), 0, 1)
-    bl = cv2.GaussianBlur(br, (0, 0), 38)*.8+cv2.GaussianBlur(br, (0, 0), 12)*.6
-    rgb = np.clip(rgb+bl*bloom, 0, 1)
-    yy, xx = np.mgrid[0:HH, 0:W]; d = np.sqrt(((xx-W/2)/(W*.62))**2+((yy-HH/2)/(HH*.68))**2)
-    rgb = rgb*(1-vig*np.clip(d-.35, 0, 1)**1.6)[..., None]
-    rgb = rgb+np.random.default_rng(seed).normal(0, grain, (HH, W))[..., None]
-    return np.clip(rgb, 0, 1)
+    small = cv2.resize(br, (W//4, HH//4), interpolation=cv2.INTER_AREA)      # quang sang rat mem: lam mo o 1/4 khung la du
+    if bloom and small.max() > 0:
+        bl = cv2.GaussianBlur(small, (0, 0), 38/4)*.8+cv2.GaussianBlur(small, (0, 0), 12/4)*.6
+        rgb = np.clip(rgb+cv2.resize(bl, (W, HH), interpolation=cv2.INTER_LINEAR)*bloom, 0, 1)
+    key = (vig, grain, seed)
+    if key not in _POST:
+        yy, xx = np.mgrid[0:HH, 0:W].astype(np.float32); d = np.sqrt(((xx-W/2)/(W*.62))**2+((yy-HH/2)/(HH*.68))**2)
+        _POST[key] = ((1-vig*np.clip(d-.35, 0, 1)**1.6).astype(np.float32)[..., None], np.random.default_rng(seed).normal(0, grain, (HH, W)).astype(np.float32)[..., None])
+    v, g = _POST[key]
+    return np.clip(rgb*v+g, 0, 1)
 
 def surf_to_rgba(sf):
     a = np.frombuffer(sf.get_data(), np.uint8).reshape(HH, W, 4).astype(np.float32)/255
