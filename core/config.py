@@ -32,6 +32,7 @@ SPEC = {
     'budget.daily_calls': (None, lambda v: v is None or type(v) is int and v > 0, True),
     'budget.monthly_calls': (None, lambda v: v is None or type(v) is int and v > 0, True),
     'budget.role_daily_calls': ({}, lambda v: isinstance(v, dict) and all(type(n) is int and n >= 0 for n in v.values()), True),
+    'budget.episode_calls': (None, lambda v: v is None or type(v) is int and v > 0, True),     # tổng lượt cho một tập / một việc của series
     'budget.alert_percent': (80, integer(10, 100), True),
     'retention.delete_published_local': (False, lambda v: type(v) is bool, True),
     'ceo.use_claude': (False, lambda v: type(v) is bool, True),

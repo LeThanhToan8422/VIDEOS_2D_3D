@@ -1,7 +1,7 @@
 """tín hiệu máy render, cắt đầu Short, bộ chấm biên kịch"""
 import datetime as dt, json, pathlib, sys, tempfile, unittest
 from unittest import mock
-from core import agent_bench, release, watch
+from core import agent_bench, budget, config, db, release, watch
 from core.publishing import channel as ch, engine
 
 sys.path.append(str(watch.ROOT/'series'/'tay_du_ky'/'tools'))
@@ -88,3 +88,16 @@ class TypeCheck(unittest.TestCase):
             (tree/'core'/'__init__.py').write_text('', 'utf-8'); (tree/'core'/'a.py').write_text('x: int = "chữ"\n', 'utf-8')
             self.assertIsNone(release.typecheck(tree, ['series/x.py']))
             self.assertIn('kiểm kiểu', release.typecheck(tree, ['core/a.py']))
+
+
+class EpisodeBudget(unittest.TestCase):
+    def test_cap_counts_only_that_episode(self):
+        with tempfile.TemporaryDirectory() as d:
+            con = db.connect(pathlib.Path(d)/'x.db')
+            try:
+                config.set(con, 'budget.episode_calls', 2, 'owner', 'x')
+                with mock.patch.dict('os.environ', {'CHILL_EPISODE': 's:ep01'}):
+                    budget.record(con, 'qa'); self.assertIsNone(budget.over(con))
+                    budget.record(con, 'qa'); self.assertIn('s:ep01', budget.over(con))
+                with mock.patch.dict('os.environ', {'CHILL_EPISODE': 's:ep02'}): self.assertIsNone(budget.over(con))
+            finally: con.close()

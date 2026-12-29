@@ -5,7 +5,7 @@ nên tắt giữa chừng rồi chạy lại vẫn đúng. Bước riêng của 
   script  : mẫu file kịch bản cần dựng tự động        built  : file cho biết tập đã dựng xong
   build, review, package : script nhận một đối số epNN. Thoát mã 0 = xong, 75 = để sau (vd hết hạn mức), khác = lỗi.
 Tập đã đăng, đang giữ, hoặc đã có trên kho đăng thì không đụng tới. Tập đã có video full thì không dựng/render lại."""
-import json, pathlib, subprocess, sys
+import os, json, pathlib, subprocess, sys
 from core import breaker, config, db, decisions, importer, knowledge, pipeline, preview, queue, render, state
 from core.publishing import channel
 
@@ -156,7 +156,8 @@ def command(root, stage, run=subprocess.run, path=None):
         if rest: raise queue.Later(rest, f'{provider} đang nghỉ vì lỗi liên tiếp')
         sd = root/'series'/payload['series']
         script = sd/json.loads((sd/'series.json').read_text('utf-8'))['pipeline'][stage]
-        r = run([sys.executable, '-X', 'utf8', str(script), payload['ep']], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=6*3600)
+        r = run([sys.executable, '-X', 'utf8', str(script), payload['ep']], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=6*3600,
+                env={**os.environ, 'CHILL_EPISODE': f"{payload['series']}:{payload['ep']}"})
         if r.returncode == LATER: raise queue.Later(3600, (r.stdout or '').strip()[-200:] or 'để sau')
         if r.returncode:
             why = (r.stderr or r.stdout or f'thoát mã {r.returncode}').strip()[-400:]

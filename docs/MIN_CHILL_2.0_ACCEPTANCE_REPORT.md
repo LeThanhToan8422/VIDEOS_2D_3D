@@ -33,7 +33,7 @@ Chưa được coi hệ thống là "tự động 100%": vòng điều phối đ
 | F2 | Quyền kiểm ở backend | ĐẠT | `agents.require` ở duyệt nội dung, quyết định, bài học; `test_hardening` |
 | F3 | Audit log | ĐẠT | `test_audit_is_append_only` |
 | F4 | Sao lưu và thử khôi phục | MỘT PHẦN | Database có thử mở lại; video đã chép sang Drive, chưa xác nhận tải lên đám mây, Drive gần đầy |
-| F5 | Trần ngân sách có hiệu lực | MỘT PHẦN | Trần 120 lượt / ngày, 1500 / tháng, cảnh báo 80%; chưa có trần theo tập |
+| F5 | Trần ngân sách có hiệu lực | ĐẠT | Trần 120 lượt / ngày, 1500 / tháng, 60 / tập, cảnh báo 80%; trần theo vai có sẵn nhưng chưa đặt; `test_hardening`, `test_remaining` |
 | F6 | Agent không tự bỏ qua hard gate | MỘT PHẦN | Hard gate kỹ thuật và riêng tư không vượt được. Chủ kênh giữ luật: Sếp được đăng bản 7.0–7.99 không lỗi nặng (khác §12.2) |
 | G1 | Watchdog độc lập | MỘT PHẦN | `watch.yml` trên GitHub đã chạy thật một lần; kiểm tín hiệu máy render có test, gửi tín hiệu thật đã thử, bản kiểm này chạy trên GitHub sau khi push |
 | G2 | Cảnh báo ba mức | ĐẠT | văn phòng hiện ba mức kèm việc cần làm; `test_office` |

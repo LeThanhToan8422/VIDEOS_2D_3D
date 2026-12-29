@@ -1,6 +1,6 @@
 """Ngân sách gọi Claude: đếm mỗi lượt gọi theo ngày (giờ VN) và chặn khi chạm trần `budget.daily_calls` (chỉ chủ sở hữu đặt; None = không giới hạn).
 Gói thuê bao không cho biết tiền từng lượt nên đơn vị ngân sách là SỐ LƯỢT."""
-import contextlib, datetime as dt
+import contextlib, datetime as dt, os
 from core import config, db
 
 VN = dt.timezone(dt.timedelta(hours=7))
@@ -9,8 +9,13 @@ VN = dt.timezone(dt.timedelta(hours=7))
 def today(now=None): return (now or dt.datetime.now(VN)).astimezone(VN).date().isoformat()
 
 
+def episode():
+    """tập đang làm, do điều phối đặt cho tiến trình con"""
+    return os.environ.get('CHILL_EPISODE') or None
+
+
 def record(con, role, now=None):
-    with db.tx(con): con.execute('INSERT INTO claude_calls(at, day, role) VALUES(?,?,?)', (db.now(), today(now), role))
+    with db.tx(con): con.execute('INSERT INTO claude_calls(at, day, role, episode) VALUES(?,?,?,?)', (db.now(), today(now), role, episode()))
 
 
 def used(con, day=None): return con.execute('SELECT count(*) FROM claude_calls WHERE day=?', (day or today(),)).fetchone()[0]
@@ -28,6 +33,8 @@ def limits(con, role=None):
     if role:
         cap = config.get(con, 'budget.role_daily_calls').get(role)
         if cap is not None: out.append((f'vai {role} hôm nay', con.execute('SELECT count(*) FROM claude_calls WHERE day=? AND role=?', (today(), role)).fetchone()[0], cap))
+    if episode():
+        out.append((f'cho {episode()}', con.execute('SELECT count(*) FROM claude_calls WHERE episode=?', (episode(),)).fetchone()[0], config.get(con, 'budget.episode_calls')))
     return [x for x in out if x[2] is not None]
 
 
