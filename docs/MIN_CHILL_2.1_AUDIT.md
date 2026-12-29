@@ -53,3 +53,19 @@ Kênh cảnh báo: chủ kênh đã chọn chỉ hiện trên văn phòng, khôn
 
 ### Quay lui
 `git revert -m 1 <commit gộp>` rồi chạy lại `run`. Migration 008 chỉ thêm bảng, mã cũ chạy được với schema mới. Bản sao database trước khi nâng nằm cạnh `chill.db`.
+
+## 3. Xác minh trên môi trường thật sau khi gộp (29/12/2026, bản gộp `a6aa4d0`)
+
+Mục không có trong bảng này giữ nguyên trạng thái ở mục 2.
+
+| Mục | Trạng thái | Bằng chứng |
+|---|---|---|
+| P0.4 cửa chặn video | LIVE_VERIFIED (mẫu lỗi) | `bench media`: mọi mẫu lỗi bị chặn, mẫu tốt qua |
+| P0.6 backup, khôi phục | LIVE_VERIFIED | `restore-drill` ĐẠT: 5 video và 1 bản database theo manifest, ghi và đọc lại từ Drive |
+| P0.7 golive | LIVE_VERIFIED (lệnh kiểm); pilot vẫn **BLOCKED** | 4/5 điều kiện đạt; ep10 còn đang render |
+| P1.1 bình luận | LIVE_VERIFIED (soạn nháp) | 4 nháp, 1 bị giữ lại; không gửi bài nào |
+| P1.4 học từ sự cố / số liệu | LIVE_VERIFIED (chạy định kỳ) | routine `learning` chạy trong vòng công ty |
+| P1.5 chi phí | LIVE_VERIFIED | `cost`: lượt gọi theo vai, giờ render, hàng đợi |
+| P2.1 đánh giá tuần, tháng | LIVE_VERIFIED (lần đầu) | `meetings/2026-12-29_tuan.md`, `_thang.md`; 3 việc tuần và 1 việc tháng đã giao. Việc có xong và có hiệu quả hay không: CHƯA biết |
+| P2.1 tìm công nghệ mới | LIVE_VERIFIED (là giả thuyết) | Radar chỉ đọc bản tóm tắt tìm kiếm. Riêng mốc YouTube 01/02/2027 đã mở trang trợ giúp Google kiểm và ghi vào bộ nhớ |
+| Tiến bộ theo tháng | CHƯA CHỨNG MINH | bảng điểm 0 tốt hơn, 0 kém hơn, 9 chưa đủ số |
