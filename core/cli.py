@@ -10,9 +10,27 @@ def verify_posts(con):
     return verify.run(con)
 
 
+def lock_run():
+    """Khoá một bản `run` cho mỗi database. Hệ điều hành tự nhả khi tiến trình chết; file .run.lock cứ để nguyên. Trả None nếu đã có bản khác giữ."""
+    path = db.default_path().resolve(); path.parent.mkdir(parents=True, exist_ok=True)
+    f = open(f'{path}.run.lock', 'a')
+    try:
+        if os.name == 'nt':
+            import msvcrt; msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl; fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close(); return None
+    return f
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
-    a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
+    a = ap.parse_args(argv)
+    if a.cmd == 'run' and not a.only:
+        lock = lock_run()                     # giữ biến này tới khi main() thoát
+        if not lock: print('đã có một bản `run` khác đang chạy trên database này; thoát'); return 0
+    con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
         print({k: v for k, v in r.items() if k != 'warnings'}); print('\n'.join(r['warnings']))
