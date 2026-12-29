@@ -102,8 +102,10 @@ class States(Base):
         e = self.episode()
         with self.assertRaises(state.Rejected): state.episode(self.con, e, 'APPROVED', 'ceo', 'ok')
         qa = 'INSERT INTO qa_reports VALUES(?,?,?,?,?,?,?,?)'
+        self.con.execute(qa, ('0', e, 1, 6.9, '[]', 'qa', None, '2025-12-31'))
+        with self.assertRaises(state.Rejected): state.episode(self.con, e, 'APPROVED', 'ceo', 'ok')     # dưới sàn: không ai duyệt
         self.con.execute(qa, ('1', e, 1, 7.5, '[]', 'qa', None, '2026-01-01'))
-        with self.assertRaises(state.Rejected): state.episode(self.con, e, 'APPROVED', 'ceo', 'ok')
+        with self.assertRaises(state.Rejected): state.episode(self.con, e, 'APPROVED', 'orchestrator', 'ok')     # 7.x chỉ Sếp
         self.con.execute(qa, ('2', e, 0, 9.5, '[]', 'qa', None, '2026-01-02'))
         with self.assertRaises(state.Rejected): state.episode(self.con, e, 'APPROVED', 'ceo', 'ok')
         self.con.execute(qa, ('3', e, 1, 8.0, '[]', 'qa', None, '2026-01-03'))

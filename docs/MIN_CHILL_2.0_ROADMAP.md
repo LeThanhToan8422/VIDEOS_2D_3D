@@ -7,8 +7,10 @@ Tình trạng từng tiêu chí: [MIN_CHILL_2.0_ACCEPTANCE_REPORT.md](MIN_CHILL_
 - Vài chu kỳ số liệu để có thí nghiệm và kế hoạch đáng tin.
 
 ## Chờ chủ sở hữu quyết
-- Video 7.0–7.99: luật đang cho Sếp đăng nguyên trạng; đặc tả đòi sửa lại.
 - `ceo.use_claude`, `repair.enabled` (tốn lượt Claude).
+
+## Đã quyết
+- Video 7.0–7.99 không lỗi nặng: Sếp được đăng nguyên trạng (chủ kênh giữ luật này, `quality.boss_floor`).
 
 ## Còn phải làm
 - Đưa tự nghiên cứu và tự viết kịch bản vào vòng mới.

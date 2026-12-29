@@ -69,8 +69,19 @@ class Flow(unittest.TestCase):
         self.assertEqual(self.con.execute("SELECT count(*) FROM incidents WHERE subsystem='episode' AND resolved_at IS NULL").fetchone()[0], 1)
 
     def test_low_score_is_not_approved(self):
-        self.produce(); self.tick(); self.take('cpu', self.check(1)); self.tick(); self.review(7.5)({})
+        self.produce(); self.tick(); self.take('cpu', self.check(1)); self.tick(); self.review(6.9)({})
         self.tick(); self.assertEqual(self.status(), 'REVISION_REQUIRED')
+
+    def scored(self, score):
+        self.produce(); self.tick(); self.take('cpu', self.check(1)); self.tick(); self.review(score)({}); self.tick()
+
+    def test_boss_approves_from_seven_and_records_it(self):
+        self.scored(7.0); self.assertEqual(self.status(), 'APPROVED')
+        self.assertEqual(self.con.execute("SELECT count(*) FROM decision_keys WHERE key='approve:s:ep01'").fetchone()[0], 1)
+
+    def test_boss_rule_can_be_turned_off_by_owner(self):
+        config.set(self.con, 'quality.boss_floor', False, 'owner', 'thử')
+        self.scored(7.5); self.assertEqual(self.status(), 'REVISION_REQUIRED')
 
     def test_published_and_held_are_left_alone(self):
         (self.sd/'publish'/'state.json').write_text('{"days": {"ep01": "2026-01-01"}}', 'utf-8')

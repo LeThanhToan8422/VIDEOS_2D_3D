@@ -23,6 +23,7 @@ SPEC = {
     'pipeline.auto_package': (False, lambda v: type(v) is bool, False),
     'quality.pass': (8.0, num(8.0, 10), True),
     'quality.floor': (7.0, num(7.0, 10), True),
+    'quality.boss_floor': (True, lambda v: type(v) is bool, True),      # Sếp cho đăng nguyên trạng từ quality.floor nếu không lỗi nặng
     'queue.mode': ('RUN', lambda v: v in ('RUN', 'PAUSE', 'DRAIN'), False),
     'queue.lane_limits': ({'render': 1, 'ai': 2, 'publish': 1, 'cpu': 2}, lambda v: isinstance(v, dict) and all(type(n) is int and 0 <= n <= 8 for n in v.values()), False),
     'queue.lease_seconds': (900, integer(30, 86400), False),

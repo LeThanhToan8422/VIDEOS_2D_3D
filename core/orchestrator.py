@@ -6,11 +6,12 @@ nên tắt giữa chừng rồi chạy lại vẫn đúng. Bước riêng của 
   build, review, package : script nhận một đối số epNN. Thoát mã 0 = xong, 75 = để sau (vd hết hạn mức), khác = lỗi.
 Tập đã đăng, đang giữ, hoặc đã có trên kho đăng thì không đụng tới. Tập đã có video full thì không dựng/render lại."""
 import json, pathlib, subprocess, sys
-from core import breaker, config, db, importer, knowledge, pipeline, preview, queue, render, state
+from core import breaker, config, db, decisions, importer, knowledge, pipeline, preview, queue, render, state
 from core.publishing import channel
 
 REVIEWER = 'qa.content'
 LATER = 75
+BOSS = 'Sếp cho đăng'
 DONE_STATUS = {'SCHEDULED', 'PUBLISHED', 'ANALYZING', 'COMPLETED', 'CANCELLED', 'ON_HOLD', 'REJECTED'}
 CHAIN = ['SCRIPT_APPROVED', 'IN_PRODUCTION', 'QUALITY_REVIEW', 'APPROVED', 'READY_TO_PUBLISH']
 STAGE_LANE = {'build': 'ai', 'preview': 'ai', 'review': 'ai', 'package': 'publish'}
@@ -59,9 +60,11 @@ def next_step(con, se, pipe, row, root):
     uri = f'series/{se.id}/output/{ep}_FULL.mp4'
     if not content or content[2].get('sha256') != files.get(uri, {}).get('sha256'): return 'review', 'chờ kiểm nội dung', 'QUALITY_REVIEW'
     passed, score, _ = content
-    if not passed or score is None or score < config.get(con, 'quality.pass'): return None, f'kiểm nội dung không đạt (điểm {score})', 'REVISION_REQUIRED'
-    if not config.get(con, 'pipeline.auto_package'): return None, 'đã duyệt, chờ bật tự đóng gói đăng', 'APPROVED'
-    return 'package', 'đã duyệt', 'APPROVED'
+    need = config.get(con, 'quality.floor' if config.get(con, 'quality.boss_floor') else 'quality.pass')
+    if not passed or score is None or score < need: return None, f'kiểm nội dung không đạt (điểm {score})', 'REVISION_REQUIRED'
+    ok = f'Sếp cho đăng nguyên trạng (điểm {score})' if score < config.get(con, 'quality.pass') else 'đã duyệt'
+    if not config.get(con, 'pipeline.auto_package'): return None, f'{ok}, chờ bật tự đóng gói đăng', 'APPROVED'
+    return 'package', ok, 'APPROVED'
 
 
 def plan(con, root=importer.ROOT):
@@ -84,7 +87,10 @@ def advance(con, eid, target, note):
         state.episode(con, eid, 'IN_PRODUCTION', 'orchestrator', note); now = 'IN_PRODUCTION'
     if now not in CHAIN or target not in CHAIN: return
     for step in CHAIN[CHAIN.index(now) + 1: CHAIN.index(target) + 1]:
-        state.episode(con, eid, step, 'orchestrator', note)
+        if step == 'APPROVED' and note.startswith(BOSS):          # luật của chủ kênh: Sếp quyết, ghi sổ
+            decisions.record(con, f'approve:{eid}', 'ceo', {'ghi_chu': note}, ['đăng nguyên trạng', 'giữ lại'], 'đăng nguyên trạng', note, 'người xem vẫn hiểu được tập', review_days=7)
+            state.episode(con, eid, step, 'ceo', note)
+        else: state.episode(con, eid, step, 'orchestrator', note)
 
 
 def tick(con, root=importer.ROOT, only=None):

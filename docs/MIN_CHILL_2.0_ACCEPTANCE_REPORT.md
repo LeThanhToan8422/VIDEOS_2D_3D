@@ -34,7 +34,7 @@ Chưa được coi hệ thống là "tự động 100%": vòng điều phối đ
 | F3 | Audit log | ĐẠT | `test_audit_is_append_only` |
 | F4 | Sao lưu và thử khôi phục | MỘT PHẦN | Database có thử mở lại; video đã chép sang Drive, chưa xác nhận tải lên đám mây, Drive gần đầy |
 | F5 | Trần ngân sách có hiệu lực | MỘT PHẦN | Trần lượt Claude mỗi ngày; chưa có trần theo tháng, theo tập, theo nhà cung cấp |
-| F6 | Agent không tự bỏ qua hard gate | MỘT PHẦN | Đường mới chặn; công cụ cũ còn cho Sếp đăng bản 7.0–7.99 |
+| F6 | Agent không tự bỏ qua hard gate | MỘT PHẦN | Hard gate kỹ thuật và riêng tư không vượt được. Chủ kênh giữ luật: Sếp được đăng bản 7.0–7.99 không lỗi nặng (khác §12.2) |
 | G1 | Watchdog độc lập | CHƯA | Watchdog nằm trong vòng điều phối; máy tắt thì không ai biết |
 | G2 | Cảnh báo ba mức | MỘT PHẦN | Sự cố có mức; văn phòng chưa hiển thị khác nhau |
 | G3 | Thử cảnh báo từ đầu tới cuối | MỘT PHẦN | `test_render_and_incident` |
