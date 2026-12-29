@@ -31,7 +31,7 @@ def stage(S, t, TL, u):
     l1 = SC['l1'][0]
     if t < l1-.8: S['show'].discard('impscout')
     else: X['impscout'] = lerp(2100, 1700, ease(cl((t-l1+.8)/1.0)))
-    if t < 4.5: panel(S, 340, 40, 1240, 400, 'TRƯ THỊ CÔNG NGHE', ['KHAI TRƯƠNG ƯU ĐÃI 20%'], R=40)
+    if t < 4.5: panel(S, 340, 40, 1240, 400, 'TRƯ THỊ CÔNG NGHỆ', ['KHAI TRƯƠNG ƯU ĐÃI 20%'], R=40)
     if lid == 'l6': panel(S, 340, 40, 1240, 400, 'GIẤY TRIỆU TẬP 404-TĐ', ['THIÊN ĐÌNH - BỘ GIÁM SÁT TRẬT TỰ TAM GIỚI', 'THỜI HẠN CÓ MẶT: 3 NGÀY'], R=36, warn=True)
     if lid == 'l7': panel(S, 340, 40, 1240, 400, 'LÝ DO TRIỆU TẬP', ['TỰ Ý GIẢI PHÓNG NGỘ KHÔNG', 'TẬP HỢP ĐỐI TƯỢNG BẤT THƯỜNG', 'DÙNG CÔNG NGHỆ CHƯA ĐĂNG KÝ'], R=36, warn=True)
     if lid == 'l1': S['base']['impscout'] = dict(pose='cheer', eyes='open', mouth='smile')

@@ -64,6 +64,7 @@ def job(e, what):
     if e not in renderq.pending() + renderq.failed() + [r['e'] for r in catalog.renderable()]: return 'Tập này chưa render được (thiếu kịch bản hoặc giọng đọc).'
     if renderq.split(e)[0] != renderq.TDK and old_runner(): return 'Cửa sổ render bản cũ đang mở: đợi nó xong tập hiện tại, đóng lại rồi thêm.'
     if renderq.published(e): return f'{job_name(e)} đã đăng hoặc đã hẹn lịch: không render lại (đăng lại sẽ trùng).'
+    if renderq.full(e).exists(): return f'{job_name(e)} đã có video full: giữ nguyên, không render lại.'
     renderq.add(e, top=what == 'top')
     return f'Đã {"đưa " + job_name(e) + " lên đầu hàng đợi" if what == "top" else "thêm " + job_name(e) + " vào hàng đợi"}. ' + (render_start() if what == 'add' else '')
 
@@ -123,6 +124,7 @@ def failed_eps():
 def rerender(ep):
     """xep tap vao lai hang doi; video cu giu nguyen cho toi khi ban moi ghi de"""
     if renderq.published(ep): return f'{ep} đã đăng hoặc đã hẹn lịch: không render lại (đăng lại sẽ trùng).'
+    if renderq.full(ep).exists(): return f'{ep} đã có video full: giữ nguyên, không render lại.'
     if ep in queue_left(): return f'{ep} đã nằm trong hàng chờ render.'
     renderq.add(ep)
     RERENDER[ep] = time.time(); HELD.pop(ep, None)
@@ -186,7 +188,9 @@ def keeper():
 def autopublish_once():
     """bat tu dang: tap nho nhat dang cho duyet ma qua kiem tra may thi duyet luon; tap loi giu lai cho nguoi xem"""
     if not AUTOPUB.exists() or JOB['name']: return
-    for ep in state()['waiting']:
+    waiting = sorted(state()['waiting'])
+    for ep in waiting:
+        if any(x < ep and x in HELD and x not in held() for x in waiting): continue      # tap truoc ket kiem tra: khong dang vuot, keo nhay coc truyen
         if ep in HELD or ep in held() or time.time() < auto_at(ep): continue
         if ep in RERENDER:
             st = WORK/f'run_{ep}.status.txt'

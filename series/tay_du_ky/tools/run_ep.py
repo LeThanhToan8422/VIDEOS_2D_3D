@@ -47,6 +47,10 @@ def do_scene(sc):
     N = int(m.group(2))
     if FORCE: shutil.rmtree(fr, ignore_errors=True)
     fr.mkdir(parents=True, exist_ok=True)
+    code = max([newest] + [p.stat().st_mtime for p in (*(ROOT/'engine').glob('*.py'), SER/'characters.py', d.parent/'shared.py') if p.exists()])
+    old = [p for p in fr.glob('*.png') if p.stat().st_mtime < code]      # khung ve bang ma cu: tron vao se lech hinh
+    for p in old: p.unlink()
+    if old: log(f'{sc}: bo {len(old)} khung cu hon ma ve')
     for p in sorted(fr.glob('*.png'))[-24:]: p.unlink()  # khung cuoi co the do dang (tat may) -> render lai
     for attempt in range(1, 4):  # 3. render, chi phan thieu
         log(f'{sc}: render lan {attempt}, da co {len(list(fr.glob("*.png")))}/{N}')

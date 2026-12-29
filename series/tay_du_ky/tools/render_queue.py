@@ -31,7 +31,10 @@ def run(e):
             (W/'queue.now').write_text(e)
             try:
                 r = subprocess.run([sys.executable, '-X', 'utf8', str(script), ep], stdout=log, stderr=subprocess.STDOUT, env=env)
-                ok = renderq.full(e).exists() if sid == renderq.TDK else r.returncode == 0       # run_ep luon thoat 0
+                if sid == renderq.TDK:                                                    # run_ep luon thoat 0; FULL cu con lai khong tinh la xong
+                    st = W/f'run_{ep}.status.txt'; last = (st.read_text('utf-8', 'replace').strip().splitlines() or [''])[-1] if st.exists() else ''
+                    ok = renderq.full(e).exists() and 'KET THUC - khong loi' in last
+                else: ok = r.returncode == 0
             finally:
                 (W/'queue.now').unlink(missing_ok=True)
         else: print(f'{e}: series.json khong co lenh render', file=log)

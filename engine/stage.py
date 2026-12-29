@@ -76,13 +76,13 @@ def shot(scene, chars, zoom=1.0, focus=None, pan=0.0, out=None, feet=None, post_
         acc = over(acc, pm) if n != 'far' else pm[..., :3]
     # characters (back-to-front by x order given)
     for fn, wx, R, e, ckw in chars:
-        ckw = dict(ckw); _dy = ckw.pop('_dy', 0); _ns = ckw.pop('_ns', False); _a = ckw.pop('_alpha', 1.0)
+        ckw = dict(ckw); _dy = ckw.pop('_dy', 0); _ns = ckw.pop('_ns', False); _a = ckw.pop('_alpha', 1.0); _gy = ckw.pop('_gy', 0)      # _gy: vach dat rieng (hang sau)
         sx, sy = (wx-fx-pan)*zoom+c[0], (feet+_dy-fy)*zoom+c[1]; Rz = R*zoom
         rgb, al = render_char(fn, sx, sy, Rz, e, ckw)
         # contact + cast shadow (away from the main light)
         d0 = cfg['lights'][0][0]; n0 = math.hypot(*d0)
         sh = np.zeros((HH, W), np.float32)
-        gy = (feet-fy)*zoom+c[1]; hh_ = max(0.0, -_dy)*zoom; kh = 1/(1+hh_/(Rz*2.2))      # bong luon nam tren mat dat; bay cang cao cang nho/nhat
+        gy = (feet+_gy-fy)*zoom+c[1]; hh_ = max(0.0, _gy-_dy)*zoom; kh = 1/(1+hh_/(Rz*2.2))      # bong luon nam tren mat dat; bay cang cao cang nho/nhat
         if not _ns: cv2.ellipse(sh, (int(sx-d0[0]/n0*Rz*.5), int(gy+Rz*.04)), (max(1, int(Rz*1.35*kh)), max(1, int(Rz*.2*kh))), 0, 0, 360, 1.0, -1)
         sh = cv2.GaussianBlur(sh, (0, 0), Rz*.12)*.5*(.4+.6*kh)
         acc = acc*(1-sh[..., None]) if not _ns else acc

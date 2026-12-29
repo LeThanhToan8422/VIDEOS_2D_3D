@@ -1,7 +1,7 @@
 """Hang doi render CHUNG cho moi series. File nam ngoai repo (tdk_work), dinh dang cu:
   "ep10"          -> Tay Du Ky        "what_if:ep06" -> series khac
 render_queue.txt (thu tu render), render_queue.done, render_queue.failed, queue.now (dang render)."""
-import json
+import json, subprocess, time
 import paths
 
 TDK = 'tay_du_ky'; W = paths.WORK.parent; ALL = paths.ROOT/'series'
@@ -14,13 +14,31 @@ def entry(sid, ep): return ep if sid == TDK else f'{sid}:{ep}'
 def full(e): sid, ep = split(e); return ALL/sid/'output'/f'{ep}_FULL.mp4'
 
 
+_POSTED = {}                                                    # sid -> (luc doc, tap da dang)
+
+
+def _posted(sid):
+    """gop ban o may va ban tren origin/master: may dang bai (GitHub Actions) ghi len do, ban o may co the cu"""
+    t, eps = _POSTED.get(sid, (0, None))
+    if time.time() - t < 60: return eps
+    texts = []
+    try: texts.append((ALL/sid/'publish'/'state.json').read_text('utf-8'))
+    except OSError: pass
+    try:
+        r = subprocess.run(['git', '-C', str(paths.ROOT), 'show', f'origin/master:series/{sid}/publish/state.json'], capture_output=True, text=True, encoding='utf-8', timeout=30)
+        if not r.returncode: texts.append(r.stdout)
+    except (OSError, subprocess.SubprocessError): pass
+    eps = set()
+    for text in texts:
+        try: st = json.loads(text)
+        except ValueError: continue
+        eps |= {k[:4] for k, v in st.items() if k != 'days' and any(isinstance(p, dict) and p.get('state') in ('uploaded', 'queued') for p in v.values())}
+    _POSTED[sid] = (time.time(), eps); return eps
+
+
 def published(e):
-    """noi quy: tap da dang hoac da hen lich thi KHONG render lai (dang lai se trung). Doc publish/state.json cua series."""
-    sid, ep = split(e)
-    try: st = json.loads((ALL/sid/'publish'/'state.json').read_text('utf-8'))
-    except (OSError, ValueError): return False
-    return any(isinstance(p, dict) and p.get('state') in ('uploaded', 'queued')
-               for k, v in st.items() if k.startswith(ep+'-') for p in v.values())
+    """noi quy: tap da dang hoac da hen lich thi KHONG render lai (dang lai se trung)"""
+    sid, ep = split(e); return ep in _posted(sid)
 
 
 def pending(sid=None):

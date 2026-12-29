@@ -29,6 +29,10 @@ Hài 2D chibi, ngang 1920x1080, 24fps, thoại tiếng Việt (VieNeu-TTS). Ep01
 ## Tập đã đăng thì KHÔNG làm lại (người dùng yêu cầu, 2026-12-29)
 Tập nào đã đăng hoặc đã hẹn lịch đăng (`series/<tên>/publish/state.json` có `uploaded`/`queued`) thì không render, không sửa, không dựng lại: tốn thời gian và không đăng lại được (trùng). Sửa engine/nhân vật chỉ áp cho tập chưa đăng. `renderq.published()` chặn ở hàng đợi, `run_ep.py` và nút render lại.
 
+**Đã có `epXX_FULL.mp4` thì cũng không sửa / render lại (2026-12-29)**, kể cả chưa đăng và hình có lỗi: chỉ sửa engine để các tập SAU không bị nữa.
+
+**Cảnh đông người (>=5):** `engine/groupshot.py` (play.py tự bật): thoại cắt nhóm 3, góc rộng đầu/cuối xếp 2 hàng, mặt không được che. Không áp cho cảnh đánh/đi lại/bay.
+
 ## Quy tắc dựng CẢNH ĐÁNH (người dùng yêu cầu ghi nhớ, 2026-12-24) – áp cho MỌI video sau này
 Cảnh đánh phải đạt cảm giác phim hành động, KHÔNG được là "con rối đứng yên + chữ BỐP". Dùng `engine/fightfx.py` (xây trên `engine/action.py`), gắn vào cuối `stage()` bằng `fightfx.hook(S,t,TL,make)`; mẫu chuẩn: `episodes/ep15/scene05/proto_action.py`.
 1. **Di chuyển thật:** nhân vật lao, nhảy, né lộn, bị hất văng, đuổi nhau khắp sân khấu; không đứng một chỗ trao đổi đòn. Bay lên trời = **ĐỔI BỐI CẢNH** (`A.sky`/`S['sky']`): mặt đất trượt xuống, hiện trời + mây thị sai, camera đi theo, rồi lao xuống đất (có vết nứt, bụi, đá).

@@ -7,6 +7,7 @@ S keys (defaults): bg (override), zoom, focus, show(set of who), base{who: dict(
  ex{who: dict(sx,sy,tilt,eyes..)} (override expr), ghosts{who: [(dx, alpha)]}, rblur (wx, wy, amt), aberr (px)  - see engine/action.py
 """
 import sys, pathlib, math, json, os, random
+import groupshot
 import numpy as np, cv2, cairo
 from PIL import Image
 import paths
@@ -22,6 +23,7 @@ def run(cfg):
     DUR = json.load(open(AUD+'/dur.json'))
     TL = Timeline(LINES, DUR, AUD, beats_after=cfg.get('beats_after'), head=cfg.get('head', [('open', 1.2)]), tail=cfg.get('tail', [('end', 1.4)]), prefix=cfg.get('prefix', ''))
     S_ = TL.SCHED; END_T = TL.END_T
+    if groupshot.suits(HERE): groupshot.enable()                    # canh dong nguoi: cat nhom 3 thay vi dan hang ngang
     TL.KIND = KIND; TL.CAST = cast   # director.py doc loai cam xuc tung cau va be ngang nhan vat
 
     def default_state(t):
@@ -71,6 +73,8 @@ def run(cfg):
             kw = dict(c.get('kw', {})); kw.update(S.get('ckw', {}).get(who, {}))
             if S['dy'].get(who) or c.get('dy'): kw['_dy'] = S['dy'].get(who, 0)+c.get('dy', 0)
             _e = act(who); _x = S.get('x', {}).get(who, c['x'])
+            lift = S.get('lift', {}).get(who, 0)                        # hang sau dung cao hon (groupshot)
+            if lift: kw['_dy'] = kw.get('_dy', 0)+lift; kw['_gy'] = lift
             for g_ in S.get('ghosts', {}).get(who, []): chars.append((c['fn'], _x+g_[0], c['R']*S.get('rs', {}).get(who, 1.0), dict(_e), dict(kw, _alpha=g_[1], _dy=kw.get('_dy', 0)+(g_[2] if len(g_) > 2 else 0)), S.get('depth', {}).get(who, 0)-.01))   # bong mo khi lao nhanh
             chars.append((c['fn'], _x, c['R']*S.get('rs', {}).get(who, 1.0), _e, kw, S.get('depth', {}).get(who, 0)))
         chars = [(c[0], c[1], c[2], c[3], c[4]) for c in sorted(chars, key=lambda c: (c[5] if len(c) > 5 else 0))]   # ve tu xa den gan theo S['depth'] (sort on dinh)
@@ -89,7 +93,7 @@ def run(cfg):
         for who, fx in fxs.items():
             if not fx or who not in S['show'] or cast[who]['fn'].__name__ == 'horse': continue   # ngua: bieu tuong de len dau, bo
             if not ((speaker == who) or (kl and kl not in ('neutral', 'sys'))): continue
-            c = cast[who]; hy = cfg['feet']-2.5*c['R']+S['dy'].get(who, 0); sc = c['R']/125
+            c = cast[who]; rs_ = S.get('rs', {}).get(who, 1.0); hy = cfg['feet']-2.5*c['R']*rs_+S['dy'].get(who, 0)+S.get('lift', {}).get(who, 0); sc = c['R']*rs_/125
             tl_ = (t-S_[lid][0]) if lid else 9.0
             for k in fx:
                 win = TRANSIENT.get(k)
