@@ -574,12 +574,21 @@ def state():
     if d.get('render') and now and renderq.split(now)[0] != renderq.TDK: d['at'] = job_name(now)
     may = dashboard.jread(WORK/'may.json', {})
     if may.get('state') == 'nhuong' and may.get('external') and time.time() - may.get('time', 0) < 120: alerts.insert(0, may.get('why', ''))
-    out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), week=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), used=boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), week=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), used=boss.used_today()), awake=AWAKE['on'] or bool(d.get('render')), failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
     out['meeting_running'] = MEETING.locked()
     out['build_failed'] = auto_build.broken()
     if quota.until(): out['alerts'] = [quota.text()] + out['alerts']
     out['meeting'] = dashboard.jread(PUB/'meetings'/'latest.json', None)
     out['rules'] = rules.board(out)
+    try:
+        from core import office
+        chill = office.snapshot(WORK)
+    except Exception as e:  # noqa  – số liệu mới lỗi thì văn phòng vẫn chạy như cũ
+        chill = None; out['alerts'] = out['alerts'] + [f'Không đọc được database MIN CHILL: {type(e).__name__}']
+    if chill:
+        out['chill'] = chill
+        if chill['render']: out['at'] = chill['render']['label']
+        out['alerts'] = out['alerts'] + [f"{i['resource']}: {i['cause']}" for i in chill['incidents']]
     return out
 
 

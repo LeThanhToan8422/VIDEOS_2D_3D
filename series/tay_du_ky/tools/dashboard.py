@@ -133,7 +133,7 @@ def build(offline=False, panel=None, live=None):
         if status and not video and 'LOI:' in status[-1]: errors.append(f'{ep}: render lỗi – {status[-1]}')
         posts = {k: v for k, v in st.items() if k.startswith(ep+'-')}
         for k, v in posts.items():
-            errors += [f'{k} / {p}: {s.get("error", "")[:120]}' for p, s in v.items() if s.get('state') in ('error', 'unknown', 'submitting')]
+            errors += [f'{k} / {p}: {s.get("error", "")[:120]}' for p, s in v.items() if isinstance(s, dict) and s.get('state') in ('error', 'unknown', 'submitting')]
         views = sum(v['views'] for k, v in vids.items() if k.startswith(ep+'-'))
         when = days.get(ep)
         rows.append((ep, script, f'{scenes} cảnh' if scenes else '–', video, pushed,

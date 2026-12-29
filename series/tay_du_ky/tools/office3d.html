@@ -1765,6 +1765,9 @@ const btn = (text, act, epn, cls, ask) => `<button class="${cls || ''}" data-act
 const row = (a, b2) => `<div class="row"><span>${a}</span><b>${b2}</b></div>`;
 const doc = (p, text) => `<div class="row"><a href="/file/${p}" target="_blank">${text}</a></div>`;
 const dm = d => d.slice(8) + '/' + d.slice(5, 7);
+// so lieu tu database MIN CHILL 2.0 (core/office.py)
+const renderBar = s => { const r = s.chill && s.chill.render; return r ? `<div style="height:8px;border-radius:4px;background:#ffffff22;margin:6px 0"><div style="height:8px;border-radius:4px;background:#4ade80;width:${r.percent}%"></div></div>` + row('Bắt đầu lúc', esc(r.started)) : ''; };
+const checkedRows = s => { const p = s.chill && s.chill.posts; return p && p.checked ? '<p><b>Đối chiếu với nền tảng</b></p>' + row('Đã công khai', p.published) + row('Đang hẹn', p.scheduled) + row('Có vấn đề', p.problems) + `<p class="mute">Kiểm lúc ${new Date(p.checked).toLocaleString('vi')}</p>` : ''; };
 const PANEL = {
   huong: m => m && m.huong_di && m.huong_di.quyet_dinh ? `<p><b>Hướng đi: ${({giu:'giữ', chinh:'chỉnh', chuyen:'chuyển'})[m.huong_di.quyet_dinh]}</b> ${esc(m.huong_di.ly_do)}</p>` : '',
   thietke: s => { const t = Object.entries((s.meeting && s.meeting.tieu_de) || {}); return t.length ? t.map(([k, v]) => row(ep(k), esc(v))).join('') : '<p class="mute">Chưa đặt tiêu đề mới.</p>'; },
@@ -1773,7 +1776,7 @@ const PANEL = {
       + doc(`publish/drafts/${d.name}.md`, 'Đọc kịch bản') + doc(`publish/drafts/${d.name}.json`, 'Xem góp ý')
       + `<button class="primary" data-act="script-ok" data-name="${d.name}" data-ask="Duyệt kịch bản này?">Duyệt</button><button data-act="script-no" data-name="${d.name}" data-why="1">Bỏ, ghi lý do</button>`).join('')
     + (s.writing ? '<p><b>Đang viết…</b></p>' : s.drafts.length ? '' : btn('Viết tập mới ngay', 'write', '', '', 'Gọi Claude viết và chấm sẽ tốn khá nhiều token. Chạy?')) + row('Kịch bản đã viết', `${s.scripts}/20`) + doc('docs/SERIES_BIBLE.md', 'Hồ sơ series') + doc('docs/SCRIPT_RUBRIC.md', 'Tiêu chí chấm kịch bản') + doc('TAY_DU_KY_MUA_1', 'Danh sách kịch bản'),
-  sanxuat: s => row('Trạng thái', s.render ? esc(s.at || 'đang chạy') : 'đã dừng') + row('Giữ máy thức', s.awake ? 'đang giữ' : 'không cần') + row('Đã ra video', `${s.rendered}/20`) + row('Còn trong hàng chờ', s.queue.length ? s.queue.slice(0, 4).map(ep).join(', ') + (s.queue.length > 4 ? '…' : '') : 'hết')
+  sanxuat: s => row('Trạng thái', s.render ? esc(s.at || 'đang chạy') : 'đã dừng') + renderBar(s) + row('Giữ máy thức', s.awake ? 'đang giữ' : 'không cần') + row('Đã ra video', `${s.rendered}/20`) + row('Còn trong hàng chờ', s.queue.length ? s.queue.slice(0, 4).map(ep).join(', ') + (s.queue.length > 4 ? '…' : '') : 'hết')
     + (s.render && !s.stopping ? btn('Dừng sau tập này', 'render-stop') : btn('Chạy render', 'render-start', '', 'primary'))
     + (s.auto ? btn('Tự mở lại khi tắt ngang: BẬT', 'auto-off') : btn('Tự mở lại khi tắt ngang: TẮT', 'auto-on')),
   duyet: s => '<p>' + (s.autopub ? '<span class="warn">Tự đăng đang BẬT</span>' : 'Tự đăng đang tắt') + '</p>'
@@ -1783,7 +1786,7 @@ const PANEL = {
         + (s.upload === w ? ' <b>Đang tải lên…</b>' : (s.hold[w] ? '' : btn('Duyệt & đăng', 'approve', w, 'primary', `Đăng công khai ${ep(w)} lên YouTube, Facebook, TikTok theo lịch?`)) + holdBtn(s, w))).join('') : '<p>Không có tập nào chờ duyệt.</p>')
     + (s.publish_queue.filter(n => !s.waiting.includes(n)).length ? '<p><b>Đã đẩy lên, chờ xếp lịch</b></p>' + s.publish_queue.filter(n => !s.waiting.includes(n)).map(n => `<div class="row"><span>${ep(n)}</span>${holdBtn(s, n)}</div>`).join('') : '')
     + doc('docs/REVIEW_LOG.md', 'Nhật ký chấm'),
-  dangbai: s => (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.slice(0, 12).map(([e, d]) => row(ep(e) + (e.includes('-s') ? ' · short ' + e.split('-s')[1] : e.includes('-') ? ' · đầy đủ' : ''), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
+  dangbai: s => checkedRows(s) + (s.upload ? row('Đang tải lên', ep(s.upload)) : '') + (s.schedule.length ? s.schedule.slice(0, 12).map(([e, d]) => row(ep(e) + (e.includes('-s') ? ' · short ' + e.split('-s')[1] : e.includes('-') ? ' · đầy đủ' : ''), '12:00 ngày ' + dm(d))).join('') : '<p>Chưa có tập nào trong lịch sắp tới.</p>')
     + '<p class="mute">Lịch được xếp lúc 08:30, mỗi ngày đúng một video.</p>' + doc('publish/state.json', 'Sổ trạng thái'),
   phantich: s => row('Tổng view', s.views.toLocaleString('vi')) + '<p><b>Xem nhiều nhất</b></p>' + s.top.map(([v, k, id]) => row(`<a href="https://youtu.be/${esc(id)}" target="_blank">${esc(k)}</a>`, v.toLocaleString('vi'))).join('') + (s.meeting ? `<p><b>Họp ngày ${dm(s.meeting.date)}</b></p><p>${esc(s.meeting.ket_luan)}</p><p><a href="/file/publish/meetings/latest.md" target="_blank">Đọc biên bản họp</a></p>` : '<p class="mute">Chưa họp lần nào.</p>') + doc('publish/reports/latest.md', 'Báo cáo số liệu')
     + (s.social ? row('Facebook (lượt hiển thị)', s.social.facebook.toLocaleString('vi')) + row('TikTok (lượt xem)', s.social.tiktok.toLocaleString('vi')) : '<p class="mute">Số Facebook, TikTok sẽ có sau lượt đăng 08:30 kế tiếp.</p>') + '<p><b>Nhận xét hằng tuần (Claude)</b></p>' + (s.analysis ? doc('publish/analysis/latest.md', 'Đọc bản ngày ' + dm(s.analysis.date)) : '<p class="mute">Chưa có bản nào.</p>')
