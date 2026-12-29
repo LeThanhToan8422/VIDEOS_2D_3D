@@ -11,6 +11,15 @@ def lead_cut(ep):
     return LEAD_CUT if int(ep[2:]) >= 11 else 0
 
 
+HOOK_S = 2.0      # Short hien chu moc to trong HOOK_S giay dau
+HOOK_WORDS = 5
+
+
+def hook_words(text):
+    """chu moc cua Short: viet hoa, toi da HOOK_WORDS tu"""
+    return ' '.join(text.upper().split()[:HOOK_WORDS])
+
+
 def group_shorts(D):
     """chia cac canh thanh it Short nhat (<=MAXS), do dai deu nhat. D: do dai tung canh -> (k, moc cat)"""
     n = len(D); best = None
