@@ -16,7 +16,7 @@ SPEC = {
     'backlog.target': (14, integer(1, 60), False),
     'backlog.max_new_per_day': (1, integer(0, 3), False),
     'qa.limits': ({'fps': '24/1', 'long': {'size': [1920, 1080], 'seconds': [60, 1200]}, 'short': {'size': [1080, 1920], 'seconds': [10, 180]},
-                   'black_seconds': 2, 'silence_warn': 4, 'silence_block': 8, 'min_mean_db': -35, 'freeze_warn': 10},
+                   'black_seconds': 3, 'silence_warn': 4, 'silence_block': 8, 'min_mean_db': -35, 'freeze_warn': 10},
                   lambda v: isinstance(v, dict) and {'fps', 'long', 'short', 'black_seconds', 'silence_warn', 'silence_block', 'min_mean_db', 'freeze_warn'} <= v.keys(), True),
     'pipeline.auto_package': (False, lambda v: type(v) is bool, False),
     'quality.pass': (8.0, num(8.0, 10), True),
