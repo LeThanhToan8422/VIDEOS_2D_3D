@@ -11,6 +11,7 @@ def posed(fn):
         _t = e.get('tilt', (pose_of(e) or {}).get('tilt', 0)); cr.translate(cx, fy-(R*.9 if abs(_t) > 1.2 else 0)); cr.rotate(_t); cr.scale(e.get('sx', 1), e.get('sy', 1)); cr.translate(-cx, -fy)
         r = fn(cr, cx, fy, R, e, *a, **k)
         cr.restore(); return r
+    w.__name__ = fn.__name__      # may quay can biet ai la ngua
     return w
 def hb(cr, cx, ty, R, e):
     cr.save(); cr.translate(cx, ty+R*.1); cr.rotate(e.get('ht', 0)); cr.translate(-cx, -(ty+R*.1))

@@ -9,7 +9,7 @@ ep = sys.argv[1]; W = {'m': 'minh', 'k': 'monk', 's': 'sys', 'w': 'wukong', 'y':
 REACT = {'rage': 'shock', 'smug': 'confused', 'scheme': 'confused', 'confused': 'neutral', 'joy': 'neutral', 'plead': 'neutral', 'panic': 'neutral', 'shock': 'neutral', 'sad': 'neutral', 'deadpan': 'neutral', 'sys': 'neutral', 'dizzy': 'neutral'}
 secs = {}; cur = None
 for ln in (paths.SERIES_DIR/'episodes'/ep/'spec.txt').read_text(encoding='utf8').splitlines():
-    if ln.startswith('## '): cur = ln[3:].strip(); secs[cur] = []
+    if ln.startswith('## '): cur = ln[3:].split()[0]; secs[cur] = []
     elif ln.strip() and not ln.startswith('#') and cur: secs[cur].append(ln)
 for sc, rows in secs.items():
     D = paths.SERIES_DIR/'episodes'/ep/sc; (D/'audio'/'raw').mkdir(parents=True, exist_ok=True)

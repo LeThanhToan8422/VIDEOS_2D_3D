@@ -165,7 +165,8 @@ def face(cr, cx, cy, R, e, ex=0.30, ey=0.0, my=0.42, eye_col=INK, brow_col=INK, 
         x = cx+side*R*ex
         eye(cr, x, cy+R*ey, R, e.get('eyes', 'open'), e.get('look', (0, 0)), eye_s, side, eye_col, None, iris)
         ba = e.get('brow', (0, 0))
-        brow(cr, x, cy+R*(ey-0.27), R, ba[0], ba[1], side, brow_thick, brow_col, brow_w)
+        up = min(ba[0], .30 - max(0, -ba[1]*.18, ba[1]*.10))      # dau may cao nhat van nam tren tran, khong bay len dinh dau
+        brow(cr, x, cy+R*(ey-0.27), R, up, ba[1], side, brow_thick, brow_col, brow_w)
         if e.get('blush'): blush(cr, x+side*R*.05, cy+R*(ey+.25), R)
     if nose == 'human':
         nc = nose_col or (.62, .36, .28)

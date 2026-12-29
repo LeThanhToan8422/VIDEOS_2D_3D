@@ -79,7 +79,7 @@ def extents(TL, w):
         from stage import render_char
         R = c['R']; _, al = render_char(c['fn'], 960, 900, R, {}, dict(c.get('kw', {})))
         col = np.where((al[max(0, int(900-2.9*R)):int(900-1.7*R)] > .5).any(0))[0]
-        _EXT[key] = (min(960-col[0], 2.4*R), min(col[-1]-960, 2.4*R)) if len(col) else (1.3*R, 1.3*R)
+        _EXT[key] = (min(960-col[0], 4.0*R), min(col[-1]-960, 4.0*R)) if len(col) else (1.3*R, 1.3*R)
     return _EXT[key]
 
 
@@ -95,6 +95,8 @@ def room(S, TL, xs, margin=40.0):
     a = []; b = [0.0]*len(vis)
     for i, w in enumerate(vis): a.append(max(xs[w], lo) if i == 0 else max(xs[w], a[-1]+need[i-1]*c))
     for i in range(len(vis)-1, -1, -1): b[i] = min(xs[vis[i]], hi) if i == len(vis)-1 else min(xs[vis[i]], b[i+1]-need[i]*c)
+    for i in range(len(vis)):          # ca hai luot deu phai nam trong [lo, hi], neu khong nguoi ngoai cung bi day ra khoi khung
+        a[i] = min(a[i], hi-sum(need[i:])*c); b[i] = max(b[i], lo+sum(need[:i])*c)
     out = dict(xs); out.update({w: (a[i]+b[i])/2 for i, w in enumerate(vis)})
     return out, c
 
@@ -120,10 +122,10 @@ def cam(S, TL, t, cast_x, z0=1.5, z1=1.68, wide=(1.25, 1.4), fy=700):
                 (pfx, pfy, pz, pr), _ = _shot(TL, pl, 1.0, pb-pa, xs, f, wide0, fy, idx-1)
                 k = _ease(tsec/.18); fx = _lerp(pfx, fx, k); fyy = _lerp(pfy, fyy, k); z = _lerp(pz, z, k); roll = _lerp(pr, roll, k)
         S['focus'] = (fx+sw[0], fyy+sw[1]); S['zoom'] = max(1.0, z)*(1+.005*math.sin(t*.9)); S['roll'] = roll
-        life(S, TL, t, xs, lid, tsec, who); crowd(S, TL, t, xs, lid, tsec, who); resize(S, xs, shrink); fit(S)
+        life(S, TL, t, xs, lid, tsec, who); crowd(S, TL, t, xs, lid, tsec, who); resize(S, xs, shrink); fit(S, TL)
     elif xs:
         avg = sum(xs.values())/len(xs); S['focus'] = (avg+sw[0], fy-30+sw[1]); S['zoom'] = max(1.0, _lerp(wide[0], wide[1], .5))
-        life(S, TL, t, xs, None, 0, None); crowd(S, TL, t, xs, None, 0, None); resize(S, xs, shrink); fit(S)
+        life(S, TL, t, xs, None, 0, None); crowd(S, TL, t, xs, None, 0, None); resize(S, xs, shrink); fit(S, TL)
 
 
 def resize(S, xs, c):
@@ -133,13 +135,19 @@ def resize(S, xs, c):
         if w != 'sys': RS[w] = RS.get(w, 1.0)*c
 
 
-def fit(S, margin=200):
+def fit(S, TL=None, margin=200):
     """canh rong/trung: lui may cho du ca nhom va chinh tieu diem de khong ai bi cat o mep khung (can canh thi de nguyen)."""
     X = S.setdefault('x', {}); vis = [w for w in S['show'] if w in X and w != 'sys' and -100 < X[w] < 2020]
     if len(vis) < 2 or S.get('no_fit'): return
     z = max(1.0, S.get('zoom', 1.0))
     if z > 1.25: return
     lo, hi = min(X[w] for w in vis), max(X[w] for w in vis)
+    for w in vis:                                                    # than ngua dai ve phia duoi: chua them cho
+        c = getattr(TL, 'CAST', {}).get(w)
+        if c and c['fn'].__name__ == 'horse':
+            tail = 340.0*c['R']/105-margin
+            if c.get('kw', {}).get('flip'): hi = max(hi, X[w]+tail)
+            else: lo = min(lo, X[w]-tail)
     z = max(1.0, min(z, 1920.0/(hi-lo+2*margin))); S['zoom'] = z; half = 960.0/z
     fx, fy_ = S.get('focus', (960, 650))
     a, b = hi+margin-half, lo-margin+half
@@ -207,7 +215,8 @@ def body(S, TL, t, w, lid, tsec, who, ks, kl, avg_x, x):
         else: EX_sx = 1.0
         EX['sx'] = EX_sx*(1-.05*env); sy *= 1+.11*env         # giu nay/phinh theo am luong (acting.perform bi override boi ex)
         lean = {'rage': .10, 'scheme': .07, 'smug': .05, 'joy': .06, 'plead': .09, 'panic': -.07, 'shock': -.10}.get(K, .03)
-        tilt += direction*lean*1.5*(.4+.6*env)
+        crowded = sum(v != 'sys' for v in S['show']) >= 5              # dong nguoi: nghieng it, khong de len nguoi ben canh
+        tilt += direction*lean*1.5*(.4+.6*env)*(.3 if crowded else 1.0)
         if K in ('rage', 'panic', 'joy') and speaking: D[w] = D.get(w, 0)-max(0.0, env-.45)*34*abs(math.sin(t*11))      # nhun theo nhan manh
         if K == 'shock' and tsec < .3: D[w] = D.get(w, 0)-26*math.sin(math.pi*min(1, tsec/.3)); tilt -= direction*.16*math.sin(math.pi*min(1, tsec/.3))
     else:
@@ -235,7 +244,7 @@ def life(S, TL, t, xs, lid, tsec, who):
         ph = (_h(w) % 628)/100.0; off = 5*math.sin(t*1.05+ph)+2*math.sin(t*2.3+ph*2)
         direction = 1 if avg >= x else -1
         if lid and w == who:
-            off += direction*16*_ease(tsec/.25)                                       # buoc tien vao cuoc noi chuyen
+            off += direction*16*_ease(tsec/.25)*(0 if len(xs) >= 5 else 1)                                       # buoc tien vao cuoc noi chuyen
             if ks in ('joy',): D[w] = D.get(w, 0)-9*abs(math.sin(t*9))                # vui: nay nay
         elif lid and ks in ('rage', 'panic', 'shock') and w != who:
             a = max(0.0, tsec)

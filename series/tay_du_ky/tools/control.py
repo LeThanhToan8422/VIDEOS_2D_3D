@@ -7,7 +7,7 @@ import sys, pathlib, os, json, html, re, time, shutil, ctypes, argparse, subproc
 import http.server
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths, dashboard, weekly, autopub, writer, boss, catalog, renderq, rules
+import paths, dashboard, weekly, autopub, writer, boss, catalog, renderq, rules, work
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; TOOLS = SD/'tools'; PUB = SD/'publish'; WORK = paths.WORK.parent
 PORT = 8770; TOKEN = secrets.token_hex(16); LOG = collections.deque(maxlen=40); JOB = {'name': None}; LOCK = threading.Lock()
@@ -63,6 +63,7 @@ def job(e, what):
         renderq.remove(e); return f'Đã bỏ {job_name(e)} khỏi hàng đợi.'
     if e not in renderq.pending() + renderq.failed() + [r['e'] for r in catalog.renderable()]: return 'Tập này chưa render được (thiếu kịch bản hoặc giọng đọc).'
     if renderq.split(e)[0] != renderq.TDK and old_runner(): return 'Cửa sổ render bản cũ đang mở: đợi nó xong tập hiện tại, đóng lại rồi thêm.'
+    if renderq.published(e): return f'{job_name(e)} đã đăng hoặc đã hẹn lịch: không render lại (đăng lại sẽ trùng).'
     renderq.add(e, top=what == 'top')
     return f'Đã {"đưa " + job_name(e) + " lên đầu hàng đợi" if what == "top" else "thêm " + job_name(e) + " vào hàng đợi"}. ' + (render_start() if what == 'add' else '')
 
@@ -121,6 +122,7 @@ def failed_eps():
 
 def rerender(ep):
     """xep tap vao lai hang doi; video cu giu nguyen cho toi khi ban moi ghi de"""
+    if renderq.published(ep): return f'{ep} đã đăng hoặc đã hẹn lịch: không render lại (đăng lại sẽ trùng).'
     if ep in queue_left(): return f'{ep} đã nằm trong hàng chờ render.'
     renderq.add(ep)
     RERENDER[ep] = time.time(); HELD.pop(ep, None)
@@ -461,6 +463,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             body = (TOOLS/'office3d.html').read_bytes(); ctype = 'text/html; charset=utf-8'
         elif path == '/api/state':
             body = json.dumps(state(), ensure_ascii=False).encode('utf-8'); ctype = 'application/json; charset=utf-8'
+        elif path == '/api/work':
+            body = json.dumps(work.snapshot(WRITING.locked(), JOB['name']), ensure_ascii=False).encode('utf-8'); ctype = 'application/json; charset=utf-8'
+        elif path == '/api/frame':
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query); n = q.get('n', [''])[0]
+            body = work.frame(int(n) if n.isdigit() else None, 640 if not n else 320); ctype = 'image/jpeg'
+            if body is None: return self.send_error(404)
         elif path.startswith('/file/'):
             f = (SD/urllib.parse.unquote(path[6:])).resolve()
             if not (f.is_relative_to(SD/'docs') or f.is_relative_to(PUB) or f.is_relative_to(SD/'TAY_DU_KY_MUA_1')) or not f.exists(): return self.send_error(404)

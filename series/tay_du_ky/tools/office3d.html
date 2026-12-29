@@ -273,13 +273,14 @@ for (const [key, r] of Object.entries(ROOMS)){
   if (r.z < 0) partition(r.x - 2.65, r.z + c*4.5, 4.7, .12, .9); partition(r.x + 3.85, r.z + c*4.5, 2.3, .12, .9);
   chair(r.x - 1.6, r.z - 1.15, 0, accent); screens[key] = desk(r.x - 1.6, r.z + .1, accent);
   if (r.z < 0){
-    rbox(9.7, 4, .3, .06, 0x343a49, r.x, 1.75, r.z - 4.75); mesh(new THREE.BoxGeometry(9.8, .09, .36), new THREE.MeshBasicMaterial({color:accent}), null, r.x, 3.8, r.z - 4.75).castShadow = false;
-    panel(sign(r.name, r.icon, r.color), 5.6, 1.17, r.x - .4, 3.1, r.z - 4.57);
-    frameArt(r.x + 3.6, 1.95, r.z - 4.55, '#2a3146', r.color);
+    const bx = r.x + {bienkich:1.0, sanxuat:-1.6, duyet:-1.5}[key];
+    rbox(9.7, 4.9, .3, .06, 0x343a49, r.x, 2.2, r.z - 4.75); mesh(new THREE.BoxGeometry(9.8, .09, .36), new THREE.MeshBasicMaterial({color:accent}), null, r.x, 4.7, r.z - 4.75).castShadow = false;
+    panel(sign(r.name, r.icon, r.color), 4.6, .96, bx, 4.14, r.z - 4.57);
+    if (key !== 'bienkich') frameArt(r.x + 3.6, 1.95, r.z - 4.55, '#2a3146', r.color);
     if (key === 'bienkich') shelf(r.x - 3.6, r.z - 4.15); plant(r.x + 4, r.z - 3.2); lamp(r.x + 2.2, r.z - 3.8);
   } else {
-    rbox(4.7, 2.2, .25, .06, 0x343a49, r.x - 2.65, .85, r.z - 4.5); mesh(new THREE.BoxGeometry(4.7, .08, .3), new THREE.MeshBasicMaterial({color:accent}), null, r.x - 2.65, 1.97, r.z - 4.5).castShadow = false;
-    panel(sign(r.name, r.icon, r.color), 3.8, .8, r.x - 2.65, 1.5, r.z - 4.36);
+    rbox(6.4, 3.9, .25, .06, 0x343a49, r.x - 1.6, 1.7, r.z - 4.5); mesh(new THREE.BoxGeometry(6.4, .08, .3), new THREE.MeshBasicMaterial({color:accent}), null, r.x - 1.6, 3.69, r.z - 4.5).castShadow = false;
+    panel(sign(r.name, r.icon, r.color), 3.6, .75, r.x - 1.6, 3.22, r.z - 4.36);
     plant(r.x - 4, r.z + 3.3); if (key !== 'kho') shelf(r.x + 3, r.z + 3.3); lamp(r.x + 4.2, r.z - 2.6);
   }
 }
@@ -820,7 +821,7 @@ function update(dt){
     const blink = a.mode === 'nap' || a.mode === 'laugh' || (clock + a.seed) % 3.7 < .12 ? .12 : 1; a.eyes.forEach(e => e.scale.y = blink);
     a.cup.visible = a.mode === 'drink' || a.mode === 'coffee' || a.mode === 'water';
     screens[a.key].emissive.setHex(a.seated && p.distanceTo(a.home) < .1 ? (busy(a) ? (Math.sin(clock*9) > 0 ? 0x35c8f0 : 0x1f7f9c) : 0x31527d) : 0x000000);
-    if (a.seated && p.z > 2.4 && p.distanceTo(a.home) < .5) a.tag.pos.set(p.x, -.1, p.z + 3.1); else a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
+    if (a.seated && p.distanceTo(a.home) < .5) a.tag.pos.set(p.x, -.1, p.z + 3.1); else a.tag.pos.set(p.x, (a.seated ? 3 : 3.55), p.z);
     a.tag.el.textContent = `${trouble(a.key) ? trouble(a.key).inc.icon + ' ' : ''}${busy(a) ? '🔵 ' : ''}${MOODS[a.mood].icon} ${a.name} · ${a.room.name}${ICON_ACT[a.mode] ? ' ' + ICON_ACT[a.mode] : ''}`;
   }
   worldTick(dt); uiTick(dt);
@@ -1158,7 +1159,43 @@ const SHEETS = {
       return card('Cột mốc', marks.map(([t, v, need]) => `<div class="row"><span>${(v || 0) >= need ? '🏆' : '🔒'} ${t}</span><span class="chip ${(v || 0) >= need ? 'ok' : ''}">${num(Math.min(v || 0, need))}/${num(need)}</span></div>`).join(''))
         + card('Video hay nhất', best ? `<p><b>${esc(best[1])}</b>: ${num(best[0])} view</p><a href="https://youtu.be/${esc(best[2])}" target="_blank">Mở trên YouTube</a>` : '<p class="mute">Chưa có số liệu.</p>'); }],
   boss:['Phòng Sếp Claude', bossSheet],
+  live:['Mọi người đang làm gì', liveSheet],
 };
+// ---------- san pham dang lam: khung render, kich ban, ket qua kiem hinh (doc file, khong ton token)
+let LIVE = null, liveOld = false, liveBusy = false;
+async function pollLive(){
+  if (liveBusy || document.hidden) return;
+  liveBusy = true;
+  try{ const r = await fetch('/api/work', {cache:'no-store'}); liveOld = r.status === 404; if (r.ok) LIVE = await r.json(); }catch(e){}
+  liveBusy = false; drawBoards(); if (sheet === 'live') drawSheet();
+}
+const SC_STATE = {xong:['ok','✓'], dang:['','▶'], loi:['bad','✕'], cho:['','·']};
+const scoreChips = d => Object.entries(d || {}).map(([k, v]) => `<span class="chip ${v >= 9 ? 'ok' : 'bad'}">${esc(k)} ${v}</span>`).join(' ');
+function liveSheet(){
+  if (liveOld) return card('Cần mở lại văn phòng', '<p>Trung tâm đang chạy bản cũ. Đóng cửa sổ start.bat rồi mở lại.</p>', true);
+  if (!LIVE) return card('Đang lấy dữ liệu…', '', true);
+  const R = LIVE.render, W = LIVE.writer;
+  let a = '<p class="mute">Không có tập nào đang render.</p>';
+  if (R && R.scenes){
+    const pct = R.total ? Math.round(100*R.done/R.total) : 0;
+    a = row(`Tập ${+R.ep.slice(2)}`, R.scene ? `cảnh ${+R.scene.slice(5)} / 8` : 'đang ghép hoặc đã xong')
+      + `<p>${R.scenes.map((s, i) => `<span class="chip ${SC_STATE[s.state][0]}">${SC_STATE[s.state][1]} ${i + 1}</span>`).join(' ')}</p>`
+      + (R.scene ? `<div style="background:#2a3550;border-radius:6px;height:10px"><div style="width:${pct}%;height:10px;border-radius:6px;background:#39c0ff"></div></div>`
+        + row(`${R.done} / ${R.total || '?'} khung (${pct}%)`, !S.render ? 'đã dừng, bật lại sẽ chạy tiếp' : R.rate ? `${R.rate} khung/phút · còn khoảng ${R.eta} phút` : 'đang đo tốc độ') : '')
+      + (R.frame ? `<img src="/api/frame?v=${R.frame.t}" style="width:100%;border-radius:10px" alt="khung mới nhất">`
+        + `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px">${R.samples.map(n => `<img src="/api/frame?n=${n}" style="width:100%;border-radius:6px" alt="khung ${n}">`).join('')}</div>` : '');
+  } else if (R) a = row('Đang render', esc(R.ep));
+  let b = '<p class="mute">Chưa có kịch bản nào đang viết hay chờ duyệt.</p>';
+  if (W) b = (W.tap ? row(`Tập ${W.tap}`, W.waiting ? (W.dat ? 'ĐẠT, chờ bạn duyệt' : 'CHƯA ĐẠT, chờ bạn quyết') : W.running ? 'đang viết' : 'viết dở, lần sau chạy tiếp') : row('Biên kịch', 'đang bắt đầu'))
+    + (W.steps ? `<p>${W.steps.map(x => `<span class="chip ok">✓ ${x}</span>`).join(' ')}</p>` : '')
+    + (Object.keys(W.diem || {}).length ? `<p>${scoreChips(W.diem)}</p>` : '')
+    + (W.text ? `<pre data-keep="script" style="white-space:pre-wrap;max-height:320px;overflow:auto;font:13px/1.5 'Segoe UI';background:rgba(110,160,255,.08);border-radius:10px;padding:10px">${esc(W.text)}</pre>` : '')
+    + ((W.can_sua || []).length ? `<p><b>Biên tập yêu cầu sửa</b></p><div data-keep="fix" style="max-height:180px;overflow:auto">${W.can_sua.map(x => `<p class="mute">• ${esc(x)}</p>`).join('')}</div>` : '');
+  const c = (LIVE.checking ? row('Đang xử lý', esc(LIVE.checking)) : '') + (LIVE.checks.map(k => row(`Tập ${+k.ep.slice(2)}`, `<span class="chip ${k.diem >= 9 && !k.nang ? 'ok' : 'bad'}">${k.diem}/10 · ${k.nang} lỗi nặng</span>`)
+    + k.loi.map(x => `<p class="mute">${x.muc_do === 'nang' ? '❌' : '▫️'} <b>${esc(x.khung || '')}</b>: ${esc(x.mo_ta || '')}</p>`).join('')).join('') || '<p class="mute">Chưa kiểm hình tập nào.</p>');
+  return card(S.render ? 'Sản xuất: đang render' : 'Sản xuất: render đang nghỉ', a) + card('Biên kịch: kịch bản', b) + card('Kiểm duyệt: xem hình', c) + card('Đăng bài: sắp tới', PANEL.dangbai(S));
+}
+setInterval(pollLive, 5000); setTimeout(pollLive, 300);
 // ---------- nhieu series: ho so, lich dang theo thu, chon series o bang dieu khien
 const WEEK = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'];
 let picked = ''; try { picked = localStorage.getItem('vpSeries') || ''; } catch(e){}
@@ -1215,10 +1252,13 @@ function drawSheet(){
   if (!sheet || !S){ m.style.display = 'none'; return; }
   const [title, make] = SHEETS[sheet]; document.getElementById('title').textContent = title;
   const el = document.getElementById('body'), html = make(S);
-  if (el._h !== html){ const top = el.scrollTop; el.innerHTML = el._h = html; el.scrollTop = top; }
+  if (el._h !== html){
+    const top = el.scrollTop, kept = {}; for (const k of el.querySelectorAll('[data-keep]')) kept[k.dataset.keep] = k.scrollTop;
+    el.innerHTML = el._h = html; el.scrollTop = top; for (const k of el.querySelectorAll('[data-keep]')) k.scrollTop = kept[k.dataset.keep] || 0;
+  }
   m.style.display = 'flex';
 }
-function openSheet(k){ sheet = k; document.getElementById('body')._h = ''; pop(''); drawSheet(); }
+function openSheet(k){ sheet = k; document.getElementById('body')._h = ''; pop(''); drawSheet(); pollLive(); }
 for (const b of document.querySelectorAll('.rail button')){ b.insertAdjacentHTML('afterbegin', ico(b.dataset.i)); b.onclick = () => openSheet(b.dataset.s); }
 document.getElementById('close').onclick = () => openSheet(null);
 document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') openSheet(null); });
@@ -1282,26 +1322,101 @@ const neon = (w, h, d, c, x, y, z, parent) => { const m = mesh(new THREE.BoxGeom
 function screen(w, h, x, y, z, draw){ const t = canvasTex(512, Math.round(512*h/w), draw); t.redraw(); rbox(w + .14, h + .14, .08, .03, 0x0d111b, x, y, z - .05); panel(t, w, h, x, y, z + .001).castShadow = false; return t; }
 const dark = (g, w, h, title, color) => { g.fillStyle = '#0c1426'; g.fillRect(0, 0, w, h); g.fillStyle = color; g.font = '700 34px "Segoe UI"'; g.textAlign = 'left'; g.fillText(title, 22, 46); };
 const RM = ROOMS;
-// bien kich: bang ghim phan canh + tranh
-panel(notes, 2.7, 1.7, RM.bienkich.x - 1.2, 1.55, RM.bienkich.z - 4.55);
-// san xuat: man hinh render (so that) + tu may
-const renderTex = screen(4.2, 1.35, RM.sanxuat.x - .9, 1.55, RM.sanxuat.z - 4.55, (g, w, h, s) => {
-  dark(g, w, h, 'SẢN XUẤT & RENDER', '#7dd3fc'); g.fillStyle = '#e9eefb'; g.font = '30px "Segoe UI"'; g.fillText(!s ? '…' : s.render ? `Đang render ${s.at || ''}` : 'Đang dừng', 22, 96);
-  const done = s ? Math.min(20, s.made ?? s.rendered ?? 0) : 0; g.fillStyle = '#233458'; g.fillRect(22, 116, w - 44, 22); g.fillStyle = '#39c0ff'; g.fillRect(22, 116, (w - 44)*done/20, 22); g.fillStyle = '#98a6c4'; g.font = '22px "Segoe UI"'; g.fillText(`${done}/20 tập đã ra video`, 22, h - 8); });
 for (const [x, z] of [[RM.sanxuat.x + 2.2, RM.sanxuat.z - 4.1], [RM.sanxuat.x + 3.6, RM.sanxuat.z - 4.1]]){
   rbox(1.15, 2.7, .7, .05, 0x171c28, x, 1.35, z);
   for (let r = 0; r < 7; r++){ box(.95, .24, .02, 0x2c3446, x, .4 + r*.34, z + .36); for (let i = 0; i < 3; i++){ const l = mesh(new THREE.BoxGeometry(.07, .07, .03), new THREE.MeshBasicMaterial({color:0x335544}), null, x + .12 + i*.13, .4 + r*.34, z + .38); l.userData.keep = true; leds.push(l); } }
   neon(.06, 2.6, .06, 0x39c0ff, x - .58, 1.35, z + .36);
 }
-// kiem duyet: ke man xem thu
-for (let i = 0; i < 3; i++) screen(1.55, .95, RM.duyet.x - 3.4 + i*1.75, 1.6, RM.duyet.z - 4.55, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, ['#3b2a6e','#14406b','#5a2350'][i]); gr.addColorStop(1, ['#c4486a','#2aa7b8','#f08a5d'][i]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(w/2 - 34, h/2 - 44); g.lineTo(w/2 + 46, h/2); g.lineTo(w/2 - 34, h/2 + 44); g.fill(); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, h - 34, w, 34); g.fillStyle = '#ff5b6a'; g.fillRect(16, h - 21, w*(.3 + i*.2), 8); });
-// phong hang truoc: tuong lung co bien + man hinh, quay ve phia may anh
-for (const key of ['dangbai', 'phantich', 'kho']){ const r = RM[key], z = r.z - 4.34;
-  if (key === 'dangbai') screen(2.6, .66, r.x - 2.65, .42, z, (g, w, h) => { g.fillStyle = '#0c1426'; g.fillRect(0, 0, w, h); [['#1877f2','f'],['#111','♪'],['#ff0033','▶'],['#25d366','✓']].forEach(([c, t], i) => { g.fillStyle = c; g.beginPath(); g.roundRect(30 + i*120, 16, 82, h - 32, 18); g.fill(); g.fillStyle = '#fff'; g.font = '800 46px "Segoe UI"'; g.textAlign = 'center'; g.fillText(t, 71 + i*120, h/2 + 17); }); });
-  if (key === 'phantich') panel(chartTex, 1.2, .75, r.x - 2.65, .42, z);
-  if (key === 'kho') screen(2.6, .66, r.x - 2.65, .42, z, (g, w, h) => { dark(g, w, h, 'KHO VIDEO', '#ffb45c'); for (let i = 0; i < 9; i++){ g.fillStyle = ['#c9731f','#e0a04c','#7a4a22'][i%3]; g.fillRect(230 + (i%9)*30, 20, 22, h - 40); } }); }
+// ---------- bang lon trong tung phong: chieu viec dang lam cua nguoi do (so that tu /api/work va /api/state)
+const BW = 1024, BH = 400, boards = {};
+const BAT = {bienkich:[1.0, 2.35], sanxuat:[-1.6, 2.35], duyet:[-1.5, 2.35], dangbai:[-1.6, 1.55], phantich:[-1.6, 1.55], kho:[-1.6, 1.55]};   // [lech x, do cao]
+function clip(g, text, max){ text = String(text ?? ''); if (g.measureText(text).width <= max) return text; while (text && g.measureText(text + '…').width > max) text = text.slice(0, -1); return text + '…'; }
+function lines(g, text, x, y, max, lh, n){
+  const words = String(text ?? '').split(/\s+/); let line = '', used = 0;
+  for (let i = 0; i < words.length && used < n; i++){ const t = line ? line + ' ' + words[i] : words[i];
+    if (g.measureText(t).width > max && line){ g.fillText(used === n - 1 ? clip(g, line + ' ' + words.slice(i).join(' '), max) : line, x, y + used*lh); used++; line = words[i]; } else line = t; }
+  if (used < n && line){ g.fillText(clip(g, line, max), x, y + used*lh); used++; }
+  return used;
+}
+const txt = (g, t, x, y, size, color, weight, max) => { g.fillStyle = color || '#e9eefb'; g.font = `${weight || 600} ${size}px "Segoe UI"`; g.fillText(max ? clip(g, t, max) : t, x, y); };
+const bar = (g, x, y, w, h, part, color) => { g.fillStyle = '#233458'; g.beginPath(); g.roundRect(x, y, w, h, h/2); g.fill(); if (part > 0){ g.fillStyle = color; g.beginPath(); g.roundRect(x, y, Math.max(h, w*Math.min(1, part)), h, h/2); g.fill(); } };
+const frameImg = new Image(); let frameKey = 0;
+frameImg.onload = () => drawBoard('sanxuat');
+const DRAW = {
+  bienkich(g){
+    const W = LIVE && LIVE.writer;
+    if (!W || !W.tap){ txt(g, W && W.running ? 'Đang bắt đầu viết…' : 'Chưa có kịch bản nào đang viết', 34, 190, 54, '#fff', 700); txt(g, 'Bấm "Viết kịch bản" trong phần Sếp hoặc đợi lịch tuần.', 34, 260, 32, '#98a6c4'); return; }
+    txt(g, `Tập ${W.tap}`, 34, 150, 66, '#fff', 800);
+    txt(g, W.waiting ? (W.dat ? 'ĐẠT, chờ sếp duyệt' : 'CHƯA ĐẠT, chờ sếp') : W.running ? 'đang viết' : 'viết dở', 260, 148, 40, W.waiting ? (W.dat ? '#6ee7a0' : '#ffd166') : '#7dd3fc', 700);
+    Object.entries(W.diem || {}).slice(0, 10).forEach(([k, v], i) => { const x = 34 + (i%2)*196, y = 172 + Math.floor(i/2)*44; g.fillStyle = v >= 9 ? '#1f5c46' : '#6b2a3a'; g.beginPath(); g.roundRect(x, y, 188, 38, 9); g.fill(); txt(g, k, x + 10, y + 27, 22, '#fff', 600, 126); txt(g, v, x + 142, y + 28, 26, '#fff', 800); });
+    g.fillStyle = '#1b2643'; g.beginPath(); g.roundRect(440, 172, 550, 214, 14); g.fill();
+    g.font = '26px "Segoe UI"'; g.fillStyle = '#c9d4ee'; let row = 0;
+    for (const s of (W.text || (W.steps || []).map(x => '✓ ' + x).join('\n')).split('\n').map(s => s.replace(/[#*]/g, '').trim()).filter(Boolean)){ if (row >= 6) break; row += lines(g, s, 458, 206 + row*33, 516, 33, Math.min(2, 6 - row)); }
+  },
+  sanxuat(g){
+    const R = LIVE && LIVE.render, on = S && S.render;
+    if (!R || !R.scenes){ txt(g, on ? `Đang render ${R ? R.ep : ''}` : 'Máy render đang nghỉ', 34, 200, 60, '#fff', 700); txt(g, S && S.queue && S.queue.length ? `${S.queue.length} việc đang chờ trong hàng đợi` : 'Hàng đợi trống', 34, 270, 34, '#98a6c4'); return; }
+    txt(g, `Tập ${+R.ep.slice(2)}`, 34, 150, 66, '#fff', 800);
+    txt(g, !on ? 'đã dừng' : R.scene ? `cảnh ${+R.scene.slice(5)}/8` : 'đang ghép video', 260, 148, 42, on ? '#7dd3fc' : '#ff7b7b', 700);
+    R.scenes.forEach((s, i) => { g.fillStyle = {xong:'#2f9e6b', dang:'#39c0ff', loi:'#d9485f', cho:'#2a3757'}[s.state]; g.beginPath(); g.roundRect(34 + i*56, 176, 48, 44, 9); g.fill(); txt(g, i + 1, 50 + i*56, 207, 28, '#fff', 800); });
+    if (R.scene){ const p = R.total ? R.done/R.total : 0; txt(g, `${Math.round(p*100)}%`, 34, 312, 74, '#fff', 800); txt(g, `${R.done}/${R.total || '?'} khung`, 220, 284, 32, '#c9d4ee'); txt(g, !on ? 'bật lại sẽ chạy tiếp' : R.rate ? `còn khoảng ${R.eta} phút` : 'đang đo tốc độ', 220, 320, 30, '#98a6c4', 600, 260); bar(g, 34, 342, 450, 30, p, '#39c0ff'); }
+    g.fillStyle = '#05080f'; g.beginPath(); g.roundRect(506, 116, 492, 278, 12); g.fill();
+    if (R.frame && frameImg.complete && frameImg.naturalWidth) g.drawImage(frameImg, 512, 122, 480, 270);
+    else txt(g, 'chưa có khung nào', 620, 265, 32, '#5d6a8a');
+  },
+  duyet(g){
+    const k = LIVE && LIVE.checks && LIVE.checks[0];
+    if (LIVE && LIVE.checking) txt(g, 'Đang xử lý: ' + LIVE.checking, 440, 74, 30, '#ffd166', 600, 560);
+    if (!k){ txt(g, 'Chưa kiểm hình tập nào', 34, 200, 56, '#fff', 700); return; }
+    const ok = k.diem >= 9 && !k.nang;
+    txt(g, `Tập ${+k.ep.slice(2)}`, 34, 160, 58, '#fff', 800); txt(g, `${k.diem}/10`, 34, 292, 118, ok ? '#6ee7a0' : '#ff7b7b', 800); txt(g, ok ? 'ĐẠT' : `${k.nang} lỗi nặng`, 34, 362, 44, ok ? '#6ee7a0' : '#ff9aa6', 700);
+    let y = 150;
+    for (const x of k.loi){ if (y > 370) break; txt(g, x.muc_do === 'nang' ? '●' : '○', 352, y, 28, x.muc_do === 'nang' ? '#ff7b7b' : '#ffd166'); g.fillStyle = '#d6def2'; g.font = '27px "Segoe UI"'; y += 33*lines(g, x.mo_ta, 388, y, 604, 33, 2) + 14; }
+    if (!k.loi.length) txt(g, 'Không thấy lỗi nào.', 388, 200, 34, '#c9d4ee');
+  },
+  dangbai(g){
+    if (!S) return;
+    const list = (S.schedule || []).slice(0, 5);
+    if (!list.length){ txt(g, 'Chưa có bài nào được xếp lịch', 34, 210, 52, '#fff', 700); return; }
+    list.forEach(([k, d], i) => { const y = 148 + i*58, [e, part] = k.split('-'); g.fillStyle = i ? '#1b2643' : '#1f4d44'; g.beginPath(); g.roundRect(28, y - 40, 968, 50, 10); g.fill();
+      txt(g, `Tập ${+e.replace(/\D/g, '') || e} · ${part === 'full' ? 'đầy đủ' : 'short ' + String(part || '').replace(/\D/g, '')}`, 48, y - 5, 34, '#fff', 700, 640); txt(g, d.slice(8, 10) + '/' + d.slice(5, 7), 876, y - 5, 34, '#8ff0cf', 800); });
+  },
+  phantich(g){
+    if (!S) return;
+    txt(g, 'Tổng view', 34, 150, 32, '#b9a8e8'); txt(g, (S.views || 0).toLocaleString('vi'), 34, 240, 90, '#fff', 800, 330);
+    const top = (S.top || []).slice(0, 5), max = Math.max(1, ...top.map(t => t[0]));
+    top.forEach(([v, k], i) => { const y = 150 + i*52, [e, part] = k.split('-'); txt(g, `T${+e.replace(/\D/g, '') || e} ${part === 'full' ? 'full' : part}`, 388, y, 28, '#d6def2', 600, 140); bar(g, 540, y - 22, 340, 26, v/max, '#9a7fdc'); txt(g, v.toLocaleString('vi'), 896, y, 28, '#fff', 700, 110); });
+    if (!top.length) txt(g, 'Chưa có số liệu view.', 388, 220, 34, '#c9d4ee');
+  },
+  kho(g){
+    if (!S) return;
+    txt(g, 'Video còn đủ đăng', 34, 150, 32, '#e8b877'); txt(g, `${S.days} ngày`, 34, 262, 108, S.days <= 3 ? '#ff7b7b' : '#6ee7a0', 800);
+    [['Đã render', S.made ?? S.rendered], ['Đã đẩy lên lịch', S.pushed], ['Chờ sếp duyệt', (S.waiting || []).length], ['Trong hàng đợi', (S.queue || []).length]].forEach(([k, v], i) => { const y = 160 + i*62; txt(g, k, 486, y, 36, '#d6def2'); txt(g, v ?? '?', 900, y, 42, '#fff', 800); });
+  },
+};
+function drawBoard(key){
+  const b = boards[key]; if (!b) return;
+  b.tex.redraw();
+}
+for (const [key, r] of Object.entries(ROOMS)){
+  const [dx, y] = BAT[key], z = r.z < 0 ? r.z - 4.55 : r.z - 4.34, color = r.z < 0 ? r.color : r.color;
+  const tex = canvasTex(BW, BH, g => {
+    g.fillStyle = '#0c1426'; g.fillRect(0, 0, BW, BH); g.fillStyle = color; g.fillRect(0, 0, BW, 12); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    txt(g, `${r.who} · ${r.name}`, 34, 72, 36, '#9fb0d0', 700, 390);
+    DRAW[key](g);
+  });
+  tex.redraw();
+  rbox(5.9 + .16, 2.3 + .16, .08, .03, 0x0d111b, r.x + dx, y, z - .05);
+  const m = panel(tex, 5.9, 2.3, r.x + dx, y, z + .012); m.castShadow = false; m.userData.keep = true; m.userData.board = key;
+  boards[key] = {tex, mesh:m};
+}
+function drawBoards(){
+  const R = LIVE && LIVE.render;
+  if (R && R.frame && R.frame.t !== frameKey){ frameKey = R.frame.t; frameImg.src = '/api/frame?v=' + frameKey; }
+  for (const k in boards) drawBoard(k);
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function boardAt(e){ ndc.set(e.clientX/innerWidth*2 - 1, 1 - e.clientY/innerHeight*2); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(Object.values(boards).map(b => b.mesh), false)[0]; return hit && hit.object.userData.board; }
 // quang sang theo mau tung phong
 for (const r of Object.values(ROOMS)){ const c = parseInt(r.color.slice(1), 16), back = r.z < 0;
   glow(r.x, back ? r.z - 3 : r.z - 2.6, 11, 6.5, c, .34); glow(r.x - 1.6, r.z + .1, 3.6, 2.8, 0xffcf8a, .2); }
@@ -1353,18 +1468,17 @@ for (const r of Object.values(R)) if (r.z < 0) sidewall(r.x - 5, r.z - 2.9, 3.4,
 for (const r of Object.values(R)){ deskLamp(r.x - 2.75, r.z + .45, acc(r)); books(r.x - 2.5, 1.33, r.z - .25); }
 
 { const r = R.bienkich, z = wallZ(r);                       // bien kich: tuong phac thao, ban viet
-  for (let i = 0; i < 12; i++){ const x = r.x - 2.7 + (i%6)*.72, y = 2.42 - Math.floor(i/6)*.52; box(.56, .42, .02, [0xfbfbf8,0xffe27a,0xa9d4ff,0xffb3c1][(i*5)%4], x, y, z + .02).rotation.z = ((i*7)%5 - 2)*.025; for (let j = 0; j < 3; j++) box(.36 - (i + j)%3*.07, .022, .01, 0x4a4f5a, x - .02, y + .09 - j*.09, z + .04); ball(.028, 0xe4605e, x, y + .18, z + .05); }
   console_(r.x - 3.9, r.z - .1, .55, acc(r), ['doc', 'doc']); console_(r.x + 3.5, r.z + 1.3, -.3, acc(r), ['doc', 'code']); books(r.x + 4.1, 1.08, r.z + 1.1); }
 { const r = R.sanxuat;                                      // san xuat: dan man hinh dung phim
   console_(r.x - 3.9, r.z - .1, .55, 0x39c0ff, ['timeline', 'code']); console_(r.x + 3.5, r.z + 1.3, -.3, 0x39c0ff, ['timeline', 'wave']);
-  neon(9.4, .05, .05, 0x39c0ff, r.x, .12, wallZ(r) + .05); neon(.05, 3.2, .05, 0x39c0ff, r.x - 3.4, 1.75, wallZ(r) + .02); neon(.05, 3.2, .05, 0x39c0ff, r.x + 1.45, 1.75, wallZ(r) + .02); }
+  neon(9.4, .05, .05, 0x39c0ff, r.x, .12, wallZ(r) + .05); }
 { const r = R.duyet, z = wallZ(r);                          // kiem duyet: tuong man hinh + loa
   for (const [i, n] of [['0', 'thumbs'], ['1', 'timeline']]) monitor(null, n, r.x + 2.05 + (+i)*1.3, 1.95, z + .04, 0, 1.15, .74);
   speaker(r.x - 4.55, 1.5, z + .16, 0xff6b9a); speaker(r.x + 4.55, 1.5, z + .16, 0xff6b9a);
   console_(r.x - 3.9, r.z - .1, .55, 0xff6b9a, ['thumbs', 'wave']); neon(9.4, .05, .05, 0xc06bff, r.x, .12, z + .05); }
 { const r = R.dangbai, z = r.z - 4.34;                      // dang bai: the mang xa hoi noi tren tuong + ban duyet lich
   [['#1877f2','f'],['#111111','♪'],['#ff0033','▶'],['#e1306c','◎'],['#1da1f2','✈'],['#25d366','✓']].forEach(([c, t], i) => { const tex = canvasTex(128, 128, g => { g.clearRect(0, 0, 128, 128); g.fillStyle = c; g.beginPath(); g.roundRect(4, 4, 120, 120, 30); g.fill(); g.fillStyle = '#fff'; g.font = '800 72px "Segoe UI"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 68); }); tex.redraw();
-    const x = r.x - 4.7 + i*.86, y = 2.5 + (i%2)*.28; panel(tex, .56, .56, x, y, z).castShadow = false; glow(x, z + .5, .9, .9, parseInt(c.slice(1), 16), .25); });
+    const x = r.x - 4.2 + i*1.04, y = 4.15 + (i%2)*.22; panel(tex, .56, .56, x, y, z).castShadow = false; glow(x, z + .5, .9, .9, parseInt(c.slice(1), 16), .25); });
   console_(r.x - 3.9, r.z - .2, .55, acc(r), ['thumbs', 'files']); console_(r.x + 3.6, r.z - 1.2, -.3, acc(r), ['chart', 'thumbs']); }
 { const r = R.phantich;                                     // phan tich: bang so lieu
   console_(r.x - 3.9, r.z - .2, .55, 0xb07cff, ['donut', 'chart']); console_(r.x + 3.6, r.z - 1.2, -.3, 0xb07cff, ['chart', 'donut']); }
@@ -1377,7 +1491,7 @@ merge(scene, true, [boss.root, ...crates, ...spinners, water, ...Object.values(s
 async function poll(){
   try{
     const s = await (await fetch('/api/state', {cache:'no-store'})).json();
-    offline = false; const prev = S; S = s; renderTex.redraw(s); chartTex.redraw(s.top); react(prev, s); tv.redraw(s); notify(prev, s); if (!prev && follow) opened = follow.key; drawSide();
+    offline = false; const prev = S; S = s; chartTex.redraw(s.top); react(prev, s); tv.redraw(s); drawBoards(); notify(prev, s); if (!prev && follow) opened = follow.key; drawSide();
     const line = (icon, html, cls) => `<div class="line ${cls || ''}">${ico(icon)}<span>${html}</span></div>`;
     document.getElementById('stat').innerHTML = line('clap', `Render: <b>${s.render ? s.at || 'đang chạy' : 'đã dừng'}</b>`) + line('clock', `Chờ duyệt: ${s.waiting.length ? s.waiting.map(ep).join(', ') : 'không có'}`)
       + (s.upload ? line('play', `Đang tải lên: ${ep(s.upload)}`) : '') + line('box', `Kho video còn ${s.days} ngày`, s.days <= 3 ? 'warn' : '') + line('eye', `${s.views.toLocaleString('vi')} view`);
@@ -1478,7 +1592,8 @@ addEventListener('pointerup', e => {
   if (drag && drag.moved < 5 && e.target === renderer.domElement){          // bam (khong keo): chon nguoi gan con tro nhat
     let best = null, d = 70;
     for (const a of [...Object.values(staff), boss]){ const v = a.root.position.clone(); v.y = 1.8; v.project(camera); const q = Math.hypot((v.x+1)/2*innerWidth - e.clientX, (1-v.y)/2*innerHeight - e.clientY); if (q < d) best = a.key, d = q; }
-    if (best) focus(best);
+    const board = boardAt(e);
+    if (best && (!board || d < 35)) focus(best); else if (board) openSheet('live');   // bam trung bang thi mo chi tiet
   }
   drag = null;
 });

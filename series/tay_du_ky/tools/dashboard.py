@@ -5,7 +5,7 @@
 import sys, pathlib, re, json, html, argparse, subprocess, datetime as dt, webbrowser, time
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
-import paths
+import paths, renderq
 
 ROOT = paths.ROOT; SD = paths.SERIES_DIR; PUB = SD/'publish'; WORK = paths.WORK.parent
 OUT = SD/'output'/'dashboard.html'; PLATS = ('youtube', 'facebook', 'tiktok')
@@ -186,7 +186,8 @@ def build(offline=False, panel=None, live=None):
     live = live or {}
     at = ''
     if rendering:
-        m = re.search(r'scene(\d+)', rendering[-1][1]); at = f'tập {int(rendering[-1][0][2:])}' + (f', cảnh {int(m.group(1))}/8' if m else '')
+        now = next((r for r in rendering if r[0] == renderq.current()), rendering[-1])   # dung tap may dang chay, khong phai file trang thai cu
+        m = re.search(r'scene(\d+)', now[1]); at = f'tập {int(now[0][2:])}' + (f', cảnh {int(m.group(1))}/8' if m else '')
     # bai da toi ngay dang TRUOC ngay chup so lieu ma van chua cong khai = khong len
     late = sorted(k for k, v in vids.items() if not v['public'] and slot.get(k) and slot[k] < day)
     top = sorted(((v['views'], k, v['video']) for k, v in vids.items() if v['public']), reverse=True)[:5]

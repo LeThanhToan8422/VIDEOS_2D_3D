@@ -26,6 +26,9 @@ Hài 2D chibi, ngang 1920x1080, 24fps, thoại tiếng Việt (VieNeu-TTS). Ep01
 - **Chạy qua đêm:** chỉ dùng `python series/tay_du_ky/tools/run_ep.py epXX` (chạy tiếp được, kiểm tra từng bước, ghi `C:\Users\as\tdk_work\run_epXX.status.txt`). Không dùng chuỗi lệnh shell không kiểm tra lỗi. Trước khi treo máy: thử 1 khung + `audio.py` cho MỌI cảnh. Máy phải tắt chế độ ngủ.
 - **Output:** tên không có đuôi phiên bản (`epXX_sceneYY.mp4`, `epXX_FULL.mp4`, `shorts/epXX_short_N.mp4`); bản mới ghi đè bản cũ, không để file thừa.
 
+## Tập đã đăng thì KHÔNG làm lại (người dùng yêu cầu, 2026-12-29)
+Tập nào đã đăng hoặc đã hẹn lịch đăng (`series/<tên>/publish/state.json` có `uploaded`/`queued`) thì không render, không sửa, không dựng lại: tốn thời gian và không đăng lại được (trùng). Sửa engine/nhân vật chỉ áp cho tập chưa đăng. `renderq.published()` chặn ở hàng đợi, `run_ep.py` và nút render lại.
+
 ## Quy tắc dựng CẢNH ĐÁNH (người dùng yêu cầu ghi nhớ, 2026-12-24) – áp cho MỌI video sau này
 Cảnh đánh phải đạt cảm giác phim hành động, KHÔNG được là "con rối đứng yên + chữ BỐP". Dùng `engine/fightfx.py` (xây trên `engine/action.py`), gắn vào cuối `stage()` bằng `fightfx.hook(S,t,TL,make)`; mẫu chuẩn: `episodes/ep15/scene05/proto_action.py`.
 1. **Di chuyển thật:** nhân vật lao, nhảy, né lộn, bị hất văng, đuổi nhau khắp sân khấu; không đứng một chỗ trao đổi đòn. Bay lên trời = **ĐỔI BỐI CẢNH** (`A.sky`/`S['sky']`): mặt đất trượt xuống, hiện trời + mây thị sai, camera đi theo, rồi lao xuống đất (có vết nứt, bụi, đá).

@@ -12,6 +12,7 @@ on:
 concurrency: publish-tdk
 permissions:
   contents: write
+  issues: write
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -46,6 +47,13 @@ jobs:
         if: always()
         env: { PYTHONUTF8: '1' }
         run: python series/tay_du_ky/tools/publish.py check
+      - name: Báo khi kho video sắp hết (mở issue, GitHub gửi thư)
+        if: always()
+        continue-on-error: true
+        env:
+          PYTHONUTF8: '1'
+          GH_TOKEN: ${{ github.token }}
+        run: python series/tay_du_ky/tools/alert_stock.py --go
       - name: Lưu trạng thái
         if: always()        # phải lưu kể cả khi có bài lỗi, nếu không lượt sau đăng trùng
         run: |

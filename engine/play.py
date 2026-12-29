@@ -65,7 +65,7 @@ def run(cfg):
             if c.get('orb'):
                 if S['orb'] > .02:
                     eo = dict(mouth='talk', mop=.3+.4*env) if (speaker == 'sys' and speaking) else dict(mouth='flat')
-                    chars.insert(0, (c['fn'], c['x'], 85*S['orb'], eo, dict(_dy=-330+math.sin(t*3)*14, _ns=True), -5))
+                    chars.insert(0, (c['fn'], c['x'], 85*S['orb'], eo, dict(_dy=c.get('orb_dy', -330)+math.sin(t*3)*14, _ns=True), -5))
                 continue
             if who not in S['show']: continue
             kw = dict(c.get('kw', {})); kw.update(S.get('ckw', {}).get(who, {}))
@@ -87,7 +87,7 @@ def run(cfg):
         if S.get('aberr'): acc = action.chroma(acc, S['aberr'])
         items = list(S['items'])
         for who, fx in fxs.items():
-            if not fx or who not in S['show']: continue
+            if not fx or who not in S['show'] or cast[who]['fn'].__name__ == 'horse': continue   # ngua: bieu tuong de len dau, bo
             if not ((speaker == who) or (kl and kl not in ('neutral', 'sys'))): continue
             c = cast[who]; hy = cfg['feet']-2.5*c['R']+S['dy'].get(who, 0); sc = c['R']/125
             tl_ = (t-S_[lid][0]) if lid else 9.0
@@ -98,7 +98,11 @@ def run(cfg):
                     ks_ = min(1.0, tl_/.14, (win-tl_)/.22)
                     if ks_ <= .02: continue
                 else: ks_ = 1.0
-                items.append((lambda cr, x, y, s, k=k: acting.fx_draw(cr, k, x, y, s, t), S.get('x', {}).get(who, c['x']), hy, sc*ks_))
+                ex_, ey_ = 0, 0
+                if c['fn'].__name__ == 'wukong':           # mu co long vu: day dau ?/! ra canh dau cho khoi de len mu
+                    if k == 'question': ex_, ey_ = -.75*c['R'], .35*c['R']
+                    elif k == 'exclaim': ex_, ey_ = .65*c['R'], .35*c['R']
+                items.append((lambda cr, x, y, s, k=k: acting.fx_draw(cr, k, x, y, s, t), S.get('x', {}).get(who, c['x'])+ex_, hy+ey_, sc*ks_))
         if items: acc = acting.blend(acc, acting.overlay_world(items, z, fc))
         for fn in S['screen']: acc = acting.blend(acc, acting.screen_layer(fn))
         if S['flash']: acc = acc*(1-S['flash'])+S['flash']

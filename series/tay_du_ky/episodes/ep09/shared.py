@@ -50,7 +50,7 @@ def cam(S, TL, t, cast_x, z0=1.5, z1=1.68, wide=(1.25, 1.4), fy=700):
 
 
 def panel(S, x, y, w, h, title, lines, R=36, warn=False, k=1.0):
-    h = R*(4.3+1.3*len(lines))
+    h = R*(2.7+1.3*len(lines))
     def f(cr): cr.save(); cr.translate(0, (1-k)*-60); hud_panel2(cr, x, y, w, h, title, lines, R=R, warn=warn); cr.restore()
     S['screen'].append(f)
 
