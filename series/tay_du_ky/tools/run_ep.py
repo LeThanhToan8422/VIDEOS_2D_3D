@@ -75,6 +75,7 @@ for sc in SCENES:
     except Exception: log(f'{sc}: FAILED exception {traceback.format_exc()[-300:]}'); res[sc] = False
 bad = [s for s, ok in res.items() if not ok]
 missing = [s for s in ['scene%02d' % i for i in range(1, 9)] if not (OUT/f'{ep}_{s}.mp4').exists()]
+fin = False
 if missing: log(f'KHONG ghep FULL, thieu: {missing}')
 else:
     fin = run([PY, str(SER/'tools'/'finalize_ep.py'), ep], ROOT, 'finalize')
@@ -87,3 +88,4 @@ else:
         log('da xoa canh le de tiet kiem o dia')
 log('KET THUC' + (f' - LOI: {bad}' if bad else ' - khong loi'))
 (WORKD/f'run_{ep}.done').write_text('done')
+sys.exit(1 if bad or missing or not fin else 0)     # hang doi render dua vao ma thoat

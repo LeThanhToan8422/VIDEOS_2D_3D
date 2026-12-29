@@ -94,6 +94,25 @@ def fail(con, task_id, worker, error, permanent=False):
         else: _finish(con, row, 'RETRY_WAIT', error[:500], worker, time.time() + backoff(row['attempts']))
 
 
+def release(con, task_id, actor, reason):
+    """trả việc đang chạy về hàng đợi mà không tính lần thử (chỉ khi biết chắc worker đã tắt và việc chạy lại an toàn)"""
+    with db.tx(con):
+        row = get(con, task_id)
+        if not row or row['status'] != 'RUNNING' or row['side_effect']: raise Lost('không trả lại được việc này')
+        con.execute('UPDATE tasks SET attempts=max(attempts-1, 0) WHERE task_id=?', (task_id,))
+        _finish(con, row, 'QUEUED', reason, actor)
+
+
+def requeue(con, task_id, actor, reason):
+    """chạy lại việc đã kết thúc (xong, huỷ, hoặc dead-letter) theo yêu cầu rõ ràng"""
+    with db.tx(con):
+        row = get(con, task_id)
+        if not row or row['status'] not in ('SUCCEEDED', 'CANCELLED', 'DEAD_LETTER'): raise Lost('việc chưa kết thúc')
+        con.execute('UPDATE tasks SET attempts=0 WHERE task_id=?', (task_id,))
+        _finish(con, row, 'QUEUED', reason, actor)
+        db.resolve_incident(con, 'queue', task_id, f'{actor}: {reason}')
+
+
 def cancel(con, task_id, actor, reason):
     with db.tx(con):
         row = get(con, task_id)

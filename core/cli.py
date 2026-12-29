@@ -1,10 +1,10 @@
-"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file>"""
+"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets"""
 import argparse, sys
-from core import agents, db, health, importer, watchdog
+from core import agents, assets, db, health, importer, qa, watchdog
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup']); ap.add_argument('dest', nargs='?'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets']); ap.add_argument('dest', nargs='?'); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
@@ -15,6 +15,12 @@ def main(argv=None):
         return 0 if all(c['ok'] for c in res) else 1
     elif a.cmd == 'watchdog':
         n, res = watchdog.once(con, importer.ROOT); print(f'thu hồi {n} việc;', sum(not c['ok'] for c in res), 'mục chưa đạt')
+    elif a.cmd == 'qa':                       # dest = một episode_id; bỏ trống = mọi tập còn file
+        ids = [a.dest] if a.dest else [r[0] for r in con.execute('SELECT DISTINCT episode_id FROM assets WHERE local=1 ORDER BY 1')]
+        res = {e: qa.episode(con, e) for e in ids}
+        print('Đạt:', sum(bool(r and r[0]) for r in res.values()), '/', len(ids), '| Không đạt:', [e for e, r in res.items() if r and not r[0]])
+    elif a.cmd == 'verify-assets':
+        for k, v in assets.verify(con, assets.remote_assets()).items(): print(k, len(v), '' if k in ('khop', 'chi_tren_release') else v)
     elif a.cmd == 'backup':
         if not a.dest: ap.error('cần đường dẫn file sao lưu')
         print(db.backup(con, a.dest))

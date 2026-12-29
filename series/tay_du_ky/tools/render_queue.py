@@ -1,8 +1,9 @@
-"""Trinh chay hang doi render chung: moi luc DUNG mot tap, cua series nao cung duoc.
+"""Trinh chay hang doi render chung: moi luc DUNG mot tap, cua series nao cung duoc (core/render.py).
 Lenh render cua tung series khai trong series/<ten>/series.json ("render"). Dung: tao file queue.stop."""
-import json, os, pathlib, shutil, subprocess, sys, time
+import os, pathlib, shutil, subprocess, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]/'engine'))
 import paths, renderq, rules, guard
+from core import queue, render, worker
 
 W = renderq.W
 
@@ -19,40 +20,35 @@ def room():
     return min(shutil.disk_usage(p.anchor).free for p in (W, paths.ROOT)) >= rules.MIN_RENDER_GB*1e9
 
 
-def run(e):
-    sid, ep = renderq.split(e); sd = renderq.ALL/sid
-    try: script = sd/json.loads((sd/'series.json').read_text('utf-8'))['render']
-    except (OSError, ValueError, KeyError): script = None
-    name = ep if sid == renderq.TDK else f'{sid}_{ep}'
-    env = dict(os.environ) if sid == renderq.TDK else dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
-    ok = False
-    with open(W/f'run_{name}.log', 'a', encoding='utf-8') as log:
-        if script and script.exists():
-            (W/'queue.now').write_text(e)
-            try:
-                r = subprocess.run([sys.executable, '-X', 'utf8', str(script), ep], stdout=log, stderr=subprocess.STDOUT, env=env)
-                if sid == renderq.TDK:                                                    # run_ep luon thoat 0; FULL cu con lai khong tinh la xong
-                    st = W/f'run_{ep}.status.txt'; last = (st.read_text('utf-8', 'replace').strip().splitlines() or [''])[-1] if st.exists() else ''
-                    ok = renderq.full(e).exists() and 'KET THUC - khong loi' in last
-                else: ok = r.returncode == 0
-            finally:
-                (W/'queue.now').unlink(missing_ok=True)
-        else: print(f'{e}: series.json khong co lenh render', file=log)
-    if ok: renderq.write('render_queue.done', renderq.read('render_queue.done') + [e])
-    else:
-        renderq.write('render_queue.failed', renderq.read('render_queue.failed') + [e])
-        if renderq.read('render_queue.failed').count(e) >= 3: renderq.write('render_queue.done', renderq.read('render_queue.done') + [e])   # hong 3 lan moi bo
-    return ok
+def step(runner, me, log=print):
+    """nhan va chay toi da mot tap; tra ve (ten, xong?) hoac None"""
+    with renderq.session() as con:
+        render.recover(con)
+        for e in renderq.names(render.jobs(con, 'QUEUED', 'RETRY_WAIT')):       # da dang trong luc cho: khong render lai
+            if renderq.published(e): render.remove(con, *renderq.split(e), reason='tập đã đăng hoặc đã hẹn lịch')
+        path = con.execute('PRAGMA database_list').fetchone()['file']
+
+    def handler(payload, task):
+        log(time.strftime('%H:%M:%S'), 'render', renderq.entry(payload['series'], payload['ep']), flush=True)
+        runner(payload, task)
+
+    tid = worker.run_one(path, me, [render.LANE], {'render': handler})
+    if not tid: return None
+    with renderq.session() as con: row = queue.get(con, tid)
+    name = renderq.names(render.jobs_of(row))[0]
+    return name, row['status'] == 'SUCCEEDED'
 
 
 def main():
     g = guard.start()                       # ưu tiên thấp + nhường máy khi bạn dùng việc khác
+    me = f'render:{os.getpid()}'
+    runner = render.Runner(paths.ROOT, W, lambda sid, ep: renderq.published(renderq.entry(sid, ep)))
     while not (W/'queue.stop').exists():
-        todo = renderq.pending()
-        if todo and not room(): print(time.strftime('%H:%M:%S'), 'o dia sap day, cho', flush=True)
-        elif todo and g.state == guard.CHAY and not busy():
-            print(time.strftime('%H:%M:%S'), 'render', todo[0], flush=True)
-            print(time.strftime('%H:%M:%S'), 'xong' if run(todo[0]) else 'LOI', todo[0], flush=True)
+        if renderq.pending():
+            if not room(): print(time.strftime('%H:%M:%S'), 'o dia sap day, cho', flush=True)
+            elif g.state == guard.CHAY and not busy():
+                done = step(runner, me)
+                if done: print(time.strftime('%H:%M:%S'), 'xong' if done[1] else 'LOI', done[0], flush=True)
         time.sleep(60)
 
 

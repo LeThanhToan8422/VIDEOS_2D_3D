@@ -42,9 +42,11 @@ def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None)
     from core import config
     with db.tx(con):
         if to == 'APPROVED':
-            qa = con.execute('SELECT gates_passed, score FROM qa_reports WHERE episode_id=? ORDER BY created_at DESC, rowid DESC LIMIT 1', (episode_id,)).fetchone()
+            rows = con.execute('SELECT reviewer, gates_passed, score FROM qa_reports WHERE episode_id=? ORDER BY created_at, rowid', (episode_id,)).fetchall()
+            latest = {r['reviewer']: r for r in rows}                  # mỗi người kiểm chỉ tính báo cáo mới nhất
+            scored = [r['score'] for r in rows if r['score'] is not None]
             need = config.get(con, 'quality.pass')
-            if not qa or not qa['gates_passed'] or qa['score'] is None or qa['score'] < need:
+            if not latest or not all(r['gates_passed'] for r in latest.values()) or not scored or scored[-1] < need:
                 raise Rejected(f'{episode_id}: chưa có báo cáo kiểm duyệt đạt (hard gate + điểm >= {need})')
         _move(con, 'episodes', 'episode_id', episode_id, EPISODE, to, actor, reason, correlation_id)
 

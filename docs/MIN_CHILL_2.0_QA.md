@@ -1,0 +1,23 @@
+# MIN CHILL 2.0 – Kiểm tra kỹ thuật và đối chiếu asset, 2026-12-29
+
+## Hard gate kỹ thuật (`core/qa.py`, đặc tả §12.1)
+Chặn: file hỏng hoặc lỗi giải mã, thiếu hình/tiếng, sai khung/codec/fps, dài ngoài giới hạn, đen hình ≥2 s giữa video, im lặng ≥8 s, tiếng trung bình dưới -35 dB.
+Cảnh báo: im lặng ≥4 s, đứng hình ≥10 s, tiếng chạm đỉnh.
+Ngưỡng ở cấu hình `qa.limits` (chỉ chủ sở hữu đổi). Mỗi báo cáo ghi checksum từng file vào `qa_reports`.
+Duyệt (`APPROVED`) cần: báo cáo mới nhất của mỗi người kiểm đều qua gate, và có điểm ≥ `quality.pass`.
+
+## Đối chiếu asset (`core/assets.py`)
+So SHA-256 file trên máy với digest của GitHub Release. Lệch hoặc mất thì mở sự cố.
+Lượt chạy ngày 2026-12-29: 12 khớp, 0 lệch, 0 mất, 27 chỉ còn trên Release, 23 (What If) chỉ có một bản trên máy.
+
+## Lệnh
+```
+python -m core.cli import
+python -m core.cli qa [episode_id]
+python -m core.cli verify-assets
+```
+
+## Chưa có
+- Hệ thống cũ chưa gọi hai bước này trước khi đăng.
+- Chưa kiểm phụ đề, nội dung theo kịch bản, đồng bộ tiếng–hình.
+- Chưa có nơi sao lưu master.
