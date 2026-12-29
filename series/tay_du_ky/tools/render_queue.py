@@ -3,7 +3,7 @@ Lenh render cua tung series khai trong series/<ten>/series.json ("render"). Dung
 import os, pathlib, shutil, subprocess, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]/'engine'))
 import paths, renderq, rules, guard
-from core import pipeline, queue, render, worker
+from core import pipeline, preview, queue, render, worker
 
 W = renderq.W
 
@@ -53,7 +53,10 @@ def step(runner, me, log=print):
 def main():
     g = guard.start()                       # ưu tiên thấp + nhường máy khi bạn dùng việc khác
     me = f'render:{os.getpid()}'
-    runner = render.Runner(paths.ROOT, W, lambda sid, ep: renderq.published(renderq.entry(sid, ep)))
+    def ready(sid, ep):
+        with renderq.session() as con: return preview.passed(con, paths.ROOT, sid, ep)
+
+    runner = render.Runner(paths.ROOT, W, lambda sid, ep: renderq.published(renderq.entry(sid, ep)), ready)
     while not (W/'queue.stop').exists():
         with renderq.session() as con: checks = pipeline.waiting(con)
         if renderq.pending() or checks:

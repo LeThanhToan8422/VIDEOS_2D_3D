@@ -42,7 +42,7 @@ def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None)
     from core import config
     with db.tx(con):
         if to == 'APPROVED':
-            rows = con.execute('SELECT reviewer, gates_passed, score FROM qa_reports WHERE episode_id=? ORDER BY created_at, rowid', (episode_id,)).fetchall()
+            rows = con.execute("SELECT reviewer, gates_passed, score FROM qa_reports WHERE episode_id=? AND reviewer!='qa.preview' ORDER BY created_at, rowid", (episode_id,)).fetchall()
             latest = {r['reviewer']: r for r in rows}                  # mỗi người kiểm chỉ tính báo cáo mới nhất
             scored = [r['score'] for r in rows if r['score'] is not None]
             need = config.get(con, 'quality.pass')

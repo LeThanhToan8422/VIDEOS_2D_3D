@@ -10,6 +10,8 @@
     "script": "TAY_DU_KY_MUA_2/TAP_{n:02d}*.md",
     "built": "episodes/{ep}/scene08/audio/dur.json",
     "build": "tools/auto_build.py",
+    "preview": "tools/preview.py",
+    "preview_inputs": ["engine/*.py", "series/tay_du_ky/*.py", "series/tay_du_ky/episodes/{ep}/**/*.py", "series/tay_du_ky/episodes/{ep}/**/dur.json"],
     "review": "tools/review.py",
     "package": "tools/package.py"
   },

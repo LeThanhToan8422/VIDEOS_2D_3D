@@ -68,8 +68,9 @@ def current(con, is_alive=alive):
 class Runner:
     """handler của việc render. root = thư mục repo, work = tdk_work; mọi thứ riêng của series nằm ở series/<mã>/series.json"""
 
-    def __init__(self, root, work, published):
-        self.series = pathlib.Path(root)/'series'; self.work = pathlib.Path(work); self.published = published
+    def __init__(self, root, work, published, ready=lambda sid, ep: True):
+        """ready: khung mẫu đã duyệt chưa; chưa thì việc nằm chờ, không tính là hỏng"""
+        self.series = pathlib.Path(root)/'series'; self.work = pathlib.Path(work); self.published = published; self.ready = ready
 
     def files(self, sid, ep):
         """(video full, tên dùng cho file trạng thái/nhật ký)"""
@@ -87,6 +88,7 @@ class Runner:
     def __call__(self, payload, task):
         sid, ep = payload['series'], payload['ep']; full, name, default = self.files(sid, ep)
         if self.published(sid, ep) or self.finished(sid, ep): return
+        if not self.ready(sid, ep): raise queue.Later(600, 'chờ duyệt khung mẫu')
         try: script = self.series/sid/json.loads((self.series/sid/'series.json').read_text('utf-8'))['render']
         except (OSError, ValueError, KeyError): script = None
         if not script or not script.exists(): raise RuntimeError(f'{sid}: series.json không có lệnh render')

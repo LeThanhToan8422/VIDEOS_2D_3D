@@ -6,14 +6,14 @@ nên tắt giữa chừng rồi chạy lại vẫn đúng. Bước riêng của 
   build, review, package : script nhận một đối số epNN. Thoát mã 0 = xong, 75 = để sau (vd hết hạn mức), khác = lỗi.
 Tập đã đăng, đang giữ, hoặc đã có trên kho đăng thì không đụng tới. Tập đã có video full thì không dựng/render lại."""
 import json, pathlib, subprocess, sys
-from core import config, db, importer, pipeline, queue, render, state
+from core import config, db, importer, pipeline, preview, queue, render, state
 from core.publishing import channel
 
 REVIEWER = 'qa.content'
 LATER = 75
 DONE_STATUS = {'SCHEDULED', 'PUBLISHED', 'ANALYZING', 'COMPLETED', 'CANCELLED', 'ON_HOLD', 'REJECTED'}
 CHAIN = ['SCRIPT_APPROVED', 'IN_PRODUCTION', 'QUALITY_REVIEW', 'APPROVED', 'READY_TO_PUBLISH']
-STAGE_LANE = {'build': 'ai', 'review': 'ai', 'package': 'publish'}
+STAGE_LANE = {'build': 'ai', 'preview': 'ai', 'review': 'ai', 'package': 'publish'}
 
 
 def series_with_pipeline(root):
@@ -36,13 +36,22 @@ def next_step(con, se, pipe, row, root):
     if ep in entries.get('days', {}) or any(k.startswith(ep + '-') for k in entries): return None, 'đã đăng hoặc đã hẹn lịch', None
     if f'output/{ep}_FULL.mp4' in se.manifest(): return None, 'đã ở kho đăng', None
     job = render.find(con, se.id, ep)
-    if job and job['status'] in ('QUEUED', 'RETRY_WAIT', 'RUNNING'): return None, 'đang chờ hoặc đang render', 'IN_PRODUCTION'
+    live = job and job['status'] in ('QUEUED', 'RETRY_WAIT', 'RUNNING')
+    waiting = (None, 'đang chờ hoặc đang render', 'IN_PRODUCTION')
     full = se.dir/'output'/f'{ep}_FULL.mp4'
+    if job and job['status'] == 'RUNNING': return waiting
     if not full.exists():
         if job and job['status'] == 'DEAD_LETTER': return None, f'render hỏng nhiều lần: {job["error"]}', None
-        if (se.dir/pipe['built'].format(ep=ep, n=n)).exists(): return 'render', 'đã dựng xong', 'IN_PRODUCTION'
+        if (se.dir/pipe['built'].format(ep=ep, n=n)).exists():
+            if pipe.get('preview'):
+                seen = preview.latest(con, eid)
+                if not seen or seen[2].get('stamp') != preview.stamp(root, pipe['preview_inputs'], ep): return 'preview', 'chờ duyệt khung mẫu', 'IN_PRODUCTION'
+                if not seen[0]: return 'blocked', f'khung mẫu không đạt (điểm {seen[1]}), cần sửa cảnh trước khi render', 'IN_PRODUCTION'
+            return waiting if live else ('render', 'đã dựng xong', 'IN_PRODUCTION')
+        if live: return waiting
         if pipe.get('script') and next(se.dir.glob(pipe['script'].format(ep=ep, n=n)), None): return 'build', 'kịch bản đã duyệt', 'IN_PRODUCTION'
         return None, 'chưa có cảnh và không có kịch bản tự dựng được', None
+    if live: return waiting
     files = pipeline.current_report(con, eid, root)
     if files is None: return 'qa', 'video chưa kiểm kỹ thuật', 'QUALITY_REVIEW'
     if any(f['fail'] for f in files.values()): return None, 'không qua kiểm kỹ thuật', 'REVISION_REQUIRED'
@@ -88,14 +97,15 @@ def tick(con, root=importer.ROOT):
         if target:
             try: advance(con, eid, target, note)
             except state.Rejected as e: db.open_incident(con, 3, 'orchestrator', eid, str(e)); continue
-        if target == 'REVISION_REQUIRED': db.open_incident(con, 3, 'episode', eid, note)
+        if target == 'REVISION_REQUIRED' or step == 'blocked': db.open_incident(con, 3, 'episode', eid, note)
         else: db.resolve_incident(con, 'episode', eid, note)
-        if not step: continue
+        if not step or step == 'blocked': continue
         if step == 'render':
             render.add(con, se.id, ep, actor='orchestrator'); new.append((eid, step)); continue
-        if step in ('build', 'package') and step in busy: continue
+        if step in ('build', 'preview', 'package') and step in busy: continue
         full = se.dir/'output'/f'{ep}_FULL.mp4'
         stamp = int(full.stat().st_mtime) if full.exists() else 0
+        if step == 'preview': stamp = preview.stamp(root, pipe['preview_inputs'], ep)
         if step == 'qa': tid, created = pipeline.queue_qa(con, se.id, ep, stamp)
         else: tid, created = queue.enqueue(con, step, {'series': se.id, 'ep': ep}, f'{step}:{se.id}:{ep}:{stamp}', lane=STAGE_LANE[step], actor='orchestrator')
         if created:
