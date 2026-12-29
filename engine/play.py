@@ -67,7 +67,7 @@ def run(cfg):
             if c.get('orb'):
                 if S['orb'] > .02:
                     eo = dict(mouth='talk', mop=.3+.4*env) if (speaker == 'sys' and speaking) else dict(mouth='flat')
-                    chars.insert(0, (c['fn'], c['x'], 85*S['orb'], eo, dict(_dy=c.get('orb_dy', -330)+math.sin(t*3)*14, _ns=True), -5))
+                    chars.insert(0, (c['fn'], c['x'], 105*(.8+.2*S['orb']), eo, dict(_dy=c.get('orb_dy', -330)+math.sin(t*3)*14, _ns=True, _alpha=min(1.0, 2*S['orb'])), -5))
                 continue
             if who not in S['show']: continue
             kw = dict(c.get('kw', {})); kw.update(S.get('ckw', {}).get(who, {}))
@@ -96,6 +96,7 @@ def run(cfg):
             c = cast[who]; rs_ = S.get('rs', {}).get(who, 1.0); hy = cfg['feet']-2.5*c['R']*rs_+S['dy'].get(who, 0)+S.get('lift', {}).get(who, 0); sc = c['R']*rs_/125
             tl_ = (t-S_[lid][0]) if lid else 9.0
             for k in fx:
+                if k == 'gloom' and c['fn'].__name__ in HATTED: continue   # vach u ru ve tren dinh dau: de len mu
                 win = TRANSIENT.get(k)
                 if win is not None:
                     if tl_ > win: continue
@@ -130,6 +131,7 @@ def run(cfg):
 
 
 _FRAME = None; _FR = None; _SKYG = {}
+HATTED = {'wukong', 'tbkt', 'ngochoang', 'thienvuong', 'quanam', 'nhilang', 'satang'}
 TRANSIENT = dict(question=1.5, exclaim=1.3, burst=1.0, sparkle=2.2, gloom=2.4)   # bieu tuong cam xuc chi hien dau cau (khong dinh tren dau suot canh)
 
 

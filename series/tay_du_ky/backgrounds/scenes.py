@@ -352,7 +352,7 @@ def mountain_road():
     # signpost
     shadow(cr, 560, 960, 70, 10, .4); rrect(cr, 548, 760, 24, 200, 4); fs(cr, H('#7A4A22'), 4)
     poly(cr, [(430, 790), (640, 790), (672, 815), (640, 842), (430, 842)], H('#B8864A'), 4); poly(cr, [(660, 850), (460, 850), (428, 874), (460, 900), (660, 900)], H('#B8864A'), 4)
-    cr.select_font_face('Verdana', 0, 1); cr.set_font_size(25); cr.set_source_rgb(.15, .07, .03); cr.move_to(446, 826); cr.show_text('TÂY THIÊN'); cr.move_to(520, 886); cr.show_text('CHÙA')
+    # khong viet chu: nhan vat dung truoc bang nen chu chi doc duoc mot nua
     poly(cr, [(640, 805), (660, 816), (640, 827)] , (.15, .07, .03), 0); cr.new_path(); cr.move_to(622, 816); cr.line_to(644, 816); cr.set_source_rgb(.15, .07, .03); cr.set_line_width(5); cr.stroke()
     poly(cr, [(492, 868), (470, 878), (492, 888)], (.15, .07, .03), 0); cr.new_path(); cr.move_to(480, 878); cr.line_to(506, 878); cr.set_source_rgb(.15, .07, .03); cr.set_line_width(5); cr.stroke()
     rnd = random.Random(5)

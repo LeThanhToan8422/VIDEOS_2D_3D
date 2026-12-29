@@ -4,7 +4,7 @@ Khong dung cho canh danh / di lai / bay (suits()), va khung co dao cu hay nguoi 
 import math, pathlib
 import director as D
 
-GAP = 80.0            # khoang trong giua hai nguoi
+GAP = 120.0           # khoang trong giua hai nguoi
 ORB = 340.0           # cho danh cho qua cau System o mep phai
 ZMAX = 1.55
 _TOP = {}
@@ -27,7 +27,7 @@ def _span(TL, w):
     """be ngang trai, phai cua mot nguoi; ngua tinh ca than dai phia sau"""
     l, r = D.extents(TL, w); c = TL.CAST[w]
     if _name(c) == 'horse':
-        tail = 340.0*c['R']/105
+        tail = 385.0*c['R']/105
         if c.get('kw', {}).get('flip'): r = max(r, tail)
         else: l = max(l, tail)
     return l, r
@@ -49,6 +49,36 @@ def group(TL, xs, idx):
     return sorted(g or order[:3], key=order.index)
 
 
+def raised(S, TL, w):
+    """ngoi ngai / lo lung: giu nguyen cho, khong xep vao nhom"""
+    return abs(S.get('dy', {}).get(w, 0)+TL.CAST[w].get('dy', 0)) > 30
+
+
+def alive(S, TL, t, xs, lid, who, k):
+    """cu dong + dien xuat, roi moi thu nho k lan: director.crowd() ghi de S['rs'] nen ti le phai ap SAU CUNG"""
+    a = TL.SCHED[lid][0] if lid else 0.0
+    D.life(S, TL, t, xs, lid, t-a, who); D.crowd(S, TL, t, xs, lid, t-a, who)
+    if k < 1:
+        for w in xs: S.setdefault('rs', {})[w] = S.get('rs', {}).get(w, 1.0)*k
+
+
+def put_orb(TL, x, dy=-430):
+    if 'sys' in TL.CAST: TL.CAST['sys']['x'] = x; TL.CAST['sys']['orb_dy'] = dy
+
+
+def solo(S, TL, t, xs, lid, who):
+    """nguoi ngoi ngai / lo lung dang noi: can rieng nguoi do"""
+    c = TL.CAST[who]; a, b = TL.SCHED[lid][0], TL.SCHED[lid][1]; uu = max(0.0, min(1.0, (t-a)/max(b-a, 1e-3)))
+    x = xs[who] if abs(xs[who]-960) < 200 else 960.0                              # chi co mot nguoi: khong de lech sang mep
+    h = min(_top(TL, who), 3.2*c['R'])                                            # khong tinh hao quang / may duoi chan
+    top = c.get('dy', 0)+S.get('dy', {}).get(who, 0)-h
+    z = max(1.35, min(ZMAX, 700.0/h))*(1+.03*uu)
+    S['show'] &= {who}; S.setdefault('x', {})[who] = x
+    put_orb(TL, x+360)
+    S['focus'] = (x, 880+top+430.0/z); S['zoom'] = z; S['roll'] = 0.0
+    D.life(S, TL, t, {who: x}, lid, t-a, who)
+
+
 def shot(S, TL, t, xs, lid, idx):
     g = group(TL, xs, idx); orb = S.get('orb', 0) > .02 and 'sys' in TL.CAST
     spans = [_span(TL, w) for w in g]
@@ -63,41 +93,57 @@ def shot(S, TL, t, xs, lid, idx):
     for w, (l, r) in zip(g, spans):
         new[w] = x+l; x += l+r+GAP
     if orb:                                                              # qua cau dung o khoang trong danh rieng ben phai
-        TL.CAST['sys']['x'] = x-GAP+ORB*.62; TL.CAST['sys']['orb_dy'] = -430
+        put_orb(TL, x-GAP+ORB*.62)
     S['show'] &= set(g)
     a, b = TL.SCHED[lid][0], TL.SCHED[lid][1]; uu = max(0.0, min(1.0, (t-a)/max(b-a, 1e-3))); who = TL.LINFO[lid][0]
     S.setdefault('x', {}).update(new)
-    S['focus'] = (centre+3.0*math.sin(t*1.3), 880-346.0/z+2.0*math.sin(t*1.7))   # chan nguoi luon o ~82% chieu cao khung
+    feet, k = 886.0, 1.0
+    if S['screen']: feet, k = 930.0, min(1.0, 570.0/(tall*z))                     # bang chu chiem phan tren: ha chan, thu nho
+    S['focus'] = (centre+3.0*math.sin(t*1.3), 880-(feet-540.0)/z+2.0*math.sin(t*1.7))   # chan nguoi o ~82-86% chieu cao khung
     S['zoom'] = z*(1+.02*uu); S['roll'] = 0.0
-    D.life(S, TL, t, new, lid, t-a, who); D.crowd(S, TL, t, new, lid, t-a, who)
+    alive(S, TL, t, new, lid, who, k)
 
 
-BACK_S, BACK_UP = .78, -165        # hang sau: nho hon, dung cao hon, nam vao khe giua hang truoc
 
 
 def rows(S, TL, t, xs, lid):
-    """goc rong du ca doi: xep 2 hang so le, mat khong bi che"""
+    """goc rong du ca doi: mot hang, thu nho vua du de khong ai chong len ai"""
     order = sorted((w for w in xs if w != 'sys'), key=lambda w: xs[w])
+    high = [w for w in order if raised(S, TL, w)]
+    order = [w for w in order if w not in high]
     horse = [w for w in order if _name(TL.CAST[w]) == 'horse']
     order = [w for w in order if w not in horse]
     if horse and len(order) % 2: order.append(None)              # ngua phai o hang truoc, sat mep phai
     order += horse
-    left = 220.0; right = 1520.0 if horse else (1530.0 if 'sys' in TL.CAST and S.get('orb', 0) > .02 else 1680.0)
-    step = (right-left)/max(1, len(order)-1); new = {}
-    for i, w in enumerate(order):
-        if w is None: continue
-        new[w] = left+i*step
-        if i % 2:
-            S.setdefault('rs', {})[w] = S.get('rs', {}).get(w, 1.0)*BACK_S
-            S.setdefault('lift', {})[w] = BACK_UP; S.setdefault('depth', {})[w] = -.5
-    if S['screen']:                                             # co bang chu o tren: ca doi thu lai cho dinh dau nam duoi bang
-        for w in new: S.setdefault('rs', {})[w] = S.get('rs', {}).get(w, 1.0)*.8
+    order = [w for w in order if w is not None]
+    orb = 'sys' in TL.CAST and S.get('orb', 0) > .02
+    left, right = 60.0, 1600.0 if orb else 1870.0
+    holes = sorted((xs[w]-170, xs[w]+170) for w in high)                          # chua cho cho nguoi ngoi / lo lung
+    spans = [_span(TL, w) for w in order]
+    need = sum(l+r for l, r in spans)+40.0*max(0, len(order)-1)
+    room = right-left-sum(b-a for a, b in holes)
+    k = min(1.0, room/max(1.0, need+max((l+r for l, r in spans), default=0)*.5*len(holes)))
+    new = {w: xs[w] for w in high}
+    for w in high: S.setdefault('depth', {})[w] = -1.0
+    def place(k, start):
+        x, out = start, {}
+        for w, (l, r) in zip(order, spans):
+            for a, b in holes:
+                if x+(l+r)*k > a and x < b: x = b
+            out[w] = x+l*k; x += (l+r+40.0)*k
+        return out, x-40.0*k
+    start = left+max(0.0, room-need*k)/2; got, end = place(k, start)
+    while end > right and k > .4:                                                # nhay qua cho ngai lam phi cho: thu them
+        start = left; k *= .96; got, end = place(k, start)
+    new.update(got)
+    if S['screen']: k *= .8                                                      # co bang chu o tren
     a, b = (TL.SCHED[lid][0], TL.SCHED[lid][1]) if lid else (0.0, 1.0)
     uu = max(0.0, min(1.0, (t-a)/max(b-a, 1e-3)))
     S.setdefault('x', {}).update(new); S['zoom'] = 1.0+.03*uu; S['focus'] = (960, 556); S['roll'] = 0.0
+    put_orb(TL, 1760)
     who = TL.LINFO[lid][0] if lid else None
     S.setdefault('no_fx', set()).update(w for w in new if w != who)   # du ca doi: bieu tuong cam xuc chi o nguoi dang noi
-    D.life(S, TL, t, new, lid, t-a, who); D.crowd(S, TL, t, new, lid, t-a, who)
+    alive(S, TL, t, new, lid, who, k)
 
 
 def suits(scene_dir):
@@ -113,10 +159,13 @@ def enable():
 
     def cam(S, TL, t, cast_x, *a, **kw):
         lid = S['lid']; xs = {w: x for w, x in cast_x.items() if w in S['show'] and w != 'sys'}
-        still = not S.get('items') and not any(S.get('dy', {}).get(w) or TL.CAST[w].get('dy') for w in xs)      # dao cu / ngoi / bay: giu goc cu
-        if len(xs) >= 5 and still:
+        low = {w: x for w, x in xs.items() if not raised(S, TL, w)}
+        if len(xs) >= 5 and len(low) >= 3 and not S.get('items'):             # co dao cu: giu goc cu
             ids = D._lines(TL); idx = ids.index(lid) if lid else -1
-            if 0 < idx < len(ids)-1: return shot(S, TL, t, xs, lid, idx)
+            if 0 < idx < len(ids)-1 or (idx >= 0 and S['screen']):            # co bang chu: cat nhom, khong dan du ca doi duoi bang
+                who = TL.LINFO[lid][0]
+                if who in xs and who not in low: return solo(S, TL, t, xs, lid, who)
+                return shot(S, TL, t, low, lid, idx)
             return rows(S, TL, t, xs, lid)                              # cau dau / cuoi / mo canh: du ca doi
         return old(S, TL, t, cast_x, *a, **kw)
 

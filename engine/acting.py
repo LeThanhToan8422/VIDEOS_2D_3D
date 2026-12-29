@@ -51,7 +51,7 @@ def fx_draw(cr, kind, x, y, s, t):
         cr.scale(s, s)
         for sd in (-1, 1):
             for k in range(3):
-                u = ((t*1.6+k/3) % 1); ell(cr, sd*(115+u*40), -35-u*90, 14+u*22, 14+u*22); cr.set_source_rgba(1, 1, 1, .75*(1-u)); cr.fill()
+                u = ((t*1.6+k/3) % 1); ell(cr, sd*(165+u*55), -70-u*90, 12+u*18, 12+u*18); cr.set_source_rgba(1, 1, 1, .75*(1-u)); cr.fill()
     elif kind == 'drops':
         cr.scale(s, s)
         for k in range(4):
