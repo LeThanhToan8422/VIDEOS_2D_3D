@@ -1,7 +1,7 @@
 """Sếp điều hành theo luật (không tốn token): đọc trạng thái THẬT -> quyết theo policy -> ghi sổ quyết định -> làm việc được phép.
 Việc nằm ngoài danh sách ACTIONS chỉ được báo, không tự làm. Họp hằng ngày và xem lại hằng tuần viết thành biên bản."""
 import datetime as dt, pathlib
-from core import actions as plan, agents, analytics, budget, community, config, db, decisions, knowledge, queue
+from core import actions as plan, agents, analytics, budget, community, config, db, decisions, followup, knowledge, queue
 
 SAFE_RETRY = ('qa', 'render', 'preview', 'review')       # chạy lại không tạo gì ra ngoài
 
@@ -48,7 +48,7 @@ def step(con, actions=None, actor='ceo'):
     decisions.review(con, {p[0] for p in found})
     still = {p[0] for p in found}
     for a in plan.open_list(con):
-        if not a['key'].startswith('weekly:') and a['key'] not in still: plan.close(con, a['key'], 'vấn đề đã hết')
+        if not a['key'].startswith(('weekly:', 'meeting:', 'todo:', 'release:')) and a['key'] not in still: plan.close(con, a['key'], 'vấn đề đã hết')     # chỉ đóng việc do chính Sếp mở
     for key, evidence, options, decision, reason, expected, action in found:
         if not decisions.record(con, key, actor, evidence, options, decision, reason, expected): continue
         new.append((key, decision))
@@ -69,6 +69,7 @@ def meeting(con, folder, now=None):
     s = snapshot(con)
     lines = [f'# Họp ngày {now:%d/%m/%Y}', '', '## Tình hình', f"- Tập chưa hẹn đăng: {s['stock']} (sẵn trong kho: {s['ready']})", f"- Sự cố đang mở: {len(s['incidents'])}",
              f"- Việc hỏng hẳn: {len(s['dead'])}", f"- Bài cần đối chiếu: {s['unknown_posts']}", f"- Lượt gọi Claude hôm nay: {s['calls_today']}"]
+    lines += ['', '## Việc các cuộc họp trước giao'] + followup.report(con)
     lines += ['', '## Quyết định gần đây'] + [f"- {r['decision']}: {r['reason']}" + (f" → {r['outcome']}" if r['outcome'] else '') for r in decisions.recent(con, 8)]
     lines += ['', '## Khán giả'] + [f'- {x}' for x in community.lines(con)]
     lines += ['', '## Bài học hay lặp'] + [f"- {x['category']} ({x['times']} lần): {x['advice']}" for x in knowledge.lessons(con)[:5]]

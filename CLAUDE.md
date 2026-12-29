@@ -64,5 +64,6 @@ Nâng cấp thêm cho cảnh đánh (khi có thể): quay chậm đòn quyết �
 
 ## Họp hằng ngày, nghiên cứu thị trường, đổi hướng (người dùng yêu cầu, 2026-12-29)
 Ngoài họp sáng, **cần là họp** (2026-12-29): `core/meetings.py` họp đột xuất khi có sự cố, việc hỏng, quá hạn, thí nghiệm có kết luận, Short bật lên hoặc tụt (trần `meeting.*` trong cấu hình).
+**Đã họp thì phải làm** (người dùng yêu cầu, 2026-12-29): mỗi quyết định có người làm, chỉ ghi xong khi có bằng chứng, họp sau báo lại (`core/followup.py`).
 Hệ thống phải tự động 100% và ngày càng tốt hơn: không chờ người dùng gửi kênh hay ý tưởng; thiếu gì thì bổ sung, thêm nhân viên/phòng bao nhiêu cũng được nếu làm việc thật. Hướng đang làm không phát triển được thì được phép dừng và chuyển.
 `tools/meeting.py` chạy mỗi ngày: số liệu, kênh tham khảo (tự tìm thêm; `series/nghien_cuu/`), ảnh bìa (mỗi tuần), xu hướng web, bài học cho biên kịch (`docs/TREND_NOTES.md`), tiêu đề tập chưa lên lịch (`publish/titles.json`), xét hướng đi mỗi tuần (chỉ chuyển khi đủ >=21 ngày số liệu và 2 lần liền kết luận chuyển). Việc cần sửa mã nằm ở `publish/meetings/backlog.md`: đọc và làm khi vào phiên. Học khuôn của kênh khác, không chép nhân vật/cốt truyện/ảnh.

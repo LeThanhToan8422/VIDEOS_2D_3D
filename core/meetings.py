@@ -2,7 +2,7 @@
 Họp vận hành đọc trạng thái thật, không tốn lượt Claude. Chuyện liên quan người xem thì xếp thêm một lượt nghiên cứu (tốn lượt, có trần riêng).
 Mỗi chuyện chỉ kéo một lần họp."""
 import datetime as dt, statistics
-from core import actions, budget, config, db, importer, orchestrator, queue
+from core import actions, budget, config, db, followup, importer, orchestrator, queue
 
 MIN_ITEMS, MIN_MEDIAN = 6, 50        # dưới mức này chưa đủ để gọi là bật lên hay tụt
 
@@ -65,6 +65,7 @@ def step(con, folder, now=None, root=importer.ROOT):
             if queue.enqueue(con, 'research', {'series': se.id, 'ep': f'{now.date()}+{tag}'}, f'research:{se.id}:{meeting_id}', lane=orchestrator.STAGE_LANE['research'], actor='ceo')[1]:
                 extra.append(se.id)
     lines = [f'# Họp đột xuất {now:%H:%M ngày %d/%m/%Y}', '', '## Lý do'] + [f'- {x[2]}' for x in new]
+    lines += ['', '## Việc các cuộc họp trước giao'] + followup.report(con)
     lines += ['', '## Việc đang mở'] + [f"- {a['title']} – {a['owner']}, hạn {a['due']}" for a in actions.open_list(con)]
     if extra: lines += ['', '## Nghiên cứu thêm', f"Đã xếp một lượt nghiên cứu cho: {', '.join(extra)}"]
     folder.mkdir(parents=True, exist_ok=True); f = folder/f'{meeting_id}.md'; f.write_text('\n'.join(lines) + '\n', 'utf-8')

@@ -13,6 +13,7 @@ SPEC = {
     'meeting.time': ('09:00', clock, False),
     'meeting.max_per_day': (6, integer(0, 24), False),            # họp đột xuất: trần số lần một ngày
     'meeting.min_gap_minutes': (60, integer(0, 1440), False),     # chuyện dồn trong khoảng này thì gom một lần (sự cố nặng nhất họp ngay)
+    'followup.auto_release': (False, lambda v: type(v) is bool, True),      # việc họp giao: bản sửa đạt test + review thì tự gộp
     'meeting.research_per_day': (3, integer(0, 6), False),        # trong đó được kèm nghiên cứu (tốn lượt Claude)
     'publish.time': ('12:00', clock, True),
     'publish.ahead_days': (2, integer(0, 7), False),

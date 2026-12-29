@@ -25,7 +25,7 @@ def lock_run():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed', 'actions', 'action-done', 'note', 'notes', 'release', 'rollback', 'bench', 'licenses', 'followup']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv)
     if a.cmd == 'run' and not a.only:
         lock = lock_run()                     # giữ biến này tới khi main() thoát
@@ -114,6 +114,9 @@ def main(argv=None):
     elif a.cmd == 'rollback':
         if not a.dest: ap.error('cần mốc commit')
         print(release.rollback(con, a.dest, importer.ROOT))
+    elif a.cmd == 'followup':                 # làm một việc các cuộc họp đã giao
+        from core import followup
+        print(followup.step(con, importer.ROOT) or 'không có việc nào làm được lúc này'); print('\n'.join(followup.report(con)))
     elif a.cmd == 'licenses':
         bad = policy.unlicensed(importer.ROOT); print('\n'.join(bad) or 'mọi file media đều có nguồn'); return 1 if bad else 0
     elif a.cmd == 'bench':                    # dest = engineer | script | research; tốn lượt Claude

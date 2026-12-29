@@ -29,3 +29,9 @@ Ngân sách (`budget.*`), ngưỡng duyệt (`quality.*`), `repair.enabled`, `ce
 
 ## Họp
 Họp sáng mỗi ngày (`meeting.time`). Họp đột xuất (`core/meetings.py`, kiểm mỗi 10 phút trong vòng `run`) khi có: sự cố mức 1–2, việc hỏng hẳn, việc quá hạn, thí nghiệm có kết luận, Short bật lên hoặc tụt so trung vị. Mỗi chuyện họp một lần; chuyện dồn trong 60 phút gom lại (sự cố mức 1 họp ngay); tối đa 6 lần một ngày, trong đó 3 lần kèm nghiên cứu (tốn lượt Claude). Đổi bằng các khoá `meeting.*`. Biên bản ở thư mục `meetings` cạnh database.
+
+## Chat với Sếp trong văn phòng
+Mở http://127.0.0.1:8791 và bấm "Nhắn Sếp" (hoặc thêm `#chat` vào địa chỉ). Sếp chỉ đọc được file trong dự án (không đọc `secrets/`), và chỉ làm được các lệnh trong `core/chat.py`: xem trạng thái, họp, nghiên cứu, xếp / bỏ render, tạm dừng / chạy lại hàng đợi, đóng việc, sửa lỗi trong nhánh riêng rồi gộp. Không đăng, không xoá, không push, không đổi ngân sách. Mỗi vòng trả lời tính một lượt Claude (vai `chat`). Lịch sử ở `boss_chat.json` cạnh database; "Cuộc mới" xoá lịch sử. Người sửa mã không được đụng `core/chat.py` và `office_view.py`.
+
+## Thi hành nghị quyết họp
+`core/followup.py` chạy mỗi giờ trong vòng `run` (hoặc `python -m core.cli followup`): mỗi lượt làm một việc các cuộc họp giao, gồm cả `publish/meetings/backlog.md`. Việc sửa mã giao người sửa mã; việc khác giao Sếp làm bằng lệnh công ty. Chỉ ghi XONG khi có bằng chứng; thử 2 lần không được thì ghi KẸT kèm lý do. Mọi biên bản mở đầu bằng tình trạng các việc đã giao. `followup.auto_release` (chỉ chủ kênh đổi, mặc định tắt): bật thì bản sửa đạt test và review được tự gộp vào master trên máy (không push); tắt thì dừng ở nhánh chờ.
