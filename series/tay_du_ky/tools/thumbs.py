@@ -36,6 +36,17 @@ def wrap(d, text, font, maxw):
     return lines + [cur]
 
 
+def balanced(d, text, font, maxw):
+    """như wrap nhưng các dòng dài gần bằng nhau, không rớt một chữ xuống dòng riêng"""
+    lines = wrap(d, text, font, maxw)
+    w = maxw
+    while len(lines) > 1 and w > maxw * .5:
+        w -= maxw * .02; narrower = wrap(d, text, font, w)
+        if len(narrower) != len(lines) or any(d.textlength(ln, font=font) > maxw for ln in narrower): break
+        lines = narrower
+    return lines
+
+
 def make(im, size, tag, title, big):
     W, H = size; im = im.resize(size, Image.LANCZOS).convert('RGBA')
     band_h = int(H * (.34 if big else .22)); ov = Image.new('RGBA', size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
@@ -47,6 +58,7 @@ def make(im, size, tag, title, big):
     lines = wrap(d, title.upper(), f, W * .9)[:3]
     while len(lines) * fs * 1.12 > band_h * .8 and fs > 20:
         fs = int(fs * .9); f = ImageFont.truetype(FONT, fs); lines = wrap(d, title.upper(), f, W * .9)[:3]
+    if len(lines) < 3: lines = balanced(d, title.upper(), f, W * .9)
     y = H - int(H * .04) - len(lines) * int(fs * 1.12)
     for ln in lines:
         x = (W - d.textlength(ln, font=f)) / 2
