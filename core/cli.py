@@ -1,6 +1,6 @@
-"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | verify-posts | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
+"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | verify-posts | routines | ceo | meeting | weekly | cost | credentials | repair <mã> --note "mô tả lỗi" | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
 import argparse, os, subprocess, sys, time
-from core import agents, assets, config, db, health, importer, knowledge, orchestrator, qa, watchdog, worker
+from core import agents, analytics, assets, budget, ceo, config, credentials, db, repair, routines, health, importer, knowledge, orchestrator, qa, watchdog, worker
 from core.publishing import verify
 
 
@@ -11,7 +11,7 @@ def verify_posts(con):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'plan', 'run', 'lessons', 'lesson-fixed']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'plan', 'run', 'lessons', 'lesson-fixed']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
@@ -33,17 +33,25 @@ def main(argv=None):
         print({k: v for k, v in r.items() if k not in ('problems', 'unreachable')})
         for line in r['unreachable'] + r['problems']: print('!!', line)
         return 1 if r['unreachable'] or r['problems'] else 0
+    elif a.cmd == 'routines': print(routines.run(con))
+    elif a.cmd == 'ceo':
+        for key, d in ceo.step(con, {'verify': lambda: verify_posts(con)}): print(key, '->', d)
+    elif a.cmd == 'meeting': print(ceo.meeting(con, routines.work_dir()/'meetings').read_text('utf-8'))
+    elif a.cmd == 'weekly':
+        analytics.ingest(con); analytics.evaluate(con); print('\n'.join(analytics.weekly(con)['lines']))
+    elif a.cmd == 'cost': print('hôm nay:', budget.used(con), '| trần:', config.get(con, 'budget.daily_calls'), '| 7 ngày:', budget.by_role(con))
+    elif a.cmd == 'credentials':
+        for k, (ok, msg) in credentials.run(con).items(): print('OK ' if ok else '!! ', k, msg)
+    elif a.cmd == 'repair':
+        if not a.dest or not a.note: ap.error('cần mã lỗi và --note mô tả')
+        print(repair.fix(con, a.dest, a.note, importer.ROOT))
     elif a.cmd == 'plan':                     # xem điều phối sẽ làm gì, không xếp việc nào
         importer.run(con)
         for se, _, row, step, note, _t in orchestrator.plan(con): print(f"{row['episode_id']:18} {step or '-':8} {note}")
     elif a.cmd == 'run':                      # vòng điều phối (render do render_queue.py chạy riêng)
         hs = orchestrator.handlers(db.default_path()); me = f'orchestrator:{os.getpid()}'
-        checked = 0
         while True:
-            if time.time() - checked >= config.get(con, 'publish.verify_every_hours')*3600:
-                checked = time.time()
-                try: print(time.strftime('%H:%M:%S'), 'kiểm tra sau đăng:', len(verify_posts(con)['problems']), 'bài có vấn đề', flush=True)
-                except Exception as e: print('kiểm tra sau đăng lỗi:', type(e).__name__, e, flush=True)
+            if not a.only: routines.run(con)                 # chế độ một tập chỉ lo đúng tập đó
             new = orchestrator.tick(con, only=a.only)
             for eid, step in new: print(time.strftime('%H:%M:%S'), 'xếp', step, eid, flush=True)
             while worker.run_one(db.default_path(), me, ['ai', 'publish', 'cpu'], hs): pass

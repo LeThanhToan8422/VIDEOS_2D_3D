@@ -15,6 +15,11 @@ def claude_exe():
     found = sorted(pathlib.Path.home().glob('.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude.exe'), key=lambda p: p.stat().st_mtime)
     exe = shutil.which('claude') or (str(found[-1]) if found else None)
     if not exe: raise RuntimeError('Không tìm thấy Claude Code trên máy.')
+    try:                                      # mỗi lần lấy đường dẫn là một lượt gọi: ghi vào ngân sách
+        sys.path.append(str(paths.ROOT)); from core import budget
+        budget.note_call(pathlib.Path(sys._getframe(1).f_code.co_filename).stem)
+    except Exception as e:  # noqa – đếm lỗi không được làm hỏng việc chính
+        print('không ghi được ngân sách:', type(e).__name__)
     return exe
 
 

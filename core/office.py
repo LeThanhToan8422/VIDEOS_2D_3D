@@ -1,7 +1,7 @@
 """Số liệu MIN CHILL 2.0 cho văn phòng 3D: tiến độ render, sự cố đang mở, kết quả kiểm tra sau đăng.
 CHỈ ĐỌC: mở database ở chế độ chỉ đọc (không chạy migration, không khoá ghi của tiến trình đang chạy)."""
 import contextlib, json, os, pathlib, re, sqlite3
-from core import db
+from core import budget, db, decisions
 
 SCENES = 8
 
@@ -45,6 +45,10 @@ def snapshot(work, path=None):
                      for r in con.execute('SELECT * FROM incidents WHERE resolved_at IS NULL ORDER BY severity, opened_at')]
         counts = {r['status']: r['n'] for r in con.execute('SELECT status, count(*) n FROM publish_jobs GROUP BY status')}
         checked = con.execute('SELECT max(verified_at) FROM publish_jobs').fetchone()[0] if db.version(con) >= 3 else None
-    return dict(render=p and dict(p, label=label(p)), incidents=incidents,
+        calls, decided = 0, []
+        if db.version(con) >= 4:
+            calls = budget.used(con)
+            decided = [dict(decision=r['decision'], reason=r['reason'], outcome=r['outcome']) for r in decisions.recent(con, 5)]
+    return dict(render=p and dict(p, label=label(p)), incidents=incidents, calls_today=calls, decisions=decided,
                 posts=dict(published=counts.get('PUBLISHED', 0), scheduled=counts.get('SCHEDULED', 0),
                            problems=counts.get('UNKNOWN', 0) + counts.get('FAILED', 0), checked=checked))

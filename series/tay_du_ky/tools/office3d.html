@@ -1768,6 +1768,7 @@ const dm = d => d.slice(8) + '/' + d.slice(5, 7);
 // so lieu tu database MIN CHILL 2.0 (core/office.py)
 const renderBar = s => { const r = s.chill && s.chill.render; return r ? `<div style="height:8px;border-radius:4px;background:#ffffff22;margin:6px 0"><div style="height:8px;border-radius:4px;background:#4ade80;width:${r.percent}%"></div></div>` + row('Bắt đầu lúc', esc(r.started)) : ''; };
 const checkedRows = s => { const p = s.chill && s.chill.posts; return p && p.checked ? '<p><b>Đối chiếu với nền tảng</b></p>' + row('Đã công khai', p.published) + row('Đang hẹn', p.scheduled) + row('Có vấn đề', p.problems) + `<p class="mute">Kiểm lúc ${new Date(p.checked).toLocaleString('vi')}</p>` : ''; };
+const companyRows = s => { const c = s.chill; if (!c) return ''; return row('Lượt gọi Claude hôm nay', c.calls_today) + ((c.decisions || []).length ? '<p><b>Quyết định gần đây</b></p>' + c.decisions.map(d => `<p>${esc(d.decision)}<br><span class="mute">${esc(d.reason)}${d.outcome ? ' → ' + esc(d.outcome) : ''}</span></p>`).join('') : ''); };
 const PANEL = {
   huong: m => m && m.huong_di && m.huong_di.quyet_dinh ? `<p><b>Hướng đi: ${({giu:'giữ', chinh:'chỉnh', chuyen:'chuyển'})[m.huong_di.quyet_dinh]}</b> ${esc(m.huong_di.ly_do)}</p>` : '',
   thietke: s => { const t = Object.entries((s.meeting && s.meeting.tieu_de) || {}); return t.length ? t.map(([k, v]) => row(ep(k), esc(v))).join('') : '<p class="mute">Chưa đặt tiêu đề mới.</p>'; },
@@ -1809,7 +1810,7 @@ function drawSide(){
   const el = document.getElementById('side');
   if (!opened || !S){ el.style.display = 'none'; return; }
   if (opened === 'boss'){
-    const r = S.boss && S.boss.report, h = `<h3>👑 Sếp Claude</h3><div class="mute">Chỉ vào cuộc khi bạn nhờ, lúc đó mới tốn token.</div><p><b>Việc đang làm:</b> ${S.boss && S.boss.busy ? 'đang đọc log, tìm nguyên nhân' : 'trực phòng Sếp'}</p>${r ? `<p>${esc(r.chan_doan)}</p>` : ''}<button class="primary" data-open="boss">Mở phòng Sếp</button>` + rulesHtml('boss');
+    const r = S.boss && S.boss.report, h = `<h3>👑 Sếp Claude</h3><div class="mute">Chỉ vào cuộc khi bạn nhờ, lúc đó mới tốn token.</div><p><b>Việc đang làm:</b> ${S.boss && S.boss.busy ? 'đang đọc log, tìm nguyên nhân' : 'trực phòng Sếp'}</p>${r ? `<p>${esc(r.chan_doan)}</p>` : ''}<button class="primary" data-open="boss">Mở phòng Sếp</button>` + companyRows(S) + rulesHtml('boss');
     if (el._h !== h) el.innerHTML = el._h = h; el.style.display = 'block'; return;
   }
   const a = staff[opened], html = `<h3>${a.room.icon} ${a.room.name}</h3><div class="mute">Nhân viên: ${a.name} ${MOODS[a.mood].icon}</div><p><b>Việc đang làm:</b> ${esc(NOW[opened](S))}</p>` + PANEL[opened](S) + rulesHtml(opened)

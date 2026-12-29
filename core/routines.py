@@ -1,0 +1,41 @@
+"""Việc định kỳ của công ty, chạy trong vòng `core.cli run`. Mỗi việc nhớ lần chạy cuối trong audit; việc này lỗi không chặn việc khác."""
+import datetime as dt, pathlib
+from core import analytics, backup, budget, ceo, config, credentials, db, importer, watchdog
+from core.publishing import verify
+
+
+def work_dir(): return pathlib.Path(db.default_path()).parent
+
+
+def last(con, name):
+    r = con.execute("SELECT max(at) FROM audit_events WHERE action='routine' AND resource=?", (name,)).fetchone()[0]
+    return r and dt.datetime.fromisoformat(r)
+
+
+def jobs(con, root):
+    """{tên: (số giờ giữa hai lần, hàm)}"""
+    def check_posts():
+        importer.fetch(root); importer.run(con, root); verify.run(con)
+    return {
+        'watchdog': (1/6, lambda: watchdog.once(con, root)),
+        'verify': (config.get(con, 'publish.verify_every_hours'), check_posts),
+        'credentials': (6, lambda: credentials.run(con)),
+        'metrics': (6, lambda: (analytics.ingest(con, root), analytics.evaluate(con))),
+        'backup': (24, lambda: (backup.database(con, work_dir()/'db_backup'), backup.masters(con, root))),
+        'ceo': (1/6, lambda: ceo.step(con, {'verify': check_posts})),
+    }
+
+
+def run(con, root=importer.ROOT, now=None, table=None):
+    now = now or dt.datetime.now(dt.timezone.utc); table = table if table is not None else jobs(con, root); ran = []
+    for name, (hours, fn) in table.items():
+        before = last(con, name)
+        if before and (now - before).total_seconds() < hours*3600: continue
+        try: fn(); db.resolve_incident(con, 'routine', name, 'chạy được')
+        except (Exception, SystemExit) as e: db.open_incident(con, 3, 'routine', name, f'{type(e).__name__}: {e}'[:300])
+        with db.tx(con): con.execute("INSERT INTO audit_events(actor, action, resource, at) VALUES('routines','routine',?,?)", (name, now.isoformat(timespec='seconds')))
+        ran.append(name)
+    local = now.astimezone(budget.VN)
+    if local.strftime('%H:%M') >= config.get(con, 'meeting.time') and not (work_dir()/'meetings'/f'{local.date()}.md').exists():
+        ceo.meeting(con, work_dir()/'meetings', local); ran.append('meeting')
+    return ran

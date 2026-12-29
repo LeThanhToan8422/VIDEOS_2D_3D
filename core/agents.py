@@ -12,6 +12,7 @@ ROSTER = [
     ('keeper', 'Phúc', 'Kho', A, ['asset.register', 'asset.backup', 'temp.clean']),
     ('publisher', 'Long', 'Phát hành', B, ['publish', 'publish.verify']),
     ('analyst', 'Linh', 'Phân tích', A, ['analytics.collect', 'analytics.report']),
+    ('engineer', 'Kỹ thuật', 'Engineer', A, ['code.branch', 'code.test']),
 ]
 
 

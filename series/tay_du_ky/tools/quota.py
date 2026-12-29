@@ -1,5 +1,5 @@
 """Hết hạn mức Claude: ghi mốc chờ để mọi việc gọi Claude cùng nghỉ rồi tự chạy lại, không đánh dấu là đã làm."""
-import json, re, time
+import json, re, sys, time
 import paths
 
 FILE = paths.WORK.parent/'claude_pause.json'
@@ -20,6 +20,12 @@ def text(): return f'Claude hết hạn mức, tự chạy lại sau {time.strft
 
 def guard():
     if until(): raise Paused(text())
+    try:
+        sys.path.append(str(paths.ROOT)); from core import budget
+        full = budget.over()
+    except Exception:  # noqa – không đọc được ngân sách thì không chặn
+        full = None
+    if full: raise Paused(full)
 
 
 def note(message):

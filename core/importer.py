@@ -20,6 +20,12 @@ def origin(root, rel, default):
     except (OSError, ValueError, subprocess.SubprocessError): return default
 
 
+def fetch(root):
+    """sổ mới nhất do GitHub ghi; không có mạng thì dùng bản đã tải"""
+    try: subprocess.run(['git', '-C', str(root), 'fetch', '-q'], capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError): pass
+
+
 def sha256(f):
     h = hashlib.sha256()
     with open(f, 'rb') as fh:
