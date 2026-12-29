@@ -200,31 +200,12 @@ def fx_layer(cr, t, eye, tgt, fov):
             u = (t*3) % 1
             cr.new_path(); cr.arc(p[0], p[1], p[3]*(.6+.5*u), 0, 2*math.pi); cr.set_source_rgba(1, .25, .15, .9*(1-u)); cr.set_line_width(14); cr.stroke()
             # mũi tên đỏ chỉ thẳng vào chốt, nhún theo nhịp
-            ax, ay = p[0]-190-18*math.sin(t*9), p[1]-272-18*math.sin(t*9)
-            cr.save(); cr.translate(ax, ay); cr.rotate(math.atan2(250, 175))
-            cr.new_path()
-            for n, (x, y) in enumerate(((0, -22), (95, -22), (95, -58), (185, 0), (95, 58), (95, 22), (0, 22))): (cr.move_to if n == 0 else cr.line_to)(x, y)
-            cr.close_path(); cr.set_source_rgb(1, .2, .12); cr.fill_preserve(); cr.set_source_rgb(1, 1, 1); cr.set_line_width(9); cr.stroke(); cr.restore()
-
-def cup(cr, x, y, s, t, grow, tip):
-    """ly thuỷ tinh cao 100 đơn vị, đáy ở (x, y)"""
-    cr.save(); cr.translate(x, y); cr.scale(s, s); cr.rotate(tip*1.45)
-    wave = grow*19*math.sin(2*math.pi*P.RUNG*t)*(1-tip)
-    def glass():
-        cr.new_path(); cr.move_to(-30, 0); cr.line_to(30, 0); cr.line_to(40, -100); cr.line_to(-40, -100); cr.close_path()
-    glass(); cr.set_source_rgba(.85, .96, 1, .35); cr.fill()
-    cr.save(); glass(); cr.clip()
-    cr.new_path(); cr.move_to(-50, -60-wave); cr.curve_to(-18, -60-wave*.4, 16, -60+wave*1.1, 50, -60+wave); cr.line_to(50, 10); cr.line_to(-50, 10); cr.close_path()
-    cr.set_source_rgba(.05, .55, .95, .95); cr.fill_preserve(); cr.set_source_rgb(.8, .95, 1); cr.set_line_width(5); cr.stroke(); cr.restore()
-    glass(); chars.col(cr, chars.INK); cr.set_line_width(5); cr.stroke()
-    cr.move_to(-27, -90); cr.line_to(-21, -14); cr.set_source_rgba(1, 1, 1, .75); cr.set_line_width(6); cr.stroke()
-    if grow > .55 and tip < 1:                                  # giọt văng ra
-        for j in range(9):
-            u = (t*P.RUNG*2+j*.29) % 1; sg = -1 if j % 2 else 1
-            cr.new_path(); cr.arc(sg*(34+40*u+j*2), -88-58*u+80*u*u, 5.5*(1-u*.5), 0, 2*math.pi); cr.set_source_rgba(.3, .75, 1, 1-u*.6); cr.fill()
-    cr.restore()
-    if tip > .3:                                                # vũng nước đổ
-        cr.save(); cr.translate(x+62*s, y); cr.scale(1, .3); cr.new_path(); cr.arc(0, 0, 70*s*tip, 0, 2*math.pi); cr.restore(); cr.set_source_rgba(.1, .6, .95, .8); cr.fill()
+            if 60 < p[0] < W-60 and i == 8:                   # chỉ vẽ khi chốt nằm trong khung cận cảnh
+                ax, ay = p[0]-190-18*math.sin(t*9), p[1]-272-18*math.sin(t*9)
+                cr.save(); cr.translate(ax, ay); cr.rotate(math.atan2(250, 175))
+                cr.new_path()
+                for n, (x, y) in enumerate(((0, -22), (95, -22), (95, -58), (185, 0), (95, 58), (95, 22), (0, 22))): (cr.move_to if n == 0 else cr.line_to)(x, y)
+                cr.close_path(); cr.set_source_rgb(1, .2, .12); cr.fill_preserve(); cr.set_source_rgb(1, 1, 1); cr.set_line_width(9); cr.stroke(); cr.restore()
 
 # ---------------------------------------------------------------- chữ
 _fc = {}
