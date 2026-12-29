@@ -52,7 +52,8 @@ def cmd_timeline(a):
         D = [s['dur'] for s in scenes]; k, cut = group_shorts(D)
         def lay(lo, hi):
             return [dict(scene=scenes[i]['scene'], start=round(THUMB_S+sum(D[lo:i])-XD*(i-lo), 2), dur=D[i], lines=scenes[i]['lines']) for i in range(lo, hi)]
-        out[ep] = {f'{ep}-full': lay(0, len(D)), **{f'{ep}-s{i+1}': lay(cut[i], cut[i+1]) for i in range(k)}}
+        import coldopen; lead = coldopen.shift(ep)
+        out[ep] = {f'{ep}-full': [dict(x, start=round(x['start']+lead, 2)) for x in lay(0, len(D))], **{f'{ep}-s{i+1}': lay(cut[i], cut[i+1]) for i in range(k)}}
         print('timeline', ep, f'{len(D)} cảnh, {k} short')
     P.jsave(TIMELINE, out)
 

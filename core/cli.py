@@ -1,6 +1,6 @@
-"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | verify-posts | routines | ceo | meeting | weekly | cost | credentials | repair <mã> --note "mô tả lỗi" | comments | optimize | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
+"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | verify-posts | routines | ceo | meeting | weekly | cost | credentials | repair <mã> --note "mô tả lỗi" | comments | optimize | strategy | autostart on|off | plan | run | lessons | lesson-fixed <series:nhóm> --note ..."""
 import argparse, os, subprocess, sys, time
-from core import agents, analytics, assets, budget, ceo, community, config, credentials, db, optimize, repair, routines, health, importer, knowledge, orchestrator, qa, watchdog, worker
+from core import agents, analytics, assets, autostart, budget, ceo, community, config, credentials, db, optimize, repair, routines, health, importer, knowledge, orchestrator, qa, strategy, watchdog, worker
 from core.publishing import verify
 
 
@@ -11,7 +11,7 @@ def verify_posts(con):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'plan', 'run', 'lessons', 'lesson-fixed']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'verify-posts', 'routines', 'ceo', 'meeting', 'weekly', 'cost', 'credentials', 'repair', 'comments', 'optimize', 'strategy', 'autostart', 'plan', 'run', 'lessons', 'lesson-fixed']); ap.add_argument('dest', nargs='?'); ap.add_argument('--note', default=''); ap.add_argument('--only', help='run: chỉ lo một tập, vd tay_du_ky:ep10; xong việc thì thoát'); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
@@ -50,6 +50,13 @@ def main(argv=None):
     elif a.cmd == 'optimize':
         analytics.ingest(con); r = optimize.report(con, routines.work_dir())
         for k, v in r.items(): print(f'{k}: {v}')
+    elif a.cmd == 'strategy':
+        analytics.ingest(con); r = strategy.run(con, routines.work_dir())
+        print('tuần này đã làm' if r is None else r['summary'] + '\n- ' + '\n- '.join(r['recommendations']))
+    elif a.cmd == 'autostart':
+        if a.dest == 'on': print('đã tạo', autostart.on())
+        elif a.dest == 'off': print('đã gỡ' if autostart.off() else 'không có gì để gỡ')
+        else: print('đang BẬT' if autostart.status() else 'đang TẮT')
     elif a.cmd == 'plan':                     # xem điều phối sẽ làm gì, không xếp việc nào
         importer.run(con)
         for se, _, row, step, note, _t in orchestrator.plan(con): print(f"{row['episode_id']:18} {step or '-':8} {note}")

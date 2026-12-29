@@ -29,7 +29,12 @@ def concat(paths_, out, first=0):
         vlab = f'v{k}'; alab = f'a{k}'; cum += ds[k]-XD
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fc), '-map', f'[{vlab}]', '-map', f'[{alab}]', '-c:v', 'libx264', '-crf', '17',
                     '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', str(out)], check=True)
-concat([p for _, p in files], OUT/f'{ep}_FULL.mp4')
+import coldopen                                   # tập có coldopen.json: mở đầu bằng đoạn hay nhất
+cfg = coldopen.config(ep); full = OUT/f'{ep}_FULL.mp4'
+if not cfg: concat([p for _, p in files], full)
+else:
+    body = OUT/f'_{ep}_body.mp4'; concat([p for _, p in files], body)
+    coldopen.prepend(dict(files)[cfg['scene']], *coldopen.span(ep, cfg), body, full, cfg['card']); body.unlink()
 # group scenes into the fewest Shorts of <=175 s, then balance lengths
 k, b = group_shorts(D); print('shorts:', k, [round(sum(D[b[i]:b[i+1]]), 1) for i in range(k)])
 vf = "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:6,eq=brightness=-0.12[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[v]"

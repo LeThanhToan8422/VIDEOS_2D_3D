@@ -83,6 +83,13 @@ class Ops(Base):
         (self.root/'keep').mkdir(); config.set(self.con, 'backup.master_dir', str(self.root/'keep'), 'owner', 'thử')
         self.assertEqual([p.name for p in backup.masters(self.con, self.root)], ['ep01_FULL.mp4']); self.assertEqual(backup.masters(self.con, self.root), [])
 
+    def test_masters_skip_released_copies(self):
+        sd = self.root/'series'/'s'; (sd/'output').mkdir(parents=True); (sd/'publish').mkdir()
+        (sd/'output'/'ep01_FULL.mp4').write_bytes(b'vv'); (sd/'output'/'ep02_FULL.mp4').write_bytes(b'w')
+        (sd/'publish'/'manifest.json').write_text('{"output/ep01_FULL.mp4": 2}', 'utf-8'); (self.root/'keep').mkdir()
+        config.set(self.con, 'backup.master_dir', str(self.root/'keep'), 'owner', 'thử')
+        self.assertEqual([p.name for p in backup.masters(self.con, self.root)], ['ep02_FULL.mp4'])
+
     def test_routines_respect_interval_and_isolate_errors(self):
         n = []
         def boom(): raise RuntimeError('x')

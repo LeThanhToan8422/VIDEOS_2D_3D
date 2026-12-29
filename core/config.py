@@ -30,6 +30,7 @@ SPEC = {
     'disk.min_free_gb': (5, num(1, 500), False),
     'budget.daily_calls': (None, lambda v: v is None or type(v) is int and v > 0, True),
     'retention.delete_published_local': (False, lambda v: type(v) is bool, True),
+    'ceo.use_claude': (False, lambda v: type(v) is bool, True),
     'repair.enabled': (False, lambda v: type(v) is bool, True),
     'backup.master_dir': (None, lambda v: v is None or isinstance(v, str) and len(v) > 2, True),
 }
