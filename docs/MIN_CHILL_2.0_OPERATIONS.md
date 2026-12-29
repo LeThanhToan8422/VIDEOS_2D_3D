@@ -17,7 +17,9 @@ Không chạy `control.py` song song: đó là hệ thống cũ, có luồng t�
 
 ## Việc tự chạy khi `run` mở
 Mỗi ngày sau giờ họp: nghiên cứu (`research.py`), viết thêm kịch bản khi kho dưới 14 tập (`write_next.py`, model Opus, khoảng 8–30 lượt một tập), tự sửa một việc hỏng nếu `repair.enabled`.
-`licenses` kiểm nguồn file media; `bench engineer|script|research` chấm Agent (tốn lượt Claude).
+`licenses` kiểm nguồn file media; `bench engineer|script|writer|research` chấm Agent (tốn lượt Claude).
+
+Tín hiệu máy render: việc định kỳ `heartbeat` cập nhật `heartbeat.json` (chỉ có giờ, công khai) trên Release mỗi 6 giờ; quá 36 giờ không đổi thì watchdog trên GitHub ghi cảnh báo. Nghỉ máy dài ngày sẽ thấy cảnh báo này, là đúng.
 
 ## Quyền chỉ chủ sở hữu đổi
 Ngân sách (`budget.*`), ngưỡng duyệt (`quality.*`), `repair.enabled`, `ceo.use_claude`, `backup.master_dir`.

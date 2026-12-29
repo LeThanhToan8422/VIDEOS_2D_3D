@@ -3,6 +3,12 @@ import itertools
 
 XD = 0.5          # thoi luong chuyen canh (giay)
 MAXS = 175.0      # moi Short toi da (gioi han YouTube 180 s)
+LEAD_CUT = 0.7    # canh nao cung im 1,0 s truoc cau dau; Short bo 0,7 s do (so lieu giu chan: mat 28% o 10% dau)
+
+
+def lead_cut(ep):
+    """giay cat o dau moi Short. Ap tu ep11: cac tap truoc da dang hoac da dung xong theo cach cu."""
+    return LEAD_CUT if int(ep[2:]) >= 11 else 0
 
 
 def group_shorts(D):

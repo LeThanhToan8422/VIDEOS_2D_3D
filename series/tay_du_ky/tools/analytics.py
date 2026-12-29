@@ -12,7 +12,7 @@ for _a in pathlib.Path(__file__).resolve().parents:
 import paths
 import requests
 import publish as P
-from epsplit import XD, group_shorts
+from epsplit import XD, group_shorts, lead_cut
 
 STATS = P.PUB/'stats.json'; RETENTION = P.PUB/'retention.json'; TIMELINE = P.PUB/'timeline.json'; REPORTS = P.PUB/'reports'
 THUMB_S = 5/24          # bake_thumb.py chen ~5 khung thumbnail vao dau video
@@ -53,7 +53,7 @@ def cmd_timeline(a):
         def lay(lo, hi):
             return [dict(scene=scenes[i]['scene'], start=round(THUMB_S+sum(D[lo:i])-XD*(i-lo), 2), dur=D[i], lines=scenes[i]['lines']) for i in range(lo, hi)]
         import coldopen; lead = coldopen.shift(ep)
-        out[ep] = {f'{ep}-full': [dict(x, start=round(x['start']+lead, 2)) for x in lay(0, len(D))], **{f'{ep}-s{i+1}': lay(cut[i], cut[i+1]) for i in range(k)}}
+        out[ep] = {f'{ep}-full': [dict(x, start=round(x['start']+lead, 2)) for x in lay(0, len(D))], **{f'{ep}-s{i+1}': [dict(x, start=round(x['start']-lead_cut(ep), 2)) for x in lay(cut[i], cut[i+1])] for i in range(k)}}
         print('timeline', ep, f'{len(D)} cảnh, {k} short')
     P.jsave(TIMELINE, out)
 

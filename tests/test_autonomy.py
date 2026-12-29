@@ -47,7 +47,7 @@ class Policy(Base):
 
 class Bench(Base):
     def test_sets_run_with_a_fake_runner(self):
-        r = agent_bench.run(self.con, 'script', lambda text: 'Coca' not in text and 'xăng' not in text)
+        r = agent_bench.run(self.con, 'script', lambda text: not any(w in text for w in ('Coca', 'xăng', 'ngu và bẩn')))
         self.assertEqual((r['score'], r['verdict']), (1.0, 'BASELINE'))
         self.assertEqual(agent_bench.run(self.con, 'script', lambda text: True)['verdict'], 'WORSE')
 

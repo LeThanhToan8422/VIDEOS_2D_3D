@@ -4,7 +4,7 @@ import sys, pathlib, subprocess, json
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path.insert(0, str(_a/'engine')); break
 import paths
-from epsplit import XD, group_shorts
+from epsplit import XD, group_shorts, lead_cut
 ep = sys.argv[1] if len(sys.argv) > 1 else 'ep01'
 OUT = paths.SERIES_DIR/'output'; SH = OUT/'shorts'; SH.mkdir(exist_ok=True)
 files = []
@@ -41,6 +41,6 @@ vf = "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,c
 notes = []
 for i in range(k):
     grp = files[b[i]:b[i+1]]; tmp = OUT/f'_g{i}.mp4'; concat([p for _, p in grp], tmp, first=3*i); o = SH/f'{ep}_short_{i+1}.mp4'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(tmp), '-filter_complex', vf, '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', str(o)], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(lead_cut(ep)), '-i', str(tmp), '-filter_complex', vf, '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', str(o)], check=True)
     tmp.unlink(); notes.append(f'{o.name}: scenes {[s for s, _ in grp]}  {dur(o):.1f}s')
 (SH/'README.txt').write_text('\n'.join(notes)+'\n'); print('\n'.join(notes))
