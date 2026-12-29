@@ -54,7 +54,7 @@ def run(con, root=ROOT, checksum=False, today=None):
             for n, status in sorted(eps.items()):
                 eid = f'{sid}:ep{n:02d}'; title = (meta.get(str(n)) or {}).get('name')
                 con.execute('INSERT INTO episodes(episode_id, series_id, number, title, status, created_at, updated_at) VALUES(?,?,?,?,?,?,?) '
-                            'ON CONFLICT(episode_id) DO UPDATE SET title=excluded.title, status=excluded.status, updated_at=excluded.updated_at',
+                            'ON CONFLICT(episode_id) DO UPDATE SET title=excluded.title, status=CASE WHEN excluded.status IN (\'SCHEDULED\',\'PUBLISHED\') THEN excluded.status ELSE episodes.status END, updated_at=excluded.updated_at',
                             (eid, sid, n, title, status, t, t)); report['episodes'] += 1
                 files = {f'output/ep{n:02d}_FULL.mp4'} | {k for k in man if f'/ep{n:02d}_' in k}
                 files |= {p.relative_to(sd).as_posix() for p in (sd/'output'/'shorts').glob(f'ep{n:02d}_short_*.mp4')}

@@ -26,6 +26,7 @@ def run_one(path, worker, lanes, handlers):
                 handler(task['payload'], task)
                 queue.complete(con, tid, worker)
         except queue.Lost: pass                                  # việc đã bị thu hồi: bỏ kết quả
+        except queue.Later as e: queue.release(con, tid, worker, str(e), e.seconds)
         except Exception as e:
             try:
                 # hành động ra ngoài lỗi (kể cả timeout) thì không biết đã xảy ra chưa: không tự thử lại

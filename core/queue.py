@@ -8,6 +8,11 @@ from core import config, db
 READY = ('QUEUED', 'RETRY_WAIT')
 
 
+class Later(Exception):
+    """handler chưa làm được lúc này (vd hết hạn mức): chờ, không tính là một lần hỏng"""
+    def __init__(self, seconds, reason): super().__init__(reason); self.seconds = seconds
+
+
 class Lost(Exception):
     """lease đã hết hoặc thuộc về worker khác: phải bỏ kết quả"""
 
@@ -94,13 +99,13 @@ def fail(con, task_id, worker, error, permanent=False):
         else: _finish(con, row, 'RETRY_WAIT', error[:500], worker, time.time() + backoff(row['attempts']))
 
 
-def release(con, task_id, actor, reason):
+def release(con, task_id, actor, reason, delay=0):
     """trả việc đang chạy về hàng đợi mà không tính lần thử (chỉ khi biết chắc worker đã tắt và việc chạy lại an toàn)"""
     with db.tx(con):
         row = get(con, task_id)
         if not row or row['status'] != 'RUNNING' or row['side_effect']: raise Lost('không trả lại được việc này')
         con.execute('UPDATE tasks SET attempts=max(attempts-1, 0) WHERE task_id=?', (task_id,))
-        _finish(con, row, 'QUEUED', reason, actor)
+        _finish(con, row, 'QUEUED', reason, actor, time.time() + delay if delay else 0)
 
 
 def requeue(con, task_id, actor, reason):

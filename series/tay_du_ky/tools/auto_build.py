@@ -73,4 +73,11 @@ def run(log=print):
 
 
 if __name__ == '__main__':
-    print(run())
+    if len(sys.argv) < 2: print(run()); sys.exit()
+    ep = sys.argv[1]; md = dict(scripts()).get(ep)                   # điều phối gọi: đúng một tập, mã 75 = để sau
+    if not md: sys.exit(f'{ep}: không có kịch bản đã duyệt')
+    try: build(ep, md)
+    except quota.Paused as e: print(e); sys.exit(75)
+    except Exception:
+        if quota.until(): print(quota.text()); sys.exit(75)
+        raise

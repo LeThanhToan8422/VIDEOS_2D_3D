@@ -1,10 +1,10 @@
-"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets"""
-import argparse, sys
-from core import agents, assets, db, health, importer, qa, watchdog
+"""python -m core.cli import [--checksum] | health | watchdog | status | backup <file> | qa [episode_id] | verify-assets | plan | run"""
+import argparse, os, sys, time
+from core import agents, assets, db, health, importer, orchestrator, qa, watchdog, worker
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets']); ap.add_argument('dest', nargs='?'); ap.add_argument('--checksum', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['import', 'health', 'watchdog', 'status', 'backup', 'qa', 'verify-assets', 'plan', 'run']); ap.add_argument('dest', nargs='?'); ap.add_argument('--checksum', action='store_true')
     a = ap.parse_args(argv); con = db.connect(); agents.seed(con)
     if a.cmd == 'import':
         r = importer.run(con, checksum=a.checksum)
@@ -21,6 +21,15 @@ def main(argv=None):
         print('Đạt:', sum(bool(r and r[0]) for r in res.values()), '/', len(ids), '| Không đạt:', [e for e, r in res.items() if r and not r[0]])
     elif a.cmd == 'verify-assets':
         for k, v in assets.verify(con, assets.remote_assets()).items(): print(k, len(v), '' if k in ('khop', 'chi_tren_release') else v)
+    elif a.cmd == 'plan':                     # xem điều phối sẽ làm gì, không xếp việc nào
+        importer.run(con)
+        for se, _, row, step, note, _t in orchestrator.plan(con): print(f"{row['episode_id']:18} {step or '-':8} {note}")
+    elif a.cmd == 'run':                      # vòng điều phối (render do render_queue.py chạy riêng)
+        hs = orchestrator.handlers(db.default_path()); me = f'orchestrator:{os.getpid()}'
+        while True:
+            for eid, step in orchestrator.tick(con): print(time.strftime('%H:%M:%S'), 'xếp', step, eid, flush=True)
+            while worker.run_one(db.default_path(), me, ['ai', 'publish', 'cpu'], hs): pass
+            time.sleep(60)
     elif a.cmd == 'backup':
         if not a.dest: ap.error('cần đường dẫn file sao lưu')
         print(db.backup(con, a.dest))

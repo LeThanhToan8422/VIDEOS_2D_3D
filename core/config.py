@@ -18,6 +18,7 @@ SPEC = {
     'qa.limits': ({'fps': '24/1', 'long': {'size': [1920, 1080], 'seconds': [60, 1200]}, 'short': {'size': [1080, 1920], 'seconds': [10, 180]},
                    'black_seconds': 2, 'silence_warn': 4, 'silence_block': 8, 'min_mean_db': -35, 'freeze_warn': 10},
                   lambda v: isinstance(v, dict) and {'fps', 'long', 'short', 'black_seconds', 'silence_warn', 'silence_block', 'min_mean_db', 'freeze_warn'} <= v.keys(), True),
+    'pipeline.auto_package': (False, lambda v: type(v) is bool, False),
     'quality.pass': (8.0, num(8.0, 10), True),
     'quality.floor': (7.0, num(7.0, 10), True),
     'queue.mode': ('RUN', lambda v: v in ('RUN', 'PAUSE', 'DRAIN'), False),

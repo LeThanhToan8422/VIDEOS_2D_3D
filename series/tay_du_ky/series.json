@@ -6,6 +6,13 @@
   "channel": "chung",
   "publish": "tu_dong",
   "render": "tools/run_ep.py",
+  "pipeline": {
+    "script": "TAY_DU_KY_MUA_2/TAP_{n:02d}*.md",
+    "built": "episodes/{ep}/scene08/audio/dur.json",
+    "build": "tools/auto_build.py",
+    "review": "tools/review.py",
+    "package": "tools/package.py"
+  },
   "note": "Render trên máy, đăng tự động.",
   "dang": {
     "tags": [
