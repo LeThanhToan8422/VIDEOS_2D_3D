@@ -11,6 +11,9 @@ def clock(v): return isinstance(v, str) and len(v) == 5 and v[2] == ':' and v[:2
 SPEC = {
     'timezone': ('Asia/Ho_Chi_Minh', lambda v: isinstance(v, str) and '/' in v, True),
     'meeting.time': ('09:00', clock, False),
+    'meeting.max_per_day': (6, integer(0, 24), False),            # họp đột xuất: trần số lần một ngày
+    'meeting.min_gap_minutes': (60, integer(0, 1440), False),     # chuyện dồn trong khoảng này thì gom một lần (sự cố nặng nhất họp ngay)
+    'meeting.research_per_day': (3, integer(0, 6), False),        # trong đó được kèm nghiên cứu (tốn lượt Claude)
     'publish.time': ('12:00', clock, True),
     'publish.ahead_days': (2, integer(0, 7), False),
     'publish.verify_grace_hours': (6, num(1, 72), False),

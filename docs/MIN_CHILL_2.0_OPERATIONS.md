@@ -26,3 +26,6 @@ Ngân sách (`budget.*`), ngưỡng duyệt (`quality.*`), `repair.enabled`, `ce
 
 ## Áp bản sửa mã và quay lui
 `repair <mã> --note "lỗi"` tạo nhánh chờ. `release <nhánh>` thử ở staging rồi mới gộp, in mốc quay lui. `rollback <mốc>` tạo commit revert.
+
+## Họp
+Họp sáng mỗi ngày (`meeting.time`). Họp đột xuất (`core/meetings.py`, kiểm mỗi 10 phút trong vòng `run`) khi có: sự cố mức 1–2, việc hỏng hẳn, việc quá hạn, thí nghiệm có kết luận, Short bật lên hoặc tụt so trung vị. Mỗi chuyện họp một lần; chuyện dồn trong 60 phút gom lại (sự cố mức 1 họp ngay); tối đa 6 lần một ngày, trong đó 3 lần kèm nghiên cứu (tốn lượt Claude). Đổi bằng các khoá `meeting.*`. Biên bản ở thư mục `meetings` cạnh database.
