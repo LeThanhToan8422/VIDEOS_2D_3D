@@ -1,0 +1,13 @@
+{
+  "repo": "LeThanhToan8422/VIDEOS_2D_3D",
+  "release_tag": "tdk-media",
+  "youtube_channel": "Chuyện Tôi Kể",
+  "start_day": "2026-12-25",
+  "full_at": "12:00",
+  "short_first": "12:00",
+  "short_step_minutes": 0,
+  "ahead_days": 2,
+  "default_series": "tay_du_ky",
+  "resend_after_minutes": 120,
+  "max_attempts": 3
+}
