@@ -15,7 +15,7 @@ Hài 2D chibi, ngang 1920x1080, 24fps, thoại tiếng Việt (VieNeu-TTS). Ep01
 ## Ai duyệt (người dùng yêu cầu, 2026-12-29)
 Mọi việc duyệt, review, kiểm tra là của **Claude**; người dùng chỉ theo dõi và nhắn khi có vấn đề. Đừng thêm "việc cần làm" cho người dùng trên văn phòng (trừ việc phải có tay người: cắm điện, đăng nhập lại, đóng chương trình) và đừng dừng lại chờ họ duyệt mẫu: tự xem, tự chấm, làm, rồi báo lại. Vẫn hỏi trước khi xoá dữ liệu hoặc đổi luật/thiết kế họ đã đặt.
 
-Trong hệ thống: nhân viên gặp sự cố thì tự báo **Sếp Claude** (`control.boss_auto_once`), Sếp là người **quyết định cuối** và việc được làm ngay (luật ở `series/noi_quy.json` mục `sep`). Người dùng không theo dõi liên tục.
+Trong hệ thống: nhân viên gặp sự cố thì tự báo **Sếp Claude** (`control.boss_auto_once`), Sếp là người **quyết định cuối** và việc được làm ngay, không giới hạn số lần hỏi (luật ở `series/noi_quy.json` mục `sep`). Người dùng không theo dõi liên tục.
 
 ## Quy ước kỹ thuật
 - Script vào qua `engine/paths.py` (bootstrap 6 dòng đầu mỗi file). Không hardcode `build/`; dùng `paths.WORK`, `paths.BG_DIR`.

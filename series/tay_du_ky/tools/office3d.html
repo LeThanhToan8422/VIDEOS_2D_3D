@@ -1140,7 +1140,7 @@ function bossSheet(s){
   const problems = Object.values(active).filter(c => c.inc.key !== 'vui');
   const ask = (label, text) => `<button class="primary" data-act="boss" data-why="0" data-reason="${esc(text)}" data-ask="Gọi Claude sẽ tốn token trong gói của bạn. Gửi?">${label}</button>`;
   if (!s.boss) return card('Phòng Sếp chưa mở', '<p>Trung tâm đang chạy bản cũ. Đóng cửa sổ start.bat rồi mở lại (giữ nguyên cửa sổ render).</p>', true);
-  return card('Nhờ Sếp giải quyết', `<p class="mute">Nhân viên gặp sự cố sẽ tự báo Sếp, Sếp quyết và làm ngay (tốn token). Còn ${b.left} lượt hôm nay. Bạn cũng có thể hỏi Sếp bằng nút dưới.</p>`
+  return card('Nhờ Sếp giải quyết', `<p class="mute">Nhân viên gặp sự cố sẽ tự báo Sếp, Sếp quyết và làm ngay (tốn token). Hôm nay Sếp đã xử lý ${b.used || 0} việc. Bạn cũng có thể hỏi Sếp bằng nút dưới.</p>`
       + (b.busy ? '<p><b>Sếp đang xem xét…</b></p>' : problems.map(c => `<div class="row"><span>${esc(c.msg)}</span>${ask('Nhờ Sếp', c.msg)}</div>`).join('') + ask('Sếp kiểm tra toàn hệ thống', 'Kiểm tra toàn hệ thống, tìm lỗi và việc cần làm'))
       + (b.error ? `<p class="warn">${esc(b.error)}</p>` : ''))
     + card('Kết luận gần nhất', r ? `<p class="mute">${r.time} · về: ${esc(r.problem)}</p><p>${esc(r.chan_doan)}</p>`

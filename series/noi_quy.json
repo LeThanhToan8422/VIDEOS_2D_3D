@@ -118,7 +118,7 @@
  "sep": [
   {
    "how": "chan",
-   "text": "Nhân viên gặp sự cố thì tự báo; Sếp quyết định cuối và hệ thống làm ngay. Tối đa 5 lần mỗi ngày."
+   "text": "Nhân viên gặp sự cố thì tự báo; Sếp quyết định cuối và hệ thống làm ngay. Không giới hạn số lần; cùng một sự cố mỗi ngày hỏi một lần."
   },
   {
    "how": "chan",

@@ -203,17 +203,19 @@ def boss_do(code, ep):
 
 def boss_auto_once():
     """sự cố mới (mỗi việc hỏi một lần mỗi ngày) -> Sếp quyết và làm ngay. Tắt: tạo boss_auto.off trong tdk_work."""
-    if BOSS_OFF.exists() or boss.used_today() >= boss.MAX_PER_DAY or JOB['name']: return
+    if BOSS_OFF.exists() or JOB['name']: return
     s = state(); seen = dashboard.jread(BOSS_SEEN, {}); today = time.strftime('%F')
     new = [(k, t) for k, t in incidents(s) if seen.get(k) != today]
     if not new or not BOSS_LOCK.acquire(blocking=False): return
     try:
-        key, text = new[0]; BOSS.update(busy=True, error=''); LOG.append(f'Nhân viên báo Sếp: {text[:120]}')
-        seen[key] = today; BOSS_SEEN.write_text(json.dumps(seen, ensure_ascii=False), 'utf-8')
-        r = boss.ask(text, s, auto=True)
-        LOG.append(f'Sếp: {r["chan_doan"][:200]}')
-        for a in r['hanh_dong']:
-            if a['ma'] in boss.AUTO: LOG.append(f'Sếp quyết "{a["nhan"]}": {boss_do(a["ma"], a["ep"])}')
+        for key, text in new:
+            if JOB['name']: break                      # đang tải lên: việc còn lại để lượt sau
+            BOSS.update(busy=True, error=''); LOG.append(f'Nhân viên báo Sếp: {text[:120]}')
+            seen[key] = today; BOSS_SEEN.write_text(json.dumps(seen, ensure_ascii=False), 'utf-8')
+            r = boss.ask(text, s, auto=True)
+            LOG.append(f'Sếp: {r["chan_doan"][:200]}')
+            for a in r['hanh_dong']:
+                if a['ma'] in boss.AUTO: LOG.append(f'Sếp quyết "{a["nhan"]}": {boss_do(a["ma"], a["ep"])}')
     except Exception as e:  # noqa
         BOSS['error'] = str(e)[:250]; LOG.append(f'Sếp: {e}')
     finally:
@@ -504,7 +506,7 @@ def state():
     if d.get('render') and now and renderq.split(now)[0] != renderq.TDK: d['at'] = job_name(now)
     may = dashboard.jread(WORK/'may.json', {})
     if may.get('state') == 'nhuong' and may.get('external') and time.time() - may.get('time', 0) < 120: alerts.insert(0, may.get('why', ''))
-    out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), week=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), left=boss.MAX_PER_DAY - boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
+    out = dict(d, jobs=jobs(), renderable=catalog.renderable(), series=catalog.load(), week=catalog.schedule(), plan=catalog.plan(), boss=dict(BOSS, report=boss.last(), used=boss.used_today()), awake=AWAKE['on'], failed=failed_eps(), cleanable=len(cleanable()), machine=machine(), hold=held(), autoAt=auto, token=TOKEN, alerts=alerts, disks=free, log=list(LOG)[-6:], auto=not NOAUTO.exists(), autopub=AUTOPUB.exists(), held=dict(HELD), drafts=writer.drafts(), writing=WRITING.locked(), analyzing=ANALYZING.locked(), analysis=dashboard.jread(PUB/'analysis'/'latest.json', None), queue=queue_left(), stopping=(WORK/'queue.stop').exists())
     out['rules'] = rules.board(out)
     return out
 
