@@ -394,5 +394,95 @@
    "reach": 0,
    "reactions": 5
   }
+ },
+ "ep06-full": {
+  "facebook": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://www.facebook.com/reel/2237028170503395/",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  },
+  "tiktok": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://tiktok.com/@chuyentoike84/video/7724586844654013716",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  }
+ },
+ "ep06-s1": {
+  "facebook": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://www.facebook.com/reel/1655678992407435/",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  },
+  "tiktok": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://tiktok.com/@chuyentoike84/video/7724586575589281032",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  }
+ },
+ "ep06-s2": {
+  "facebook": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://www.facebook.com/reel/1223756206754350/",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  },
+  "tiktok": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://tiktok.com/@chuyentoike84/video/7724586573081300276",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  }
+ },
+ "ep06-s3": {
+  "facebook": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://www.facebook.com/reel/2620041185173312/",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  },
+  "tiktok": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://tiktok.com/@chuyentoike84/video/7724586538595601716",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  }
+ },
+ "ep06-s4": {
+  "facebook": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://www.facebook.com/reel/1158690103835118/",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  },
+  "tiktok": {
+   "status": "sent",
+   "bad": "",
+   "link": "https://tiktok.com/@chuyentoike84/video/7724586482534468884",
+   "views": 0,
+   "reach": 0,
+   "reactions": 0
+  }
  }
 }
