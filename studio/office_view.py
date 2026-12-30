@@ -1,11 +1,12 @@
-"""Mở văn phòng: chỉ xem, không chạy việc tự động nào, mọi nút ra lệnh bị từ chối. Ngoại lệ duy nhất: khung chat với Sếp (core/chat.py).
+"""Mở văn phòng: chỉ xem, mọi nút ra lệnh bị từ chối. Ngoại lệ: khung chat với Sếp (core/chat.py) và các phiên Claude Code làm video
+mà Sếp mở theo yêu cầu (core/maker.py), chạy khi văn phòng đang mở.
   python -X utf8 studio/office_view.py      rồi mở http://127.0.0.1:8791
 """
-import http.server, json, pathlib, secrets, sys, urllib.parse
+import http.server, json, pathlib, secrets, sys, threading, urllib.parse
 for _a in pathlib.Path(__file__).resolve().parents:
     if (_a/'engine'/'paths.py').exists(): sys.path[:0] = [str(_a/'engine'), str(_a)]; break
 import office_state
-from core import chat
+from core import chat, maker
 
 HERE = pathlib.Path(__file__).resolve().parent
 ASSETS = {f'/office/{n}': HERE/'office'/n for n in ('three.min.js', 'kit.js')}
@@ -63,4 +64,6 @@ class Viewer(http.server.BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     print(f'Văn phòng: http://127.0.0.1:{PORT}', flush=True)
-    http.server.ThreadingHTTPServer(('127.0.0.1', PORT), Viewer).serve_forever()
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), Viewer)      # cổng bận thì dừng ở đây, không mở thêm vòng làm video
+    threading.Thread(target=maker.serve, args=(CHAT.db_path, lambda text: CHAT.say('sep', 'Phiên làm video: ' + text)), daemon=True).start()
+    server.serve_forever()
