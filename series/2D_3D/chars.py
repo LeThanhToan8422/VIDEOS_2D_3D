@@ -16,6 +16,7 @@ STYLE = {   # áo, quần, giày, mũ
     'red1':  ('#b5332b', '#e2d8c2', '#2a1c14', 'shako'),
     'red2':  ('#d2493c', '#efe6d2', '#2a1c14', 'shako'),
     'kid':   ('#ff7d52', '#3b5b8c', '#7a3d2a', 'tuft'),
+    'sep':   ('#6b3fa0', '#2e2347', '#1d1410', 'top'),
 }
 
 def col(cr, h, a=1.0): cr.set_source_rgba(int(h[1:3], 16)/255, int(h[3:5], 16)/255, int(h[5:], 16)/255, a)
@@ -80,17 +81,21 @@ def hat(cr, kind, x, y):
         cr.new_path(); cr.move_to(x-17, y-14); cr.line_to(x-15, y-38); cr.line_to(x+15, y-38); cr.line_to(x+17, y-14); cr.close_path(); paint(cr, '#2a2a33')
         cr.new_path(); cr.rectangle(x-18, y-18, 36, 5); paint(cr, '#d8b45a', 1.2)
         ell(cr, x, y-42, 4.5, 6); paint(cr, '#f4f1e8', 1.2)
+    elif kind == 'top':
+        rrect(cr, x-15, y-46, 30, 31, '#2c2438'); rrect(cr, x-15, y-23, 30, 6, '#e0453c', 1.1)
+        ell(cr, x, y-15, 25, 4.6); paint(cr, '#2c2438')
     elif kind == 'tuft':
         cr.new_path(); cr.move_to(x-12, y-19); cr.curve_to(x-14, y-34, x+2, y-28, x+1, y-36); cr.curve_to(x+10, y-30, x+13, y-27, x+9, y-19); cr.close_path(); paint(cr, '#4a2c1a')
 
 HAIR = {'binh': '#5a3320', 'binh2': '#5a3320', 'blue0': '#2a1a12', 'blue1': '#8a4a1e', 'blue2': '#3a2a20', 'hung': '#2b1d14',
-        'green0': '#3a2416', 'green1': '#1d130c', 'green2': '#6a3c1c', 'red0': '#8a4a1e', 'red1': '#3a2416', 'red2': '#1d130c', 'kid': '#4a2c1a'}
+        'green0': '#3a2416', 'green1': '#1d130c', 'green2': '#6a3c1c', 'red0': '#8a4a1e', 'red1': '#3a2416', 'red2': '#1d130c', 'kid': '#4a2c1a', 'sep': '#77706c'}
 HX, HY, HR = 0, -70, 24                        # tâm và bán kính đầu
 
 SHAPE = {   # (rộng đầu, cao đầu, rộng thân, cao người): mỗi người một dáng
     'binh': (1.0, 1.0, 1.0, 1.0), 'binh2': (1.0, 1.0, 1.0, 1.0), 'blue0': (.9, 1.08, .85, 1.08), 'blue1': (.92, .88, .9, .82), 'blue2': (1.14, .92, 1.35, .94),
     'hung': (1.1, .96, 1.3, 1.02), 'green0': (.86, 1.12, .8, 1.14), 'green1': (1.16, .9, 1.4, .86), 'green2': (.94, .94, .95, .95),
-    'red0': (.9, 1.08, .9, 1.06), 'red1': (1.1, .94, 1.2, .94), 'red2': (.96, 1.0, 1.0, 1.0)}
+    'red0': (.9, 1.08, .9, 1.06), 'red1': (1.1, .94, 1.2, .94), 'red2': (.96, 1.0, 1.0, 1.0),
+    'sep': (1.14, .94, 1.38, .96)}
 
 def stroke_line(cr, pts, w, c=INK):
     cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
@@ -176,6 +181,9 @@ def torso(cr, who, shirt, pants):
     elif who == 'hung':
         for yy in (-44, -38.5, -33): ell(cr, 0, yy, 1.9, 1.9); col(cr, '#ffd23f'); cr.fill()
         for sg in (-1, 1): ell(cr, sg*9, -47, 5.2, 3.0); paint(cr, '#ffce3a', 1.0)
+    elif who == 'sep':
+        cr.new_path(); cr.move_to(-7, -50); cr.line_to(7, -50); cr.line_to(0, -36); cr.close_path(); paint(cr, '#fff6e8', 1.1)
+        cr.new_path(); cr.move_to(-2.6, -48); cr.line_to(2.6, -48); cr.line_to(3.6, -34); cr.line_to(0, -29); cr.line_to(-3.6, -34); cr.close_path(); paint(cr, '#e0453c', 1.0)
     elif who.startswith('green'):
         stroke_line(cr, [(-9, -47), (8, -30)], 2.6, '#c9b06a')
     else:                                                                                        # khăn quàng cổ
@@ -209,15 +217,28 @@ def prop(cr, kind, t, a, b):
         cr.save(); cr.translate(x, y); cr.rotate(-.5); ell(cr, 0, -3, 12, 5.5); paint(cr, '#e0a04a')
         for dx in (-5, 0, 5): stroke_line(cr, [(dx-1.5, -6), (dx+1.5, -2)], 1.2, '#9a5a20')
         cr.restore()
+    elif kind == 'lift':                                        # nâng nắp vuông quá đầu, lắc xoay
+        x, y = (a[0]+b[0])/2, min(a[1], b[1])-19
+        cr.save(); cr.translate(x, y); cr.rotate(.55*math.sin(t*3.2)); lid2d(cr, 0, 0, 25); cr.restore()
+    elif kind == 'sign':
+        x, y = a[0]+6, a[1]-6
+        rrect(cr, x-11, y-9, 23, 28, '#fff7de', 1.5)
+        for k in range(3): stroke_line(cr, [(x-7, y-3+k*6), (x+7, y-3+k*6)], 1.3, '#8d836b')
+        u = math.sin(t*16); stroke_line(cr, [(b[0]+1, b[1]+3), (x+4+3*u, y+13)], 3.0, '#1d5fbf')
     elif kind == 'baton':
         x, y = b; up = math.sin(2*math.pi*P_RUNG*t)
         stroke_line(cr, [(x, y+4), (x+12, y-18-6*up)], 3.4, '#8a1f1f'); ell(cr, x+12, y-18-6*up, 3.6, 3.6); paint(cr, '#ffd23f', 1.2)
+
+def lid2d(cr, x, y, r):
+    """nắp cống vuông vẽ tay, tâm (x, y), nửa cạnh r"""
+    rrect(cr, x-r, y-r*.82, 2*r, 1.64*r, '#7d8796', 2.0); rrect(cr, x-r*.76, y-r*.6, 1.52*r, 1.2*r, '#5c6676', 1.2)
+    for k in (-1, 0, 1): stroke_line(cr, [(x-r*.55, y+k*r*.3), (x+r*.55, y+k*r*.3)], 2.2, '#aeb8c6')
 
 def lost_hat(cr, who, x, y, a):
     """mũ bay khỏi đầu"""
     cr.save(); cr.translate(x, y); cr.rotate(a); cr.scale(1.12, 1.12); hat(cr, STYLE[who][3], 0, 14); cr.restore()
 
-def draw(cr, who, t, act='idle', expr='flat', phase=0.0, mouth='flat', turn=0.0, nohat=False):
+def draw(cr, who, t, act='idle', expr='flat', phase=0.0, mouth='flat', turn=0.0, nohat=False, lump=0.0):
     """gốc (0,0) = giữa hai bàn chân, trục y hướng xuống, người cao ~100"""
     shirt, pants, shoe, hk = STYLE[who]
     hw, hh, bw, tall = SHAPE.get(who, (1.0, 1.0, 1.0, 1.0))
@@ -289,6 +310,26 @@ def draw(cr, who, t, act='idle', expr='flat', phase=0.0, mouth='flat', turn=0.0,
         elif expr == 'worry': arms = [[(sg*9, -45), (sg*18, -36), (sg*5, -45+math.sin(t*8+sg)*1.5)] for sg in (-1, 1)]
         elif expr == 'happy': arms[1] = [(9, -45), (21, -50), (24+4*math.sin(t*10+phase*7), -66)]
         elif expr == 'shock': arms = [[(sg*9, -45), (sg*23, -52), (sg*28, -68+math.sin(t*20+sg)*3)] for sg in (-1, 1)]
+    if act == 'lift':                                          # hai tay đội cái nắp nặng, chân trụ rộng, người run
+        sh = math.sin(t*23)*.9
+        arms = [[(sg*9, -45), (sg*27, -54+sh), (sg*19, -74+sh)] for sg in (-1, 1)]
+        legs = [[(sg*5, -24), (sg*16, -14), (sg*15, -2)] for sg in (-1, 1)]; bob = 3+sh
+    elif act == 'climb':                                       # bám thang tụt xuống: tay chân so le
+        u = math.sin(t*9)
+        arms = [[(sg*9, -45), (sg*21, -52-sg*u*7), (sg*11, -66-sg*u*10)] for sg in (-1, 1)]
+        legs = [[(sg*5, -24), (sg*16, -16+sg*u*5), (sg*8, -5+sg*u*7)] for sg in (-1, 1)]
+    elif act == 'kick':                                        # tung chân đạp, người ngả ra sau
+        u = min(1.0, max(0.0, (t-.3)/.22))
+        legs = [[(-5, -24), (-9, -13), (-10, -2)], [(5, -24), (14+8*u, -14-10*u), (18+22*u, -4-24*u)]]
+        arms = [[(-9, -45), (-28, -47), (-35, -62)], [(9, -45), (17, -58), (8, -68)]]; lean = -.22*u
+    elif act == 'present':                                     # xoè tay chào hàng, người ưỡn
+        u = math.sin(t*5)
+        arms = [[(-9, -45), (-27, -43), (-37, -54-4*u)], [(9, -45), (29, -47), (39, -60+5*u)]]; lean = -.07+.04*u
+    elif act == 'sign':
+        arms = [[(-9, -45), (-20, -36), (-13, -33)], [(9, -45), (18, -33), (2, -31+math.sin(t*16))]]; lean = .1
+    elif act == 'quit':                                        # quay ngoắt, khoanh tay, hất cằm
+        arms = [[(-9, -45), (-20, -36), (8, -38)], [(9, -45), (20, -34), (-8, -35)]]; lean = -.13
+        legs = [[(-5, -24), (-10, -13), (-13, -2)], [(5, -24), (10, -13), (12, -2-max(0.0, math.sin(t*11))*4)]]
     if act in ('drum', 'baton', 'eat', 'map', 'flag') and who not in ('binh2',):
         ph = 2*math.pi*(P_RUNG if act in ('drum', 'baton') else 1.6)*t
         for i, sg in enumerate((1, -1)):
@@ -313,6 +354,10 @@ def draw(cr, who, t, act='idle', expr='flat', phase=0.0, mouth='flat', turn=0.0,
         cr.curve_to(6, HY+14, 17, HY+15, 21, HY+3); cr.curve_to(15, HY+9, 7, HY+4, 0, HY+9); cr.close_path(); col(cr, HAIR[who]); cr.fill()
     cr.restore()
     if not nohat: cr.save(); cr.translate(0, HY-HR+21); cr.scale(1.12, 1.12); hat(cr, hk, 0, 0); cr.restore()
+    if lump:                                                      # cục u đội lên đúng đỉnh đầu
+        g = lump*(1+.08*math.sin(t*12))
+        ell(cr, 6, HY-HR+3-9*g, 10*g, 12*g); paint(cr, '#ff6a5c', 1.6)
+        stroke_line(cr, [(2, HY-HR-6-9*g), (9, HY-HR-2-9*g)], 2.0, '#fff1e8')
     if expr in ('worry', 'shock', 'strain'):                              # giọt mồ hôi
         cr.new_path(); dy = (t*9+phase*11) % 7
         cr.move_to(HR+4, HY-8+dy); cr.curve_to(HR+9, HY-1+dy, HR+9, HY+3+dy, HR+4, HY+3+dy); cr.curve_to(HR-1, HY+3+dy, HR-1, HY-1+dy, HR+4, HY-8+dy)
@@ -324,7 +369,7 @@ def draw(cr, who, t, act='idle', expr='flat', phase=0.0, mouth='flat', turn=0.0,
                 ell(cr, sg*(HR+5+10*u+dx*.6), HY-14-8*u+dy, r*(.6+u*.7), r*(.6+u*.7)); cr.set_source_rgba(1, 1, 1, .95*(1-u)); cr.fill()
     cr.restore()
     if act in ('drum', 'map'): stick(cr, arms[1])
-    if act in ('stop', 'drum', 'flag', 'map', 'baton'): prop(cr, act, t, arms[0][-1], arms[1][-1])
+    if act in ('stop', 'drum', 'flag', 'map', 'baton', 'lift', 'sign'): prop(cr, act, t, arms[0][-1], arms[1][-1])
     if act == 'drag': ell(cr, 27, -2, 7, 2.6); paint(cr, '#ff6fa0', 1.2)                       # chiếc dép tuột
     if act == 'map': hand(cr, arms[0][-1])
     if act not in ('drum', 'map'): stick(cr, arms[1])

@@ -6,8 +6,8 @@
   "channel": "chung",
   "publish": "dung",
   "format": {"size": [1920, 1080], "fps": "30/1", "seconds": [180, 1200]},
-  "review": {"reference": "@TOI-Histoire", "pass": 7.5},
-  "note": "Nhân vật 3D trên nền 3D. Video dài, khung ngang. Chưa có tập nào.",
+  "review": {"reference": "@TOI-Histoire", "method": "blind"},
+  "note": "Nhân vật 3D trên nền 3D. Nhân vật 3D trên nền 3D. Video dài, khung ngang. Đang làm thử, chưa có tập nào.",
   "dang": {
     "tags": [
       "hoạt hình 3d"

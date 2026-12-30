@@ -498,5 +498,6 @@ for f in frames():
     eye, tgt, fov = P.camera(t)
     co.location = eye; co.rotation_euler = (Vector(tgt)-Vector(eye)).to_track_quat('-Z', 'Y').to_euler()
     cam.angle = math.radians(fov)
+    for hook in getattr(P, 'HOOKS', ()): hook(f, t, eye, tgt, fov)      # series khác thêm vật vào cảnh (3D_3D: nhân vật 3D)
     SC.render.filepath = str(path); bpy.ops.render.render(write_still=True)
 print('XONG')

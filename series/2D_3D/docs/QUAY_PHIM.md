@@ -3,10 +3,10 @@
 Series giải thích "vì sao" bằng một câu chuyện ngắn, khung dọc 1080x1920, một giọng kể (VieNeu "Thiện Minh", tempo 1.12).
 Học nghề quay của @RicksClips3000 (xem `docs/nghien_cuu/RicksClips3000.md`); nhân vật, câu chuyện, giọng là của riêng ta.
 
-## Mức đạt (chủ kênh chốt 2026-12-30, hạ từ 9 xuống 8 rồi 7,5 cùng ngày; chấm bằng hai người trở lên, lấy trung bình)
-Video series này **luôn lấy @RicksClips3000 làm gốc đối chiếu** và phải được **từ 7,5/10** trở lên mới gọi là đạt.
-Chấm bằng cách đặt khung thật của mình cạnh khung video mẫu, cho điểm từng mục: thiết kế nhân vật, diễn xuất, bối cảnh và đạo cụ,
-máy quay, ánh sáng và màu, kể chuyện bằng hình, phụ đề. Máy đọc mức này ở `series.json`, khối `review`.
+## Mức đạt (chủ kênh chốt 2026-12-30): chấm mù
+Trộn khung của ta với khung của @RicksClips3000 (ít nhất 3 video của họ, chỉ khung có nhân vật), đánh số ngẫu nhiên,
+hai người chấm trở lên không biết khung nào của ai. **Đạt khi điểm trung bình của ta không thấp hơn của họ.**
+Công cụ: `python engine/blind.py`. Máy đọc cách chấm ở `series.json`, khối `review`.
 
 ## Cách dựng
 - **Nền 3D** (Blender EEVEE, `scene3d.py`) + **nhân vật 2D** vẽ bằng cairo (`chars.py`) ghép lên theo cùng một phép chiếu (`plan.py`).
@@ -14,8 +14,8 @@ máy quay, ánh sáng và màu, kể chuyện bằng hình, phụ đề. Máy đ
 
 ## Luật máy quay (đo từ video mẫu)
 1. Khung đầu tiên đã đang chuyển động: đẩy vào nhân vật chính.
-2. Máy không bao giờ đứng yên, kể cả cảnh "tĩnh" vẫn trôi và rung cầm tay.
-3. Đổi đoạn bằng **bay một mạch** (0,5s, nâng theo quãng đường, mở góc, nhoè theo hướng), không cắt cứng.
+2. Máy không bao giờ đứng yên nhưng **không rung**: cảnh "tĩnh" vẫn đẩy chậm vào. Tăng tốc mềm ở đầu và cuối cảnh.
+3. Đổi nơi thì **cắt thẳng**. Máy chỉ đi nhanh khi đuổi theo một vật hay một người đang di chuyển.
 4. Mỗi đoạn một kiểu máy khác đoạn trước: đẩy vào, nâng cao lộ không gian, bám ngang, lượn vòng, góc thấp, lùi ra, nhìn dọc từ trên cao, soi cận chi tiết.
 5. Mỗi đoạn 2–4 giây.
 6. Chi tiết mấu chốt của lời giải thích phải được máy soi cận đúng lúc nhắc tới.

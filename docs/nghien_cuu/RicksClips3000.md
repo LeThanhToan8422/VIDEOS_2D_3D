@@ -31,3 +31,52 @@ Chủ kênh chọn làm kênh học chính. Nguồn: số liệu công khai củ
 - Học: cấu trúc, nhịp, cách mở và kết, khung dọc đầy, phụ đề to ít từ.
 - Không lấy: nhân vật, hình ảnh, cốt truyện, lời kể, giọng của họ. Đề tài phải tự tìm và kiểm chứng sự thật.
 - Chưa biết: tỉ lệ giữ chân của họ (không công khai); công thức này có hiệu quả với khán giả Việt hay không (phải thử và đo).
+
+## Học nghề quay và dựng hình (30/12/2026, đo trên chuyển động thật)
+
+Nguồn: 2 video mới của họ (`iX4cFIPXWm4` 55 giây, chuyện hoàng đế La Mã; `lDFKmUeJJQ8` 61 giây, chuyện quán ăn).
+Hai video này dùng **người 3D gần thật**, khác loại đầu tròn ở video đường ray, nên cũng là mẫu cho 3D_3D.
+
+### Máy quay (đo từng cảnh, so với tập 1 của 2D_3D)
+| Chỉ số | Hoàng đế | Quán ăn | Ta (2D tập 1) |
+|---|---|---|---|
+| Độ dài cảnh (trung vị) | 2,2 giây | 2,3 giây | 2,0 giây |
+| Cảnh đẩy vào | 74% | 61% | 31% |
+| Cảnh có lia/nghiêng rõ | 74% | 87% | 56% |
+| Độ rung giữa hai khung (càng thấp càng mượt) | 0,62 | 0,62 | 1,64 |
+| Tốc độ đầu cảnh so với giữa cảnh | 0,56 | 0,63 | 1,20 |
+| Tốc độ cuối cảnh so với giữa cảnh | 0,66 | 0,79 | 0,85 |
+
+Số đo lấy từ luồng điểm ảnh, có lẫn một phần chuyển động của nhân vật; dùng để so sánh, không phải số tuyệt đối.
+
+Kết luận:
+1. **Mượt là do không rung.** Máy trượt đều, không có kiểu cầm tay. Ta đang cố ý thêm rung nên bị giật.
+2. **Tăng tốc từ từ** ở đầu cảnh, hãm nhẹ ở cuối, nhưng không dừng hẳn.
+3. **Mặc định là đẩy chậm vào** việc đang xảy ra (khoảng 11–13% mỗi giây); lùi ra chỉ khi cần lộ cái mới.
+4. **Đổi nơi thì cắt thẳng.** Máy chỉ di chuyển nhanh khi đuổi theo một vật hay một người (ly bị ném, người ngã khỏi ghế).
+5. Khung bám theo hành động: vật bay thì máy quay theo, người ngã thì máy nghiêng xuống theo.
+
+### Bắt cảnh
+- Mỗi câu kể có một hình mới đúng với câu đó; không dùng lại một góc cho hai ý.
+- Xen: toàn cảnh có chiều sâu, qua vai, góc thấp ngước lên, cận mặt lúc có cảm xúc, cận đồ vật then chốt
+  (cái cân, ly trên trụ, đĩa thức ăn, chuông báo cháy, bức tường dán ảnh).
+- Góc nhìn từ sát sàn khi có người nằm: mặt người nằm to ở tiền cảnh, người kia cúi ở hậu cảnh.
+
+### Bối cảnh
+- Nhiều lớp: đồ ở tiền cảnh, người ở giữa, kiến trúc và cửa sổ nhìn ra phố/biển ở sau.
+- Chất liệu thật: sàn gạch ca-rô, gỗ xương cá, khăn kẻ, đá cẩm thạch; trần có dầm, tường có khung tranh, kệ chai.
+- Đúng nghề của nơi đó (quán ăn có menu, đĩa, ghế bar; xe cứu thương có cáng, tủ, đèn).
+- Ánh sáng ấm, mềm, có bóng tiếp đất; không có mảng màu phẳng trống.
+
+### Nhân vật và cảm xúc
+- Luôn đang làm một việc có đồ vật trong tay (sổ, điện thoại, ly, dùi cui, kẹp hồ sơ).
+- Động tác có lấy đà rồi mới ra đòn (vung chuỳ: vặn người ra sau, rồi mới đập).
+- Mắt nhìn đúng vào người hay vật đang nói tới; mí, lông mày, miệng đổi theo câu (nhắm mắt ngủ ngáy, há miệng hét).
+- Người nghe cũng phản ứng; người đi vào khung bằng bước chân thật.
+
+### Phụ đề và kết
+1–2 từ, giữa khung, cỡ vừa. Kết bằng một trò: kẻ gây chuyện nhận hậu quả.
+
+### Ta đã làm được gì, còn thiếu gì
+- Đã áp dụng cho 2D_3D tập 2: bỏ rung, cắt thẳng, đẩy chậm, tăng tốc mềm.
+- Còn thiếu: bối cảnh nhiều chất liệu và lớp; động tác lấy đà; đạo cụ cầm tay ở mọi cảnh.

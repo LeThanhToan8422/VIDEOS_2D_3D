@@ -17,3 +17,6 @@ Xem ngày 2026-12-30: 739 nghìn người đăng ký, 40 video, 231 triệu view
 - Nhân vật chính to, cùng một áo màu ở mọi video; một hành động phi lý đang diễn ra.
 - Hai con số đối chọi có mũi tên ("300 km/h" và "60 km/h", "Ngày 1" và "20 năm sau").
 - 2–4 chữ rất to, trắng/vàng viền đen; người phụ há hốc.
+
+## Mẫu phụ
+3D_3D học thêm cách quay, bối cảnh và diễn xuất của @RicksClips3000 (chủ kênh chốt 30/12/2026), xem `RicksClips3000.md`.

@@ -46,6 +46,12 @@ def bar(root, sid):
     return v if isinstance(v, (int, float)) and 0 <= v <= 10 else 10          # khai sai thì chặn, không nới
 
 
+def blind(root, sid):
+    """series chấm mù (series.json: review.method = "blind"): phải có báo cáo qa.blind đạt mới được duyệt"""
+    try: return json.loads((root/'series'/sid/'series.json').read_text('utf-8'))['review']['method'] == 'blind'
+    except (OSError, ValueError, KeyError, TypeError): return False
+
+
 def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None, root=None):
     from core import config, importer
     with db.tx(con):
@@ -56,6 +62,8 @@ def episode(con, episode_id, to, actor, reason, correlation_id=None, floor=None,
             scored = [r['score'] for r in rows if r['score'] is not None]
             need = config.get(con, 'quality.floor' if actor == 'ceo' and config.get(con, 'quality.boss_floor') else 'quality.pass')
             need = max(need, bar(root or importer.ROOT, episode_id.split(':')[0]))      # mức riêng series chỉ siết thêm
+            if blind(root or importer.ROOT, episode_id.split(':')[0]) and not ('qa.blind' in latest and latest['qa.blind']['gates_passed']):
+                raise Rejected(f'{episode_id}: series chấm mù, chưa có kết quả mù đạt (bằng hoặc hơn kênh mẫu)')
             if not latest or not all(r['gates_passed'] for r in latest.values()) or not scored or scored[-1] < need:
                 raise Rejected(f'{episode_id}: chưa có báo cáo kiểm duyệt đạt (hard gate + điểm >= {need})')
         _move(con, 'episodes', 'episode_id', episode_id, EPISODE, to, actor, reason, correlation_id)
