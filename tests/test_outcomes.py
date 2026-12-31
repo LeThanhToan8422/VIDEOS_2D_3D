@@ -58,12 +58,12 @@ class Priority(Base):
         self.assertIn('Gắn nhãn', followup.pick(self.con)['title'])
 
 
-class Office(Base):
+class Company(Base):
     def test_company_loop_never_builds_or_publishes(self):
         self.assertFalse({'backup', 'verify', 'strategy'} & set(routines.COMPANY))
 
-    def test_minutes_visible_to_office_and_boss(self):
-        (self.root/'meetings').mkdir(); (self.root/'meetings'/'2026-03-01.md').write_text('# Họp\ntoken=abc123456789', 'utf-8')
-        got = chat.Chat(self.root/'x.db', self.root, self.root).meetings()
-        self.assertEqual(got['minutes'][0]['name'], '2026-03-01'); self.assertNotIn('abc123456789', got['minutes'][0]['text'])
+    def test_boss_can_read_minutes(self):
         with mock.patch.object(chat, 'exe', return_value='claude'): self.assertIn('--add-dir', chat.command_line(None))
+
+
+if __name__ == '__main__': unittest.main()

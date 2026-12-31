@@ -82,7 +82,7 @@ class Guard:
                     self.fewer(); self.resume(); self.ram_quiet_until = now + 900
                     log = 'RAM cạn do chính việc render: lần sau dùng ít tiến trình hơn.'
                 else:
-                    self.external = True; self.why = f'Máy thiếu RAM do chương trình ngoài văn phòng ({self.others()}). Render đang tạm dừng.'; log = self.why
+                    self.external = True; self.why = f'Máy thiếu RAM do chương trình ngoài hệ thống ({self.others()}). Render đang tạm dừng.'; log = self.why
             elif self.tree() and self.busy >= 3:
                 self.external = False; self.why = f'Bạn đang dùng máy (chương trình khác chiếm {cpu:.0f}% CPU): render tạm dừng nhường chỗ.'; self.pause(); log = self.why
         else:

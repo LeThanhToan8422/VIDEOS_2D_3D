@@ -1,5 +1,5 @@
 name: watch-minchill
-# Canh sổ đăng, độc lập với máy render. Chỉ đọc sổ và ghi series/watch.json (văn phòng đọc sau khi fetch).
+# Canh sổ đăng, độc lập với máy render. Chỉ đọc sổ và ghi series/watch.json (đọc sau khi fetch).
 on:
   schedule:
     - cron: '0 6 * * *'    # 13:00 giờ VN, sau giờ đăng

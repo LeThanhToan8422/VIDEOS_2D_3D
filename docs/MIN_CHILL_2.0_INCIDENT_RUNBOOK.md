@@ -1,6 +1,6 @@
 # MIN CHILL 2.0 – Xử lý sự cố
 
-Sự cố hiện ở chuông trên văn phòng, mức KHẨN (1–2), Cảnh báo (3), Nhắc (4). Mỗi đối tượng một sự cố mở, tự đóng khi hết.
+Sự cố xem bằng `python -m core.cli status`, mức KHẨN (1–2), Cảnh báo (3), Nhắc (4). Mỗi đối tượng một sự cố mở, tự đóng khi hết.
 
 | Sự cố | Hệ thống tự làm | Người / phiên Claude làm |
 |---|---|---|

@@ -12,6 +12,8 @@ LOOK = {   # áo, quần, giày, tóc, kiểu tóc
     'na':   ('#e84a6f', '#31507a', '#ffffff', '#1d130c', 'bob'),
     'ban1': ('#ffd23f', '#2fb59a', '#f4f1e8', '#d8862a', 'pig'),
     'ban2': ('#4a9fe0', '#2b7a3f', '#c8603d', '#2b2b36', 'cap'),
+    'khang': ('#3f57c8', '#24243a', '#e8352b', '#14100c', 'flat'),
+    'co':    ('#e0a33a', '#5a3a6a', '#2a1c14', '#2a1a12', 'bob'),
 }
 _m = {}
 
@@ -73,7 +75,8 @@ def _skirt(body, col, width):
 
 BUILD = {'bap': ((1.04, 1.0, .98), (.92, .94), .94), 'me': ((.9, .92, 1.04), (.96, 1.08), 1.06), 'bo': ((1.06, .98, .86), (1.34, 1.16), 1.1),
          'thay': ((.82, .9, 1.18), (.9, 1.2), 1.16), 'na': ((1.12, 1.0, .9), (.86, .9), .9),
-         'ban1': ((.93, .95, 1.02), (.9, .95), .96), 'ban2': ((1.2, 1.02, .84), (1.2, .9), .86)}
+         'ban1': ((.93, .95, 1.02), (.9, .95), .96), 'ban2': ((1.2, 1.02, .84), (1.2, .9), .86),
+         'khang': ((.96, .96, 1.04), (1.0, 1.05), 1.02), 'co': ((.92, .94, 1.04), (.9, 1.14), 1.12)}
 
 def line_(name, parent, pts, radius, col=INK):
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 3; cu.use_fill_caps = True
@@ -81,7 +84,7 @@ def line_(name, parent, pts, radius, col=INK):
     o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o); o.parent = parent; set_limb(o, *pts); return o
 
 def head_build(head, who):
-    """đầu, mặt, tóc và đồ đội trên đầu; dùng chung cho thân ống và thân có xương (rig.py)"""
+    """đầu, mặt, tóc và đồ đội trên đầu; dùng chung cho mọi kiểu thân"""
     hair, style = LOOK[who][3:]
     ball('#fff6ea', (1.12, 1.02, 1.04), head, (0, 0, .46), line=.028, rough=.55, emit=.52)
     eyes, lids, brows = [], [], []

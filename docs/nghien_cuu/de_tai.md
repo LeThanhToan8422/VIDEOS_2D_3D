@@ -1,23 +1,25 @@
 # Sổ đề tài, tiêu đề, thumbnail
 
-Căn cứ: số view thật lấy ngày 2026-12-30. Kênh Ricks Clips (gốc 2D_3D): video đứng đầu đều là **một vật hay nghề lạ + câu hỏi "vì sao"**
-(đường ray hoàn hảo 38 triệu, cái bình cảnh báo đế chế 38 triệu, nghề không ai muốn làm ở Nhật 20 triệu, vì sao thủy thủ mang dầu 18 triệu).
-Đây là phỏng đoán từ tiêu đề, chưa được kiểm bằng số của chính kênh mình.
+Cập nhật 30/12/2026 theo số view thật của hai kênh mẫu (xem `RicksClips3000.md`, `TOI-Histoire.md`). Chưa có số của kênh mình để kiểm.
+Quy tắc: tiêu đề hứa đúng một điều bất ngờ và video trả lời; sự thật phải kiểm lại nguồn trước khi dựng; không lấy đề tài kênh mẫu đã làm, không chép cốt truyện.
 
-Quy tắc: tiêu đề hứa đúng một điều bất ngờ, video phải trả lời; sự thật lịch sử/khoa học phải kiểm lại trước khi dựng; không chép cốt truyện.
+## 2D_3D: kho lời đã viết
+Dựng và đăng **lần lượt theo số tập** (người dùng chốt 30/12/2026), không nhảy cóc. Tiêu đề và nguồn từng tập ở đầu `series/2D_3D/epNN/lines.py`; đọc lại nguồn trước khi dựng.
+Đề dự phòng (75 đề còn lại) ở `kho_de_tai/`.
 
-## 2D_3D (Short dọc, 40–60 giây)
-| # | Tiêu đề | Thumbnail: hình + chữ | Cần kiểm |
+## 3D_3D ("Nếu như bạn…", video dài ngang)
+Khuôn: khoảnh khắc cụ thể → luật của khả năng, có bộ đếm → lợi dụng → bị lộ, mất kiểm soát → phải chọn → kết ấm + cú lật.
+
+| Hạng | Tiêu đề | Bộ đếm trên hình | Cao trào |
 |---|---|---|---|
-| 1 | Vì sao lính bị cấm đi đều qua cầu? | cầu võng, đội trưởng giận giơ biển cấm; "CẤM ĐI ĐỀU!" | đã dùng sự kiện cầu Broughton 1831 |
-| 2 | Vì sao nắp cống luôn hình tròn? | người hoảng nhìn nắp vuông rơi xuống cống; "RỚT!" | hình học: nắp tròn không lọt qua miệng |
-| 3 | Vì sao thủy thủ đổ dầu xuống biển lúc bão? | tàu giữa sóng lớn, một người nghiêng thùng dầu; "ĐỔ DẦU?!" | thí nghiệm sóng lặng khi có màng dầu |
-| 4 | Vì sao lâu đài xoắn cầu thang theo một chiều? | hai kiếm sĩ trên thang, một người vướng kiếm; "KẸT KIẾM!" | đang bị sử gia tranh cãi: phải nói rõ hoặc bỏ |
-| 5 | Vì sao cửa sổ máy bay không bao giờ vuông? | máy bay nứt từ góc cửa sổ; "GÓC VUÔNG = NỔ" | sự cố Comet thập niên 1950 |
+| 1 | Nếu mỗi lần nói dối, bạn NHẸ đi 1 kg? (tập 1, đã có lời) | số cân | còn 2 kg, bạn thân hỏi tranh đẹp không |
+| 2 | Nếu bạn thấy GIÁ TIỀN trên đầu mọi thứ, kể cả con người? | giá nổi | giá của mẹ không hiện số |
+| 3 | Cả lớp tưởng bạn DỐT nhất… nhưng đêm nào bạn cũng ra đề thi | điểm số | đề khó nhất dành cho chính bạn |
+| 4 | Nếu mỗi sáng được chọn GIỎI NHẤT thế giới một môn? | đồng hồ 24 giờ | chọn nhầm đúng ngày quan trọng |
+| 5 | Thành phố nơi ai cũng bị CẤM NGỒI | số giờ đứng | ông nội không đứng nổi nữa |
 
-## 3D_3D ("Nếu như bạn ...", người xem là nhân vật chính)
-| # | Tiêu đề | Thumbnail: hình + chữ |
-|---|---|---|
-| 1 | Nếu mỗi lần nói dối, bạn nhẹ đi 1 kg? | cậu bé bay lơ lửng, mẹ kéo chân; "NÓI DỐI = BAY" |
-| 2 | Nếu bạn nghe được giá tiền trong đầu mọi người? | số tiền nổi trên đầu; "0 ĐỒNG?!" |
-| 3 | Thành phố nơi ai cũng bị cấm ngồi | cả phố đứng, một người lén ngồi, công an phát hiện; "CẤM NGỒI" |
+Tập 1 cần thêm trước khi dựng: dài 8–12 phút (hiện khoảng 3,5), kẻ đối đầu có tên, bảng giá/thứ muốn đạt, cú lật sau cái kết.
+Con số 8–12 phút là đề xuất, chưa phải số đo (kênh mẫu 13–26 phút).
+
+## Phát hành
+Kênh mẫu lồng nhiều tiếng. Ta nên làm thêm bản tiếng Anh cho tập tốt; VieNeu chỉ đọc tiếng Việt nên cần giọng khác (chưa khảo sát).

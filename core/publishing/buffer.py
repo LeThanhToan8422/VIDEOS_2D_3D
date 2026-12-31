@@ -55,7 +55,7 @@ class Buffer:
         return {'channelId': channel, 'text': ch.caption(it, se), 'assets': [{'video': {'url': f"{url}?v={se.manifest()[it['file']]}", 'metadata': {'thumbnailOffset': 100}}}],
                 'mode': 'customScheduled', 'dueAt': due.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z'), 'schedulingType': 'automatic',
                 'needsApproval': False, 'aiAssisted': True,
-                'metadata': ({'tiktok': {'title': title[:90], 'isAiGenerated': True}} if self.name == 'tiktok' else {'facebook': {'type': 'post' if it['kind'] == 'long' else 'reel'}})}
+                'metadata': ({'tiktok': {'title': title[:90], 'isAiGenerated': True}} if self.name == 'tiktok' else {'facebook': {'type': 'post' if it['kind'] == 'long' and not se.vertical else 'reel'}})}
 
     def send(self, it, se, due, prepared):
         r = post(CREATE, {'i': prepared})

@@ -18,6 +18,6 @@ Lỗi mà các bước kiểm bắt được được lưu lại để tập sau
 
 ## Chưa có
 - Bài học từ số liệu người xem (giai đoạn 4).
-- Tự mở việc sửa engine và hiện lên văn phòng.
+- Tự mở việc sửa engine và ghi vào kế hoạch.
 - Mỗi lỗi chỉ vào một nhóm, kể cả khi một câu nêu hai lỗi.
 - Chưa đo được bài học có làm giảm lỗi thật không; cần vài tập đi qua dây chuyền.

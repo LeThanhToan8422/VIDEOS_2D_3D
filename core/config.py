@@ -43,7 +43,6 @@ SPEC = {
     'budget.alert_percent': (80, integer(10, 100), True),
     'retention.delete_published_local': (False, lambda v: type(v) is bool, True),
     'ceo.use_claude': (False, lambda v: type(v) is bool, True),
-    'maker.auto': (False, lambda v: type(v) is bool, False),     # rảnh thì tự mở phiên làm tập tiếp theo (tốn hạn mức Claude)
     'repair.enabled': (False, lambda v: type(v) is bool, True),
     'backup.master_dir': (None, lambda v: v is None or isinstance(v, str) and len(v) > 2, True),
 }

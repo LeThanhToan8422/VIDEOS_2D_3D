@@ -1,0 +1,250 @@
+{
+ "ep01-full": {
+  "day": "2026-12-30",
+  "youtube": {
+   "at": "2026-12-30T06:21:29+00:00",
+   "title": "Cầu sập vì đi đều? Hiện tượng cộng hưởng",
+   "tries": 1,
+   "state": "uploaded",
+   "id": "StPWGabL8yk",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34a34f816c717eb77fdb06",
+   "dueAt": "2026-12-30T06:30:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34a351816c717eb77fdd38",
+   "dueAt": "2026-12-30T06:30:00.000Z"
+  }
+ },
+ "days": {
+  "ep01": "2026-12-30",
+  "ep02": "2026-12-31",
+  "ep03": "2027-01-01",
+  "ep04": "2027-01-02",
+  "ep05": "2027-01-03",
+  "ep06": "2027-01-04",
+  "ep07": "2027-01-05",
+  "ep08": "2027-01-06",
+  "ep09": "2027-01-07",
+  "ep10": "2027-01-08",
+  "ep11": "2027-01-09",
+  "ep12": "2027-01-10",
+  "ep13": "2027-01-11"
+ },
+ "ep02-full": {
+  "day": "2026-12-31",
+  "youtube": {
+   "state": "uploaded",
+   "id": "cWydR1505u0",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34a391816c717eb77ff3f7",
+   "dueAt": "2026-12-31T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34a393816c717eb77ff3f8",
+   "dueAt": "2026-12-31T05:00:00.000Z"
+  }
+ },
+ "ep03-full": {
+  "day": "2027-01-01",
+  "youtube": {
+   "state": "uploaded",
+   "id": "QlsOtiVcwvk",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34a3ae816c717eb77ff7a2",
+   "dueAt": "2027-01-01T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34a3af816c717eb77ff7a3",
+   "dueAt": "2027-01-01T05:00:00.000Z"
+  }
+ },
+ "ep04-full": {
+  "day": "2027-01-02",
+  "youtube": {
+   "state": "uploaded",
+   "id": "5PhTyqQstLY",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34b6b6929979eff7aa29a5",
+   "dueAt": "2027-01-02T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34b6b983506ddadd2628ac",
+   "dueAt": "2027-01-02T05:00:00.000Z"
+  }
+ },
+ "ep05-full": {
+  "day": "2027-01-03",
+  "youtube": {
+   "state": "uploaded",
+   "id": "AmcaBeenzuw",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34b705131484acae633c0b",
+   "dueAt": "2027-01-03T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34b709929979eff7aa3a56",
+   "dueAt": "2027-01-03T05:00:00.000Z"
+  }
+ },
+ "ep06-full": {
+  "day": "2027-01-04",
+  "youtube": {
+   "state": "uploaded",
+   "id": "H4RcHPL_eNY",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34c2ed816c717eb78c7d0a",
+   "dueAt": "2027-01-04T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34c2ef816c717eb78c7e14",
+   "dueAt": "2027-01-04T05:00:00.000Z"
+  }
+ },
+ "ep07-full": {
+  "day": "2027-01-05",
+  "youtube": {
+   "state": "uploaded",
+   "id": "Ke_bIP0HMlU",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34c32183506ddadd2b7442",
+   "dueAt": "2027-01-05T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34c322f825697b22ac1e56",
+   "dueAt": "2027-01-05T05:00:00.000Z"
+  }
+ },
+ "ep08-full": {
+  "day": "2027-01-06",
+  "youtube": {
+   "state": "uploaded",
+   "id": "nQbw_HN1Bm0",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34c5c6f825697b22ad182e",
+   "dueAt": "2027-01-06T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34c5c8ee76f8b08e62e4cd",
+   "dueAt": "2027-01-06T05:00:00.000Z"
+  }
+ },
+ "ep09-full": {
+  "day": "2027-01-07",
+  "youtube": {
+   "state": "uploaded",
+   "id": "V7hhaXwEkkY",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34cc2757756705bfb12d3b",
+   "dueAt": "2027-01-07T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34cc2a83506ddadd2f6d37",
+   "dueAt": "2027-01-07T05:00:00.000Z"
+  }
+ },
+ "ep10-full": {
+  "day": "2027-01-08",
+  "youtube": {
+   "state": "uploaded",
+   "id": "QVWSMklGsZ4",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34d45e131484acae6fb579",
+   "dueAt": "2027-01-08T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34d460f825697b22b2e7b3",
+   "dueAt": "2027-01-08T05:00:00.000Z"
+  }
+ },
+ "ep11-full": {
+  "day": "2027-01-09",
+  "youtube": {
+   "state": "uploaded",
+   "id": "TpW9yzlf1lE",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "state": "queued",
+   "id": "6b34daa583506ddadd3547a3",
+   "dueAt": "2027-01-09T05:00:00.000Z"
+  },
+  "tiktok": {
+   "state": "queued",
+   "id": "6b34daa7f825697b22b59a91",
+   "dueAt": "2027-01-09T05:00:00.000Z"
+  }
+ },
+ "ep12-full": {
+  "day": "2027-01-10",
+  "youtube": {
+   "state": "uploaded",
+   "id": "JDzMnw_HDRU",
+   "thumb": "ok"
+  },
+  "facebook": {
+   "at": "2026-12-30T10:46:24+00:00",
+   "title": "Chở nước đá sang xứ nóng bằng thuyền gỗ",
+   "tries": 1,
+   "state": "error",
+   "safe": true,
+   "error": "Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  },
+  "tiktok": {
+   "at": "2026-12-30T10:46:27+00:00",
+   "title": "Chở nước đá sang xứ nóng bằng thuyền gỗ",
+   "tries": 1,
+   "state": "error",
+   "safe": true,
+   "error": "Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+  }
+ },
+ "ep13-full": {
+  "day": "2027-01-11",
+  "youtube": {
+   "state": "uploaded",
+   "id": "ZfZRAIoX81w",
+   "thumb": "ok"
+  }
+ }
+}

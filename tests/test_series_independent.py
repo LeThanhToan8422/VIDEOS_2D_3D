@@ -14,9 +14,5 @@ class SeriesIndependent(unittest.TestCase):
         bad = [f'{f.relative_to(ROOT)}: {n}' for f in self.shared() for n in names if re.search(rf'(?<![A-Za-z0-9_]){n}(?![A-Za-z0-9_])', f.read_text('utf-8'))]        # không tính tên repo VIDEOS_2D_3D
         self.assertEqual(bad, [])
 
-    def test_office_page_loads_nothing_from_a_series(self):
-        self.assertNotIn('/file/publish/', (ROOT/'studio'/'office3d.html').read_text('utf-8'))
-        for name in ('three.min.js', 'kit.js'): self.assertTrue((ROOT/'studio'/'office'/name).exists(), name)
-
 
 if __name__ == '__main__': unittest.main()

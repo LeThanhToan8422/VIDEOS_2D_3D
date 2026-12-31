@@ -1,5 +1,5 @@
 """Tự khởi động cùng Windows: một file .bat trong thư mục Startup. Chỉ `on` mới tạo; `off` chỉ xoá file do chính mình tạo.
-Khi bật, máy sẽ tự chạy: vòng điều phối (đăng nhập vào là chạy, gồm việc định kỳ), vòng render, và văn phòng chỉ xem."""
+Khi bật, máy sẽ tự chạy: vòng điều phối (đăng nhập vào là chạy, gồm việc định kỳ), và vòng render."""
 import os, pathlib, sys
 
 NAME = 'minchill_2.bat'
@@ -13,7 +13,7 @@ def folder(): return pathlib.Path(os.environ['APPDATA'])/'Microsoft/Windows/Star
 def script(root=ROOT, python=sys.executable):
     run = lambda title, args: f'start "{title}" /min "{python}" -X utf8 {args}'
     return '\r\n'.join(['@echo off', MARK, f'cd /d "{root}"', run('minchill-dieu-phoi', '-m core.cli run'),
-                        run('minchill-render', r'studio\render_queue.py'), run('minchill-van-phong', r'studio\office_view.py'), ''])
+                        run('minchill-render', r'studio\render_queue.py'), ''])
 
 
 def on(where=None):

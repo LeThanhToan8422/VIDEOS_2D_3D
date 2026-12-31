@@ -94,6 +94,7 @@ def sync_playlists(tok, st, se):
     mine = {x['snippet']['title']: x['id'] for x in pages(tok, 'playlists?part=snippet&mine=true&maxResults=50')}
     for title, want_short in ((se.pl_full, False), (se.pl_short, True)):
         pl = mine.get(title)
+        if not pl and not any(k != 'days' and k.endswith('-full') != want_short and v.get('youtube', {}).get('state') == 'uploaded' for k, v in st.items()): continue
         if not pl:
             r = requests.post(API + 'playlists?part=snippet,status', headers=H, timeout=60, json={'snippet': {'title': title, 'defaultLanguage': 'vi',
                               'description': se.pl_desc}, 'status': {'privacyStatus': 'public'}})

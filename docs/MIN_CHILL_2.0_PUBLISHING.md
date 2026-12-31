@@ -37,4 +37,4 @@ Sổ đăng ở `series/<mã>/publish/state.json`, lịch sử giữ trong git.
 `python -m core.cli verify-posts`: hỏi YouTube và Buffer về mọi bài chưa xác nhận đã công khai. Chỉ đọc nền tảng và sổ đăng; ghi vào database (`PUBLISHED` kèm link, `SCHEDULED`, `UNKNOWN`, `FAILED`) và mở sự cố cho bài có vấn đề: mất khỏi kênh, bị từ chối, quá giờ hẹn hơn 6 giờ chưa lên, riêng tư không có giờ hẹn. Không hỏi được nền tảng thì không đổi gì và mở sự cố.
 Trạng thái đã xác minh không bị lệnh `import` ghi đè (migration 003). Vòng `core.cli run` tự gọi mỗi 6 giờ (`publish.verify_every_hours`).
 
-Chưa kiểm: thumbnail, mô tả, video có phát được không; bài đã xác nhận công khai rồi bị gỡ; sự cố chưa hiện lên văn phòng.
+Chưa kiểm: thumbnail, mô tả, video có phát được không; bài đã xác nhận công khai rồi bị gỡ; sự cố chỉ xem được qua dòng lệnh.

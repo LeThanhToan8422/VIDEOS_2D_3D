@@ -7,7 +7,8 @@ import bpy, bmesh
 from mathutils import Vector, Matrix
 from bpy_extras.object_utils import world_to_camera_view
 import chars3d as C
-import rig as R
+import os
+import toon as T
 
 ARGS = sys.argv[sys.argv.index('--')+1:]
 TL = json.loads(pathlib.Path(ARGS[0]).read_text('utf-8'))
@@ -247,7 +248,8 @@ def poster(x, z, col, y=3.96):
 def wainscot(x, col):
     box(col, (15, .06, 1.15), (x, 4.03, .58), line=.012, bevel=0); box('#fdf6e8', (15, .12, .1), (x, 4.0, 1.18), line=.01, bevel=0)
 
-FURN = R.ASSETS.parent/'do_dac'/'addons'
+ASSETS = pathlib.Path(os.environ.get('ASSETS_3D', pathlib.Path.home()/'tdk_work'/'assets_3d'))
+FURN = ASSETS/'do_dac'/'addons'
 _props = {}
 def prop(name, x, y, z=0.0, s=1.2, yaw=0.0):
     """đồ đạc KayKit (CC0); nhập một lần, lần sau nhân bản chung lưới"""
@@ -319,8 +321,8 @@ SLIPPER = box('#d8605a', (.2, .46, .09), (-900, 0, 0), bevel=.3)
 BOOK = box('#e84a6f', (.55, .4, .1), (-900, 0, 0))
 
 # ---------------------------------------------------------------- diễn viên
-P = {'bap': R.person('bap'), 'me': R.person('me', 1.16), 'na': R.person('na', .95), 'thay': R.person('thay', 1.04), 'bo': R.person('bo', 1.16)}
-EXTRA = {'ban1': R.person('ban1', .9), 'ban2': R.person('ban2', .86)}
+P = {'bap': T.person('bap'), 'me': T.person('me', 1.16), 'na': T.person('na', .95), 'thay': T.person('thay', 1.04), 'bo': T.person('bo', 1.16), 'khang': T.person('khang', .96), 'co': T.person('co', 1.06)}
+EXTRA = {'ban1': T.person('ban1', .9), 'ban2': T.person('ban2', .86)}
 P.update(EXTRA)
 
 def tree_hide(o, hide):
@@ -343,8 +345,8 @@ class Frame:
         lean += ml; tilt += mt*(1 if x < 0 else -1)
         p['root'].location = (self.x+x, y, z+max(0.0, idle)*.015)
         p['root'].rotation_euler = (pitch, roll, yaw)
-        C.face(p, mood)
-        R.pose(p, dang or '_', arms, legs, lean+.015*idle, tilt+.02*math.sin(t*1.7+ph), turn+.07*math.sin(t*1.3+ph))
+        T.face(p, mood)
+        T.pose(p, dang or '_', arms, legs, lean+.015*idle, tilt+.02*math.sin(t*1.7+ph), turn+.07*math.sin(t*1.3+ph))
         blink = (t*.8+ph) % 3.4 < .12
         for e in p['eyes']: e.scale = (1, 1, .15 if blink else (1.25 if mood == 'shock' else 1))
         if say:
@@ -360,7 +362,7 @@ class Frame:
     def put(self, o, x, y, z, rot=(0, 0, 0)):
         o.location = (self.x+x, y, z); o.rotation_euler = rot
 
-REST = {'me': ('down', 'hips'), 'na': ('back', 'back'), 'bo': ('hips', 'hips'), 'thay': ('back', 'back'), 'ban2': ('cross', 'cross'), 'ban1': ('down', 'hold')}
+REST = {'khang': ('hips', 'hips'), 'co': ('back', 'back'), 'me': ('down', 'hips'), 'na': ('back', 'back'), 'bo': ('hips', 'hips'), 'thay': ('back', 'back'), 'ban2': ('cross', 'cross'), 'ban1': ('down', 'hold')}
 def hop(t, rate, h): return abs(math.sin(t*math.pi*rate))*h
 
 SHOTS = {}
@@ -445,7 +447,7 @@ def rang3(f):
 @shot('class')
 def lop(f):
     u = f.u
-    f.act('thay', -1.6, .2, yaw=.7, mood='worry', arms=('hips', 'point'), say=u < .4)
+    f.act('co', -1.6, .2, yaw=.7, mood='worry', arms=('hips', 'point'), say=u < .4)
     f.act('bap', 1.0, -.2, yaw=-.55, mood='smug' if u > .45 else 'worry', arms=('shrug', 'shrug') if u > .45 else ('back', 'back'), legs=('knock', 'stand'), say=u > .5)
     f.act('ban1', 3.6, 1.7, yaw=-.2, mood='shock'); f.act('ban2', -3.6, 1.7, yaw=.2)
     f.cam((-.4, -8.2, 3.0), (.3, -6.6, 2.4), (0, .3, 1.6), (.1, .1, 1.7), 44)
@@ -542,7 +544,7 @@ def quat2(f):
     u = f.u
     a = f.t*2.6
     f.act('bap', math.cos(a)*2.2, .6+math.sin(a)*1.3, 3.3+.12*math.sin(a*2), yaw=a+math.pi, mood='shock', arms=('wide', 'wide'), legs=('step', 'back'), lean=.7)
-    f.act('thay', 0, 2.0, yaw=0, mood='angry', arms=('hips', 'point'))
+    f.act('co', 0, 2.0, yaw=0, mood='angry', arms=('hips', 'point'))
     for who, x_, y_ in (('na', -2.0, -.4), ('ban1', 2.0, -.4), ('ban2', -3.8, 1.4)): f.act(who, x_, y_, yaw=math.pi+x_*.1, mood='flat')
     f.cam((-4.2, -7.0, 4.4), (3.0, -7.6, 3.4), (0, .6, 2.6), (0, .6, 2.8), 34)
 
@@ -562,7 +564,7 @@ def gio2(f):
 @shot('street')
 def gio3(f):
     u = f.u
-    f.act('me', 3.1, 2.1, yaw=-.35, mood='flat' if u < .5 else 'smug', arms=('hips', 'hold'), say=u > .35)
+    f.act('co', 3.1, 2.1, yaw=-.35, mood='flat' if u < .5 else 'smug', arms=('hips', 'hold'), say=u > .35)
     f.act('bap', .6, -.1, .9+.1*math.sin(f.t*4), yaw=.55, mood='worry', arms=('wide', 'wide'), legs=('step', 'back'), roll=.12*math.sin(f.t*2.6))
     f.cam((-.6, -6.2, 2.2), (.9, -5.4, 2.0), (1.7, .6, 1.8), (2.0, .8, 1.8), 42)
 
@@ -775,16 +777,17 @@ def cuoi2(f):
 
 # góc máy riêng cho một số cảnh: (nhân vật, lệch ngang, lệch sâu, lệch cao, tiêu cự, hạ điểm nhìn)
 ANGLE = {'hoc2': ('bap', -.9, -3.3, -.1, 55, .25), 'mung': ('bap', 1.0, -4.2, -1.5, 34, .55), 'lop2': ('bap', -1.6, -4.0, -1.7, 30, .7),
-         'thay': ('thay', 1.3, -3.1, .1, 55, .2), 'fan2': ('bap', -1.0, -3.0, -.9, 45, .25), 'gio3': ('me', -1.1, -3.6, .2, 52, .25),
+         'thay': ('thay', 1.3, -3.1, .1, 55, .2), 'fan2': ('bap', -1.0, -3.0, -.9, 45, .25), 'gio3': ('co', -1.1, -3.6, .2, 52, .25),
          'da2': ('me', -2.2, -3.4, 1.0, 42, .55), 'canh': ('bap', .2, -3.2, 1.7, 42, .55), 'toc': ('bo', -1.2, -3.0, -.3, 55, .15),
          'phat2': ('bap', .3, -4.2, 3.6, 36, .6), 'hoi': ('na', 1.1, -2.9, .1, 58, .15), 'nghi': ('bap', -.8, -2.7, .1, 60, .1),
-         'nang2': ('me', 1.1, -3.1, -.2, 55, .2), 'cuoi2': ('bap', .9, -3.4, 1.4, 45, .4), 'quat2': ('bap', 0, -4.6, -2.8, 28, .9)}
+         'nang2': ('me', 1.1, -3.1, -.2, 55, .2), 'cuoi2': ('bap', .9, -3.4, 1.4, 45, .4), 'quat2': ('bap', 0, -4.6, -2.8, 28, .9),
+         'me9': ('me', .2, -4.2, -.1, 58, .15)}
 def angle(shot, f):
     if shot not in ANGLE: return
     who, dx, dy, dz, lens, down = ANGLE[shot]
     bpy.context.view_layer.update()
     h = P[who]['head'].matrix_world @ Vector((0, 0, .46))
-    push = 1.0-.07*ease(f.u)
+    push = T.BIG*(1.06-.07*ease(f.u))            # đầu nhân vật to: góc cận lùi theo
     f.tgt = (h.x, h.y, h.z-down); f.eye = (h.x+dx*push, h.y+dy*push, h.z+dz*push); f.lens = lens
 
 # ---------------------------------------------------------------- ánh sáng, máy quay
@@ -818,7 +821,7 @@ def keep_sides(f):
         cut = [w for w in f.seen if side_cut(w)]
         if not cut: return
         if step == 6: break
-        eye, tgt = co.location.copy(), Vector(f.tgt); eye = tgt+(eye-tgt)*1.055
+        eye, tgt = co.location.copy(), Vector(f.tgt); eye = tgt+(eye-tgt)*1.055; eye.z = max(eye.z, .25)
         co.location = eye; cam.dof.focus_distance = (tgt-eye).length
     for w in cut:
         if w in EXTRA: tree_hide(P[w]['root'], True)
@@ -827,14 +830,17 @@ def keep_heads(f):
     """không cụt đầu: ai đứng trong bề ngang khung mà chỏm đầu lọt ra ngoài thì ngẩng máy, rồi lùi ra"""
     for step in range(14):
         bpy.context.view_layer.update()
-        cut = False
+        cut, low = False, False
         for who in f.seen:
             h = P[who]['head']; mid = world_to_camera_view(SC, co, h.matrix_world @ Vector((0, 0, .46)))
-            top = world_to_camera_view(SC, co, h.matrix_world @ Vector((0, 0, 1.2)))
-            if mid.z > 0 and .06 < mid.x < .94 and .2 < mid.y < 1.15 and max(top.y, mid.y) > .94: cut = True
+            top = world_to_camera_view(SC, co, h.matrix_world @ Vector((0, 0, 1.36)))
+            if mid.z > 0 and .06 < mid.x < .94 and .2 < mid.y < 1.15 and max(top.y, mid.y) > .94:
+                cut = True
+                if mid.y-(top.y-mid.y)*.6 < .14: low = True          # cằm đã sát đáy: chỉ lùi, không ngẩng
         if not cut: return
         eye, tgt = co.location.copy(), Vector(f.tgt)
-        tgt.z += .07; eye = tgt+(eye-tgt)*1.05; f.tgt = tuple(tgt)
+        if not low: tgt.z += .07
+        eye = tgt+(eye-tgt)*1.05; eye.z = max(eye.z, .25); f.tgt = tuple(tgt)
         co.location = eye; co.rotation_euler = (tgt-eye).to_track_quat('-Z', 'Y').to_euler()
         cam.dof.focus_distance = (tgt-eye).length
 
@@ -849,7 +855,9 @@ def light(place):
     bg.inputs['Color'].default_value = C.lin(fill); bg.inputs['Strength'].default_value = fe; sky.inputs['Color'].default_value = C.lin(skyc)
     rim.color = C.lin('#9fd0ff' if place != 'bed' else '#57e0ff')[:3]
 
+exec(compile((HERE/'canh_moi.py').read_text('utf-8'), str(HERE/'canh_moi.py'), 'exec'))
 FPS = TL['fps']
+ROPE.hide_render = True
 frames = range(TL['frames']) if len(ARGS) <= 3 else [int(v) for v in ARGS[3].split(',')]
 for n in frames:
     path = OUT/f'{n:05d}.jpg'
@@ -858,7 +866,8 @@ for n in frames:
     line = next((l for l in reversed(TL['lines']) if l['from'] <= t), TL['lines'][0])
     place, fn = SHOTS[line['shot']]
     f = Frame(place, clamp((t-line['from'])/(line['to']-line['from'])), t, TL['loud'][n])
-    for o in LOOSE: o.location = (-900, 0, 0)
+    for o in LOOSE: o.location = (-900, 0, 0); o.scale = (1, 1, 1)
+    ROPE.hide_render = True
     for p in P.values(): tree_hide(p['root'], False)            # hiện hết trước, rồi cảnh đặt nét mặt (mí ẩn/hiện)
     fn(f)
     angle(line['shot'], f)

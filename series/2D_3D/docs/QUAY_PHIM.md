@@ -26,3 +26,6 @@ Công cụ: `python engine/blind.py`. Máy đọc cách chấm ở `series.json`
 ## Kiểm trước khi dựng cả tập
 `python build.py xem <giây> ...` rồi xem tờ khung: không cột/lan can chắn mặt, không khung trống chỉ có trời, mỗi người đúng chỗ.
 Khung thử được dựng lại từ đầu mỗi lần; riêng khung dựng thật (`bg/`) phải xoá tay sau khi sửa cảnh.
+
+## Luật từ soát tập
+Đọc `docs/LUAT_SOAT_TAP.md` trước khi dựng mỗi tập.

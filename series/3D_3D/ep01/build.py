@@ -13,13 +13,16 @@ WORK = pathlib.Path.home()/'tdk_work'/'3D_3D'/'ep01'
 OUT = HERE.parent/'output'/'ep01_FULL.mp4'
 FONT = 'C:/Windows/Fonts/arialbd.ttf'
 WHITE, YELLOW, RED, GREEN, INK = (255, 255, 255), (255, 214, 40), (255, 82, 50), (90, 215, 90), (22, 14, 20)
-BEAT = {'quaylai': .9, 'hieu2': .8, 'fan2': .8, 'meo2': .7, 'phat2': .7, 'hoi': 1.0, 'nghi': .7, 'dep': .9, 'yen2': 1.0, 'cuoi': .6, 'cuoi2': 2.2}
+BEAT = {'quaylai': .9, 'hieu2': .8, 'fan2': .8, 'meo2': .7, 'phat2': .7, 'hoi': 1.0, 'nghi': .7, 'dep': .9, 'yen2': 1.0, 'cuoi': .6, 'cuoi2': 1.2, 'mic3': 1.0, 'me3': .8, 'me8': .9, 'me9': 1.4, 'me10': .8, 'me11': .8, 'het': 2.2, 'me': .6}
 # cân nặng đổi ở cảnh nào: (vị trí trong cảnh 0..1, số mới)
-WEIGHT = {'can': (.55, 31), 'rang': (.72, 30.5), 'rang2': (.4, 30), 'rang3': (.2, 26), 'lop': (.78, 25), 'nhay': (.25, 24), 'thay': (.75, 23), 'thay2': (.1, 22),
-          'ro': (.1, 20), 'san': (.1, 17), 'fan': (.3, 15), 'fan2': (.7, 14), 'quat': (.4, 13), 'gio': (.3, 11), 'da2': (.55, 9), 'meo': (.5, 5),
-          'sinhnhat': (.3, 3), 'haiky': (.15, 2), 'nang': (.5, 4), 'nang2': (.8, 4.5), 'nang3': (.6, 5), 'nang4': (.3, 9), 'dat': (.6, 30)}
-BIG = {'quaylai': (.45, '1 TUẦN TRƯỚC', YELLOW), 'hieu': (.35, 'NÓI DỐI = NHẸ ĐI', YELLOW), 'hieu2': (.4, 'NÓI THẬT = 0 kg', WHITE), 'ngon': (.6, '"Ừ, NGON LẮM!"', GREEN),
-       'gio3': (.45, 'ĂN ĐÂY HAY MANG VỀ?', YELLOW), 'dep': (.3, '"ĐẸP!"', GREEN), 'yen': (.4, 'CÂN KHÔNG KÊU', YELLOW), 'quyet': (.3, 'CHỈ NÓI THẬT!', YELLOW)}
+WEIGHT = {'can': (.55, 39), 'rang2': (.4, 38), 'rang3': (.2, 36), 'lop2': (.1, 35), 'thu2': (.7, 34), 'thu4': (.6, 32), 'thu6': (.75, 31),
+          'thay2': (.2, 30), 'doi2': (.8, 28), 'tap6': (.35, 25), 'fan2': (.7, 24), 'fan4': (.7, 12), 'meo': (.7, 6), 'ngon2': (.6, 5),
+          'bay3': (.12, 4), 'mic4': (.6, 3), 'cot6': (.12, 2), 'yen3': (.45, 2.5), 'nang2': (.8, 3), 'nang3': (.8, 3.5), 'nang5': (.7, 4),
+          'nang6': (.7, 4.5), 'dat': (.6, 30)}
+BIG = {'quaylai': (.45, '1 THÁNG TRƯỚC', YELLOW), 'hieu': (.35, 'NÓI DỐI = NHẸ ĐI', YELLOW), 'hieu2': (.4, 'NÓI THẬT = 0 kg', WHITE), 'ngon': (.6, '"Ừ, NGON LẮM!"', GREEN),
+       'gio3': (.45, 'ĂN ĐÂY HAY MANG VỀ?', YELLOW), 'dep': (.3, '"ĐẸP!"', GREEN), 'yen': (.4, 'CÂN KHÔNG KÊU', YELLOW), 'quyet': (.3, 'CHỈ NÓI THẬT!', YELLOW),
+       'gia': (.4, 'CÓ 12.000 / CẦN 5 TRIỆU', YELLOW), 'thu4': (.35, 'QUÁ ĐÁNG = TRỪ GẤP ĐÔI', YELLOW), 'mic2': (.5, 'CÓ GIAN LẬN KHÔNG?', RED),
+       'me3': (.35, 'TOÀN LÀ ĐÁ!', RED), 'me6': (.4, 'BAO NHIÊU NĂM RỒI...', WHITE), 'me9': (.7, '"ĐÓI."', YELLOW), 'het': (.6, 'LỢN ĐẤT: 17.000', YELLOW), 'cot4': (.35, '2 TRIỆU LƯỢT XEM', YELLOW)}
 
 def load(i):
     w = wave.open(str(WORK/'voice'/f's{i:02d}.wav')); assert w.getframerate() == SR
@@ -41,7 +44,7 @@ def loud(t):
             return float(np.sqrt((s**2).mean())) if len(s) else 0.0
     return 0.0
 
-CHANGES, _w = [], 32
+CHANGES, _w = [], 40
 for l in LINES:
     if l['shot'] in WEIGHT:
         u, v = WEIGHT[l['shot']]; at = l['from']+u*(l['to']-l['from']); CHANGES.append((at, _w, v)); _w = v
@@ -76,8 +79,8 @@ def text(d, s, cx, y, sz, color=WHITE, stroke=10, limit=W-120):
 def kg(v): return (f'{v:g}').replace('.', ',')
 
 # thẻ đồ hoạ chen giữa phim: mã cảnh -> (từ, đến, kiểu, dữ liệu)
-CARDS = {'can': (.52, 1.0, 'dial', (32, 31, 'SÁNG HÔM SAU')), 'rang2': (.35, 1.0, 'dial', (30.5, 30, '1 CÂU NÓI DỐI')),
-         'hieu': (.45, 1.0, 'rule', None), 'meo2': (.35, 1.0, 'vs', (6, 5)), 'haiky': (.05, .5, 'dial', (3, 2, 'CÒN ĐÚNG')),
+CARDS = {'can': (.52, 1.0, 'dial', (40, 39, 'SÁNG HÔM SAU')), 'rang2': (.35, 1.0, 'dial', (39, 38, '1 CÂU NÓI DỐI')),
+         'hieu': (.45, 1.0, 'rule', None), 'meo2': (.35, 1.0, 'vs', (7, 6)), 'haiky': (.05, .5, 'dial', (3, 2, 'CÒN ĐÚNG')),
          'yen': (.0, .4, 'dial', (2, 2, 'NÓI THẬT')), 'hoc3': (.0, .5, 'book', None), 'da': (.45, 1.0, 'bag', None),
          'san2': (.0, .45, 'score', None), 'phat': (.0, .55, 'dishes', None)}
 
@@ -169,7 +172,7 @@ def overlay(img, t):
     if c is not None: img = c
     d = ImageDraw.Draw(img)
     if t >= HUD_FROM and c is None:                                         # bảng cân nặng góc trên trái
-        v, last = 32, None
+        v, last = 40, None
         for at, a, b in CHANGES:
             if t >= at: v, last = b, (at, a, b)
         hot = last and t-last[0] < .8
@@ -204,11 +207,11 @@ def soundtrack():
         if l['shot'] in BIG: add(l['from']+BIG[l['shot']][0]*(l['to']-l['from']), tone(520, .25, 16, .08))
     beat = 60/100
     chords = ((261.6, 329.6, 392.0), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7))
-    tender = next(l['from'] for l in LINES if l['shot'] == 'tranh'); back = next(l['from'] for l in LINES if l['shot'] == 'nang')
+    tender = next(l['from'] for l in LINES if l['shot'] == 'tranh'); back = next(l['from'] for l in LINES if l['shot'] == 'nang'); mom = next(l['from'] for l in LINES if l['shot'] == 'me')
     j = 0; t = 0.0
     while t < TOTAL-.5:
         ch = chords[(j//8) % 4]
-        if tender <= t < back:
+        if tender <= t < back or t >= mom:
             if j % 2 == 0: add(t, tone(ch[(j//2) % 3], 1.1, 3.0, .035))        # đoạn lắng: thưa, êm
         else:
             add(t, tone(ch[j % 3]*2, .25, 16, .022))

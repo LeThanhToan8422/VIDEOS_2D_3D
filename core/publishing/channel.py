@@ -41,12 +41,20 @@ class Series:
         self.pl_full = d.get('playlist_full', f'{self.name} – Full tập')
         self.pl_short = d.get('playlist_short', f'{self.name} – Shorts')
         self.pl_desc = d.get('playlist_desc', self.name)
+        self.title_fmt = d.get('title', '{series} - Tập {n}: {name}')       # tên công khai của video
+        size = cfg.get('format', {}).get('size') or [0, 0]; self.vertical = size[1] > size[0]
 
     def state(self): return jload(self.pub/'state.json', {})
 
     def manifest(self): return jload(self.pub/'manifest.json', {})
 
     def held(self): return jload(self.pub/'hold.json', {})
+
+    def keywords(self):
+        """từ khoá tìm kiếm từng tập: {ep: {tags, hashtags, summary}}"""
+        return jload(self.pub/'keywords.json', {})
+
+    def lacks_keywords(self, ep): return '{hashtags}' in self.desc + self.caption and ep not in self.keywords()
 
     def save(self, name, data): self.pub.mkdir(exist_ok=True); jsave(self.pub/name, data)
 
@@ -95,19 +103,21 @@ def items(se):
         n = int(ep[2:]); name, genre = ep_meta(n, se)
         shorts = [f.relative_to(se.dir).as_posix() for f in sorted((se.dir/'output'/'shorts').glob(f'{ep}_short_*.mp4'))]
         if not shorts: shorts = [k for k in sorted(man) if f'/shorts/{ep}_short_' in k]
-        base = f'{se.name} - Tập {n}: {name}'
+        base = se.title_fmt.format(series=se.name, n=n, name=se.keywords().get(ep, {}).get('title') or name)
         hook = titles.get(ep)                                     # tiêu đề câu khách do họp hằng ngày đặt
-        desc = se.desc.format(title=base, genre=genre)
+        kw = se.keywords().get(ep, {}); tags = list(dict.fromkeys(kw.get('tags', []) + se.tags))
+        extra = dict(summary=kw.get('summary', ''), hashtags=' '.join(kw.get('hashtags', [])))
+        desc = se.desc.format(title=base, genre=genre, **extra)
         out.append(dict(id=f'{ep}-full', series=se.id, ep=ep, n=n, kind='long', file=f'output/{ep}_FULL.mp4',
-                        title=(f'{hook} | {se.name} T{n}' if hook else base)[:100], description=desc, tags=se.tags))
+                        title=(f'{hook} | {se.name} T{n}' if hook else base)[:100], description=desc, tags=tags, **extra))
         for k, rel in enumerate(shorts, 1):
             title = f'{hook} | {se.name} T{n} (phần {k}) #Shorts' if hook else f'{se.name} T{n}: {name} (phần {k}) #Shorts'
             out.append(dict(id=f'{ep}-s{k}', series=se.id, ep=ep, n=n, kind='short', k=k, file=rel, title=title[:100],
-                            description=f'{desc}\n\n#Shorts', tags=se.tags+['shorts']))
+                            description=f'{desc}\n\n#Shorts', tags=tags+['shorts'], **extra))
     return out
 
 
-def caption(it, se): return se.caption.format(title=it['title'].replace(' #Shorts', ''))
+def caption(it, se): return se.caption.format(title=it['title'].replace(' #Shorts', ''), summary=it.get('summary', ''), hashtags=it.get('hashtags', ''))
 
 
 def order(it): return (it['n'], it['kind'] != 'long', it.get('k', 0))
@@ -141,7 +151,7 @@ def booked_day(st, it):
 
 def pending(st, plats, se):
     held = se.held(); man = se.manifest()
-    todo = [it for it in items(se) if it['ep'] not in held and any(st.get(it['id'], {}).get(p, {}).get('state') not in DONE for p in plats)
+    todo = [it for it in items(se) if it['ep'] not in held and not se.lacks_keywords(it['ep']) and any(st.get(it['id'], {}).get(p, {}).get('state') not in DONE for p in plats)
             and ((se.dir/it['file']).exists() or it['file'] in man)]
     return sorted(todo, key=order)
 

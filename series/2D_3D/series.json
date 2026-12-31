@@ -15,8 +15,10 @@
       "khoa học",
       "hoạt hình"
     ],
-    "desc": "{title}\n\n#taisaothe #khoahoc #hoathinh",
-    "caption": "{title}\n#taisaothe #khoahoc #fyp",
-    "playlist_desc": "Mỗi video một câu hỏi."
+    "desc": "{title}\n\n{summary}\n\n{hashtags} #taisaothe #hoathinh",
+    "caption": "{title}\n\n{summary}\n\n{hashtags} #taisaothe #fyp",
+    "playlist_desc": "Mỗi video một câu hỏi.",
+    "title": "{name}",
+    "playlist_full": "Tại sao thế?"
   }
 }

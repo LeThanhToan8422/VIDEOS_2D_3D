@@ -10,7 +10,7 @@
 `secrets/` (youtube.json, buffer.json, github.json). **Không commit.**
 
 ## Chạy
-Bấm `start.bat`.
+Chạy `python -m core.cli status` để xem tình hình.
 
 ## Lưu ý
 - **Chỉ một máy bật render và tự đăng.** Hai máy cùng chạy sẽ render trùng và ghi đè sổ đăng của nhau.

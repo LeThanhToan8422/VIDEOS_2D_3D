@@ -80,3 +80,27 @@ Kết luận:
 ### Ta đã làm được gì, còn thiếu gì
 - Đã áp dụng cho 2D_3D tập 2: bỏ rung, cắt thẳng, đẩy chậm, tăng tốc mềm.
 - Còn thiếu: bối cảnh nhiều chất liệu và lớp; động tác lấy đà; đạo cụ cầm tay ở mọi cảnh.
+
+## Vì sao nhiều view (30/12/2026, 79 Short có số liệu, đọc phụ đề 13 Short)
+| Đăng | Số Short đo | View giữa |
+|---|---|---|
+| 6/2026 (clip meme) | 9 | 480 nghìn |
+| 7/2026 (clip meme) | 20 | 242 nghìn |
+| 10/2026 (chuyện giải thích) | 23 | 9,8 triệu |
+| 11/2026 | 10 | 10,8 triệu |
+| 12/2026 (còn mới) | 7 | 2,9 triệu |
+
+- Dưới 15 giây: view giữa 304 nghìn (28 video). 45–74 giây: khoảng 9–10 triệu (35 video). Độ dài đi cùng khuôn kể, không tách được.
+- 73/79 video có 8 tiếng lồng (Anh, Đức, Tây Ban Nha, Pháp, Hindi, Indonesia, Ý, Bồ; danh sách đã xem ở 1 video, không có Việt), cả clip cũ ít view. Vậy **khác biệt là khuôn kể, không phải lồng tiếng**.
+
+### Khuôn của video thắng (200–250 từ tiếng Anh, khoảng 220 từ/phút)
+1. Câu 1: một người làm một việc trông ngớ ngẩn hoặc trái lẽ ("He put a bronze ball in a dragon's mouth…"), kèm ngay hậu quả lớn.
+2. "You see": bối cảnh có cuộc đua hoặc nguy hiểm, có người đối đầu (sếp, đối thủ, hoàng đế).
+3. Bị cười, bị mắng, bằng một câu thoại ngắn.
+4. Tưởng người bị cười đã sai; căng thêm một nấc.
+5. Giải thích cơ chế bằng đồ vật quen (bát súp, khúc cua).
+6. Kết: hậu quả đến đúng người cười, thường dừng ngay trước lúc va chạm.
+
+### Video yếu cùng thời kỳ
+Thuốc giảm đau 354 nghìn, máy đánh bạc 188 nghìn: giải thích cho "bạn", không có người làm điều lạ, không có đối thủ.
+"Mỗi ký ức có giá" 676 nghìn: truyện hư cấu, không có sự thật để mang về. Mẫu nhỏ, chỉ là chỉ dấu.

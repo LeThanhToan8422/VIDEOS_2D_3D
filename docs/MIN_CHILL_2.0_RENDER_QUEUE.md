@@ -13,7 +13,7 @@
 
 ## Lệnh render của series
 Khai ở `series.json` ("render"), nhận `epNN`, thoát mã khác 0 khi lỗi. Nhật ký: `tdk_work/run_<series>_<ep>.log`.
-In `TIEN_DO <phần trăm> <việc đang làm>` để văn phòng hiện tiến độ. Chỉ tạo `output/epNN_FULL.mp4` khi video đã hoàn chỉnh.
+In `TIEN_DO <phần trăm> <việc đang làm>` để nhật ký ghi tiến độ. Chỉ tạo `output/epNN_FULL.mp4` khi video đã hoàn chỉnh.
 
 ## Kiểm tra
-`python -m unittest tests.test_render tests.test_office` (render dùng lệnh giả).
+`python -m unittest tests.test_render` (render dùng lệnh giả).

@@ -5,7 +5,7 @@ from core import db, queue
 
 LANE = 'render'
 LIVE = ('QUEUED', 'RETRY_WAIT', 'RUNNING')
-# mốc trong nhật ký run_<series>_<ep>.log. Lệnh render của series in "TIEN_DO <phần trăm> <việc đang làm>" để văn phòng hiện tiến độ,
+# mốc trong nhật ký run_<series>_<ep>.log. Lệnh render của series in "TIEN_DO <phần trăm> <việc đang làm>" để ghi tiến độ vào nhật ký,
 # và chỉ được tạo output/<ep>_FULL.mp4 khi video đã hoàn chỉnh (ghi ra file khác rồi đổi tên)
 BEGIN, END = '== BAT DAU ', '== XONG '
 

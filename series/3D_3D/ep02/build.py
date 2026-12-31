@@ -1,20 +1,12 @@
-"""Bản thử: tập 1 của 2D_3D (nền, máy quay, lời, giọng, hiệu ứng, phụ đề) với nhân vật 3D thay nhân vật 2D.
-python build.py            dựng cả video        python build.py xem 1.5 7 ...   xuất khung xem thử        python build.py bia
-python build.py nhap       bản nháp cả video, ghi ở thư mục làm việc (không phải output)"""
-import sys, pathlib, importlib.util
-HERE = pathlib.Path(__file__).resolve().parent
-TWO = HERE.parent.parent/'2D_3D'/'ep01'
-sys.path[:0] = [str(TWO), str(TWO.parent)]
-spec = importlib.util.spec_from_file_location('build2d', TWO/'build.py'); B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
+"""Tập 2: dữ liệu cho phần chung loi_ke.py. Bảng góc trái là số tiền trong lợn đất (nghìn đồng)."""
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import loi_ke
+from lines import SCRIPT, THUMB
 
-WORK = pathlib.Path.home()/'tdk_work'/'3D_3D'/'ep02'; WORK.mkdir(parents=True, exist_ok=True)
-B.HERE = HERE                                   # scene3d.py của thư mục này: nền cũ + nhân vật 3D
-B.P.WORK, B.BG = WORK, WORK/'bg'                 # giọng đã nạp xong từ tập gốc; khung và file tạm để riêng
-B.OUT = HERE.parent/'output'/'ep02_FULL.mp4'; B.OUT.parent.mkdir(exist_ok=True)
-B.actors_layer = lambda *a: None
-B.depth = lambda bg, t: bg                       # không làm mờ phần trên: sẽ mờ mất đầu nhân vật
-
-if __name__ == '__main__':
-    if sys.argv[1:] == ['nhap']:
-        B.OUT = WORK/'nhap_3D.mp4'; del sys.argv[1:]
-    B.main()
+NGHI = {'quaylai': .9, 'me2': .8, 'guong2': .7, 'thu5': .7, 'na3': .9, 'mat4': .7, 'khang4': .8, 'qua4': .7, 'ban': .8, 'ban3': .9, 'ban4': 1.4,
+        'xe4': 1.0, 'toi3': .8, 'toi4': .9, 'toi6': .9, 'lai5b': .9, 'lai7': 1.0, 'lai12': 1.0, 'lai13': 1.2, 'khang7': .8, 'sau4': .9,
+        'lat4': .9, 'lat5': 1.6, 'lat8': 1.2, 'lat11b': 1.2, 'hetb': 2.4}
+TIEN = [('mo2', .6, 20), ('tem2', .3, 15), ('tem3', .5, 215), ('truyen', .5, 200), ('truyen2', .3, 500), ('am', .4, 400), ('am', .85, 1000),
+        ('dongho3', .15, 600), ('dongho3', .5, 2100), ('dai3', .4, 2900), ('ban', .7, 3000), ('lai6', .5, 0)]
+globals().update(loi_ke.tao('ep02', SCRIPT, NGHI, 'LỢN ĐẤT', 'mo2', TIEN, [('ban3', 'toi7'), ('lai4', 'lai13'), ('lat', 'hetb')]))

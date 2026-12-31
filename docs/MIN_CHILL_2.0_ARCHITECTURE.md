@@ -9,7 +9,6 @@ core.cli run  (điều phối + việc định kỳ)              publish.yml  �
   ├─ worker: kiểm, dựng, đóng gói                          ▲
   └─ routines: canh, đối chiếu, số liệu, sao lưu, Sếp      │ series/*/publish (sổ đăng), Release media
 render_queue.py  (render, nhường máy)  ────────────────────┘
-office_view.py   (văn phòng chỉ xem, 127.0.0.1:8791)
         │
      chill.db  ◄─ mọi tiến trình trên máy
 ```

@@ -38,6 +38,8 @@ def assets(rid):
 
 def push(se, eps=None, dry=False):
     if not se.ok: raise SystemExit(f'Series "{se.name}" chưa được duyệt để đăng (series.json: "publish" chưa là "tu_dong"). Không tải video lên Release công khai.')
+    bare = sorted({it['ep'] for it in ch.items(se) if (not eps or it['ep'] in eps) and se.lacks_keywords(it['ep'])})
+    if bare: raise SystemExit(f'Chưa có từ khoá (publish/keywords.json) cho: {", ".join(bare)}. Không đẩy.')
     man = se.manifest(); rid, up = release(); have = assets(rid)
     for it in ch.items(se):
         if eps and it['ep'] not in eps: continue

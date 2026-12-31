@@ -48,6 +48,7 @@ class Episode:
     """build.py của tập kế thừa lớp này"""
     thumb = ('', '')
     thumb_at = .5
+    ask = None                                 # hai dòng câu hỏi ở phần kết (plan.OUTRO = True)
 
     def __init__(self, here, plan, lines, show=None):
         self.here, self.P, self.lines = here, plan, lines
@@ -169,6 +170,9 @@ class Episode:
                     pop = 1.0+.14*max(0.0, 1-(t-a)/.1)
                     text(img, s, 1475-int(48*pop), int(96*pop)); break
             self.titles(img, t)
+            if self.ask and t >= P.START[P.N-1]:                        # phần kết: câu hỏi cho người xem
+                pop = 1+.25*max(0.0, 1-(t-P.START[P.N-1])/.15)
+                text(img, self.ask[0], 230, int(150*pop), WHITE, 20); text(img, self.ask[1], 400, int(150*pop), YELLOW, 20)
         return img
 
     def soundtrack(self):
@@ -181,12 +185,19 @@ class Episode:
             tt = np.arange(int(P.FLY*SR))/SR; e = np.sin(np.pi*tt/P.FLY)**2
             add(P.SEG[i], .5*np.convolve(rng.standard_normal(len(tt)), np.ones(24)/24, mode='same')*e)
         beat = 60/112; notes = (220.0, 261.6, 329.6, 293.7, 220.0, 329.6, 392.0, 329.6)     # nhạc nền gảy nhẹ
-        for j in range(int(P.TOTAL/(beat/2))):
+        outro = getattr(P, 'OUTRO', False)
+        stop = P.START[-1]+P.DUR[-1]+.15 if outro else P.TOTAL
+        for j in range(int(stop/(beat/2))):
             tt, e = env(.28, 14); f = notes[j % 8]
             add(j*beat/2, .035*(np.sin(2*np.pi*f*tt)+.4*np.sin(4*np.pi*f*tt))*e)
             if j % 4 == 0: tt2, e2 = env(.4, 9); add(j*beat/2, .06*np.sin(2*np.pi*f/2*tt2)*e2)
         self.sounds(add, rng)
-        return np.clip(out[:int(P.TOTAL*SR)], -1, 1)
+        if outro:                                                  # hợp âm kết rồi nhỏ dần
+            tt, e = env(1.3, 2.4)
+            for f in (220.0, 277.2, 329.6, 440.0): add(stop, .05*np.sin(2*np.pi*f*tt)*e)
+            n, m = int(P.TOTAL*SR), int(.6*SR); out[n-m:n] *= np.linspace(1, 0, m)
+        out = out[:int(P.TOTAL*SR)]; a = np.abs(out)               # nén mềm phần vượt 0,8 để tiếng động to không bị cắt đỉnh
+        return np.where(a > .8, np.sign(out)*(.8+.19*np.tanh((a-.8)/.19)), out)
 
     def _blender(self, *args, **kw):
         return [BLENDER, '-b', '-P', str(self.here/'scene3d.py'), '--', *map(str, args)]

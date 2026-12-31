@@ -1,6 +1,6 @@
 # Lời kể tập 2 (2D_3D, Short dọc). Mỗi phần tử = một đoạn máy quay. Chưa dựng.
 # Cần giữ đúng: nắp tròn không lọt được qua miệng vì bề ngang hướng nào cũng bằng nhau (miệng cống có gờ nhỏ hơn nắp).
-TITLE = 'Vì sao nắp cống luôn hình tròn?'
+TITLE = 'Vì sao nắp cống thường hình tròn?'
 THUMB = ('NẮP VUÔNG', 'LÀ TOI!')
 LINES = [
     'Ông thợ này thà nghỉ việc chứ không chịu làm nắp cống hình vuông.',
